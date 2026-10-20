@@ -1,6 +1,6 @@
 {
   "ps5_ip": "203.0.113.15",
-  "ps5_mac": "00:00:00:00:00:00",
+  "ps5_mac": "00:11:22:33:44:55",
   "capture_device": "auto",
   "screenshot_interval": 2.0,
   "api_port": 8888,

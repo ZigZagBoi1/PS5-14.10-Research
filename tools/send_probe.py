@@ -284,7 +284,7 @@ def send_lua(ip, port, lua_file, save=False, timeout=30.0, total_timeout=0.0,
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Send one Lua probe to PS5")
     parser.add_argument("probe", help="Probe file to send")
-    parser.add_argument("--ip", default="203.0.113.15", help="PS5 IP (default: 203.0.113.15)")
+    parser.add_argument("--ip", default="203.0.113.22", help="PS5 IP (default: 203.0.113.22)")
     parser.add_argument("--port", type=int, default=9026, help="Lua loader port (default: 9026)")
     parser.add_argument("--save", action="store_true",
                         help="Save non-empty output under results/")

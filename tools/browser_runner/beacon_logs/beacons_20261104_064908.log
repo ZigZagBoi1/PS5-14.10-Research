@@ -1,0 +1,67 @@
+[2026-11-04 06:49:24.111] BEACON 203.0.113.23: P603-JIT-REGION-DETECT
+[2026-11-04 06:49:24.161] BEACON 203.0.113.23: SEC-A:ERROR-STACK
+[2026-11-04 06:49:24.199] BEACON 203.0.113.23: STACK-BASIC:main@https://manuals.playstation.net/document/es/ps5/:29:22
+[2026-11-04 06:49:24.253] BEACON 203.0.113.23: STACK-NESTED:depth3@https://manuals.playstation.net/document/es/ps5/:36:38
+depth2@https://manuals.playstation.net/document/es/ps5/:37:35
+depth1@https://manuals.playstation.net/document/es/ps5/:38:35
+main@https://manuals.playstation.net/document/es/ps5/:40:24
+[2026-11-04 06:49:24.303] BEACON 203.0.113.23: STACK-JIT:jitFunc@https://manuals.playstation.net/document/es/ps5/:48:34
+main@https://manuals.playstation.net/document/es/ps5/:54:27
+[2026-11-04 06:49:24.354] BEACON 203.0.113.23: STACK-THROW:jitThrow@https://manuals.playstation.net/document/es/ps5/:62:36
+main@https://manuals.playstation.net/document/es/ps5/:71:13
+[2026-11-04 06:49:24.394] BEACON 203.0.113.23: STACK-EVAL:eval code@
+eval@[native code]
+main@https://manuals.playstation.net/document/es/ps5/:78:25
+[2026-11-04 06:49:24.425] BEACON 203.0.113.23: STACK-MAP:@https://manuals.playstation.net/document/es/ps5/:85:45
+map@[native code]
+main@https://manuals.playstation.net/document/es/ps5/:85:12
+[2026-11-04 06:49:24.456] BEACON 203.0.113.23: STACK-PROMISE:@https://manuals.playstation.net/document/es/ps5/:93:25
+Promise@[native code]
+main@https://manuals.playstation.net/document/es/ps5/:92:16
+[2026-11-04 06:49:24.500] BEACON 203.0.113.23: SEC-B:PERF-API
+[2026-11-04 06:49:24.545] BEACON 203.0.113.23: PERF-NOW-TYPE:object
+[2026-11-04 06:49:24.580] BEACON 203.0.113.23: PERF-NOW:654
+[2026-11-04 06:49:24.622] BEACON 203.0.113.23: PERF-MEM:missing
+[2026-11-04 06:49:24.661] BEACON 203.0.113.23: PERF-MEASURE-MEM:missing
+[2026-11-04 06:49:24.707] BEACON 203.0.113.23: PERF-NAV-ENTRIES:1
+[2026-11-04 06:49:24.742] BEACON 203.0.113.23: SEC-C:JIT-FOOTPRINT
+[2026-11-04 06:49:24.809] BEACON 203.0.113.23: FUNC-CREATE:500 in 4ms
+[2026-11-04 06:49:24.937] BEACON 203.0.113.23: FUNC-WARMUP:500x200 in 89ms
+[2026-11-04 06:49:24.978] BEACON 203.0.113.23: SEC-D:FUNC-INTERNALS
+[2026-11-04 06:49:25.019] BEACON 203.0.113.23: FUNC-PROPS:length,name,prototype
+[2026-11-04 06:49:25.066] BEACON 203.0.113.23: FUNC-DESC:length=3
+[2026-11-04 06:49:25.105] BEACON 203.0.113.23: FUNC-DESC:name=testFunc
+[2026-11-04 06:49:25.148] BEACON 203.0.113.23: FUNC-DESC:prototype=[object Object]
+[2026-11-04 06:49:25.189] BEACON 203.0.113.23: TOSTR-NORMAL:function testFunc(a,b,c){ return a+b+c; }
+[2026-11-04 06:49:25.234] BEACON 203.0.113.23: TOSTR-NATIVE:function map() {
+    [native code]
+}
+[2026-11-04 06:49:25.274] BEACON 203.0.113.23: TOSTR-BOUND:function testFunc() {
+    [native code]
+}
+[2026-11-04 06:49:25.315] BEACON 203.0.113.23: TOSTR-ARROW:()=>1
+[2026-11-04 06:49:25.356] BEACON 203.0.113.23: TOSTR-GEN:function*(){}
+[2026-11-04 06:49:25.398] BEACON 203.0.113.23: SEC-E:CLONE-LEAK
+[2026-11-04 06:49:25.438] BEACON 203.0.113.23: CLONE-FUNC-ERR:The object can not be cloned.
+[2026-11-04 06:49:25.479] BEACON 203.0.113.23: CLONE-ERR:stack=main@https://manuals.playstation.net/document/es/ps5/:211:24
+[2026-11-04 06:49:25.518] BEACON 203.0.113.23: SEC-F:WORKER-ERR
+[2026-11-04 06:49:25.566] BEACON 203.0.113.23: SEC-G:COERCION
+[2026-11-04 06:49:25.609] BEACON 203.0.113.23: SYMBOL-DESC:test
+[2026-11-04 06:49:25.650] BEACON 203.0.113.23: SYMBOL-TOSTR:Symbol(test)
+[2026-11-04 06:49:25.686] BEACON 203.0.113.23: U8-BUFFER:true
+[2026-11-04 06:49:25.731] BEACON 203.0.113.23: U8-BYTEOFF:0
+[2026-11-04 06:49:25.771] BEACON 203.0.113.23: U8-BYTELEN:64
+[2026-11-04 06:49:25.810] BEACON 203.0.113.23: DV-BYTELEN:64
+[2026-11-04 06:49:25.848] BEACON 203.0.113.23: DV-BYTEOFF:0
+[2026-11-04 06:49:25.891] BEACON 203.0.113.23: DV-BUFFER:true
+[2026-11-04 06:49:25.933] BEACON 203.0.113.23: SEC-H:REGEXP
+[2026-11-04 06:49:25.980] BEACON 203.0.113.23: RE-PROPS:lastIndex
+[2026-11-04 06:49:26.017] BEACON 203.0.113.23: RE-SOURCE:test(\d+)
+[2026-11-04 06:49:26.063] BEACON 203.0.113.23: RE-FLAGS:g
+[2026-11-04 06:49:26.103] BEACON 203.0.113.23: RE-TOSTR:/test(\d+)/g
+[2026-11-04 06:49:26.144] BEACON 203.0.113.23: SEC-I:TIMING
+[2026-11-04 06:49:26.188] BEACON 203.0.113.23: TIMER-RESOLUTION:changes=2,min=1.000000,max=1.000000
+[2026-11-04 06:49:26.243] BEACON 203.0.113.23: DATE-RESOLUTION:changes=16,minDelta=1ms
+[2026-11-04 06:49:26.301] BEACON 203.0.113.23: WORKER-STACK:jf@blob:https://manuals.playstation.net/a8488c26-bc17-455d-9f45-6e5fe3db5420:1:74
+global code@blob:https://manuals.playstation.net/a8488c26-bc17-455d-9f45-6e5fe3db5420:3:7
+[2026-11-04 06:49:28.278] BEACON 203.0.113.23: P603-COMPLETE

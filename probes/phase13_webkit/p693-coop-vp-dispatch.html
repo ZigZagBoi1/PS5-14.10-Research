@@ -49,7 +49,8 @@ var CLI=qint('cli',184);
 var NL=qint('nl',0); /* no-load control (opening experiment S11-1) */
 var NC=qint('nc',0); /* nocli control: leave impl m_ptr=0 (expired weak) — iterateClients should SKIP instead of vcall */
 var SW=qint('sw',-1),PK2=qint('pk2',-1),SW2=qint('sw2',-1),PK3=qint('pk3',-1),SW3=qint('sw3',-1),EB=qint('eb',0); /* v23/v24/v26: chosen-call + empty-bucket discriminator */
-var RP=qint('rp',0); /* v27: resolve-before-free (cobrajet302gt prediction #295) — defer the free until vf.loaded settles; RAW00 then reads the object in its post-settlement state */
+var RP=qint('rp',0);
+var IE=qint('ie',0); /* v35: inline-entry shape — bucket[0] holds the client pointer itself */ /* v27: resolve-before-free (cobrajet302gt prediction #295) — defer the free until vf.loaded settles; RAW00 then reads the object in its post-settlement state */
 var FW=qint('fw',0);
 var NP=qint('np',0);
 var VTR=qint('vtr',0);
@@ -905,7 +906,14 @@ function phase(){
             fw2[0x98]=0;fw2[0x99]=0;fw2[0x9A]=0;fw2[0x9B]=0;
             fw2[0x9C]=0;fw2[0x9D]=0;fw2[0x9E]=0;fw2[0x9F]=0;
           }
-          bs('REPLANT-T'+hex(le(fw2,0x58))+(EB?'-EB':''));
+          if(IE&&CE&&firstSpAddr!==0n){ /* v35 inline-entry shape: HashTable
+                     entries store the WeakPtrImpl VALUE inline — bucket[0]
+                     must BE the client pointer, not point at an impl. CE
+                     client lives at firstSpAddr+0x88 (see LAY-OK CE@ beacon). */
+            put64(fw2,0x98,firstSpAddr+0x88n);
+            bs('REPLANT-INLINE-entry='+hex(firstSpAddr+0x88n));
+          }
+          bs('REPLANT-T'+hex(le(fw2,0x58))+(EB?'-EB':'')+(IE?'-IE':''));
           if(window.__skSnap&&window.__sp[SKIPJ]){
             var skv=window.__sp[SKIPJ];
             bs('SKRB-VP'+hex(le(skv,0x88))+',s6-'+hex(le(skv,0x38))+',s4-'+hex(le(skv,0x28)));
@@ -913,6 +921,12 @@ function phase(){
             bs('SKRB2-VP'+hex(le(skv,0x88))+',s6-'+hex(le(skv,0x38))+',s4-'+hex(le(skv,0x28)));
           }
         }catch(e){bs('REPLANT-ERR');}
+        /* v36: tombstone timing discriminator — read the entry BEFORE the
+           setter. -1 pre-setter => engine maintenance stomps continuously
+           (need in-window replant or different storage); client ptr pre-setter
+           but -1 post => the setFamilies path itself tombstones the entry. */
+        try{var fwp=bufs[0][0];bs('ENTRY-PRE-'+hex(le(fwp,0x98)));}
+        catch(e){bs('ENTRY-PRE-ERR');}
         bs('FAM-GO');
         try{faces[zi].family='zzq'+(Date.now()%1000);bs('FAM-AFTER');}
         catch(e){bs('FAM-ERR-'+String(e&&e.message||e).slice(0,40));}

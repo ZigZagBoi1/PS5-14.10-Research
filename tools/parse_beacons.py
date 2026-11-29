@@ -21,15 +21,22 @@ cannot produce a successful exit.
 Usage:
     python tools/parse_beacons.py /var/log/nginx/ps5_beacons.log
     python tools/parse_beacons.py beacons.log --uid AB12CD --json
+    python tools/parse_beacons.py beacons.log --summary
+    python tools/parse_beacons.py beacons.log --summary --json
 
 Exit code: 0 if at least one valid run has a recognized reference-relative
 fingerprint, 1 otherwise. A valid but unknown fingerprint remains manual review.
+The --summary flag replaces the per-run report with an aggregate across all
+runs (counts by verdict, validation-error frequencies, distinct VPs among
+valid matching runs); exit-code semantics are unchanged so summary mode does
+not silently mask a fail-closed batch.
 """
 
 import argparse
 import json
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 
 # --- Reference fingerprint: p691-run3 (2026-11-14, grade M, INDEX.md:3482) --
@@ -221,12 +228,85 @@ def analyze(run):
     return layout_verdict, details
 
 
+MATCH_VERDICTS = ("MATCH_REFERENCE_DELTAS", "UNIFORM_SHIFT_REFERENCE_DELTAS")
+
+
+def summarize(results):
+    """Aggregate per-run analysis records into a batch-review summary.
+
+    The summary preserves the fail-closed properties of the per-run output:
+    counts are grouped so a maintainer can see at a glance how many captures
+    survived validation, how many matched a known fingerprint, and which
+    validation failures dominate.  Distinct VPs among valid matching runs are
+    reported to make ASLR-slide variance visible for cross-firmware review
+    (see docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md and issue #295).
+    """
+    verdict_counts = Counter()
+    error_counts = Counter()
+    valid_match_vps = []
+    valid_match_uids = []
+    invalid_uids = []
+    for r in results:
+        verdict_counts[r["verdict"]] += 1
+        if not r["run_valid"]:
+            invalid_uids.append(r["uid"])
+        for err in r.get("validation_errors", []):
+            error_counts[err] += 1
+        if r["run_valid"] and r["verdict"] in MATCH_VERDICTS:
+            # analyze_layout stores "vp" as a hex string like "0x80c6a1b28";
+            # keep the native representation so distinctness is preserved
+            # regardless of casing drift across tools.
+            valid_match_vps.append(r["vp"])
+            valid_match_uids.append(r["uid"])
+    return {
+        "total_runs": len(results),
+        "valid_runs": sum(1 for r in results if r["run_valid"]),
+        "valid_matching_runs": len(valid_match_uids),
+        "verdict_counts": dict(sorted(verdict_counts.items())),
+        "validation_error_counts": dict(sorted(error_counts.items())),
+        "valid_matching_uids": sorted(valid_match_uids),
+        "invalid_uids": sorted(invalid_uids),
+        "distinct_valid_match_vps": sorted(set(valid_match_vps)),
+    }
+
+
+def print_summary(summary):
+    """Render a summarize() record as a compact fixed-order text report."""
+    print(f"runs: total={summary['total_runs']} "
+          f"valid={summary['valid_runs']} "
+          f"valid_matching={summary['valid_matching_runs']}")
+    print("verdicts:")
+    if summary["verdict_counts"]:
+        for verdict, count in summary["verdict_counts"].items():
+            print(f"  {verdict}: {count}")
+    else:
+        print("  (none)")
+    print("validation_errors:")
+    if summary["validation_error_counts"]:
+        for err, count in summary["validation_error_counts"].items():
+            print(f"  {err}: {count}")
+    else:
+        print("  (none)")
+    distinct_vps = summary["distinct_valid_match_vps"]
+    if distinct_vps:
+        rendered = ", ".join(distinct_vps)
+        print(f"distinct VPs among valid matching runs ({len(distinct_vps)}): "
+              f"{rendered}")
+    else:
+        print("distinct VPs among valid matching runs (0): (none)")
+    if summary["invalid_uids"]:
+        print(f"invalid UIDs ({len(summary['invalid_uids'])}): "
+              f"{', '.join(summary['invalid_uids'])}")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("log", help="nginx beacon log (or captured beacon lines)")
     ap.add_argument("--uid", help="only analyze this UID")
     ap.add_argument("--json", action="store_true", help="JSON output")
+    ap.add_argument("--summary", action="store_true",
+                    help="aggregate across all runs instead of per-run report")
     args = ap.parse_args()
 
     runs = parse_log(args.log)
@@ -242,9 +322,16 @@ def main():
         verdict, details = analyze(runs[uid])
         details["verdict"] = verdict
         results.append(details)
-        if (details["run_valid"] and verdict in
-                ("MATCH_REFERENCE_DELTAS", "UNIFORM_SHIFT_REFERENCE_DELTAS")):
+        if details["run_valid"] and verdict in MATCH_VERDICTS:
             ok = True
+
+    if args.summary:
+        summary = summarize(results)
+        if args.json:
+            print(json.dumps(summary, indent=2))
+        else:
+            print_summary(summary)
+        return 0 if ok else 1
 
     if args.json:
         print(json.dumps(results, indent=2))

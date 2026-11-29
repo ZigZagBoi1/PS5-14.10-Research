@@ -19,6 +19,26 @@ failure or scientific verdicts. No console contact or Lua evaluation. See the
 [ledger guide](../docs/RESEARCH_EVIDENCE.md) for matching rules, exit codes,
 provenance limits and how this complements the existing upstream audits.
 
+## audit_p693_walk.py
+
+Offline cross-check of committed P693 walk beacons (no PS5, no probe run):
+
+```bash
+python tools/audit_p693_walk.py                 # all logs in browser_runner/beacon_logs/
+python tools/audit_p693_walk.py capture.log --json
+```
+
+Pairs `P693-WALK` / `P693-WALK-VT` / `P693-BASE` beacons per log, decodes the
+nine little-endian vtable slots, and checks the eight VP-relative deltas and
+the `S1 == S0 + 0x30` / `S2 == S4 == S5` / `S8 == 0` structural invariants from
+`docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`. It also reports base alignment
+and distinctness as an ASLR class for the capture set only, and repeats the
+caveat that `VP - BASE` is the probe's own assumption, not an anchored RVA.
+Only `*.log` files are read; the mirrored `.jsonl` captures are excluded.
+Malformed, failed, incomplete, or non-matching walks fail closed. On the
+committed corpus all 19 walks validate and fingerprint; see
+[`docs/P693_OFFLINE_FINGERPRINT_AUDIT.md`](../docs/P693_OFFLINE_FINGERPRINT_AUDIT.md).
+
 ## send_probe.py / send_probe.ps1
 
 Sends one Lua probe script to the PS5 loader over TCP. The sender never retries

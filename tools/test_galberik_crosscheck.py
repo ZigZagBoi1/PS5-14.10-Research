@@ -103,6 +103,36 @@ class DocumentationScopeTests(unittest.TestCase):
         self.assertIn("`ROUNDTRIP_GATE exact=1` does constrain the relative 14.00 vtable geometry", text)
         self.assertIn("`0x4CB3000` above that page", text)
 
+    def test_external_1400_identity_artifact_is_recorded_as_unobtainable(self):
+        text = read(CROSSCHECK)
+        self.assertIn("execute-only first page cannot be lifted from that sandbox", text)
+        self.assertIn("no 14.00 PUP/image (only 13.60)", text)
+        self.assertIn("`MODHDR`/`MODLOAD`/`MODNOTE`/`MODBUILDID` probe", text)
+        self.assertIn("from an image in our own corpus", text)
+        self.assertIn("kernel-side read on a unit where XOM can be bypassed", text)
+
+    def test_external_four_boot_geometry_is_relative_only(self):
+        text = read(CROSSCHECK)
+        rows = re.findall(
+            r"^\| `(0x[0-9A-F]+)` \| `(0x[0-9A-F]+)` \| `(0x[0-9A-F]+)` \| `(0x[0-9A-F]+)` \| 1 \|$",
+            text,
+            re.MULTILINE,
+        )
+        self.assertEqual(len(rows), 4)
+        for module, ap, slot2, capture in rows:
+            module, ap, slot2, capture = (int(value, 16) for value in (module, ap, slot2, capture))
+            self.assertEqual(ap - module, 0x3145AB0)
+            self.assertEqual(slot2 - module, 0x7E0B60)
+            self.assertEqual(capture - module, 0x2AB81FB)
+        self.assertIn("this is relative-geometry evidence only", text)
+        self.assertIn("declined to adjudicate the `0x4CB3000` gap without a `PT_LOAD` map", text)
+
+    def test_external_calibration_formula_is_not_promoted_to_local_evidence(self):
+        text = read(CROSSCHECK)
+        self.assertIn("external **[R]** observation", text)
+        self.assertIn("it was not checked against our 14.10 corpus", text)
+        self.assertIn("does not change the 14.10 status below", text)
+
     def test_crosscheck_links_the_measured_anchor_documents(self):
         text = read(CROSSCHECK)
         for name in (

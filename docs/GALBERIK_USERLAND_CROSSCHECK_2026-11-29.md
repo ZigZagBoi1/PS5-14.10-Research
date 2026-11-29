@@ -23,6 +23,8 @@ Two 14.10 addresses are numerically corroborated after converting the external e
 
 An external 14.00 console datapoint (sanechkin79, [external issue #4](https://github.com/Andrew-dll/galberik-userland/issues/4)) now covers 14.00 calibration and the native chain on that unit; 14.10 remains unverified and the binary-identity/boundary conflict is unresolved.
 
+A later external follow-up reports that the 14.00 binary hash, build ID, and `PT_LOAD` map cannot be recovered from that unit's userland: the module's first page is execute-only. The boundary conflict therefore stays unresolved, and the artifact ask now falls to a 14.00 image in our own corpus or a kernel-side read on a unit where XOM can be bypassed.
+
 ## Agreements with local evidence
 
 | External claim or design | Local evidence | Grade |
@@ -98,9 +100,31 @@ Scope of this datapoint:
 - In the pinned code, `module` is derived as `client_address_point - wk_client_ap` (`document/en/ps5/src/native/boot.js:177-183`), while `ap`, `capture`, and `pivot` are computed as `module + wk_*` (`boot.js:214-217`). Their deltas from the logged module are definitions, not independent confirmation of those RVAs. `slot2` is read from the vtable at `ap` and compared with `module + wk_function_slot2` (`boot.js:218-222`), so `ROUNDTRIP_GATE exact=1` does constrain the relative 14.00 vtable geometry.
 - Applying our [M] `0x7F00000` boundary rule to the logged `module=0x8065d4000` with `wk_client_ap=0x324DB28` gives `VP=0x809821b28` and a first-XO page of `0x801921000`; the logged module is `0x4CB3000` above that page. This is arithmetic **[I]** over external addresses, not a local measurement; it sharpens the binary-identity ask below rather than resolving it.
 
+### Follow-up: binary identity blocked on that 14.00 unit (2026-11-29)
+
+Later comments on PR #335 explain why the requested identity fields could not be produced from that unit's userland. These are **external [M] observations attributed to sanechkin79** from live 14.00 runs; we ran no console and executed none of the external JavaScript.
+
+- An ARW read at `module+0x3352240` (`wk_errno_got`) succeeded (`0x0809a3f890` = libkernel+`0xF890`), so the read primitive and module base were good; reads at `module+0` (8 and 0x40 bytes) and `module+0x1000` killed the renderer.
+- After the native chain, `mprotect(module, 0x1000, PROT_READ)` and `mprotect(module, 0x1000, PROT_READ|PROT_EXEC)` both returned `-1`: the execute-only first page cannot be lifted from that sandbox.
+- The lab has no 14.00 PUP/image (only 13.60), the WebProcess jail denies `/system`, and the loader keeps no readable module file open: `fstat` accepted only fd 4 (once also fd 5), `read(4, ...)` returned `-1` (directory-like), while an `open("/dev/urandom")` control read succeeded.
+- A live `MODHDR`/`MODLOAD`/`MODNOTE`/`MODBUILDID` probe was implemented but produced zero successful beacons: runs either failed calibration geometry or hit the WebView memory ceiling at the pivot (roughly 3-6 full runs per power cycle).
+
+Four ASLR boots on the same 14.00 unit gave stable module-relative geometry (external [M], attributed):
+
+| `module` | `ap` = `module+0x3145AB0` | `slot2` = `module+0x7E0B60` | `capture` = `module+0x2AB81FB` | `exact` |
+|---:|---:|---:|---:|---:|
+| `0x8065D4000` | `0x809719AB0` | `0x806DB4B60` | `0x80908C1FB` | 1 |
+| `0x81E9B8000` | `0x821AFDAB0` | `0x81F198B60` | `0x8214701FB` | 1 |
+| `0x823490000` | `0x8265D5AB0` | `0x823C70B60` | `0x825F481FB` | 1 |
+| `0x809CAC000` | `0x80CDF1AB0` | `0x80A48CB60` | `0x80C7641FB` | 1 |
+
+`VP = module + 0x324DB28` has page offset `0xB28` on every boot, matching our measured 14.00 slides. Because `ap`, `capture`, and `pivot` are derived from `module` in the pinned `boot.js`, this is relative-geometry evidence only, not independent confirmation of the absolute RVAs; `exact=1` does constrain the vtable slot read. The external author explicitly declined to adjudicate the `0x4CB3000` gap without a `PT_LOAD` map.
+
+A separate external calibration observation reports that on that unit the runtime index is predicted without the shipped `±6` clamp or `winner_delta` term as `idx = BASE + round((0x3850 - (table & 0x3fff)) * 2 / 0x140)`, said to match six observed layouts (`tableOff` `0x33F0` -> 1517, `0x36C0` -> 1512 (dash), `0x26D0` -> 1538, `0x2770` -> 1537, `0x0880` -> 1586, `0x0330` -> 1595). This is an external **[R]** observation from those runs: it was not checked against our 14.10 corpus, and it does not change the 14.10 status below.
+
 ### Required reconciliation
 
-Provide the 14.00 NKWebKit/WebProcess SHA-256, build ID, and PT_LOAD map, and clarify whether external “NKWebKit” is the same binary as the locally measured WebProcess image. Without that artifact, the shared 14.00/14.10 table remains [R] and conflicts with our [M] boundary result. The external 14.00 run above supplies addresses but not that artifact; its logged module sits `0x4CB3000` above the first-XO page computed from our boundary distance, which makes this reconciliation the next concrete step.
+The identity artifact cannot be supplied from that external 14.00 userland (XOM first page, no image/PUP, no readable loader fd, and the live header probe is blocked by layout failures and WebView OOM). Without that artifact, the shared 14.00/14.10 table remains [R] and conflicts with our [M] boundary result. The concrete next step is therefore an image from our own corpus (14.00 NKWebKit/WebProcess SHA-256, build ID, and `PT_LOAD` map, with a check whether external “NKWebKit” is the same binary we measured) or a kernel-side read on a unit where XOM can be bypassed. The logged module still sits `0x4CB3000` above the first-XO page computed from our boundary distance; that remains arithmetic **[I]** over external addresses, not an independently resolved contradiction.
 
 ## 14.10 status and unresolved values
 
@@ -164,13 +188,15 @@ Our primary browser runner already addresses the corresponding host classes with
 5. The two `WeakPtrImpl` layouts are documented as build-scoped.
 6. External 14.10 execution claims are not presented as local measurements.
 7. The 14.00 console datapoint is attributed to its external author and kept out of the 14.10 status.
+8. The 14.00 binary identity ask is recorded as unobtainable from that userland (XOM first page, no image, blocked header probe).
+9. The four-boot geometry table is attributed external relative-geometry evidence, not independent confirmation of absolute RVAs.
 
 ## Open asks
 
-- 14.00 and 14.10 NKWebKit/WebProcess/libkernel hashes, build IDs, and PT_LOAD maps.
+- 14.00 NKWebKit/WebProcess hashes, build IDs, and PT_LOAD maps from an image in our own corpus, or a kernel-side read on a unit where XOM can be bypassed; the external 14.00 userland cannot supply them (execute-only first page, no image/PUP, no readable loader fd). 14.10 equivalents remain open.
 - Raw 14.00 `READER`, `ROUNDTRIP_GATE`, `PIVOT_POST`, `POC`, and `VERDICT` beacons: received externally at issue #4; still need the host log and equivalent 14.10 captures.
 - Reconciliation of `lk_errno=0x2E00` with local `+0x2E10`.
 - Confirmation of the upstream bug-312202 fix commit mapping.
 - A 14.10 capture for the packed self-read and callback graph before either is treated as measured.
 
-Until the binary identity and a 14.10 capture arrive, the core UAF/read design is credible, the 14.00 run is externally measured [M], but the shared 14.00 offsets and validated 14.10 native-chain status remain unverified locally.
+Until a 14.00 image from our own corpus (or a kernel-side read) and a 14.10 capture arrive, the core UAF/read design is credible, the 14.00 run is externally measured [M], but the shared 14.00 offsets and validated 14.10 native-chain status remain unverified locally.

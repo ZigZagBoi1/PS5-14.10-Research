@@ -150,6 +150,35 @@ unimplemented slots without renumbering, which shifted entries by up to sixteen
 numbers. See
 [../docs/SYSCALL_LABEL_CORRECTION.md](../docs/SYSCALL_LABEL_CORRECTION.md).
 
+## parse_beacons.py
+
+Groups data-gather beacons (from `probes/phase13_webkit/data-gather/`) by UID
+into runs, validates each run, and classifies the layout fingerprint without
+inferring an absolute module base. Reads any text log that contains nginx-style
+`GET /beacon/MOD-<MESSAGE>?...&u=<UID>` lines.
+
+```bash
+python tools/parse_beacons.py /var/log/nginx/ps5_beacons.log
+python tools/parse_beacons.py beacons.log --uid AB12CD --json
+python tools/parse_beacons.py beacons.log --summary
+python tools/parse_beacons.py beacons.log --summary --json
+```
+
+The per-run report is the default. `--summary` replaces it with an aggregate:
+total/valid/matching counts, verdict breakdown, validation-error frequencies,
+invalid UIDs, and the set of distinct VPs across valid matching runs (useful
+for spotting ASLR-slide variance across a cross-firmware review batch, per
+issue #295 and `docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`). `--summary`
+composes with `--uid` and `--json`. Exit code is unchanged by `--summary`:
+0 if at least one valid run matches a recognized reference-relative
+fingerprint, 1 otherwise — matching the fail-closed semantics the per-run
+report already uses, so summary mode cannot silently pass a batch that the
+per-run report would reject.
+
+Relative slot deltas identify a layout fingerprint but cannot select between
+absolute layout families; a matching fingerprint is always reported with
+`absolute_rva=unresolved`.
+
 ## Regression tests
 
 Run the hardware-free sender and analyzer regression suites:

@@ -90,6 +90,19 @@ class DocumentationScopeTests(unittest.TestCase):
         self.assertIn("lack local byte or symbol confirmation", text)
         self.assertIn("shared 14.00/14.10 table remains [R] and conflicts with our [M] boundary result", text)
 
+    def test_external_1400_console_datapoint_is_attributed_and_scoped(self):
+        text = read(CROSSCHECK)
+        self.assertIn("sanechkin79", text)
+        self.assertIn("galberik-userland/issues/4", text)
+        self.assertIn("external [M] console result attributed to sanechkin79", text)
+        self.assertIn("It says nothing about 14.10. The 14.10 status below is unchanged.", text)
+
+    def test_external_beacon_deltas_are_not_claimed_as_independent_rvas(self):
+        text = read(CROSSCHECK)
+        self.assertIn("`module` is derived as `client_address_point - wk_client_ap`", text)
+        self.assertIn("`ROUNDTRIP_GATE exact=1` does constrain the relative 14.00 vtable geometry", text)
+        self.assertIn("`0x4CB3000` above that page", text)
+
     def test_crosscheck_links_the_measured_anchor_documents(self):
         text = read(CROSSCHECK)
         for name in (

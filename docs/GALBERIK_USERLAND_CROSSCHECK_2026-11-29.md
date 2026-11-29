@@ -21,6 +21,8 @@ The external design agrees with our measured FontFace UAF, 192-byte reclaim, CSS
 
 Two 14.10 addresses are numerically corroborated after converting the external executable-LOAD-relative coordinates to our image-relative coordinates. Copying that WebKit table to 14.00 conflicts with our measured 14.00 boundary geometry.
 
+An external 14.00 console datapoint (sanechkin79, [external issue #4](https://github.com/Andrew-dll/galberik-userland/issues/4)) now covers 14.00 calibration and the native chain on that unit; 14.10 remains unverified and the binary-identity/boundary conflict is unresolved.
+
 ## Agreements with local evidence
 
 | External claim or design | Local evidence | Grade |
@@ -50,7 +52,7 @@ Local evidence:
 
 The external `wk_client_ap` is the **FontFace secondary `CSSFontFace::Client` address point**, not the `CSSFontFaceSet` vtable. The older `CSSFontFaceSet` label in p818 is stale; see `docs/WEBKIT_VTABLE_RVA_SOURCE_ANALYSIS_2026-11-12.md:75-96,126-138`.
 
-Only these two addresses are numerically corroborated. The remaining pivot/capture gadgets, pop/store gadgets, GOT slots, fake-client vtable, and libkernel values lack local byte or symbol confirmation.
+Only these two addresses are numerically corroborated against local evidence. The remaining pivot/capture gadgets, pop/store gadgets, GOT slots, fake-client vtable, and libkernel values lack local byte or symbol confirmation.
 
 ## 14.00 compatibility conflict
 
@@ -81,9 +83,24 @@ A separate local result strengthens the scope limit:
 
 Source: `results/p973_fw1400_got_transfer_20261118.md:27-37`.
 
+### External 14.00 console datapoint (2026-11-29)
+
+After this cross-check was drafted, sanechkin79 reported a retail 14.00 run of the same pinned external commit in [Andrew-dll/galberik-userland#4](https://github.com/Andrew-dll/galberik-userland/issues/4): User's Guide WebView, `host.py` on 443, `manuals.playstation.net` DNS override. This is an **external [M] console result attributed to sanechkin79**, not a local measurement; we ran no console and executed none of the external JavaScript.
+
+- Stock 14.00 calibration drifted (`INCONCLUSIVE_CAL_INDEX_DRIFT`); the same-unit sweep converged with `early_string_index=1510` / `early_dash_index=1511` (got `1517`, want `1517`).
+- Beacons: `PACKED_SELF_READ ... markerRead=28000063000000000000000000000000|packedRestored=1|faceCleanup=1`; `ROUNDTRIP_GATE ...|exact=1`; `READER ...|restored=1|xomSkipped=1`; `PIVOT_POST ...|delta=0`; `SETTER_RETURN pass=2`; `VERDICT 88` plus the on-console notification. The full beacon log is attached to the external issue.
+
+Scope of this datapoint:
+
+- It closes the open ask for raw 14.00 `READER`, `ROUNDTRIP_GATE`, `PIVOT_POST`, `POC`, and `VERDICT` beacons and gives external [M] support for 14.00 calibration, packed self-read, callback geometry, and a returning native chain **on that unit/build**.
+- It says nothing about 14.10. The 14.10 status below is unchanged.
+- It does not supply the 14.00 NKWebKit/WebProcess SHA-256, build ID, or PT_LOAD map. The shared 14.00/14.10 table is still [R] and the boundary conflict above is unresolved.
+- In the pinned code, `module` is derived as `client_address_point - wk_client_ap` (`document/en/ps5/src/native/boot.js:177-183`), while `ap`, `capture`, and `pivot` are computed as `module + wk_*` (`boot.js:214-217`). Their deltas from the logged module are definitions, not independent confirmation of those RVAs. `slot2` is read from the vtable at `ap` and compared with `module + wk_function_slot2` (`boot.js:218-222`), so `ROUNDTRIP_GATE exact=1` does constrain the relative 14.00 vtable geometry.
+- Applying our [M] `0x7F00000` boundary rule to the logged `module=0x8065d4000` with `wk_client_ap=0x324DB28` gives `VP=0x809821b28` and a first-XO page of `0x801921000`; the logged module is `0x4CB3000` above that page. This is arithmetic **[I]** over external addresses, not a local measurement; it sharpens the binary-identity ask below rather than resolving it.
+
 ### Required reconciliation
 
-Provide the 14.00 NKWebKit/WebProcess SHA-256, build ID, and PT_LOAD map, and clarify whether external “NKWebKit” is the same binary as the locally measured WebProcess image. Without that artifact, the shared 14.00/14.10 table remains [R] and conflicts with our [M] boundary result.
+Provide the 14.00 NKWebKit/WebProcess SHA-256, build ID, and PT_LOAD map, and clarify whether external “NKWebKit” is the same binary as the locally measured WebProcess image. Without that artifact, the shared 14.00/14.10 table remains [R] and conflicts with our [M] boundary result. The external 14.00 run above supplies addresses but not that artifact; its logged module sits `0x4CB3000` above the first-XO page computed from our boundary distance, which makes this reconciliation the next concrete step.
 
 ## 14.10 status and unresolved values
 
@@ -146,13 +163,14 @@ Our primary browser runner already addresses the corresponding host classes with
 4. The p818 absolute RVA remains explicitly [I], while the boundary distance remains [M].
 5. The two `WeakPtrImpl` layouts are documented as build-scoped.
 6. External 14.10 execution claims are not presented as local measurements.
+7. The 14.00 console datapoint is attributed to its external author and kept out of the 14.10 status.
 
 ## Open asks
 
 - 14.00 and 14.10 NKWebKit/WebProcess/libkernel hashes, build IDs, and PT_LOAD maps.
-- Raw 14.00/14.10 `READER`, `ROUNDTRIP_GATE`, `PIVOT_POST`, `POC`, `VERDICT`, and host logs.
+- Raw 14.00 `READER`, `ROUNDTRIP_GATE`, `PIVOT_POST`, `POC`, and `VERDICT` beacons: received externally at issue #4; still need the host log and equivalent 14.10 captures.
 - Reconciliation of `lk_errno=0x2E00` with local `+0x2E10`.
 - Confirmation of the upstream bug-312202 fix commit mapping.
 - A 14.10 capture for the packed self-read and callback graph before either is treated as measured.
 
-Until those arrive, the core UAF/read design is credible, but the shared 14.00 offsets and validated 14.10 native-chain status remain unverified.
+Until the binary identity and a 14.10 capture arrive, the core UAF/read design is credible, the 14.00 run is externally measured [M], but the shared 14.00 offsets and validated 14.10 native-chain status remain unverified locally.

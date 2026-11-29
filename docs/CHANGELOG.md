@@ -1,3 +1,8 @@
+## 2026-11-29: galberik-userland static cross-verification
+
+- Added `docs/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md` and offline regression tests for issue #334. The review normalizes two 14.10 anchors across the `0x4000000` executable-LOAD/image-base bias, records the conflict between the external shared 14.00 table and our measured `0x7F00000` VP-to-XO boundary, and keeps external 14.10 native-chain claims explicitly unverified.
+- Scoped `WeakPtrImpl::m_ptr` documentation by build: `+0x10` on the measured 14.10 checking/security-assertions build and `+0x08` on the measured 14.00 Release/NDEBUG build. Historical captures are unchanged.
+
 ## 2026-11-10 (second pass): cobrajet302gt correction sweep — LLInt-only, RVA regrade, page-frame erratum
 
 Source: cobrajet302gt comments on PR #243, PR #244, and issue #181 (2026-11-10, all

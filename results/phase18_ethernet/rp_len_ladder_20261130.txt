@@ -1,0 +1,28 @@
+=== ctrl frame-length ladder 22:00:35 ===
+  console frame type=0x5 len=1
+declared-64-actual-8: teardown_at=12.0s frames=1 canary=ok
+=== ctrl frame-length ladder 22:00:58 ===
+  console frame type=0x5 len=1
+declared-64-actual-8: watch_end=12.0s alive=True frames=1 canary=ok
+=== ctrl frame-length ladder 22:01:19 ===
+  console frame type=0x5 len=1
+declared-64-actual-8: watch_end=12.0s alive=True frames=1 canary=ok
+declared-4096-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+declared-64k-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+  console frame type=0x5 len=1
+declared-1M-actual-8: watch_end=12.0s alive=True frames=1 canary=ok
+  console frame type=0x5 len=1
+=== ctrl frame-length ladder 22:02:31 ===
+declared-64-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+declared-16M-actual-8: watch_end=12.0s alive=True frames=1 canary=ok
+declared-128M-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+declared-4096-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+  console frame type=0x5 len=1
+declared-1G-actual-8: watch_end=12.0s alive=True frames=1 canary=ok
+declared-max-actual-8: connect failed: no nonce (busy slot? wait ~60s and rerun)
+  console frame type=0x5 len=1
+idle-hang-declared-100: watch_end=12.0s alive=True frames=1 canary=ok
+slot never freed - daemon state broken? stopping
+  console frame type=0x5 len=1
+unknown-type-echo-check: watch_end=12.0s alive=True frames=1 canary=ok
+=== done 22:04:20 ===

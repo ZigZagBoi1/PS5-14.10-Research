@@ -208,12 +208,12 @@ Thanks to everyone who has contributed research, probes, analysis and correction
 | **The Doc** (4TheDoctor) | [@4TheDoctor](https://github.com/4TheDoctor) | PRs #19-20, #28 — CVE-2026-49418 msync UAF assessment (top gold find), CVE-2026-58093/49427/49428 assessments, CVE-2026-49424 Linuxulator assessment, thr_* family survey, probes 58a/58d/59a/59b |
 | **pastawithpesto** | [@pastawithpesto](https://github.com/pastawithpesto) | PRs #4-5 — Complete kernel handler RE (145/145 syscalls fw 13.60), WebKit entry vector analysis |
 | **kaydzer0305-png** | [@kaydzer0305-png](https://github.com/kaydzer0305-png) | PR #10 — Offline evidence auditing, scoped execution claim reconciliation |
-| **Unkown607** | [@Unkown607](https://github.com/Unkown607) | PR #9 — 13.60 syscall name maps, compat-table capture identification |
+| **Unkown607** | [@Unkown607](https://github.com/Unkown607) | PRs #9, #31, #34-35, #58 — 13.60 syscall name maps, compat-table capture identification, thr_create panic root-cause analysis |
 | **Cruby** | [@cruby](https://github.com/cruby) | Live console testing — first confirmed thr_create(430) kernel panic on fw 14.10 (probes 58e/76c/76d/76e) |
 | **wsjardijn** | [@wsjardijn](https://github.com/wsjardijn) | Early research contributions |
 | **hex0x42424242** | [@hex0x42424242](https://github.com/hex0x42424242) | PRs #298, #303 — Independent 14.10 walk, FontFace chain session, p693 yield killer + engine-driven free primitive |
 | **Rajkamal** (jsrkamal2002) | [@jsrkamal2002](https://github.com/jsrkamal2002) | PRs #194, #196-198, #214-215, #217, #236, #242, #244, #274-275, #281, #283, #285, #296, #304, #308-316, #325-327 — p817 magic-gated base discovery, parse_beacons analyzer, boundary() polarity fix, sys 601 limits-of-evidence, sysent tail contracts, galberik cross-check; open: #329-331, #335 |
-| **Arjun Dhir** (ArjunD717) | [@ArjunD717](https://github.com/ArjunD717) | PRs #252–260, #264, #287–292 — Browser runner, DNS resolver, capture collision safety, ioctl sweep |
+| **Arjun Dhir** (ArjunD717) | [@ArjunD717](https://github.com/ArjunD717) | PRs #223-226, #231-232, #252-260, #263-264, #287-292, #317-323 — Browser runner, DNS resolver, capture collision safety, ioctl sweep |
 | **Siva** (sivatheja10) | [@sivatheja10](https://github.com/sivatheja10) | PR #299 — FW 14.00 VP-to-text distance measurement and vtable RVA |
 | **Mart** (mja00) | [@mja00](https://github.com/mja00) | PRs #300, #301 — 14.00 import-GOT transfer boundary, WeakHashSet layout correction |
 | **Couiz** | [@Couiz](https://github.com/Couiz) | PR #286 — AIO 14.10 lock-release predicate correction |

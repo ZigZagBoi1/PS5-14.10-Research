@@ -1,0 +1,7 @@
+# WebContent sandbox-boundary + dynlib captures, 2026-11-30 (p823-p827)
+# Beacon lines extracted verbatim from results/webkit/server_20261130_2*.log
+# Loopback connect scan: every AF_INET connect() -> -1 (CALL rets 0x5-class are fd echoes)
+# p824: connect errno=47 EAFNOSUPPORT; p825: UDP sendto errno=14 (fabricated, see ERR2)
+POST ERRNO  'ptr=0x80f709258|errno=47'
+POST ERRNO  'sendto-errno=14'
+POST ERR2  'good=14|bad=14'

@@ -1,0 +1,39 @@
+ACK-stage fuzzer on 192.168.50.1:67 rounds=9 start=0
+ROUND 0 env-flood-40 -> clean OFFER (sname=0B file=0B)
+ROUND 0 env-flood-40 -> PAYLOAD ACK (273B options)
+ROUND 0 env-flood-40 -> verdict: silent
+ROUND 0 env-flood-40 -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW
+ROUND 1 env-flood-max -> clean OFFER (sname=0B file=0B)
+ROUND 1 env-flood-max -> PAYLOAD ACK (546B options)
+ROUND 1 env-flood-max -> verdict: silent
+ROUND 1 env-flood-max -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW
+ROUND 2 env-flood-long -> clean OFFER (sname=0B file=0B)
+ROUND 2 env-flood-long -> PAYLOAD ACK (544B options)
+ROUND 2 env-flood-long -> verdict: silent
+ROUND 2 env-flood-long -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW
+ROUND 3 ntp-server-flood -> clean OFFER (sname=0B file=0B)
+ROUND 3 ntp-server-flood -> PAYLOAD ACK (95B options)
+ROUND 3 ntp-server-flood -> verdict: silent
+ROUND 3 ntp-server-flood -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW
+ROUND 4 sname-quote-inject -> clean OFFER (sname=30B file=0B)
+ROUND 4 sname-quote-inject -> PAYLOAD ACK (33B options)
+ROUND 4 sname-quote-inject -> verdict: silent
+ROUND 4 sname-quote-inject -> silent = lease ACCEPTED, injection persisted to lease file (fires on next lease-file parse)
+ROUND 5 file-quote-inject -> clean OFFER (sname=0B file=34B)
+ROUND 5 file-quote-inject -> PAYLOAD ACK (33B options)
+ROUND 5 file-quote-inject -> verdict: silent
+ROUND 5 file-quote-inject -> silent = lease ACCEPTED, injection persisted to lease file (fires on next lease-file parse)
+ROUND 6 sname-backslash -> clean OFFER (sname=6B file=0B)
+ROUND 6 sname-backslash -> PAYLOAD ACK (33B options)
+ROUND 6 sname-backslash -> verdict: silent
+ROUND 6 sname-backslash -> silent = lease ACCEPTED, injection persisted to lease file (fires on next lease-file parse)
+ROUND 7 nak-storm -> clean OFFER (sname=0B file=0B)
+ROUND 7 nak-storm -> PAYLOAD ACK (33B options)
+ROUND 7 nak-storm -> 20 NAKs sent
+ROUND 7 nak-storm -> verdict: silent
+ROUND 7 nak-storm -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW
+ROUND 8 nak-malformed -> clean OFFER (sname=0B file=0B)
+ROUND 8 nak-malformed -> PAYLOAD ACK (33B options)
+ROUND 8 nak-malformed -> 20 NAKs sent
+ROUND 8 nak-malformed -> verdict: silent
+ROUND 8 nak-malformed -> CRASH CANDIDATE: no packet for 30s after payload ACK - check ping/Chiaki NOW

@@ -1,0 +1,78 @@
+=== RP HTTP fuzz stage 1: malformed paths/headers, one variable per round ===
+target 192.168.50.10 ports [9295, 41800]
+
+R00 baseline-health-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+   canary ok {9295: True, 41800: True}
+R01 baseline-root-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R02 baseline-root-41800: 0B
+     b''
+R03 long-path-8k-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R04 long-path-8k-41800: 0B
+     b''
+R05 pct-null-traversal-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+   canary ok {9295: True, 41800: True}
+R06 pct-null-traversal-41800: 0B
+     b''
+R07 header-flood-200-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R08 header-flood-200-41800: 0B
+     b''
+R09 oversize-header-16k-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R10 oversize-header-16k-41800: 109B
+     b'HTTP/1.1 500 Server Error\r\nContent-Length: 41\r\nConnection: close\r\n\r\nError 500: Server Error\nRequest Too Large'
+   canary ok {9295: True, 41800: True}
+R11 content-length-negative-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R12 content-length-negative-41800: 0B
+     b''
+R13 content-length-huge-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R14 content-length-huge-41800: 0B
+     b''
+R15 double-content-length-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+   canary ok {9295: True, 41800: True}
+R16 double-content-length-41800: 0B
+     b''
+R17 chunked-garbage-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R18 chunked-garbage-41800: 0B
+     b''
+R19 request-line-spaces-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R20 request-line-spaces-41800: 0B
+     b''
+   canary ok {9295: True, 41800: True}
+R21 raw-verb-no-version-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R22 raw-verb-no-version-41800: 110B
+     b'HTTP/1.1 500 Server Error\r\nContent-Length: 42\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [GET]'
+R23 http09-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R24 http09-41800: 0B
+     b''
+R25 high-bytes-path-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+   canary ok {9295: True, 41800: True}
+R26 high-bytes-path-41800: 0B
+     b''
+R27 long-single-token-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R28 long-single-token-41800: 0B
+     b''
+R29 pipelined-second-bad-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R30 pipelined-second-bad-41800: 0B
+     b''
+   canary ok {9295: True, 41800: True}
+R31 uppercase-smuggle-9295: 132B
+     b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108bff\r\n\r\n'
+R32 uppercase-smuggle-41800: 0B
+     b''
+
+=== done ===

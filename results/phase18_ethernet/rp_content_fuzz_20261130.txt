@@ -1,0 +1,37 @@
+=== ctrl content fuzz 22:07:34 ===
+  console frame type=0x5 len=1 00
+kb-sane: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len-max-both: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len-7fffffff: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len-disagree: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len1-huge-len2-0: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len-underflow: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-len-0x1000-actual-8: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-counter-max: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-text-64k-sane-lens: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-close-accept-ones: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-close-accept-max: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+kb-enable-garbage: alive=True frames=1 canary=ok
+kb-toggle-garbage: connect failed: no nonce (busy slot? wait ~60s and rerun)
+  console frame type=0x5 len=1 00
+dualsense-garbage: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+switch-stream-garbage: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+unknown-with-kb-shape: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+go-home-clean: alive=True frames=1 canary=ok
+  console frame type=0x5 len=1 00
+go-home-with-payload: alive=True frames=1 canary=ok
+=== done 22:13:12 ===

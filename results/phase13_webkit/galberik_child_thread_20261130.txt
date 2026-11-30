@@ -1,0 +1,79 @@
+2026-11-30T21:10:40.135+00:00 ACCESS GET /corpus/galberik/index.html 200
+2026-11-30T21:10:40.275+00:00 ACCESS GET /corpus/galberik/src/main.js?v=1796073110282 200
+2026-11-30T21:10:40.295+00:00 ACCESS GET /corpus/galberik/src/core.js?v=1796073110303 200
+2026-11-30T21:10:40.315+00:00 ACCESS GET /corpus/galberik/src/firmware/offsets/14.10.js?v=1796073110303 200
+2026-11-30T21:10:40.431+00:00 ACCESS GET /corpus/galberik/src/firmware/calibration/14.10.js?v=1796073110303 200
+2026-11-30T21:10:40.548+00:00 ACCESS GET /corpus/galberik/src/firmware/impl.js?v=1796073110303 200
+2026-11-30T21:10:40.665+00:00 ACCESS GET /corpus/galberik/src/webkit/arw.js?v=1796073110303 200
+2026-11-30T21:10:40.685+00:00 ACCESS GET /corpus/galberik/src/native/boot.js?v=1796073110303 200
+2026-11-30T21:10:40.703+00:00 ACCESS GET /corpus/galberik/src/native/rop.js?v=1796073110303 200
+2026-11-30T21:10:40.720+00:00 ACCESS GET /corpus/galberik/src/native/call.js?v=1796073110303 200
+2026-11-30T21:10:40.735+00:00 ACCESS GET /corpus/galberik/src/native/arena.js?v=1796073110303 200
+2026-11-30T21:10:40.751+00:00 ACCESS GET /corpus/galberik/src/userland.js?v=1796073110303 200
+2026-11-30T21:10:40.796+00:00 POST BOOT  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010094e'
+2026-11-30T21:10:40.798+00:00 ACCESS POST /beacon/BOOT 204
+2026-11-30T21:10:40.802+00:00 POST LOG  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 '[+] trigger armed'
+2026-11-30T21:10:40.804+00:00 ACCESS POST /beacon/LOG 204
+2026-11-30T21:10:40.810+00:00 POST SETUP  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok'
+2026-11-30T21:10:40.810+00:00 ACCESS POST /beacon/SETUP 204
+2026-11-30T21:10:40.994+00:00 POST LOAD_ENTER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'arm=trigger'
+2026-11-30T21:10:40.995+00:00 ACCESS POST /beacon/LOAD_ENTER 204
+2026-11-30T21:10:41.007+00:00 POST RESOLVE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'faces=2'
+2026-11-30T21:10:41.008+00:00 ACCESS POST /beacon/RESOLVE 204
+2026-11-30T21:10:41.032+00:00 POST SCAN_ENTER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12'
+2026-11-30T21:10:41.033+00:00 ACCESS POST /beacon/SCAN_ENTER 204
+2026-11-30T21:10:41.059+00:00 POST CAL_ADD_EXIT  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'tableNow=0x0000001001a180d0|opBefore=0|opAfter=1|disarmed=1'
+2026-11-30T21:10:41.060+00:00 ACCESS POST /beacon/CAL_ADD_EXIT 204
+2026-11-30T21:10:41.064+00:00 POST STRING_PRE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'tag=CAL|hits=0|valid=1|header=1'
+2026-11-30T21:10:41.064+00:00 ACCESS POST /beacon/STRING_PRE 204
+2026-11-30T21:10:41.067+00:00 POST MIX_DONE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a17b10|dashBase=0x0000001001a17ac0'
+2026-11-30T21:10:41.067+00:00 ACCESS POST /beacon/MIX_DONE 204
+2026-11-30T21:10:41.096+00:00 ACCESS GET /corpus/galberik/src/poc/payload.js?v=1796073110927 200
+2026-11-30T21:10:41.098+00:00 POST CTX_SCAN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected='
+2026-11-30T21:10:41.099+00:00 ACCESS POST /beacon/CTX_SCAN 204
+2026-11-30T21:10:41.101+00:00 POST STRING_SCAN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'hits=1|idx=1510|off=28|val=0x0000001001be41b0'
+2026-11-30T21:10:41.102+00:00 ACCESS POST /beacon/STRING_SCAN 204
+2026-11-30T21:10:41.131+00:00 POST CAL_TARGET  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'page0=0x0000001001a18000|slot=0|table=0x0000001001a180d0'
+2026-11-30T21:10:41.131+00:00 ACCESS POST /beacon/CAL_TARGET 204
+2026-11-30T21:10:41.133+00:00 POST WINNER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'idx=40|table=0x0000001001a17850|wrapper=0x0000001001acf5d0|tableOff=0x0000000000003850|stringIdx=1510|dashIdx=1510'
+2026-11-30T21:10:41.133+00:00 ACCESS POST /beacon/WINNER 204
+2026-11-30T21:10:41.135+00:00 POST CAL_ADD_ENTER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'set=0|table=0x0000001001a180d0'
+2026-11-30T21:10:41.136+00:00 ACCESS POST /beacon/CAL_ADD_ENTER 204
+2026-11-30T21:10:41.234+00:00 POST SETTER_RETURN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=2|returned=1'
+2026-11-30T21:10:41.235+00:00 ACCESS POST /beacon/SETTER_RETURN 204
+2026-11-30T21:10:41.253+00:00 POST CAL_DROP  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'had=1|removed=1|still=0|disarmed=1'
+2026-11-30T21:10:41.255+00:00 ACCESS POST /beacon/CAL_DROP 204
+2026-11-30T21:10:41.257+00:00 POST SETTER_RETURN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=0|returned=1'
+2026-11-30T21:10:41.258+00:00 ACCESS POST /beacon/SETTER_RETURN 204
+2026-11-30T21:10:41.260+00:00 POST ROUNDTRIP_GATE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ap=0x000000081926dab0|slot2=0x0000000816908b60|capture=0x0000000818be01fb|pivot=0x0000000818be021e|exact=1'
+2026-11-30T21:10:41.261+00:00 ACCESS POST /beacon/ROUNDTRIP_GATE 204
+2026-11-30T21:10:41.262+00:00 POST STAGE_VALIDATE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'branch=string|checks=72|V1=0x0000001001a17b24|C1=0x0000001001a17b74|A1=0x0000001001a17bc4|V2=0x0000001001a17c14|C2=0x0000001001a17c64|A2=0x0000001001a17cb4|emitBeacon=0x0000001001a1840c'
+2026-11-30T21:10:41.263+00:00 POST CTX_SCAN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected='
+2026-11-30T21:10:41.263+00:00 ACCESS POST /beacon/STAGE_VALIDATE 204
+2026-11-30T21:10:41.264+00:00 ACCESS POST /beacon/CTX_SCAN 204
+2026-11-30T21:10:41.266+00:00 POST PIVOT_POST  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pivot=0x00000007efb5a6b8|result=0x0000008700000000|delta=0'
+2026-11-30T21:10:41.266+00:00 ACCESS POST /beacon/PIVOT_POST 204
+2026-11-30T21:10:41.275+00:00 POST PC_PRE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=0|mode=capture|target=0x0000000818be01fb|stage=0x000000100035e000'
+2026-11-30T21:10:41.276+00:00 ACCESS POST /beacon/PC_PRE 204
+2026-11-30T21:10:41.277+00:00 POST CALL0  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x0000000000000000'
+2026-11-30T21:10:41.277+00:00 ACCESS POST /beacon/CALL0 204
+2026-11-30T21:10:41.279+00:00 POST PACKED_SELF_READ  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'branch=string|idx=1510|weakTarget=0x0000001001acf5d0|backingTarget=0x000000100015c300|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1'
+2026-11-30T21:10:41.279+00:00 POST SETTER_RETURN  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=1|returned=1'
+2026-11-30T21:10:41.279+00:00 ACCESS POST /beacon/PACKED_SELF_READ 204
+2026-11-30T21:10:41.280+00:00 ACCESS POST /beacon/SETTER_RETURN 204
+2026-11-30T21:10:41.282+00:00 POST VERDICT  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 '135'
+2026-11-30T21:10:41.282+00:00 ACCESS POST /beacon/VERDICT 204
+2026-11-30T21:10:41.282+00:00 POST SPLIT_TARGET  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'branch=string|calIndex=1510|chunk=0x0000001001a00000|packedProperties=0x0000001001a18370|packedSource=0x0000001001a18410|allocBase=0x0000001001a17b10|graphBase=0x0000001001a17b10|postChecks=72'
+2026-11-30T21:10:41.283+00:00 ACCESS POST /beacon/SPLIT_TARGET 204
+2026-11-30T21:10:41.284+00:00 POST PC_PRE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=2|mode=pivot|target=0x0000000818be021e|stage=0x000000100035e000'
+2026-11-30T21:10:41.284+00:00 ACCESS POST /beacon/PC_PRE 204
+2026-11-30T21:10:41.286+00:00 POST PC_PRE  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'pass=1|mode=capture|target=0x0000000818be01fb|stage=0x000000100035e000'
+2026-11-30T21:10:41.287+00:00 ACCESS POST /beacon/PC_PRE 204
+2026-11-30T21:10:41.288+00:00 POST LOG  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 '[+] pid = 135'
+2026-11-30T21:10:41.288+00:00 POST STAGE_LOCATED  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'table=0x0000001001bf2e00|op=1|max=512|set=0x00000010001ed100|face=0x0000001001a60300|backing=0x000000100035e000|signature=1'
+2026-11-30T21:10:41.289+00:00 ACCESS POST /beacon/LOG 204
+2026-11-30T21:10:41.289+00:00 ACCESS POST /beacon/STAGE_LOCATED 204
+2026-11-30T21:10:41.291+00:00 POST READER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'client=0x000000100015c2f0|backing=0x000000100027a640|module=0x0000000816128000|targets=1|restored=1|xomSkipped=1'
+2026-11-30T21:10:41.292+00:00 ACCESS POST /beacon/READER 204
+2026-11-30T21:10:42.618+00:00 POST CHILD  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'marker=0xdeadbeefcafe|tid=0x18ed0|EXECUTED'
+2026-11-30T21:10:42.619+00:00 ACCESS POST /beacon/CHILD 204

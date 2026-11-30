@@ -1,0 +1,16 @@
+=== rp ctrl protocol speaker + frame fuzz 21:58:37 ===
+auth ok; initial bytes: 
+console frame type=0x5 len=1
+12s read: alive=True heartbeats=0 session_id=False
+=== rp ctrl protocol speaker + frame fuzz 21:59:35 ===
+auth ok; initial bytes: 
+console frame type=0x5 len=1
+12s read: alive=True heartbeats=0 session_id=False
+canary pre-auth probe: ok
+console frame type=0x0 len=0
+unknown-type-0xdead: alive=True beats=1 canary=ok
+console frame type=0x0 len=0
+unknown-type-0xffff: alive=True beats=1 canary=ok
+len-lie-huge: alive=False beats=1 canary=ok
+channel died - stopping
+=== done 22:00:11 ===

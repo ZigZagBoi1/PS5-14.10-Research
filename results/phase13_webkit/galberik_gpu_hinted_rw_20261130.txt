@@ -1,0 +1,8 @@
+2026-11-30T22:48:14.387+00:00 POST CALL1  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x00000000deadbeef'
+2026-11-30T22:48:14.394+00:00 POST CALL2  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x00000008282ed258'
+2026-11-30T22:50:35.214+00:00 POST READER  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'client=0x00000010001602f0|backing=0x000000100037e640|module=0x000000082b664000|targets=1|restored=1|xomSkipped=1'
+2026-11-30T22:50:35.342+00:00 POST CALL0  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x0000000030000000'
+2026-11-30T22:50:35.394+00:00 POST VERDICT  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 '81'
+2026-11-30T22:50:35.399+00:00 POST CALL1  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x00000000deadbeef'
+2026-11-30T22:50:35.437+00:00 POST CALL2  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'ret=0x00000008070bd258'
+2026-11-30T22:50:37.061+00:00 POST RW2  192.168.50.10 Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15 'map=0x30000000|stored=0xdeadbeef|head=0x0'

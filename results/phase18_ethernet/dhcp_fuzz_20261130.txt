@@ -1,0 +1,108 @@
+dhcp fuzzer on 192.168.50.1:67, starting at payload 0 of 17
+ROUND 0 PAYLOAD sanity-clean-lease -> OFFER sent (xid 0x5b846b51)
+ROUND 0 PAYLOAD sanity-clean-lease -> ACK sent, advancing
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+ROUND 1 PAYLOAD len-lie-router-255 -> OFFER sent (xid 0x1f76fffe)
+dhcp fuzzer on 192.168.50.1:67, starting at payload 2 of 17
+ROUND 2 PAYLOAD len-zero-dns -> OFFER sent (xid 0x1f76fffe)
+ROUND 2 PAYLOAD len-zero-dns -> OFFER sent (xid 0x1f76fffe)
+ROUND 2 PAYLOAD len-zero-dns -> OFFER sent (xid 0x1f76fffe)
+ROUND 2 PAYLOAD len-zero-dns -> OFFER sent (xid 0x1f76fffe)
+ROUND 2 PAYLOAD len-zero-dns -> rejected cleanly (4 DISCOVERs, no REQUEST), advancing
+ROUND 3 PAYLOAD len-255-short -> OFFER sent (xid 0xd3b1108c)
+ROUND 3 PAYLOAD len-255-short -> OFFER sent (xid 0xd3b1108c)
+ROUND 3 PAYLOAD len-255-short -> OFFER sent (xid 0xd3b1108c)
+ROUND 3 PAYLOAD len-255-short -> OFFER sent (xid 0xd3b1108c)
+ROUND 3 PAYLOAD len-255-short -> rejected cleanly (4 DISCOVERs, no REQUEST), advancing
+dhcp fuzzer on 192.168.50.1:67, starting at payload 4 of 28
+ROUND 4 PAYLOAD dup-router -> OFFER sent (xid 0xd3b1108c)
+ROUND 4 PAYLOAD dup-router -> OFFER sent (xid 0xa3d30c75)
+ROUND 4 PAYLOAD dup-router -> OFFER sent (xid 0xa3d30c75)
+ROUND 4 PAYLOAD dup-router -> OFFER sent (xid 0xa3d30c75)
+ROUND 4 PAYLOAD dup-router -> OFFER sent (xid 0xa3d30c75)
+ROUND 4 PAYLOAD dup-router -> rejected cleanly (4 DISCOVERs, no REQUEST), advancing
+dhcp fuzzer on 192.168.50.1:67, starting at payload 5 of 28
+ROUND 5 PAYLOAD dup-dns -> OFFER sent (xid 0xa3d30c75)
+ROUND 5 PAYLOAD dup-dns -> OFFER sent (xid 0xa3d30c75)
+ROUND 5 PAYLOAD dup-dns -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 6 PAYLOAD pad-storm -> OFFER sent (xid 0xdb6f4a19)
+ROUND 6 PAYLOAD pad-storm -> OFFER sent (xid 0xdb6f4a19)
+ROUND 6 PAYLOAD pad-storm -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 7 PAYLOAD end-early-junk -> OFFER sent (xid 0x29ff162b)
+ROUND 7 PAYLOAD end-early-junk -> OFFER sent (xid 0x29ff162b)
+ROUND 7 PAYLOAD end-early-junk -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 8 PAYLOAD lease-max -> OFFER sent (xid 0xa0f1807e)
+ROUND 8 PAYLOAD lease-max -> OFFER sent (xid 0xa0f1807e)
+ROUND 8 PAYLOAD lease-max -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 9 PAYLOAD rebind-gt-lease -> OFFER sent (xid 0x3ecbbe1e)
+ROUND 9 PAYLOAD rebind-gt-lease -> OFFER sent (xid 0x3ecbbe1e)
+ROUND 9 PAYLOAD rebind-gt-lease -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 10 PAYLOAD mask-32 -> OFFER sent (xid 0x1f53ac09)
+ROUND 10 PAYLOAD mask-32 -> OFFER sent (xid 0x1f53ac09)
+ROUND 10 PAYLOAD mask-32 -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 11 PAYLOAD router-zero -> OFFER sent (xid 0xe2c2665a)
+ROUND 11 PAYLOAD router-zero -> OFFER sent (xid 0xe2c2665a)
+ROUND 11 PAYLOAD router-zero -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 12 PAYLOAD dns-broadcast -> OFFER sent (xid 0x4d0d8295)
+ROUND 12 PAYLOAD dns-broadcast -> OFFER sent (xid 0x4d0d8295)
+ROUND 12 PAYLOAD dns-broadcast -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 13 PAYLOAD mtu-68 -> OFFER sent (xid 0x82229038)
+ROUND 13 PAYLOAD mtu-68 -> OFFER sent (xid 0x82229038)
+ROUND 13 PAYLOAD mtu-68 -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 14 PAYLOAD mtu-65535 -> OFFER sent (xid 0x5ffecc01)
+ROUND 14 PAYLOAD mtu-65535 -> OFFER sent (xid 0x5ffecc01)
+ROUND 14 PAYLOAD mtu-65535 -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 15 PAYLOAD wpad-huge -> OFFER sent (xid 0x151abfda)
+ROUND 15 PAYLOAD wpad-huge -> OFFER sent (xid 0x151abfda)
+ROUND 15 PAYLOAD wpad-huge -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 16 PAYLOAD hostname-overflow -> OFFER sent (xid 0x48dedd32)
+ROUND 16 PAYLOAD hostname-overflow -> OFFER sent (xid 0x48dedd32)
+ROUND 16 PAYLOAD hostname-overflow -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 17 PAYLOAD vendor-43-sony -> OFFER sent (xid 0x83542798)
+ROUND 17 PAYLOAD vendor-43-sony -> OFFER sent (xid 0x83542798)
+ROUND 17 PAYLOAD vendor-43-sony -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 18 PAYLOAD vendor-43-len-lie -> OFFER sent (xid 0xf3429414)
+ROUND 18 PAYLOAD vendor-43-len-lie -> OFFER sent (xid 0xf3429414)
+ROUND 18 PAYLOAD vendor-43-len-lie -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 19 PAYLOAD vendor-43-huge -> OFFER sent (xid 0x86565667)
+ROUND 19 PAYLOAD vendor-43-huge -> OFFER sent (xid 0x86565667)
+ROUND 19 PAYLOAD vendor-43-huge -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 20 PAYLOAD relay-82-echo -> OFFER sent (xid 0xe96628e0)
+ROUND 20 PAYLOAD relay-82-echo -> OFFER sent (xid 0xe96628e0)
+ROUND 20 PAYLOAD relay-82-echo -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 21 PAYLOAD userclass-77-huge -> OFFER sent (xid 0xbdbf1f59)
+ROUND 21 PAYLOAD userclass-77-huge -> OFFER sent (xid 0xbdbf1f59)
+ROUND 21 PAYLOAD userclass-77-huge -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 22 PAYLOAD vendorclass-60-pad -> OFFER sent (xid 0x73992d73)
+ROUND 22 PAYLOAD vendorclass-60-pad -> OFFER sent (xid 0x73992d73)
+ROUND 22 PAYLOAD vendorclass-60-pad -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 23 PAYLOAD clientid-61-lie -> OFFER sent (xid 0x6df9274a)
+ROUND 23 PAYLOAD clientid-61-lie -> OFFER sent (xid 0x6df9274a)
+ROUND 23 PAYLOAD clientid-61-lie -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 24 PAYLOAD lease-1s-timer -> OFFER sent (xid 0xa1837a7)
+ROUND 24 PAYLOAD lease-1s-timer -> OFFER sent (xid 0xa1837a7)
+ROUND 24 PAYLOAD lease-1s-timer -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 25 PAYLOAD domainsearch-119 -> OFFER sent (xid 0x95de9264)
+ROUND 25 PAYLOAD domainsearch-119 -> OFFER sent (xid 0x95de9264)
+ROUND 25 PAYLOAD domainsearch-119 -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 26 PAYLOAD staticroutes-25 -> OFFER sent (xid 0x4bc6fdac)
+ROUND 26 PAYLOAD staticroutes-25 -> OFFER sent (xid 0x4bc6fdac)
+ROUND 26 PAYLOAD staticroutes-25 -> rejected cleanly (retry burst, no REQUEST), advancing
+ROUND 27 PAYLOAD sip-21 -> OFFER sent (xid 0x75fc3754)
+ROUND 27 PAYLOAD sip-21 -> OFFER sent (xid 0x75fc3754)
+ROUND 27 PAYLOAD sip-21 -> rejected cleanly (retry burst, no REQUEST), advancing
+all payloads served

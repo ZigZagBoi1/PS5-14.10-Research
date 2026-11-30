@@ -50,7 +50,8 @@ var NL=qint('nl',0); /* no-load control (opening experiment S11-1) */
 var NC=qint('nc',0); /* nocli control: leave impl m_ptr=0 (expired weak) — iterateClients should SKIP instead of vcall */
 var SW=qint('sw',-1),PK2=qint('pk2',-1),SW2=qint('sw2',-1),PK3=qint('pk3',-1),SW3=qint('sw3',-1),EB=qint('eb',0); /* v23/v24/v26: chosen-call + empty-bucket discriminator */
 var RP=qint('rp',0);
-var IE=qint('ie',0); /* v35: inline-entry shape — bucket[0] holds the client pointer itself */ /* v27: resolve-before-free (cobrajet302gt prediction #295) — defer the free until vf.loaded settles; RAW00 then reads the object in its post-settlement state */
+var IE=qint('ie',0); /* v35: INVALID SHAPE — do not use. WeakHashSet.h:38: the bucket holds a Ref<WeakPtrImpl> (pointer to the impl); with IE the iterator reads m_ptr at client+8 == 0 and skips the entry, so no vcall can ever happen. Kept only to reproduce the 2026-11-25 null-skip. */
+var VO=qint('vo',0); /* v37: vptr = VP+VO — a module address that is NOT the exact start of the Client vtable. vo=-16: ref->slot4, fontPropertyChanged->slot2, deref->slot5 (all the ICF empty stub). Survives => only out-of-module vptrs are rejected; dies => the exact vtable is required. */ /* v27: resolve-before-free (cobrajet302gt prediction #295) — defer the free until vf.loaded settles; RAW00 then reads the object in its post-settlement state */
 var FW=qint('fw',0);
 var NP=qint('np',0);
 var VTR=qint('vtr',0);
@@ -772,6 +773,9 @@ function phase(){
              point at slot 0 = firstSpAddr+8. */
           vptrTarget=firstSpAddr+8n;
           if(VTR&&VP>0x100000000n){vptrTarget=VP;bs('VTR-REAL-vp'+hex(VP));} /* fix: module band 0x80-0x82xxxxxxxx is BELOW 0x1000000000 — gate on 0x100000000 */
+          /* v37: vptr at a module address other than the exact vtable start. */
+          var von=Number(VO)||0;
+          if(von!==0&&VP>0x100000000n){vptrTarget=VP+BigInt(von);bs('VOFF-'+von+'-vp'+hex(vptrTarget));}
           var sk=window.__sp[SKIPJ];
           for(var jv=0;jv<16;jv++){put64(sk,8+jv*8,slots[jv]);}
           for(var zz=0x80;zz<0xC0;zz++)sk[zz]=0;

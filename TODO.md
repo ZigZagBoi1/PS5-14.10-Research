@@ -41,7 +41,7 @@ Canvas UAF write primitive confirmed (p553). FontFace reclaim disclosure confirm
 ## PRIORITY 3 — Documentation & Infrastructure
 
 - [x] Update CLAUDE.md attack priority section to match new docs.
-- [ ] Re-score `docs/PROGRESS_AUDIT.md` without AIO.
+- [x] Re-score `docs/PROGRESS_AUDIT.md` without AIO.
 
 ---
 

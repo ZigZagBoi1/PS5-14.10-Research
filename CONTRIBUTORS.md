@@ -17,3 +17,4 @@ Thanks to everyone who has contributed to the PS5 14.10 kernel research project.
 - **pastawithpesto** — [@pastawithpesto](https://github.com/pastawithpesto) — upstream WebKit research, false-positive analysis
 - **wsjardijn** — [@wsjardijn](https://github.com/wsjardijn)
 - **Arjun Dhir** — [@ArjunD717](https://github.com/ArjunD717) — send_probe tooling parity, Lua 5.1 syntax gate in CI, probe-ID and count corrections, AIO double-free retraction
+- **Rajkamal** — [@jsrkamal2002](https://github.com/jsrkamal2002) — p817 magic-gated base discovery, `parse_beacons` analyzer, boundary() polarity fix, sys 601 limits-of-evidence, sysent tail contracts, galberik cross-check

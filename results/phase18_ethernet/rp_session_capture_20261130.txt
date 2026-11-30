@@ -1,0 +1,936 @@
+sniffer armed on 9295
+--- 1796075014.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075014.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075019.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075019.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075024.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075024.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075029.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075029.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075034.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075034.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075039.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075039.5 192.168.50.1:61595->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075044.5 192.168.50.10:9295->192.168.50.1:61595 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075045.4 192.168.50.1:59883->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.4 192.168.50.10:9295->192.168.50.1:59883 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.5 192.168.50.1:59884->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.5 192.168.50.10:9295->192.168.50.1:59884 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.5 192.168.50.1:59885->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.5 192.168.50.10:9295->192.168.50.1:59885 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.5 192.168.50.1:59886->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.5 192.168.50.10:9295->192.168.50.1:59886 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.6 192.168.50.1:59888->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.6 192.168.50.10:9295->192.168.50.1:59888 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.6 192.168.50.1:59889->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.6 192.168.50.10:9295->192.168.50.1:59889 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.6 192.168.50.1:59890->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.6 192.168.50.10:9295->192.168.50.1:59890 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.6 192.168.50.1:59891->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.6 192.168.50.10:9295->192.168.50.1:59891 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.7 192.168.50.1:59892->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.7 192.168.50.10:9295->192.168.50.1:59892 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.7 192.168.50.1:59893->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.7 192.168.50.10:9295->192.168.50.1:59893 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.7 192.168.50.1:59894->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.7 192.168.50.10:9295->192.168.50.1:59894 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.7 192.168.50.1:59895->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.7 192.168.50.10:9295->192.168.50.1:59895 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.8 192.168.50.1:59896->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.8 192.168.50.10:9295->192.168.50.1:59896 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.8 192.168.50.1:59897->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.8 192.168.50.10:9295->192.168.50.1:59897 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.8 192.168.50.1:59898->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.8 192.168.50.10:9295->192.168.50.1:59898 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.8 192.168.50.1:59899->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.8 192.168.50.10:9295->192.168.50.1:59899 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.8 192.168.50.1:59900->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.8 192.168.50.10:9295->192.168.50.1:59900 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.9 192.168.50.1:59901->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.9 192.168.50.10:9295->192.168.50.1:59901 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.9 192.168.50.1:59902->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.9 192.168.50.10:9295->192.168.50.1:59902 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.9 192.168.50.1:59903->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.9 192.168.50.10:9295->192.168.50.1:59903 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.9 192.168.50.1:59904->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.9 192.168.50.10:9295->192.168.50.1:59904 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075045.9 192.168.50.1:59905->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075045.9 192.168.50.10:9295->192.168.50.1:59905 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59906->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.0 192.168.50.10:9295->192.168.50.1:59906 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59907->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.0 192.168.50.10:9295->192.168.50.1:59907 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59908->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.0 192.168.50.10:9295->192.168.50.1:59908 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59909->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.0 192.168.50.10:9295->192.168.50.1:59909 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59910->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.0 192.168.50.10:9295->192.168.50.1:59910 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.0 192.168.50.1:59911->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59911 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.1 192.168.50.1:59912->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59912 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.1 192.168.50.1:59913->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59913 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.1 192.168.50.1:59914->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59914 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.1 192.168.50.1:59915->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59915 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.1 192.168.50.1:59916->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.1 192.168.50.10:9295->192.168.50.1:59916 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59917->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59917 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59918->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59918 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59919->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59919 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59920->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59920 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59921->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59921 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.2 192.168.50.1:59922->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.2 192.168.50.10:9295->192.168.50.1:59922 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.3 192.168.50.1:59923->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.3 192.168.50.10:9295->192.168.50.1:59923 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.3 192.168.50.1:59924->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.3 192.168.50.10:9295->192.168.50.1:59924 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.3 192.168.50.1:59925->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.3 192.168.50.10:9295->192.168.50.1:59925 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.3 192.168.50.1:59926->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.3 192.168.50.10:9295->192.168.50.1:59926 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.3 192.168.50.1:59927->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.3 192.168.50.10:9295->192.168.50.1:59927 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59928->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59928 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59929->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59929 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59930->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59930 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59931->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59931 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59932->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59932 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.4 192.168.50.1:59933->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.4 192.168.50.10:9295->192.168.50.1:59933 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59934->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59934 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59935->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59935 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59936->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59936 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59937->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59937 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59938->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59938 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59939->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59939 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.5 192.168.50.1:59940->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.5 192.168.50.10:9295->192.168.50.1:59940 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.6 192.168.50.1:59941->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.6 192.168.50.10:9295->192.168.50.1:59941 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.6 192.168.50.1:59942->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.6 192.168.50.10:9295->192.168.50.1:59942 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.6 192.168.50.1:59943->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.6 192.168.50.10:9295->192.168.50.1:59943 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.6 192.168.50.1:59944->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.6 192.168.50.10:9295->192.168.50.1:59944 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.6 192.168.50.1:59946->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.6 192.168.50.10:9295->192.168.50.1:59946 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.7 192.168.50.1:59947->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.7 192.168.50.10:9295->192.168.50.1:59947 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.7 192.168.50.1:59948->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.7 192.168.50.10:9295->192.168.50.1:59948 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.7 192.168.50.1:59949->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.7 192.168.50.10:9295->192.168.50.1:59949 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.7 192.168.50.1:59950->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.7 192.168.50.10:9295->192.168.50.1:59950 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.7 192.168.50.1:59951->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.7 192.168.50.10:9295->192.168.50.1:59951 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.8 192.168.50.1:59952->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.8 192.168.50.10:9295->192.168.50.1:59952 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.8 192.168.50.1:59953->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.8 192.168.50.10:9295->192.168.50.1:59953 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.8 192.168.50.1:59954->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.8 192.168.50.10:9295->192.168.50.1:59954 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.8 192.168.50.1:59955->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.8 192.168.50.10:9295->192.168.50.1:59955 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.8 192.168.50.1:59956->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.8 192.168.50.10:9295->192.168.50.1:59956 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59957->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59957 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59958->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59958 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59959->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59959 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59960->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59960 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59961->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59961 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075046.9 192.168.50.1:59962->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075046.9 192.168.50.10:9295->192.168.50.1:59962 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.0 192.168.50.1:59963->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.0 192.168.50.10:9295->192.168.50.1:59963 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.0 192.168.50.1:59964->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.0 192.168.50.10:9295->192.168.50.1:59964 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.0 192.168.50.1:59965->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.0 192.168.50.10:9295->192.168.50.1:59965 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.0 192.168.50.1:59966->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.0 192.168.50.10:9295->192.168.50.1:59966 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.0 192.168.50.1:59967->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.0 192.168.50.10:9295->192.168.50.1:59967 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.1 192.168.50.1:59968->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.1 192.168.50.10:9295->192.168.50.1:59968 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.1 192.168.50.1:59969->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.1 192.168.50.10:9295->192.168.50.1:59969 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.1 192.168.50.1:59970->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.1 192.168.50.10:9295->192.168.50.1:59970 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.1 192.168.50.1:59971->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.1 192.168.50.10:9295->192.168.50.1:59971 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.1 192.168.50.1:59972->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.1 192.168.50.10:9295->192.168.50.1:59972 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59973->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59973 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59974->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59974 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59975->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59975 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59976->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59976 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59977->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59977 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.2 192.168.50.1:59978->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.2 192.168.50.10:9295->192.168.50.1:59978 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59979->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59979 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59980->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59980 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59981->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59981 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59982->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59982 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59983->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59983 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.3 192.168.50.1:59984->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.3 192.168.50.10:9295->192.168.50.1:59984 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59985->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.4 192.168.50.10:9295->192.168.50.1:59985 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59986->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.4 192.168.50.10:9295->192.168.50.1:59986 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59987->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.4 192.168.50.10:9295->192.168.50.1:59987 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59988->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.4 192.168.50.10:9295->192.168.50.1:59988 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59989->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.4 192.168.50.10:9295->192.168.50.1:59989 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.4 192.168.50.1:59990->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.5 192.168.50.10:9295->192.168.50.1:59990 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.5 192.168.50.1:59991->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.5 192.168.50.10:9295->192.168.50.1:59991 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.5 192.168.50.1:59992->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.5 192.168.50.10:9295->192.168.50.1:59992 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.5 192.168.50.1:59993->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.5 192.168.50.10:9295->192.168.50.1:59993 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.5 192.168.50.1:59994->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.5 192.168.50.10:9295->192.168.50.1:59994 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:59995->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:59995 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:59996->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:59996 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:59997->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:59997 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:59998->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:59998 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:60000->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:60000 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.6 192.168.50.1:60001->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.6 192.168.50.10:9295->192.168.50.1:60001 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.7 192.168.50.1:60002->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.7 192.168.50.10:9295->192.168.50.1:60002 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.7 192.168.50.1:60003->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.7 192.168.50.10:9295->192.168.50.1:60003 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.7 192.168.50.1:60004->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.7 192.168.50.10:9295->192.168.50.1:60004 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.7 192.168.50.1:60006->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.7 192.168.50.10:9295->192.168.50.1:60006 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.7 192.168.50.1:60007->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.7 192.168.50.10:9295->192.168.50.1:60007 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60008->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.8 192.168.50.10:9295->192.168.50.1:60008 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60009->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.8 192.168.50.10:9295->192.168.50.1:60009 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60010->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.8 192.168.50.10:9295->192.168.50.1:60010 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60011->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.8 192.168.50.10:9295->192.168.50.1:60011 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60012->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.8 192.168.50.10:9295->192.168.50.1:60012 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.8 192.168.50.1:60013->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60013 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.9 192.168.50.1:60014->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60014 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.9 192.168.50.1:60015->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60015 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.9 192.168.50.1:60016->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60016 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.9 192.168.50.1:60017->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60017 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075047.9 192.168.50.1:60018->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075047.9 192.168.50.10:9295->192.168.50.1:60018 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.0 192.168.50.1:60019->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.0 192.168.50.10:9295->192.168.50.1:60019 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.0 192.168.50.1:60020->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.0 192.168.50.10:9295->192.168.50.1:60020 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.0 192.168.50.1:60021->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.0 192.168.50.10:9295->192.168.50.1:60021 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.0 192.168.50.1:60022->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.0 192.168.50.10:9295->192.168.50.1:60022 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.0 192.168.50.1:60023->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.0 192.168.50.10:9295->192.168.50.1:60023 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.1 192.168.50.1:60024->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.1 192.168.50.10:9295->192.168.50.1:60024 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.1 192.168.50.1:60025->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.1 192.168.50.10:9295->192.168.50.1:60025 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.1 192.168.50.1:60026->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.1 192.168.50.10:9295->192.168.50.1:60026 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.1 192.168.50.1:60027->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.1 192.168.50.10:9295->192.168.50.1:60027 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.1 192.168.50.1:60028->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.1 192.168.50.10:9295->192.168.50.1:60028 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.2 192.168.50.1:60029->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.2 192.168.50.10:9295->192.168.50.1:60029 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075048.2 192.168.50.1:60030->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRP-Registkey: 3336326334633133\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075048.2 192.168.50.10:9295->192.168.50.1:60030 166B
+b'HTTP/1.1 200 OK\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Nonce: gKJcFrBvb3uy1j7pRfuEwA==\r\nRP-Version: 1.0\r\nRP-SupportCmd: 141000\r\nRP-Feature: 1\r\n\r\n'
+--- 1796075048.2 192.168.50.1:60031->192.168.50.10:9295 402B
+b'GET /sie/ps5/rp/sess/ctrl HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: keep-alive\r\nContent-Length: 0\r\nRP-Auth: B47QV1eLv61W1hMvDRwDQA==\r\nRP-Version: 1.0\r\nRP-Did: 9lyLBFjRHWd7irfg8yYfPjg/H5YPkTwm1ilrfrpL3P0=\r\nRP-ControllerType: 3\r\nRP-ClientType: 11\r\nRP-OSType: 4FV4oId55J+j1g==\r\nRP-ConPath: 1\r\nRP-PadProcNo: 3\r\nRP-StartBitrate: sfXOjg==\r\nRP-StreamingType: VQbV/Q==\r\n\r\n'
+--- 1796075048.2 192.168.50.10:9295->192.168.50.1:60031 290B
+b'HTTP/1.1 200 OK\r\nConnection: keep-alive\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Prohibit: 0\r\nRP-Device: 0\r\nRP-Rssi-Dbm: 0\r\nRP-Rssi-Percent: 0\r\nRP-Enterkey: X\r\nRP-Server-Type: NrjiNGPojp5W1hMvDRwDQA==\r\nRP-Server-IPv4: 192.168.50.10\r\nRP-Vmode: 0\r\nRP-ReqMoreInfo: 0\r\nRP-SupportCmd: 141000\r\n\r\n'
+--- 1796075048.2 192.168.50.10:9295->192.168.50.1:60031 9B
+b'\x00\x00\x00\x01\x00\x05\x00\x00\xf6'
+--- 1796075050.2 192.168.50.10:9295->192.168.50.1:60031 25B
+b'\x00\x00\x00\x11\x003\x00\x00\xa7ux\xe7\xd6;\xbd\xd5\xc0\xb3\xffq\x05\xa1\xae*\x11'
+--- 1796075050.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x03\x00\x13\x00\x00'
+--- 1796075050.2 192.168.50.10:9295->192.168.50.1:60031 10B
+b'\x00\x00\x00\x02\x00\x16\x00\x00\xb0\n'
+--- 1796075050.2 192.168.50.1:60031->192.168.50.10:9295 63B
+b'\xd0\x84o\x00\x00\x00\x10\x00\x11\x00\x00\x91u\xd9\x8d\x1c\x9a\x13" \xdaIP1v\x16\xfe\x00\x00\x00\x04\x006\x00\x00,Q\xc9{\x00\x00\x00\x04\x006\x00\x00r\x8e\x19\x1c\x00\x00\x00\x04\t\x10\x00\x00\xd991I'
+--- 1796075050.3 192.168.50.10:9295->192.168.50.1:60031 16B
+b'\x00\x00\x00\x08\x00A\x00\x00W\x06\xd5\xfd<]\x7f\xb7'
+--- 1796075053.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075053.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075058.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075058.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075063.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075063.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075068.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075068.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075073.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075073.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075078.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075078.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075083.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075083.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075088.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075088.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075093.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075093.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075098.0 192.168.50.1:57056->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075098.0 192.168.50.10:9295->192.168.50.1:57056 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075098.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075098.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075098.7 192.168.50.1:57058->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075098.7 192.168.50.10:9295->192.168.50.1:57058 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075098.7 192.168.50.1:57059->192.168.50.10:9295 151B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075098.7 192.168.50.10:9295->192.168.50.1:57059 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075099.4 192.168.50.1:57060->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075099.4 192.168.50.10:9295->192.168.50.1:57060 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075099.4 192.168.50.1:57061->192.168.50.10:9295 167B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: \r\n\r\n'
+--- 1796075099.4 192.168.50.10:9295->192.168.50.1:57061 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075100.1 192.168.50.1:57063->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075100.1 192.168.50.10:9295->192.168.50.1:57063 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075100.2 192.168.50.1:57064->192.168.50.10:9295 168B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3\r\n\r\n'
+--- 1796075100.2 192.168.50.10:9295->192.168.50.1:57064 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075100.9 192.168.50.1:57065->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075100.9 192.168.50.10:9295->192.168.50.1:57065 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075100.9 192.168.50.1:57066->192.168.50.10:9295 182B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 333632633463313\r\n\r\n'
+--- 1796075100.9 192.168.50.10:9295->192.168.50.1:57066 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075101.6 192.168.50.1:57069->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075101.6 192.168.50.10:9295->192.168.50.1:57069 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075101.6 192.168.50.1:57070->192.168.50.10:9295 184B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 33363263346331333\r\n\r\n'
+--- 1796075101.6 192.168.50.10:9295->192.168.50.1:57070 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075102.3 192.168.50.1:57071->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075102.3 192.168.50.10:9295->192.168.50.1:57071 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075102.3 192.168.50.1:57072->192.168.50.10:9295 199B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 33363263346331333336326334633133\r\n\r\n'
+--- 1796075102.3 192.168.50.10:9295->192.168.50.1:57072 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075103.0 192.168.50.1:57074->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075103.0 192.168.50.10:9295->192.168.50.1:57074 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075103.0 192.168.50.1:57075->192.168.50.10:9295 2215B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414'
+--- 1796075103.0 192.168.50.10:9295->192.168.50.1:57075 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075103.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075103.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075103.7 192.168.50.1:57076->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075103.7 192.168.50.10:9295->192.168.50.1:57076 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075103.8 192.168.50.1:57077->192.168.50.10:9295 14600B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414'
+--- 1796075103.8 192.168.50.10:9295->192.168.50.1:57077 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075103.8 192.168.50.1:57077->192.168.50.10:9295 29200B
+b'141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414'
+--- 1796075104.5 192.168.50.1:57078->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075104.5 192.168.50.10:9295->192.168.50.1:57078 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075104.5 192.168.50.1:57079->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: zzzzzzzzzzzzzzzz\r\n\r\n'
+--- 1796075104.5 192.168.50.10:9295->192.168.50.1:57079 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075105.2 192.168.50.1:57081->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075105.2 192.168.50.10:9295->192.168.50.1:57081 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075105.2 192.168.50.1:57082->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336zzzc34c31333\r\n\r\n'
+--- 1796075105.2 192.168.50.10:9295->192.168.50.1:57082 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075105.9 192.168.50.1:57084->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075105.9 192.168.50.10:9295->192.168.50.1:57084 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075105.9 192.168.50.1:57085->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075105.9 192.168.50.10:9295->192.168.50.1:57085 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075106.6 192.168.50.1:57087->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075106.6 192.168.50.10:9295->192.168.50.1:57087 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075106.6 192.168.50.1:57088->192.168.50.10:9295 182B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 333632633463313\r\n\r\n'
+--- 1796075106.6 192.168.50.10:9295->192.168.50.1:57088 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075107.4 192.168.50.1:57089->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075107.4 192.168.50.10:9295->192.168.50.1:57089 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075107.4 192.168.50.1:57090->192.168.50.10:9295 184B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\x00\r\n\r\n'
+--- 1796075107.4 192.168.50.10:9295->192.168.50.1:57090 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075108.1 192.168.50.1:57092->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075108.1 192.168.50.10:9295->192.168.50.1:57092 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075108.1 192.168.50.1:57093->192.168.50.10:9295 196B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\nX-Inject: 1\r\n\r\n'
+--- 1796075108.1 192.168.50.10:9295->192.168.50.1:57093 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075108.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075108.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075108.8 192.168.50.1:57095->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075108.8 192.168.50.10:9295->192.168.50.1:57095 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075108.8 192.168.50.1:57096->192.168.50.10:9295 186B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: \x80\x81\xff3336326334633133\r\n\r\n'
+--- 1796075108.8 192.168.50.10:9295->192.168.50.1:57096 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075109.5 192.168.50.1:57097->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075109.5 192.168.50.10:9295->192.168.50.1:57097 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075109.5 192.168.50.1:57098->192.168.50.10:9295 182B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336%n%n%n%3133\r\n\r\n'
+--- 1796075109.5 192.168.50.10:9295->192.168.50.1:57098 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075110.3 192.168.50.1:57099->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075110.3 192.168.50.10:9295->192.168.50.1:57099 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075110.3 192.168.50.1:57101->192.168.50.10:9295 187B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey:   3336326334633133  \r\n\r\n'
+--- 1796075110.3 192.168.50.10:9295->192.168.50.1:57101 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075111.0 192.168.50.1:57104->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075111.0 192.168.50.10:9295->192.168.50.1:57104 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075113.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075113.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075118.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075118.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075123.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075123.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075128.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075128.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075133.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075133.2 192.168.50.1:60031->192.168.50.10:9295 8B
+b'\x00\x00\x00\x00\x01\xfe\x00\x00'
+--- 1796075138.2 192.168.50.10:9295->192.168.50.1:60031 8B
+b'\x00\x00\x00\x00\x00\xfe\x00\x00'
+--- 1796075153.6 192.168.50.1:65401->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075153.7 192.168.50.10:9295->192.168.50.1:65401 166B
+b'HTTP/1.1 200 OK\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Nonce: cjgsudIsUJeMvyMH2m169A==\r\nRP-Version: 1.0\r\nRP-SupportCmd: 141000\r\nRP-Feature: 1\r\n\r\n'
+--- 1796075154.4 192.168.50.1:65403->192.168.50.10:9295 151B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\n\r\n'
+--- 1796075154.4 192.168.50.10:9295->192.168.50.1:65403 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075155.1 192.168.50.1:65404->192.168.50.10:9295 167B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: \r\n\r\n'
+--- 1796075155.1 192.168.50.10:9295->192.168.50.1:65404 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075155.8 192.168.50.1:65405->192.168.50.10:9295 168B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3\r\n\r\n'
+--- 1796075155.8 192.168.50.10:9295->192.168.50.1:65405 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075156.5 192.168.50.1:65411->192.168.50.10:9295 182B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 333632633463313\r\n\r\n'
+--- 1796075156.5 192.168.50.10:9295->192.168.50.1:65411 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075157.2 192.168.50.1:65412->192.168.50.10:9295 184B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 33363263346331333\r\n\r\n'
+--- 1796075157.2 192.168.50.10:9295->192.168.50.1:65412 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075157.9 192.168.50.1:65414->192.168.50.10:9295 199B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 33363263346331333336326334633133\r\n\r\n'
+--- 1796075157.9 192.168.50.10:9295->192.168.50.1:65414 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075158.6 192.168.50.1:65415->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: zzzzzzzzzzzzzzzz\r\n\r\n'
+--- 1796075158.6 192.168.50.10:9295->192.168.50.1:65415 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075159.3 192.168.50.1:65416->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336zzzc34c31333\r\n\r\n'
+--- 1796075159.3 192.168.50.10:9295->192.168.50.1:65416 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075160.1 192.168.50.1:65418->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075160.1 192.168.50.10:9295->192.168.50.1:65418 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075160.8 192.168.50.1:65420->192.168.50.10:9295 184B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\x00\r\n\r\n'
+--- 1796075160.8 192.168.50.10:9295->192.168.50.1:65420 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075161.5 192.168.50.1:65422->192.168.50.10:9295 196B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\nX-Inject: 1\r\n\r\n'
+--- 1796075161.5 192.168.50.10:9295->192.168.50.1:65422 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075162.2 192.168.50.1:65424->192.168.50.10:9295 186B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: \x80\x81\xff3336326334633133\r\n\r\n'
+--- 1796075162.2 192.168.50.10:9295->192.168.50.1:65424 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075162.9 192.168.50.1:65426->192.168.50.10:9295 187B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey:   3336326334633133  \r\n\r\n'
+--- 1796075162.9 192.168.50.10:9295->192.168.50.1:65426 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075175.4 192.168.50.1:65442->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075175.4 192.168.50.10:9295->192.168.50.1:65442 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075176.4 192.168.50.1:65445->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075176.4 192.168.50.10:9295->192.168.50.1:65445 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075177.4 192.168.50.1:65446->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075177.4 192.168.50.10:9295->192.168.50.1:65446 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075178.4 192.168.50.1:65448->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075178.4 192.168.50.10:9295->192.168.50.1:65448 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075186.7 192.168.50.1:55599->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075186.7 192.168.50.10:9295->192.168.50.1:55599 166B
+b'HTTP/1.1 200 OK\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Nonce: 513+4iKDn1kjhwYToptMEA==\r\nRP-Version: 1.0\r\nRP-SupportCmd: 141000\r\nRP-Feature: 1\r\n\r\n'
+--- 1796075188.7 192.168.50.1:55602->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075188.7 192.168.50.10:9295->192.168.50.1:55602 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075198.8 192.168.50.1:55613->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075198.8 192.168.50.10:9295->192.168.50.1:55613 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075203.8 192.168.50.1:55620->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075203.8 192.168.50.10:9295->192.168.50.1:55620 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075208.8 192.168.50.1:57742->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075208.8 192.168.50.10:9295->192.168.50.1:57742 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075213.8 192.168.50.1:62648->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075213.8 192.168.50.10:9295->192.168.50.1:62648 132B
+b'HTTP/1.1 403 Forbidden\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Version: 1.0\r\nRP-Application-Reason: 80108b10\r\n\r\n'
+--- 1796075218.8 192.168.50.1:52485->192.168.50.10:9295 183B
+b'GET /sie/ps5/rp/sess/init HTTP/1.1\r\nHost: 192.168.50.10:9295\r\nUser-Agent: remoteplay Windows\r\nConnection: close\r\nContent-Length: 0\r\nRp-Version: 1.0\r\nRP-Registkey: 3336326334633133\r\n\r\n'
+--- 1796075218.8 192.168.50.10:9295->192.168.50.1:52485 166B
+b'HTTP/1.1 200 OK\r\nConnection: close\r\nPragma: no-cache\r\nContent-Length: 0\r\nRP-Nonce: 4iuvoaEl8u6x06/MiRKOdw==\r\nRP-Version: 1.0\r\nRP-SupportCmd: 141000\r\nRP-Feature: 1\r\n\r\n'
+capture done 1959

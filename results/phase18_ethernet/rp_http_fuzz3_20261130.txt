@@ -1,0 +1,20 @@
+=== stage-3: RP-Registkey parser, sess/init ===
+S3-00 baseline-valid: 132B 80108b10
+S3-01 baseline-missing: 132B 80108b10
+S3-02 key-empty: 132B 80108b10
+S3-03 key-1char: 132B 80108b10
+S3-04 key-15: 132B 80108b10
+S3-05 key-17: 132B 80108b10
+S3-06 key-32: 132B 80108b10
+S3-07 key-1024: 132B 80108b10
+S3-08 key-65536: 132B 80108b10
+S3-09 key-nonhex: 132B 80108b10
+S3-10 key-mixed: 132B 80108b10
+S3-11 key-hexupper: 132B 80108b10
+S3-12 key-odd-len: 132B 80108b10
+S3-13 key-null-tail: 132B 80108b10
+S3-14 key-crlf: 132B 80108b10
+S3-15 key-highbytes: 132B 80108b10
+S3-16 key-percent: 132B 80108b10
+S3-17 key-space-pad: 132B 80108b10
+=== done, daemon alive ===

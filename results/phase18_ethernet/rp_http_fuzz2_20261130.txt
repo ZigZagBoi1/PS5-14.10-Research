@@ -1,0 +1,40 @@
+=== 41800 verb-echo bound + header cap ===
+S2-00 verb-16: 123B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 55\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAA]'
+S2-01 verb-64: 172B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 103\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]'
+S2-02 verb-128: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-03 verb-256: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-04 verb-512: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-05 verb-1024: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-06 verb-2048: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-07 verb-4096: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-08 verb-8192: 192B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 123\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'
+S2-09 verb-fmt-s: 118B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 50\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [GET%s%s%s%s]'
+S2-10 verb-fmt-n: 118B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 50\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [GET%n%n%n%n]'
+S2-11 verb-nulls: 116B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 48\r\nConnection: close\r\n\r\nError 500: Server Error\nClient closed connection'
+S2-12 no-verb-slash-only: 110B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 42\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [ /p]'
+S2-13 verb-crlf-in-verb: 112B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 44\r\nConnection: close\r\n\r\nError 500: Server Error\nBad request: [GE\r\nT]'
+S2-14 hdr-4k: 0B
+      b''
+S2-15 hdr-8k: 0B
+      b''
+S2-16 hdr-12k: 0B
+      b''
+S2-17 hdr-15k: 0B
+      b''
+S2-18 hdr-16k: 109B
+      b'HTTP/1.1 500 Server Error\r\nContent-Length: 41\r\nConnection: close\r\n\r\nError 500: Server Error\nRequest Too Large'
+=== done, canary alive ===

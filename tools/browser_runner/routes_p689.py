@@ -26,5 +26,6 @@ P689_ROUTES = {
     '/p692':  PROJECT / 'probes' / 'phase13_webkit' / 'p692-ranges20.html',
     '/p691':  PROJECT / 'probes' / 'phase13_webkit' / 'p691-walk-forge-fixed.html',
     '/p693':  PROJECT / 'probes' / 'phase13_webkit' / 'p693-coop-vp-dispatch.html',
+    '/p575b': PROJECT / 'probes' / 'phase13_webkit' / 'p575b-canvas-oracle-synth.html',
     '/p809':  PROJECT / 'probes' / 'phase13_webkit' / 'p809-elf-got-reader.html',
 }

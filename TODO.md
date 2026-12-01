@@ -30,7 +30,7 @@ Canvas UAF write primitive confirmed (p553). FontFace reclaim disclosure confirm
 
 - [ ] ★★ **572a: Errno capture probe** — captures SCE error codes (1=gate, 3=handle, 0x16=size) from all -1 returns. Tests sys 572 deep with zeroed buffers (571a sentinel may have masked writes). Covers 591/599/656/660/572. Ready to run: `probes/phase23_info_leak/572a_errno_deep.lua`.
 - [ ] ★ **sys 572 VM info** — returns 0 for 3 shapes but zero data output. 572a tests different sizes, cmds 0-15, and byte-level sentinel patterns.
-- [ ] ★ **Review 17 OBJECT-sourced copyout candidates** — from 13.60 decompile. Most accessible ones showed zero kernel pointers; errno capture may reveal which gate blocks each.
+- [x] ★ **Review 17 OBJECT-sourced copyout candidates** — closed by `docs/KPTR_HUNT_OBJECT_COPYOUT_AUDIT_2026-11-05.md` (7 unique sites, all gated/userland/paired-read-back; no untested candidates remain).
 
 ## ★ PRIORITY 2 — Remaining Lua Loader Opportunities (Long Shots)
 

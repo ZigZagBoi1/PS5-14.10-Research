@@ -18,3 +18,4 @@ Thanks to everyone who has contributed to the PS5 14.10 kernel research project.
 - **wsjardijn** — [@wsjardijn](https://github.com/wsjardijn)
 - **Arjun Dhir** — [@ArjunD717](https://github.com/ArjunD717) — send_probe tooling parity, Lua 5.1 syntax gate in CI, probe-ID and count corrections, AIO double-free retraction
 - **Rajkamal** — [@jsrkamal2002](https://github.com/jsrkamal2002) — p817 magic-gated base discovery, `parse_beacons` analyzer, boundary() polarity fix, sys 601 limits-of-evidence, sysent tail contracts, galberik cross-check
+- **sanechkin79** — [@sanechkin79](https://github.com/sanechkin79) — retail 14.00 console datapoints (galberik calibration/VERDICT 88, AIO batch 661-670, reproducible delete-vs-delete double free) attributed as external [M]

@@ -54,6 +54,8 @@ STATIC = {
     '/h8': PROJECT / 'probes' / 'phase13_webkit' / 'p677-h8.html',
     '/h16': PROJECT / 'probes' / 'phase13_webkit' / 'p677-h16.html',
     '/p676b': PROJECT / 'probes' / 'phase13_webkit' / 'p676b-haze5.html',
+    '/p575b-canvasboot.js': ROOT / 'p575b-canvasboot.js',
+    '/p553': ROOT / 'p553.html',
     '/p676': PROJECT / 'probes' / 'phase13_webkit' / 'p676-selective.html',
     '/p675': PROJECT / 'probes' / 'phase13_webkit' / 'p675-status.html',
     '/p674': PROJECT / 'probes' / 'phase13_webkit' / 'p674-rcseed.html',
@@ -134,11 +136,11 @@ LOG_DIR = ROOT / 'beacon_logs'
 # Guide auto-reloads `/` every ~1.5s. A fast NOLEAK probe then saturates
 # the 192B lane and reclaim never lands. One-shot: first N homes go to the
 # live probe; later homes park on p676b.
-HOME_SHOT = '/p693?coop=2&ctl=0&k=1024&pf=12000&pw=250&rt=0&nl=1&pk=-1&ce=1&vtr=0&vo=-16'
+HOME_SHOT = '/p575b?f=3&k=1024&pf=12000&pw=250&sn=1'
 HOME_PARK = '/p676b'
 _home_lock = threading.Lock()
 _home_remaining = 0  # start parked; GET /arm-p693 before a single Guide open
-_p693_remaining = 0  # Guide reloads /p693?… directly after the first 302
+_p693_remaining = 0  # Guide reloads /p693?? directly after the first 302
 
 
 _LOG_ESCAPES = str.maketrans({
@@ -171,7 +173,7 @@ def _safe_file(base, relative):
 
 def generate_self_signed(certfile, keyfile):
     if shutil.which('openssl') is None:
-        _safe_print('openssl not found — provide --cert and --key manually', file=sys.stderr)
+        _safe_print('openssl not found ? provide --cert and --key manually', file=sys.stderr)
         sys.exit(1)
     _safe_print('Generating self-signed cert for ps5.np.playstation.net ...')
     subprocess.run([
@@ -428,7 +430,8 @@ class ProbeHandler(http.server.BaseHTTPRequestHandler):
             with _home_lock:
                 if _home_remaining > 0:
                     _home_remaining -= 1
-                    loc = HOME_SHOT + '&cb=' + str(int(time.time() * 1000) % 100000)  # cache-buster: the Guide browser caches 302 targets across reloads/restores (rcw=4096 incident 00:24)
+                    _sep = '&' if '?' in HOME_SHOT else '?'
+                    loc = HOME_SHOT + _sep + 'cb=' + str(int(time.time() * 1000) % 100000)  # cache-buster: the Guide browser caches 302 targets across reloads/restores (rcw=4096 incident 00:24)
                     left = _home_remaining
                 else:
                     loc = HOME_PARK

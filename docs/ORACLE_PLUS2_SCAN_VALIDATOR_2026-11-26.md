@@ -42,7 +42,7 @@ The default is deliberately full-width. Narrowing it with `ECHO_MASK` is an expl
 
 | Verdict | Meaning |
 |---|---|
-| `FULLWIDTH_CONFIRMED` | all `TEXT_PTR_CONFIRMED` conditions, plus full-width byte-echo agreement on the same slot across two generations, with no flip-class value |
+| `FULLWIDTH_CONFIRMED` | all `TEXT_PTR_CONFIRMED` conditions, plus full-width byte-echo agreement on **every confirmed slot** across two generations, with no flip-class value |
 | `TEXT_PTR_CONFIRMED` | text-family read + same-object `+2` confirm + an in-band `VTAB` claim, with a valid call budget |
 | `FLIP_CLASS_SUSPECT` | a full-width read's low dword is `0x80000004` or `0x7FFFFFF4` — cobrajet302gt's 7/7-boot stale-alias flip class; downgraded even if the +2 checks passed |
 | `TEXT_FAMILY_CONFIRMED` | read + confirm agree, but no full VTAB claim was supplied |
@@ -50,7 +50,7 @@ The default is deliberately full-width. Narrowing it with `ECHO_MASK` is an expl
 | `NO_TEXT_POINTER` | no text-family read; a clean negative |
 | `INVALID_RUN` | malformed value/token, budget overrun, call-count mismatch, or out-of-band VTAB |
 
-Echo failures are downgrades, not errors: the record keeps `TEXT_PTR_CONFIRMED` and adds a `FULLWIDTH_ECHO_FAILED:<slot>:<reason>` note (`NEED_TWO_GENERATIONS`, `MARKER_MISMATCH`, or `ECHO_MISMATCH`). When a `MARK_` is present, every generation must echo it under `ECHO_MASK`; without a marker, the generations must agree with each other.
+Echo failures are downgrades, not errors: the record keeps `TEXT_PTR_CONFIRMED` and adds a `FULLWIDTH_ECHO_FAILED:<slot>:<reason>` note (`NEED_TWO_GENERATIONS`, `MARKER_MISMATCH`, or `ECHO_MISMATCH`) for each failed slot. Every confirmed slot is checked — agreement on one slot cannot promote a run whose other confirmed slot contradicts it. When a `MARK_` is present, every generation must echo it under `ECHO_MASK`; without a marker, the generations must agree with each other. A zero `ECHO_MASK` is rejected as malformed: no bits would echo, so the tier would pass vacuously.
 
 Exit code is 0 when every selected run is internally consistent, 1 otherwise. A clean negative is not a failure: the tool grades the *quality of the evidence*, not the desirability of the finding.
 
@@ -63,4 +63,4 @@ Exit code is 0 when every selected run is internally consistent, 1 otherwise. A 
 
 ## Tests
 
-`tools/test_analyze_oracle_scan.py` uses only synthetic logs (17 cases: class table, confirmation ladder, budget/call/VTAB failures, encoded beacons, UID filtering, malformed input, clean negative, full-width promotion, echo mismatch, no-truncation, explicit mask, flip class, single generation). The module is registered in `tools/verify_offline.py` and pinned in `tests/test_offline_verification.py`; the bounded gate passes with **431 tests and 7–8 skipped depending on optional deps** (`lupa`, `capstone`) — the original 424-test gate was independently reproduced by cobrajet302gt on 2026-11-26 with 8 skips.
+`tools/test_analyze_oracle_scan.py` uses only synthetic logs (20 cases: class table, confirmation ladder, budget/call/VTAB failures, encoded beacons, UID filtering, malformed input, clean negative, full-width promotion, echo mismatch, no-truncation, explicit mask, zero-mask rejection, multi-slot echo agreement, flip class, single generation). The module is registered in `tools/verify_offline.py` and pinned in `tests/test_offline_verification.py`; the bounded gate passes with **431 tests and 7–8 skipped depending on optional deps** (`lupa`, `capstone`) — the original 424-test gate was independently reproduced by cobrajet302gt on 2026-11-26 with 8 skips.

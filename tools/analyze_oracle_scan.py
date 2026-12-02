@@ -164,8 +164,9 @@ def parse_log(path: str) -> dict[str, Run]:
                     continue
                 if key == "ECHO_MASK":
                     value = parse_value(raw)
-                    if value is None or value < 0 or value > MAX_WORD:
-                        run.errors.append(f"malformed ECHO_MASK={raw}")
+                    if value is None or value < 0 or value > MAX_WORD or value == 0:
+                        run.errors.append(
+                            f"malformed ECHO_MASK={raw} (zero mask: nothing would echo)")
                     else:
                         run.echo_mask = value
                     continue
@@ -269,14 +270,14 @@ def analyze(run: Run) -> dict:
         for f in run.full_reads
         if f.value is not None
     )
-    echo_slot = None
     echo_ok = False
-    if confirmed_family:
-        echo_slot = confirmed_family[0].label
-        echo_ok, echo_note = fullwidth_echo(run, echo_slot)
-        if run.full_reads or run.marks:
-            prefix = "FULLWIDTH_ECHO_OK" if echo_ok else "FULLWIDTH_ECHO_FAILED"
-            notes.append(f"{prefix}:{echo_slot}:{echo_note}")
+    if confirmed_family and (run.full_reads or run.marks):
+        echo_ok = True
+        for slot in sorted({r.label for r in confirmed_family}):
+            slot_ok, echo_note = fullwidth_echo(run, slot)
+            prefix = "FULLWIDTH_ECHO_OK" if slot_ok else "FULLWIDTH_ECHO_FAILED"
+            notes.append(f"{prefix}:{slot}:{echo_note}")
+            echo_ok = echo_ok and slot_ok
 
     if errors:
         verdict = "INVALID_RUN"

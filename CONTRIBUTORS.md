@@ -11,7 +11,7 @@ Thanks to everyone who has contributed to the PS5 14.10 kernel research project.
 - **Rithik Janarthanan** — [@ng643](https://github.com/ng643) — WebKit engine fingerprint, capability map, crash oracle, metadata overflow ceiling analysis
 - **4TheDoctor** — [@4TheDoctor](https://github.com/4TheDoctor)
 - **Portablelle** — [@Portablelle](https://github.com/Portablelle) — p161 blob fix, 81400 false-positive retraction
-- **Unkown607** — [@Unkown607](https://github.com/Unkown607)
+- **Unkown607** — [@Unkown607](https://github.com/Unkown607) — merged PRs #9, #31, #34-35, #58 (13.60 syscall name maps, compat-table capture identification, thr_create panic root-cause analysis)
 - **cobrajet302gt** — [@cobrajet302gt](https://github.com/cobrajet302gt)
 - **kaydzer0305-png** — [@kaydzer0305-png](https://github.com/kaydzer0305-png)
 - **pastawithpesto** — [@pastawithpesto](https://github.com/pastawithpesto) — upstream WebKit research, false-positive analysis

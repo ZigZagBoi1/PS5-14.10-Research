@@ -716,24 +716,112 @@ function phase3(){
      with buf=self/cap=1/sz=1/defaults. Skip it unless ctrl=1. */
   var ctrlH=(qint('uphase',0)===1)?[]:scanFP(1.0,10.0,1.0,le32hex(PAIRS[0][0])+le32hex(PAIRS[0][1]),'CTRL',3,true);
   var commonFirst=(ctrlH.length>0)?ctrlH[0]:0n;
-  /* ==== SANITY (the test I should have run 10 loads ago) ====
-     sprayCtx[1] is a LEGITIMATE spray on the visible grid (CTRL found
-     0x1000f240f0/43f0/46f0 = spray[0]/[1]/[2]-class). Write a UNIQUE a
-     via sprayCtx[1].setTransform, then read its grid slot back via the
-     style-read. If P3 is NOT in the slot, setTransform via a JS wrapper
-     does not reach the State the style-read sees (wrapper cache / lazy),
-     and every "invisible alias" result is explained by the instrument,
-     not by geometry. */
+  /* ==== SANITY LADDER (§4 discriminator, 12-01 night) ====
+     sprayCtx[1] is a LEGITIMATE spray on the visible grid. 09:27 proved
+     setTransform via the wrapper does NOT reach the C++ State the
+     style-read sees (P3-ABSENT). Now climb the ladder — each rung is a
+     different sync hypothesis, each rung re-reads the SAME slot. The
+     rung where P3 appears identifies the mechanism.
+       R0 baseline: setTransform only (expect ABSENT, replicates 09:27)
+       R1 +fillRect(0,0,1,1)            (draw forces drawingContext())
+       R2 +getImageData(0,0,1,1)        (readback forces buffer)
+       R3 canvas appended to DOM, then setTransform + fillRect
+       R4 +save()/restore() around      (state stack push forces State)
+       R5 ctx.lineWidth=3.25 then read  (a NON-transform field: does ANY
+                                         setter reach the State?)        */
   if(ctrlH.length>=2){
     var P3L=0x000D3333,P3H=0x00100033,P3F=pairToF64(P3L,P3H),SENT_P3=le32hex(P3L)+le32hex(P3H);
-    try{sprayCtx[1].setTransform(P3F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);}catch(e){bs('F3-SAN-ERR');}
-    var s1=ctrlH[1];                     /* a-slot of the 2nd CTRL hit */
-    qA(s1&~0x7Fn,128);var hs1=window.__readStyle(128);restoreBufs();
-    var o1=Number(s1&0x7Fn)*2;
-    bs('F3-SAN-slot='+hex(s1)+'-a='+hs1.substr(o1,16)+'-'+(hs1.substr(o1,16)===SENT_P3?'P3-PRESENT':'P3-ABSENT'));
-    /* which spray is ctrlH[1]? check ALL sprays for P3 via JS (cheap, no read) */
-    var idxP3=-1;for(var si=0;si<sprayCtx.length;si++){try{var sm=sprayCtx[si].getTransform();if(sm&&f64ToPair(sm.a)[0]===P3L){idxP3=si;break;}}catch(e){}}
-    bs('F3-SAN-jsP3idx='+idxP3+'-(wrote-via-idx=1)');
+    var s1=ctrlH[1];
+    function readSlot(tag){
+      qA(s1&~0x7Fn,136);var hsl=window.__readStyle(136);restoreBufs();
+      var o=Number(s1&0x7Fn)*2;
+      var aHex=hsl.substr(o,16),lwH=hF64(hsl,(o/2)-0x40),mitH=hF64(hsl,(o/2)-0x30),alH=hF64(hsl,(o/2)-0x10);
+      var present=(aHex===SENT_P3);
+      bs('F3-LAD-'+tag+'-a='+(present?'P3':aHex)+'-lw='+lwH+',mit='+mitH+',al='+alH);
+      return present;
+    }
+    var c1=sprayCtx[1];
+    /* R0 */
+    try{c1.setTransform(P3F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);}catch(e){bs('F3-LAD-R0-ERR');}
+    var r0=readSlot('R0-set-only');
+    /* R1 */
+    try{c1.fillRect(0,0,1,1);}catch(e){bs('F3-LAD-R1-ERR');}
+    var r1=readSlot('R1-fillRect');
+    /* R2 */
+    try{c1.getImageData(0,0,1,1);}catch(e){bs('F3-LAD-R2-ERR');}
+    var r2=readSlot('R2-getImageData');
+    /* R3: append the spray canvas to the DOM, redraw */
+    var r3=false;
+    try{
+      var cv3=c1.canvas;
+      if(cv3&&!cv3.parentNode){document.body.appendChild(cv3);void cv3.offsetHeight;}
+      c1.setTransform(P3F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);c1.fillRect(0,0,1,1);
+      r3=readSlot('R3-dom+fill');
+    }catch(e){bs('F3-LAD-R3-ERR-'+String(e).slice(0,40));}
+    /* R4: save/restore forces the state stack */
+    var r4=false;
+    try{c1.save();c1.setTransform(P3F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);c1.restore();c1.fillRect(0,0,1,1);
+      r4=readSlot('R4-saveRestore+fill');
+    }catch(e){bs('F3-LAD-R4-ERR');}
+    /* R5: a NON-transform setter */
+    var r5=false;
+    try{c1.lineWidth=3.25;
+      qA(s1&~0x7Fn,136);var h5=window.__readStyle(136);restoreBufs();
+      var lw5=hF64(h5,Number(s1&0x7Fn)-0x40);
+      r5=(lw5===3.25);
+      bs('F3-LAD-R5-lw3.25-read='+lw5+'-'+(r5?'LW-REACHED':'LW-ABSENT'));
+    }catch(e){bs('F3-LAD-R5-ERR');}
+    bs('F3-LAD-VERDICT-r0='+r0+',r1='+r1+',r2='+r2+',r3='+r3+',r4='+r4+',r5='+r5);
+    /* JS truth: the wrapper claims P3 */
+    var jsA=null;try{jsA=c1.getTransform();}catch(e){}
+    bs('F3-LAD-JS-a='+(jsA?f64ToPair(jsA.a)[0].toString(16):'null'));
+    /* ==== THE REAL TEST: ctrlH[1] is the 2nd ctx the SWEEP found, NOT
+       necessarily sprayCtx[1] — all 80 sprays share the signature. Scan
+       the WHOLE grid for P3 and see WHICH slot (if any) carries it. ==== */
+    if(!r0&&!r1&&!r2&&!r3&&!r4){
+      var p3Hits=[];
+      (function scanP3(){
+        var n=0,t0=Date.now();
+        for(var pg=0;pg<WINN&&p3Hits.length<6;pg++){
+          var base=pageAddr(pg);
+          for(var off=0;off<0x10000&&p3Hits.length<6;off+=128){
+            var w=base+BigInt(off);
+            qA(w,136);var h=window.__readStyle(136);n++;
+            if(h.length>=272){
+              var x=h.indexOf(SENT_P3);
+              while(x>=0&&x%2===0){
+                var A=w+BigInt(x/2);
+                var loose=isCtxLoose(A);
+                p3Hits.push(A);
+                bs('F3-P3SCAN-HIT-'+hex(A)+'-ctx='+(loose.ok?'LOOSE:'+loose.why:'NOT-CTX:'+loose.why));
+                x=h.indexOf(SENT_P3,x+2);
+              }
+            }
+            if((n&511)===0)restoreBufs();
+          }
+          if(Date.now()-t0>120000){restoreBufs();break;}
+        }
+        restoreBufs();
+        bs('F3-P3SCAN-END-n='+n+',hits='+p3Hits.length);
+      })();
+      if(p3Hits.length>0){
+        /* Dump the full 256B around the FIRST P3 hit — decode what object this is */
+        var h0=p3Hits[0];
+        var w0=(h0-0x80n)&~0x7Fn;
+        qA(w0,136);var dA=window.__readStyle(136);restoreBufs();
+        qA(w0+0x88n,136);var dB=window.__readStyle(136);restoreBufs();
+        bs('F3-P3DUMP-A-'+hex(w0)+'-'+dA);
+        bs('F3-P3DUMP-B-'+hex(w0+0x88n)+'-'+dB);
+        /* found a ctx carrying P3: NOW write P4 via sprayCtx[1] and verify THAT slot flips */
+        var P4L=0x000D4444,P4H=0x00100044,P4F=pairToF64(P4L,P4H),SENT_P4=le32hex(P4L)+le32hex(P4H);
+        try{c1.setTransform(P4F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);}catch(e){}
+        var tgt=p3Hits[0];
+        qA(tgt&~0x7Fn,136);var hp4=window.__readStyle(136);restoreBufs();
+        var op4=Number(tgt&0x7Fn)*2;
+        var got4=hp4.substr(op4,16);
+        bs('F3-LOOP-P4-at='+hex(tgt)+'-got='+got4+'-'+(got4===SENT_P4?'CLOSED-1':'OPEN-0'));
+      }
+    }
   }
   /* 09:19 verdict: HDR shows ALL grid slots inline cap=1 with a=common —
      the alias is NOT on the spray run. sprayCtx[6] wraps the ORIGINAL ctx
@@ -744,8 +832,7 @@ function phase3(){
      the alias State may not carry them where expected). */
   try{aliasCtx.setTransform(P2F,NORM[1],NORM[2],NORM[3],NORM[4],NORM[5]);}catch(e){}
   var aHits=[];
-  if(qint('ascan',0)===1)(function scanA(){
-    var n=0,t0=Date.now();
+  if(qint('ascan',0)===1)(function scanA(){    var n=0,t0=Date.now();
     var phaseA=(qint('uphase',0)===1)?'UP':'BASE';
     var maxPgA=(phaseA==='UP')?qint('up',256):WINN;
     var pfnA=(phaseA==='UP')?pageAddrUp:pageAddr;

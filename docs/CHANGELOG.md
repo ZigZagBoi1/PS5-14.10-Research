@@ -3,6 +3,12 @@
 Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
 measurements. No exploit primitive claimed.
 
+- **frag6_input (IPv6 reassembly), 14.22, source-read.** `docs/FRAG6_INPUT_1422.md`
+  audits 18 areas of `0xffffffff80659ef0` against `docs/disasm/frag6_input_1422.txt`:
+  entry validation, the Sony-only `plen_new` guard, the overlap policy (FreeBSD's
+  drop-incoming branch; no extent-merge code exists), the per-queue fragment cap, and
+  the in-place completion blit. All 18 rows CLEAN, grade S. Honest scope: this closes
+  the reassembly path, not the header chain that runs before it.
 - **Anchoring method (new).** Handlers in this image are reached through 8-byte
   `E9 <rel32>` linker thunks, so a scan for function-body addresses in .data
   finds nothing and `inet6sw`/`ip6_protox` are zero on disk (BSS). Scanning for a

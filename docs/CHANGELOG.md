@@ -1,3 +1,27 @@
+## 2026-12-03: anchoring a stripped kernel, ICMPv6 ND audit, syscall-id map
+
+Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
+measurements. No exploit primitive claimed.
+
+- **Anchoring method (new).** Handlers in this image are reached through 8-byte
+  `E9 <rel32>` linker thunks, so a scan for function-body addresses in .data
+  finds nothing and `inet6sw`/`ip6_protox` are zero on disk (BSS). Scanning for a
+  body's thunk instead resolves the registration records: proto 58 record
+  `0xffffffff82793bb0` holds the thunk for `icmp6_input` `0xffffffff80a61a30`,
+  which validates the method. `frag6_input` (`0xffffffff80659ef0`), UDP and TCP
+  input are resolved the same way. See `docs/ANCHORING_STRIPPED_KERNEL_14_22.md`.
+- **ICMPv6 neighbor discovery: no reachable defect.** `icmp6_input` enforces the
+  8-byte header minimum, `m_pullup` before header reads, and a checksum call
+  before dispatch; the shared `nd6_options` walker rejects zero lengths,
+  out-of-buffer length bytes, overrunning next pointers and types above 14.
+  Quoted instructions in `docs/ICMP6_ND_INPUT_1422.md`. The fragment path is
+  anchored but not yet audited.
+- **Syscall-id map (`docs/SYSCALL_ID_MAP_14_10.md`, `tools/resolve_syscall.py`).**
+  Three earlier probe verdicts were misreads of raw ids: `0x86` (`shutdown`)
+  recorded as `recvfrom`, `0x27` (`recvmsg`) recorded as `nanosleep`, `0x8e`
+  recorded as `getpeername`. The map and resolver make an id and its name
+  travel together.
+
 ## 2026-11-10 (second pass): cobrajet302gt correction sweep — LLInt-only, RVA regrade, page-frame erratum
 
 Source: cobrajet302gt comments on PR #243, PR #244, and issue #181 (2026-11-10, all

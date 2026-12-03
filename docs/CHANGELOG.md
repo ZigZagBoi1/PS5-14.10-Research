@@ -3,6 +3,12 @@
 Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
 measurements. No exploit primitive claimed.
 
+- **IPv6 pre-dispatch chain, 14.22, source-read.** `docs/IP6_CHAIN_1422.md` audits
+  `ip6_input` at `0xffffffff80ad95a0` (anchored through the netisr record named "ip6"):
+  the 16-header walk bound, the jumbo-option rule (`plen == 0`, olen 4, plen > 0xffff),
+  the re-entry question for proto 41/43/60/50/51, and every `m_pullup` in the chain.
+  All rows CLEAN. Two premises were corrected en route: HOPOPTS is an inline special
+  case, not a protosw record, and nothing in the image re-enters `ip6_input`.
 - **frag6_input (IPv6 reassembly), 14.22, source-read.** `docs/FRAG6_INPUT_1422.md`
   audits 18 areas of `0xffffffff80659ef0` against `docs/disasm/frag6_input_1422.txt`:
   entry validation, the Sony-only `plen_new` guard, the overlap policy (FreeBSD's

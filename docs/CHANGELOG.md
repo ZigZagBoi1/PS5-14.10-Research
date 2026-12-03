@@ -3,6 +3,12 @@
 Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
 measurements. No exploit primitive claimed.
 
+- **TCP input and option parsing, 14.22, source-read.** `docs/TCP_INPUT_1422.md`
+  audits `tcp_input_internal`/`tcp_do_segment`/`tcp_dooptions`: the optlen walk,
+  SACK blocks, MSS and window-scale clamps, the segment-acceptance arithmetic, and
+  RST/FIN mbuf ownership. 30 rows, no defect. The audit records that its first draft
+  cited 16 quote groups off by 1-2 bytes and that every VA in the published version
+  was re-derived from an instruction-boundary check.
 - **IPv6 pre-dispatch chain, 14.22, source-read.** `docs/IP6_CHAIN_1422.md` audits
   `ip6_input` at `0xffffffff80ad95a0` (anchored through the netisr record named "ip6"):
   the 16-header walk bound, the jumbo-option rule (`plen == 0`, olen 4, plen > 0xffff),

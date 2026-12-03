@@ -1,5 +1,14 @@
 ## 2026-12-03: anchoring a stripped kernel, ICMPv6 ND audit, syscall-id map
 
+## IPv4 input audit (14.22)
+
+- `docs/IPV4_INPUT_1422.md` — `ip_input`, `ip_dooptions` and `ip_reass` read end to
+  end from the 14.22 image: option-length edges, the source-route refusal branch,
+  header pointer re-reads after every pullup, the reassembly overlap policy
+  (first copy wins) and the single free path. Every tabulated in-place write is
+  bounded; no defect found.
+
+
 Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
 measurements. No exploit primitive claimed.
 

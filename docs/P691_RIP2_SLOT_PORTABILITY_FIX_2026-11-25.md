@@ -52,3 +52,27 @@ Inspected and intentionally unchanged:
 - `probes/phase13_webkit/p691-structureid-prediction.html`
 
 Those four do not contain the RIP2 forged-vtable fill path. `p690-walk-forge-oracle.html`, `p693-coop-vp-dispatch.html`, and `p672-iterateclients-callback-dispatch.html` already implement a `PK` poison arm and do not use the p691 `S0-1` default, so they were not modified.
+
+## External 14.00 datapoint on the poison arm (2026-11-30)
+
+Attribution: hex0x42424242, comment on PR #326 (2026-11-30T23:43:29Z), retail
+14.00 bench from the #295/#303 campaign. Grade for this repo: **[I]** —
+external, one load for the key shape, no local console run and no raw log
+committed here.
+
+With p693 v37 (`vo=-16`, client vptr planted at `VP-16` inside the module's
+readable band), the dispatched slots `ref` → 4, `fontPropertyChanged` → 2 and
+`deref` → 5 all landed on ICF-folded empty stubs — the all-safe configuration
+for this fix. The run emitted `VOFF--16-vp0x83f235b18` and `FAM-GO`, then no
+`FAM-AFTER` and no timer beacon for >20 s: the setter did not return. On the
+same bench, exact `VP` survived `FAM-AFTER`→`FIN` on 5 loads, while heap copies
+of the table with faithful slots failed on 9 loads.
+
+Consequence (hypothesis, not a measurement of the mechanism): if 14.10 also
+rejects any vptr that is not the exact module vtable before dispatch, the
+single-slot poison arm is dead by construction and the only live COOP surface
+is the real vtable's slot contents, which are read-only on this build. The
+proposed `lea/cmp/jnz` guard remains [H]. This does not change the logic fix
+above: the fix makes `PK` and `goff` do what they claim; whether any poison arm
+is reachable is a separate question that needs a second confirmation load and
+a control where `PK` targets the exact `VP`.

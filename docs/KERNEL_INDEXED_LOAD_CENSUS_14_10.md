@@ -1,5 +1,24 @@
 # Kernel Indexed-Load Census, 13.60 Image
 
+> **Scope note (2026-12-02, verified against the committed tree).** Despite the
+> `14_10` in the filename, this census analyzes a **13.60 kernel image**
+> (`C:\PS5contrib\docs\dumps_13.60\kernel_text.bin`, virtual base
+> `0xffffffff8a9c0000`, sysent from `dumps_13.60`, 679 entries; title and Scope
+> say the same). It contains **no `getpid` evidence** and no `getpid` occurrence;
+> any citation of this file for `getpid 0x14` is wrong. `getpid` = syscall
+> **20 (0x14)** on the repo's evidence is in `docs/ATTACK_SURFACE.md`
+> (`getpid` 20, "Returns process PID"), `docs/CONSTANT_DRAIN_HYPOTHESIS_14_10.md`
+> (`getpid(20)`, child pid matches parent), `docs/EXPLOIT_CHAIN_DESIGN.md`
+> (getpid confirmed), `docs/RESEARCH_EVIDENCE.md` (getpid),
+> `docs/RWX_ORACLE_14_10.md` (getpid ran + stored on a 14.10 console run), and `docs/sysent-names-13.60.csv` (`20,getpid`; the CSV name
+> notwithstanding). Firmware scope differs per file; a 13.60
+> kernel census must not be read as 14.10 evidence. (Known instance to fix on
+> PR #335: `docs/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md` citing `:52` of
+> this doc for `getpid 0x14`.)
+> `docs/KERNEL_INDEXED_LOAD_CENSUS_14_10.md:52` is inside the syscall-532
+> indexed-load row table, not a `getpid` row. File not renamed to avoid
+> breaking links.
+
 ## Verdict
 
 The census finds exactly one unchecked indexed load whose index comes from a syscall argument and whose result reaches userland: syscall 532, body 0xaf0040, instruction 0xaf06d9, `movzx eax, word ptr [rax + rcx*2 + 4]`. The handler copies up to 8 bytes from uap->arg3 into a stack slot (call at 0xaf0651, a local wrapper that tail-jumps to copyin at 0x259280), takes the first dword as a signed 32-bit index (0xaf065e, 0xaf06d2), selects one of seven kernel table pointers with arg1-0x10 (0xaf06b7..0xaf06d5), and loads 2 bytes at table + index*2 + 4 with no bound on the index. The zero-extended value is written to [rbp-0x858] and copied out 4 bytes to uap->arg2 at 0xaf121e. The unchecked path is taken only when the process byte at [proc+0xc81] is nonzero (0xaf00b3/0xaf00bb sets r12b = (byte == 0); r12b == 0 skips the clamp to edi = 2 at 0xaf0673). That makes it a conditional out-of-bounds kernel read of up to 4 GB in either direction from each of seven kernel tables, with the value returned to the caller, but not a primitive that a caller can reach unconditionally. No other indexed load in the 300 analysable syscall bodies was found unchecked: 24 load sites are bounded by immediates consistent with their tables, 11 by variable count checks that are semantically sound, 140 are kernel-computed indices or over-taint, and one further site (sys 341, 0x55f0cb) is left as unknown because the block sits across a function boundary.

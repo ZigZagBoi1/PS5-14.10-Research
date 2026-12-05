@@ -1,6 +1,6 @@
 # PS5 Firmware 14.10 - Kernel Research
 
-Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit browser engine** targeting CVEs absent from the PS5's Safari 17.0 fork. 4012 probe scripts (3539 Lua, 81 JS, 392 HTML), 4366 result captures, 264 technical documents, 235+ merged PRs, 180+ documented dead ends, 60 research phases.
+Open community kernel exploit research on PlayStation 5 firmware **14.10**. This project attacks the PS5 security stack from two directions: a **Lua 5.1 loader** (TCP 9026, via game save exploit) for direct kernel/syscall research, and a **WebKit browser engine** targeting CVEs absent from the PS5's Safari 17.0 fork. 4013 probe scripts (3539 Lua, 81 JS, 393 HTML), 4366 result captures, 413 technical documents, 262 merged PRs, 180+ documented dead ends, 60 research phases.
 
 > **Goal:** Userland code execution → kernel R/W → hypervisor bypass. Kernel read/write on 14.10 is **not demonstrated yet**. The Lua loader kernel attack surface is **exhausted** — zero kernel pointers across ~400 syscalls, ~32M ioctl calls, and every known info-leak technique. **WebKit FontFace UAF is the active exploit vector**: arbitrary WebProcess read primitive, KASLR defeat, WebProcess base address, ROP gadgets, and **RIP control confirmed on device** (instruction pointer redirect via forged vtable). ROP chain toward kernel R/W is in progress.
 
@@ -18,7 +18,7 @@ Join the Discord to follow progress, offer testing help, or discuss findings. **
 
 ## Help Wanted: 14.10 Testers
 
-We have **RIP control** (instruction pointer redirect) confirmed on PS5 14.10 via WebKit FontFace UAF. The full exploit chain needs firmware-specific module offsets that can only be gathered from consoles running 14.00-14.10. 
+We have **RIP control** (instruction pointer redirect) confirmed on PS5 14.10 via WebKit FontFace UAF. The full exploit chain needs firmware-specific module offsets that can only be gathered from consoles running 14.00-14.10.
 
 **What testers do:** Change your DNS setting, open the User Guide browser, and run a data-collection probe. It reads memory addresses from the browser process and reports them. Takes 30-60 seconds. Your console is NOT modified in any way.
 
@@ -59,17 +59,17 @@ Ivan Milinski  ·  Felix Dietz  ·  Brian Alejandro Camacho  ·  Jonathan Moreau
 
 ## Contributors
 
-- **[ng643](https://github.com/ng643)** (Rithik Janarthanan) · [Ko-fi](https://ko-fi.com/ng643) - PRs #6-8, #11-18, #21-27, #37, #39, #40, #44, #55-57, #69-77, #95-#203: Evidence corrections, sysctl MIB fixes, Tier 1/2/3 handler claim audits, CVE assessments, thr_create(430) full decode, kevent timeout matrix, syscall label table (153 entries), WebKit OOB audit, 14.10 WebKit fingerprint, crash corpus harvester, device inventory (34/76 nodes), UMTX high ops, netcontrol UAF closure, Sony object family sweep, thread budget measurement, JSC corpus, msync syscall correction, sysent tail resolution, fault-code kernel base oracle (`docs/FAULT_CODE_ORACLE_14_10.md`), progress rubric pinning gate
+- **[ng643](https://github.com/ng643)** (Rithik Janarthanan) · [Ko-fi](https://ko-fi.com/ng643) - PRs #6-8, #11-18, #21-27, #37, #39, #40, #44, #55-57, #69-77, #95-203: Evidence corrections, sysctl MIB fixes, Tier 1/2/3 handler claim audits, CVE assessments, thr_create(430) full decode, kevent timeout matrix, syscall label table (153 entries), WebKit OOB audit, 14.10 WebKit fingerprint, crash corpus harvester, device inventory (34/76 nodes), UMTX high ops, netcontrol UAF closure, Sony object family sweep, thread budget measurement, JSC corpus, msync syscall correction, sysent tail resolution, fault-code kernel base oracle (`docs/FAULT_CODE_ORACLE_14_10.md`), progress rubric pinning gate
 - **[AJV20](https://github.com/AJV20)** - PRs #47-54: PowerShell capture path fixes, CI bounded hardware-free verification, ledger JSON validation, p161 chunk regression coverage, ledger-to-artifact binding, AIO/kevent evidence reconciliation, colliding capture preservation, failed evidence pair cleanup
 - **[4TheDoctor](https://github.com/4TheDoctor)** (The Doc) - PRs #19-20, #28: CVE-2026-49418 msync device-pager UAF assessment (top exploit candidate), CVE assessments (58093/49427/49428/49424/49422), thr_* family survey (13 undocumented syscalls), probes 58a/58d/59a/59b
 - **[pastawithpesto](https://github.com/pastawithpesto)** - PRs #4-5: Complete kernel handler reverse engineering (145/145 syscalls fw 13.60), WebKit entry vector analysis
 - **[cobrajet302gt](https://github.com/cobrajet302gt)** - PRs #30, #32-33, #36, #46: CS=0/iretq thr_create(430) panic hypothesis + probes, live 14.10 WebKit stage-1 test, WebKit canary battery (11 probes), browser entry infrastructure, unattended console control via Remote Play
-- **[Unkown607](https://github.com/Unkown607)** - PRs #9, #31, #34-35: 13.60 syscall name maps, compat-table capture identification, static thr_create(430) panic root-cause analysis (13.60 decompile), exploit surface analysis (CVE-2019-5607 + 3 CVEs + 5 race windows)
+- **[Unkown607](https://github.com/Unkown607)** - PRs #9, #31, #34-35, #58: 13.60 syscall name maps, compat-table capture identification, static thr_create(430) panic root-cause analysis (13.60 decompile), exploit surface analysis (CVE-2019-5607 + 3 CVEs + 5 race windows)
 - **[Portablelle](https://github.com/Portablelle)** - PRs #41-43, #45: umtx 454 evidence correction (phase 1-2 probes called syscall 557 not 454), corrected probes, UMTX_OP_SHM/ROBUST_LISTS reachability probe, WebKit cross-link refresh, p161 blob fix
 - **[kaydzer0305-png](https://github.com/kaydzer0305-png)** - PR #10: Offline evidence auditing framework
 - **[wsjardijn](https://github.com/wsjardijn)** - Early research contributions
 - **[ArjunD717](https://github.com/ArjunD717)** (Arjun Dhir) · [Ko-fi](https://ko-fi.com/arjund717) - PRs #185-189, #201-203: send_probe tooling parity (helper API restored, collision-safe capture publication, CRLF framing, loader-alive resume), Lua 5.1 syntax gate in CI plus the three probes it caught, probe-ID and count corrections across the living docs, AIO double-free retraction, progress-artifact re-pin with the CI check that keeps it honest, `kptr_hunt` output portability
-- **[jsrkamal2002](https://github.com/jsrkamal2002)** - PRs #197-198: sys 601 `mdbg_service` limits-of-evidence write-up, OBJECT-sourced kernel-pointer candidate audit closure, sysent tail contracts for 677-734 (13.60 static)
+- **Rajkamal ([jsrkamal2002](https://github.com/jsrkamal2002))** - PRs #197-198, #285, #296, #304 + others: sys 601 `mdbg_service` limits-of-evidence write-up, OBJECT-sourced kernel-pointer candidate audit closure, sysent tail contracts for 677-734 (13.60 static), p817 magic-gated base discovery, `parse_beacons` analyzer, boundary() polarity fix
 - **[Mohabbadi11](https://github.com/Mohabbadi11)** - PR #199: V88 forge geometry reconciliation, `urllib` fallback in the crash-corpus harvester, the first automated test for the geometry derivation
 
 ---
@@ -101,7 +101,7 @@ The PS5's built-in browser runs **WebKit 605.1.15 / Safari 17.0** (confirmed p57
 - **Canvas same-type alias** (CVE-2026-43720): bidirectional R/W via same-type reclaim confirmed on 14.10 (p553)
 - **Cross-page bridge** via localStorage confirmed on 14.10
 - **JSC crash corpus** of post-Safari 17.0 regression tests (510 cases harvested by `tools/webkit_crash_corpus.py`)
-- **361 browser probes** (phase13_webkit, 304 HTML + 57 JS): FontFace UAF, Canvas forge, engine fingerprint, capability map, crash oracle
+- **462 browser probes** (phase13_webkit, 390 HTML + 72 JS + 4 Lua): FontFace UAF, Canvas forge, engine fingerprint, capability map, crash oracle
 - **WebKit canary battery** (11 probes testing Relapse scope-leak, popup isolation, etc.)
 - Cross-reference with [pastawithpesto/PS5-14.10-Jailbreak-Research](https://github.com/pastawithpesto/PS5-14.10-Jailbreak-Research) for MetadataTable overflow (CVE-2026-64784) and Canvas UAF chain
 
@@ -292,7 +292,7 @@ Post-Safari-17.0 regression tests targeting WebKit bugs the PS5 browser engine p
 
 ## CVE Assessments
 
-This project has assessed 12+ FreeBSD CVEs against the 14.10 attack surface:
+This project has assessed 14 FreeBSD CVEs against the 14.10 attack surface:
 
 | CVE | Title | Status | Document |
 |-----|-------|--------|----------|
@@ -307,6 +307,7 @@ This project has assessed 12+ FreeBSD CVEs against the 14.10 attack surface:
 | CVE-2026-58090 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-58090-PS5-14.10.md) |
 | CVE-2026-58093 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-58093-PS5-14.10.md) |
 | CVE-2026-45258 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-45258-PS5-14.10.md) |
+| CVE-2026-45256 | thr_kill2 permission check | **Dead** - `p_cansignal` result honored on 14.10 | [Assessment](docs/CVE-2026-45256-PS5-14.10.md) |
 | CVE-2026-7270 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-7270-ASSESSMENT.md) |
 | CVE-2019-5607 | SCM_RIGHTS | Binary verified | [Chain](docs/CVE-2019-5607-EXPLOIT-CHAIN.md) |
 
@@ -350,7 +351,7 @@ graph LR
 ## Repository Structure
 
 ```
-probes/                              # 4012 probe scripts (3539 Lua + 81 JS + 392 HTML) across 60 phases
+probes/                              # 4013 probe scripts (3539 Lua + 81 JS + 393 HTML) across 60 phases
   phase1_identity_layout/            # 01-08: system ID, syscalls, memory layout
   phase2_kernel_objects/             # 09-21: UMTX, nwake, dmem, AIO, kqueue
   phase3_signals_codexec/            # 22-26: signals, sigaltstack, W^X, XOM
@@ -371,12 +372,12 @@ probes/                              # 4012 probe scripts (3539 Lua + 81 JS + 39
   phase14_final_push/               # 54a-56l: deep syscall survey, CClosure, KASLR exhaustive
   phase15_native_sysent/            # 57a+: native sysent survey, msync CVE probe
   phase16_thr_create_crash/          # thr_create(430) crash analysis and CS=0x43 fix
-  phase17_new_vectors/              # 1470 probes: massive vector exploration
+  phase17_new_vectors/              # 1805 probes: massive vector exploration
   phase17_seg_hypothesis/           # Segment register hypothesis testing
   phase17_threading/                # Threading primitive development
   phase18_race_conditions/          # Race condition setup
   phase18_race_ingredients/         # Race primitive building blocks
-  phase19_umtx_454/                 # 22 probes: UMTX on syscall 454 (corrected from 557)
+  phase19_umtx_454/                 # 25 probes: UMTX on syscall 454 (corrected from 557)
   phase22_threaded_races/           # 113 probes: PI-mutex races, gadget catalog, child syscalls
   phase23_cve_2026/                 # 2026 CVE triage
   phase23_cve_reachability/         # CVE reachability tests on 14.10
@@ -388,9 +389,9 @@ probes/                              # 4012 probe scripts (3539 Lua + 81 JS + 39
   phase31_sony_leak/                 # Sony syscall kernel pointer leak hunt
   phase32_aio_race/                  # AIO race escalation (closed: double-STATUS not double-free)
   phase33_umtx_exploit/              # UMTX exploit research
-  ...                                # 57 phases total — see probes/ directory
+  ...                                # 60 phases total — see probes/ directory
 
-results/                             # 3449 raw output captures (same phase structure)
+results/                             # 4366 raw output captures (same phase structure)
 
 tools/                               # 65+ scripts and utilities
   send_probe.py                      # Primary probe sender (Python, TCP with 8B LE prefix)
@@ -410,7 +411,7 @@ tools/                               # 65+ scripts and utilities
   ghidra/                           # Ghidra analysis scripts for 13.60 kernel
   v1360-dumper/                     # 13.60 kernel dump tools (C payload + receiver)
 
-docs/                                # 264 technical documents
+docs/                                # 413 technical documents
   ATTACK_SURFACE.md                  # Complete syscall status map (676 entries)
   FINDINGS.md                        # Detailed technical findings
   PROBE_INDEX.md                     # Every probe with status and key result
@@ -428,7 +429,7 @@ docs/                                # 264 technical documents
   FONTFACE_STATUS_WRITEBACK_14_10.md # FontFace status writeback measurements
   NETCONTROL_14_10.md               # netcontrol UAF analysis (dead on 14.10)
   UMTX_454_EVIDENCE.md             # UMTX syscall correction (557 was wrong)
-  CVE-*.md                          # 12+ CVE assessments
+  CVE-*.md                          # 14 CVE assessments
   ALL_RESULTS.md                    # Every result concatenated (for large-context AI)
   ALL_PROBES.md                     # Every probe concatenated (for large-context AI)
   USERLAND_ENTRY.md                 # Full setup guide and game details
@@ -502,12 +503,12 @@ See [docs/USERLAND_ENTRY.md](docs/USERLAND_ENTRY.md) for the full setup guide.
 All research data is in this repo so anyone can feed it to their AI model of choice.
 
 **For maximum-context models (1M+ tokens):**
-- Feed `docs/ALL_RESULTS.md` + `docs/ALL_PROBES.md` + `CLAUDE.md` for the entire research corpus
+- Feed `docs/ALL_RESULTS.md` + `docs/ALL_PROBES.md` for the entire research corpus
 - Ask the model to find novel KASLR defeat paths that haven't been tried
 - Ask it to cross-reference 13.60 kernel dumps against 14.10 behavior
 
 **For smaller context models:**
-1. Start with `README.md` and `CLAUDE.md` for the full picture
+1. Start with `README.md` for the full picture
 2. Feed `docs/STRATEGY.md` for what's been tried and what's next
 3. Feed `docs/FINDINGS.md` for all technical findings
 4. Point it at specific probe results in `results/` for raw data analysis
@@ -556,7 +557,7 @@ The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Res
 
 | Document | Contents |
 |----------|----------|
-| [CLAUDE.md](CLAUDE.md) | AI guide: probe template, helpers, dead ends, current priorities |
+| [AGENT_PROMPT.md](AGENT_PROMPT.md) | AI agent guide: probe template, helpers, dead ends, current priorities |
 | [CHANGELOG.md](CHANGELOG.md) | Phase-by-phase progress timeline |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute to this project |
 | [docs/ATTACK_SURFACE.md](docs/ATTACK_SURFACE.md) | Complete syscall status map (676 entries) |

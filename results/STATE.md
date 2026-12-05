@@ -17,8 +17,8 @@ were measured; they are measurements, not truths.
 - race_assessment: ALL DEAD: PKTINFO=embedded struct, SNDBUF=mbuf logical overflow, close+setsockopt=fget blocks, 16 CVEs blocked. See docs/KERNEL_RACE_OFFLINE_ASSESSMENT_2026-11-10.md
 - cve_assessment: 17 FreeBSD kernel CVEs (2019-2026) checked; ALL blocked on 14.10 (feature removal, missing prereqs, zone isolation, existing locks). See docs/CVE_KERNEL_RW_ASSESSMENT_2026-11-10.md; CVE-2026-45256 assessed separately: docs/CVE-2026-45256-PS5-14.10.md
 - cve_2020_7457: SA-20:20 patch adds INP_WLOCK only around ip6_pcbopts (2292 path). PKTINFO already locked in ip6_ctloutput. Sony blocked 2292 entirely. 91d/92c tested PKTINFO race to 11K+ calls = clean.
-- next_action: monitor tester beacons; on first SUCCESS beacon log run: python tools/parse_beacons.py <log> --json
-- queued_probes: 1407a/1408a/1409a assessed DEAD offline 2026-11-17 (SA26_51_54_48_OFFLINE_ASSESSMENT doc); no queued probes remain
+- next_action: 2026-12-05 offline batch on offline-fixes: issue295 crosscheck, pastawithpesto crossref, PR338/332/333 review (338 NEEDS-DISCUSSION, 332/333 MERGE-READY), PR345/337 review (both MERGE-AFTER-FIXES), phase23 probe audit plus p832 APNG probe drafted, TODO/STRATEGY reframed, p691 s2 typo fixed. Pending maintainer review on the PR stack; corpus archive regen deferred (Linux regen churns CRLF index sizes, maintainer repin cadence).
+- queued_probes: p832_apng_malformed_decoder.html bench run pending (CRASH_CLASS MODERATE); p567_feature_detect.js residue rows bench pending
 - notes: all kernel addresses valid this boot only; if rebooted re-measure with fault oracle first
 - ipv6_options: 2292PKTOPTIONS(6)=BLOCKED, PKTINFO(46)=OK, TCLASS(61)=OK, RTHDR(51)=partial, DSTOPTS/HOPOPTS=BLOCKED
 - phase34_results: 56 captures examined 2026-11-10; 0 anomalies across all SHM/socket/VM/mmap races

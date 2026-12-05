@@ -13,15 +13,15 @@ Chat is not the record. A finding still lands in this repository as a probe, a c
 ## What We Need
 
 ### High Priority
-- **WebKit FontFace chain review** — The FontFace UAF (CVE-2026-43720) is the only live exploit vector. PRs #300–#304 contain oracle semantics, vptr guard bypass, cross-firmware layout corrections, and an engine-driven free primitive. Reviewing beacon evidence, verifying claims against captures, and catching bugs in probe code is the most impactful work right now.
+- **WebKit FontFace chain review** — The FontFaceSet UAF (CVE-2026-43715 variant) is the live exploit vector; Canvas getContext() reentrancy (CVE-2026-43720) is a second write primitive. PRs #300–#303 + #304 contain oracle semantics, vptr guard bypass, cross-firmware layout corrections, and an engine-driven free primitive. Reviewing beacon evidence, verifying claims against captures, and catching bugs in probe code is the most impactful work right now.
 - **Cross-firmware validation** — The chain is being developed on 14.10 and ported to 14.00. Contributors with either firmware can run data-gather probes and submit beacon captures. VP-relative vtable offsets transfer across firmwares; base-relative offsets do not. More landings strengthen the evidence.
-- **Alternative info leak** — `IPV6_2292PKTOPTIONS` is blocked on 14.10. The Canvas UAF write primitive exists but cannot be aimed without a heap pointer leak. Finding an alternative leak mechanism is the critical-path blocker. Fresh eyes on the WebKit attack surface (`docs/STRATEGY.md`) are welcome.
-- **KASLR / kernel offset discovery** — No kernel base is established on 14.10, and existing offsets only cover 1.00–10.01. This is blocked until the WebKit chain delivers a kernel read primitive, but offline source analysis of FreeBSD 11.0 kernel structures can start now.
+- **Alternative info leak** — `IPV6_2292PKTOPTIONS` is blocked on 14.10. The FontFaceSet UAF heap-pointer leak and Canvas same-type R/W are confirmed on 14.10, but arbitrary read/write aiming and kernel-pointer targeting are not; a robust alternative leak mechanism is the critical-path blocker. Fresh eyes on the WebKit attack surface (`docs/STRATEGY.md`) are welcome.
+- **KASLR / kernel offset discovery** — Kernel image base and slide are measured per boot on 14.10 via the fault-code oracle (presence, not a read), but symbol/kernel-offset tables for 14.10 are not established, and existing offsets only cover 1.00–10.01. This is blocked until the WebKit chain delivers a kernel read primitive, but offline source analysis of FreeBSD 11.0 kernel structures can start now.
 
 ### Always Welcome
-- **Beacon evidence review** — Cross-reference beacon logs and JSONL captures against probe code and session docs. Check that claimed results match the raw data. Prior reviews on #303 and #304 include offline test harnesses as examples.
+- **Beacon evidence review** — Cross-reference beacon logs and JSONL captures against probe code and session docs. Check that claimed results match the raw data. Prior PRs #303 and #304 include committed offline test harnesses as examples.
 - **WebKit probe development** — HTML/JS probes run in the PS5's User Guide browser via DNS redirect. See `probes/phase13_webkit/` for examples. Follow the beacon contract (server-timestamped HTTP POST) so results are independently verifiable.
-- **Lua probe development** — Lua probes run via the TCP loader on port 9026. See `CLAUDE.md` for the template and Lua 5.1 constraints. The kernel syscall surface is exhausted, but prepared probes in the index still need on-device runs.
+- **Lua probe development** — Lua probes run via the TCP loader on port 9026. See "Writing Probes" below for the template and Lua 5.1 constraints. The kernel syscall surface is exhausted, but prepared probes in the index still need on-device runs.
 - **FreeBSD source analysis** — The PS5 kernel is a fork of FreeBSD 11.0. Offline analysis of kernel structures, allocator internals, and syscall handlers helps even without hardware.
 - **Tooling and documentation** — Better beacon parsers, capture analyzers, result cross-referencing tools. Typo and clarity fixes.
 
@@ -50,7 +50,7 @@ There are two probe paths, targeting different layers of the PS5 stack.
 
 ### Kernel probes (Lua)
 
-Kernel probes run on the remote Lua loader (`tools/send_probe.py`). See the template and Lua 5.1 constraints in `CLAUDE.md`. Key rules:
+Kernel probes run on the remote Lua loader (`tools/send_probe.py`). See the template and Lua 5.1 constraints in "Writing Probes" above. Key rules:
 
 - **Use `make_syscall(N)`** for tested raw syscall invocation; it bypasses the Lua resolver filter, while kernel authorization still applies
 - **Always use `pcall()`** around risky operations
@@ -208,12 +208,12 @@ Thanks to everyone who has contributed research, probes, analysis and correction
 | **The Doc** (4TheDoctor) | [@4TheDoctor](https://github.com/4TheDoctor) | PRs #19-20, #28 — CVE-2026-49418 msync UAF assessment (top gold find), CVE-2026-58093/49427/49428 assessments, CVE-2026-49424 Linuxulator assessment, thr_* family survey, probes 58a/58d/59a/59b |
 | **pastawithpesto** | [@pastawithpesto](https://github.com/pastawithpesto) | PRs #4-5 — Complete kernel handler RE (145/145 syscalls fw 13.60), WebKit entry vector analysis |
 | **kaydzer0305-png** | [@kaydzer0305-png](https://github.com/kaydzer0305-png) | PR #10 — Offline evidence auditing, scoped execution claim reconciliation |
-| **Unkown607** | [@Unkown607](https://github.com/Unkown607) | PR #9 — 13.60 syscall name maps, compat-table capture identification |
+| **Unkown607** | [@Unkown607](https://github.com/Unkown607) | PRs #9, #31, #34-35, #58 — 13.60 syscall name maps, compat-table capture identification, thr_create panic root-cause analysis |
 | **Cruby** | [@cruby](https://github.com/cruby) | Live console testing — first confirmed thr_create(430) kernel panic on fw 14.10 (probes 58e/76c/76d/76e) |
 | **wsjardijn** | [@wsjardijn](https://github.com/wsjardijn) | Early research contributions |
-| **hex0x42424242** | [@hex0x42424242](https://github.com/hex0x42424242) | PRs #298, #302, #303 — Independent 14.10 walk, FontFace chain session, p693 yield killer + engine-driven free primitive |
-| **Rajkamal** (jsrkamal2002) | [@jsrkamal2002](https://github.com/jsrkamal2002) | PRs #285, #296, #304 — p817 magic-gated base discovery, parse_beacons analyzer, boundary() polarity fix |
-| **Arjun Dhir** (ArjunD717) | [@ArjunD717](https://github.com/ArjunD717) | PRs #252–260, #264, #287–292 — Browser runner, DNS resolver, capture collision safety, ioctl sweep |
+| **hex0x42424242** | [@hex0x42424242](https://github.com/hex0x42424242) | PRs #298, #303 — Independent 14.10 walk, FontFace chain session, p693 yield killer + engine-driven free primitive |
+| **Rajkamal** (jsrkamal2002) | [@jsrkamal2002](https://github.com/jsrkamal2002) | PRs #194, #196-198, #214-215, #217, #236, #242, #244, #274-275, #281, #283, #285, #296, #304, #308-316, #325-327 — p817 magic-gated base discovery, parse_beacons analyzer, boundary() polarity fix, sys 601 limits-of-evidence, sysent tail contracts, galberik cross-check; open: #329-331, #335, #336 |
+| **Arjun Dhir** (ArjunD717) | [@ArjunD717](https://github.com/ArjunD717) | PRs #185-189, #201-206, #208-210, #219-226, #231-232, #252-260, #263-264, #287-292, #317-323 — Browser runner, DNS resolver, capture collision safety, ioctl sweep |
 | **Siva** (sivatheja10) | [@sivatheja10](https://github.com/sivatheja10) | PR #299 — FW 14.00 VP-to-text distance measurement and vtable RVA |
 | **Mart** (mja00) | [@mja00](https://github.com/mja00) | PRs #300, #301 — 14.00 import-GOT transfer boundary, WeakHashSet layout correction |
 | **Couiz** | [@Couiz](https://github.com/Couiz) | PR #286 — AIO 14.10 lock-release predicate correction |

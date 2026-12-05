@@ -110,7 +110,7 @@
   - Null-spray: p599 v4i (7/7 = 100% survival without 80B spray)
   - GC destructor path: p599 v1/v2/v4a (destructor reachable via GC after wrapper pin expires)
   - Spray buffer self-address: p691 (+0x38 marker oracle, SELF = 0x1000384480)
-  - **RVA overclaim retracted (2026-11-10)**: p807 `0x724DB28` regraded to [I]. Zero `P807-BASE`/`RVA`/`SCAN`/`HIT` beacons in committed corpus.
+  - **RVA overclaim retracted (2026-11-10)**: p807 `0x724DB28` regraded to [I]; zero `P807-BASE`/`RVA`/`SCAN`/`HIT` beacons in committed corpus. **Later independently measured [M] on 14.10**: p809v25e37 4/4 `.rodata` cross-checks (`results/p809v25e37_try17_rodata_backwalk.md`) + p811 (`results/p811_addrof_read_results.md`).
 - **Dependencies**: Browser access from Lua loader, Canvas2D UAF (control primitive)
 - **Enables**: Once RVA is measured → WebProcess text base per boot → code-reuse chain through forged vtable dispatch → kernel exploit entry
 - **Blockers**:
@@ -200,6 +200,6 @@ Lua Loader (entry)
 | 14 | FontFace UAF — GC destructor | M | p599 v1/v2/v4a: destructor reachable via GC | Ordering constraint: forge AFTER unpin |
 | 15 | Kernel base + derived addrs | M/S | STATE.md: measured base + SDK offsets | Derived offsets: 1/25 confirmed (constant drain) |
 | 16 | Sigreturn frame injection | M | 417/421: 0xC0 bytes copied | Userland only |
-| 17 | WebProcess text base RVA | **I** | p807: `0x724DB28` — **OVERCLAIM RETRACTED** | Zero P807-BASE/RVA/SCAN/HIT beacons; both terminal branches bypass ELF-magic discriminator |
+| 17 | WebProcess text base RVA | **M** | `0x724DB28` — p807 overclaim retracted, then independently measured on 14.10 (p809v25e37 4/4 `.rodata`, p811) | p807 zero P807-BASE/RVA/SCAN/HIT beacons; see `results/p809v25e37_try17_rodata_backwalk.md`, `results/p811_addrof_read_results.md` |
 
 **Legend:** M = measured on device, S = source-read / inferred from source, I = inference (not device-confirmed)

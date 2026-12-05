@@ -40,6 +40,7 @@
 
   if (!inner || !outer || inner === outer) {
     B('UAF-FAIL', 'inner=' + !!inner + ',outer=' + !!outer + ',same=' + (inner === outer));
+    B('DONE', 'result=uaf-fail');
     return;
   }
   B('UAF-OK');
@@ -83,6 +84,7 @@
 
   if (aliasIdx === -1) {
     B('ALIAS-FAIL');
+    B('DONE', 'result=alias-fail');
     return;
   }
   B('ALIAS', 'idx=' + aliasIdx);

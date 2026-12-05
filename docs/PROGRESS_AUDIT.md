@@ -1,16 +1,15 @@
 # Firmware 14.10 progress audit
 
-Audit date: **2026-11-22** (added the Userland code-execution milestone). Prior: 2026-11-06 (65/100, re-scored without the AIO line); 2026-11-01 (65/100); 2026-10-24 (63/100, snapshot `353cdc6`).
+Audit date: **2026-11-22** (added the Userland code-execution milestone). Prior: 2026-11-06 (65/100); 2026-11-01 (65/100); 2026-10-24 (63/100, snapshot `353cdc6`).
 
 > **Score.** This audit's 75/100 matches `docs/progress.json` (the machine-readable
 > rubric the README and generated progress meter use). It re-scores the 2026-10-24
-> 63/100 without the AIO double-free line, which is closed as double-STATUS
-> (`docs/AIO_GATE_14_10.md`), and records the fault-code oracle, the Spectre v1 and
+> 63/100 and records the fault-code oracle, the Spectre v1 and
 > kread-survey closures, and the FontFace second-reclaim reconciliation.
 
 ## Assessment
 
-**75/100 (~75%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. **Kernel read/write on 14.10 is not demonstrated.** No end-to-end exploit chain exists. The score reflects substantial attack surface mapping, a validated WebKit UAF with crash-rate data, working exploit infrastructure (threading, arbitrary calls, gadgets), and two independent kernel-touching primitives (UMTX orphaned waiter, FontFaceSet UAF) — none of which yet yields controlled kernel corruption. The 2026-11-22 re-score adds a **Userland code execution / ROP-toward-syscall-past-CFI** milestone (12 pts, 9 earned): on-device RIP control is confirmed (forged vtable dispatch), the ROP chain toward syscall execution is constructed and maturing, and userland forward-edge CFI plus the kernel syscall origin-guard are mapped — this does **not** claim kernel read/write. To keep the total at 100 the two still-undemonstrated kernel buckets were reweighted down (kernel R/W 15→10, complete chain 15→8), both still **0 earned**. The AIO double-free is closed (double-STATUS, subsystem inert); the kernel image base is measured per boot by the fault-code oracle (presence, not a read), so what is missing is a kernel read, not the base.
+**75/100 (~75%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. **Kernel read/write on 14.10 is not demonstrated.** No end-to-end exploit chain exists. The score reflects substantial attack surface mapping, a validated WebKit UAF with crash-rate data, working exploit infrastructure (threading, arbitrary calls, gadgets), and two independent kernel-touching primitives (UMTX orphaned waiter, FontFaceSet UAF) — none of which yet yields controlled kernel corruption. The 2026-11-22 re-score adds a **Userland code execution / ROP-toward-syscall-past-CFI** milestone (12 pts, 9 earned): on-device RIP control is confirmed (forged vtable dispatch), the ROP chain toward syscall execution is constructed and maturing, and userland forward-edge CFI plus the kernel syscall origin-guard are mapped — this does **not** claim kernel read/write. To keep the total at 100 the two still-undemonstrated kernel buckets were reweighted down (kernel R/W 15→10, complete chain 15→8), both still **0 earned**. The kernel image base is measured per boot by the fault-code oracle (presence, not a read), so what is missing is a kernel read, not the base.
 
 Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read/write. Hypervisor bypass, full jailbreak/payload compatibility, and results from other firmware are excluded.
 
@@ -29,7 +28,7 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 | 14.10 research environment | 10 | 10 | Firmware-tagged Lua execution and observable userland behavior are recorded. |
 | Probe tooling and captured evidence | 10 | 10 | Runner source and dated output logs are present; counts measure artifacts, not successful exploits. |
 | Target characterization | 15 | 15 | Exhaustive survey (2846 probes, 676 syscalls, 39 modules). Native code exec (thr_create/thr_new ROP, fcall_with_rax, C11 threading). 13.60 Ghidra decompile validates thr_create panic as kernel candidate. WebKit 605.1.15 / Safari 17.0 confirmed (p573). |
-| Kernel attack surface mapping | 10 | 10 | 12+ CVEs assessed (all blocked/stubbed). 80+ dead ends mapped with root causes. 34/76 device nodes inventoried, ioctl measured end to end. UMTX PI orphaned kernel waiter proven. W^X ceiling proven. 17 KASLR techniques tested, all dead; the fault-code oracle measures the kernel image base and slide per boot (presence, not a read). Spectre v1 (1199d-1199q) and the kread/dlsym survey (1300a/b) closed without a read. AIO double-free closed (double-STATUS). BSD-native range (1-530) exhausted. WebKit is the only remaining path. |
+| Kernel attack surface mapping | 10 | 10 | 12+ CVEs assessed (all blocked/stubbed). 80+ dead ends mapped with root causes. 34/76 device nodes inventoried, ioctl measured end to end. UMTX PI orphaned kernel waiter proven. W^X ceiling proven. 17 KASLR techniques tested, all dead; the fault-code oracle measures the kernel image base and slide per boot (presence, not a read). Spectre v1 (1199d-1199q) and the kread/dlsym survey (1300a/b) closed without a read. BSD-native range (1-530) exhausted. WebKit is the only remaining path. |
 | WebKit / JSC attack vector | 10 | 10 | FontFaceSet UAF validated: heap pointer leak confirmed (p563/p564, 192B reclaim, +0x58/+0x68 readable), cross-firmware confirmed (issue #155), all three upstream fixes absent from WebKit 605.1.15. Second reclaim works in the fresh-face + GC page shape (p599/p590). Canvas UAF (CVE-2026-43720) write primitive confirmed (p553). Browser entry demonstrated. No controlled corruption yet. |
 | Exploit infrastructure | 5 | 5 | Threading, synchronization, arbitrary function calls, gadget catalog, offline kernel analysis, SDK offsets — all operational. |
 | Validated 14.10 kernel vulnerability | 6 | 10 | FontFaceSet UAF root cause identified with controlled reproduction and a heap-pointer disclosure; Canvas UAF write primitive confirmed. UMTX orphaned waiter touches kernel state. Neither demonstrates controlled kernel corruption. |
@@ -83,7 +82,7 @@ Evidence: probes 156c/156d, 383a, 146c, 129b, 126g/126h, docs/THREADING_ALIVE_14
 
 **Dead-end mapping (3/3):** 123+ dead ends documented with root causes. Full sysent boundary measured (676 entries). Device ioctl encoding discovered. 214 getsockopt options swept across 8 socket types. 32M ioctl calls across 31 nodes. Sony syscall families exhausted (jitshm, osem, namedobj, blockpool, etc.). GPU pool zeroes pages on allocation (348a). physhm write claim independently refuted (DEM9N101).
 
-**Active kernel primitive (4/4):** UMTX orphaned kernel waiter leaves a wait queue entry intact in the kernel after userland clears the contested bit (probes 146e/146f, 564a-571a). PI mutex lock/unlock/wake all work. The AIO 662 double-free is closed as double-STATUS (1500+ races, zero allocator damage; `docs/AIO_GATE_14_10.md`). W^X ceiling proven through CClosure redirect to anonymous exec page (572a). Exhaustive getsockopt sweep (214 opts, 8 socket types). These represent multiple kernel-touching surfaces with defined exploitation paths.
+**Active kernel primitive (4/4):** UMTX orphaned kernel waiter leaves a wait queue entry intact in the kernel after userland clears the contested bit (probes 146e/146f, 564a-571a). PI mutex lock/unlock/wake all work. W^X ceiling proven through CClosure redirect to anonymous exec page (572a). Exhaustive getsockopt sweep (214 opts, 8 socket types). These represent multiple kernel-touching surfaces with defined exploitation paths.
 
 Evidence: docs/ATTACK_SURFACE.md, docs/FINDINGS.md.
 
@@ -112,7 +111,7 @@ Evidence: [docs/WEBKIT_FINDINGS.md](https://github.com/ZigZagBoi1/PS5-14.10-Rese
 
 **Gadget infrastructure (2/2):** native.fcall_with_rax confirmed (getpid/socket/close). Child threads execute kernel syscalls via fn_addr ROP chains (146c). CClosure function redirect supports selected existing Lua C targets with output and restore checks (56c/56f). eboot gadget catalog readable (RX .text).
 
-**Offline analysis (1/1):** 13.60 offline handler decode (22 functions decompiled). SDK v0.45 published 14.10 kernel offsets (allproc, security_flags, rootvnode). sceKernelAllocateDirectMemory reachable from game sandbox via libkernel GOT wrapper (DEM9N101). AIO 669 independently verified by second researcher with dmem0 destination.
+**Offline analysis (1/1):** 13.60 offline handler decode (22 functions decompiled). SDK v0.45 published 14.10 kernel offsets (allproc, security_flags, rootvnode). sceKernelAllocateDirectMemory reachable from game sandbox via libkernel GOT wrapper (DEM9N101).
 
 Evidence: docs/FINDINGS.md, docs/ATTACK_SURFACE.md.
 #### Userland code execution / ROP toward syscall past CFI (9/12) — NEW 2026-11-22
@@ -163,7 +162,7 @@ The previous rubric (2026-10-21) had 7 milestones totaling 43/100. This audit re
 
 2. **Exploit infrastructure (NEW, 5 points):** Threading, synchronization, arbitrary function calls, gadget infrastructure, and offline kernel analysis are operational building blocks that were previously unscored.
 
-3. **Attack surface mapping raised to 10/10 (was 8/10):** With 123+ dead ends, 12+ CVEs assessed, device inventory complete, and multiple kernel-touching primitives (UMTX orphaned waiter, W^X ceiling proof, AIO serialization), the full 4/4 for active kernel primitives is now warranted.
+3. **Attack surface mapping raised to 10/10 (was 8/10):** With 123+ dead ends, 12+ CVEs assessed, device inventory complete, and multiple kernel-touching primitives (UMTX orphaned waiter, W^X ceiling proof), the full 4/4 for active kernel primitives is now warranted.
 
 4. **Validated vulnerability reweighted (10 points, was 15):** Root cause + controlled reproduction earns 5/10. The remaining 5 require demonstrated kernel-level impact.
 
@@ -175,7 +174,7 @@ Weight redistribution: environment 10, tooling 10, characterization 15, attack s
 
 1. **FontFaceSet UAF validated (PR #149, issue #143):** 4/5 deterministic crash on 14.10, root cause in WebKit source, two independent researchers (ng643, lunarshe11). This is the project's first validated vulnerability with crash-rate data.
 2. **WebKit attack vector established:** 26 JS probes, 12 findings, browser entry via guide redirect demonstrated, 518-case LayoutTests corpus replayed.
-3. **UMTX orphaned waiter extended (564a-571a):** PI chain probes continued; AIO delete race fully serialized (525a-562a).
+3. **UMTX orphaned waiter extended (564a-571a):** PI chain probes continued.
 4. **W^X ceiling proven (572a):** CClosure redirect to anonymous exec page demonstrates the W^X enforcement boundary.
 5. **Device inventory complete (PR #74):** 34/76 nodes open, ioctl measured end to end, 32M calls across 31 nodes.
 6. **SDK v0.45 offsets:** Published 14.10 kernel offsets for allproc, security_flags, rootvnode.

@@ -1,8 +1,8 @@
 # Exploit Strategy Assessment — PS5 14.10
 
-> **Last updated:** 2026-11-05 (post-AIO closure, post-oracle)
+> **Last updated:** 2026-12-05 (post-AIO closure, post-oracle; WebKit read primitive reframing — see Current Position)
 
-## Current Position (2026-11-05) — Lua Surface Exhausted, Browser Only Path
+## Current Position (2026-12-05) — Lua Surface Exhausted, Browser Only Path
 
 The goal is unchanged: userland code execution → kernel R/W → hypervisor bypass.
 
@@ -15,31 +15,43 @@ See `docs/AIO_GATE_14_10.md`.
 **The only remaining kernel path is the browser.** The FontFaceSet UAF is the primary
 vector and the Canvas UAF (CVE-2026-43720) is its second write primitive; the kernel
 image base is measured per boot by the fault-code oracle
-(`docs/FAULT_CODE_ORACLE_14_10.md`), so the chain still lacks a **read**, not a KASLR
-defeat.
+(`docs/FAULT_CODE_ORACLE_14_10.md`). **Reframing (2026-12-05):** a WebProcess read
+primitive now exists and RIP control is confirmed on 14.10 via FontFace UAF
+(`README.md`; known-address read in issue #284; TEXT pointer via oracle `+2` scan in
+issue #305), so the chain no longer lacks an info leak — it lacks an aimed
+**module write**, the **image-base A-vs-B discriminator** (magic reads at
+VP−`0x724DB28` / VP−`0xC6A1B28` via the p817 rig;
+`docs/VP_RVA_ANCHOR_TAXONOMY_2026-12-02.md`), and a **kernel read** (the oracle
+measures the base per boot — presence, not content). Kernel R/W is not demonstrated.
 
-### Primary Exploit Chain (Active — Revised 2026-10-28)
+### Primary Exploit Chain (Active — Revised 2026-12-05)
 
 ```
-                         ┌─ HAVE ─┐         ┌── NEED ──┐
-userland code exec ──►   WebKit Canvas  ──►  info leak   ──►  kernel exploit  ──►  HV bypass
-(Lua loader OR           UAF write           (alt to          (via arb R/W        (Byepervisor)
- browser entry)          primitive            IPV6_2292        from WebKit)
-                         (CVE-2026-43720)     PKTOPTIONS)
+                         ┌─ HAVE ──────────────┐      ┌── NEED ──────────────────────┐
+userland code exec ──►   WebKit read + RIP      ──►  aimed module write +    ──►  kernel exploit  ──►  HV bypass
+(Lua loader OR           control (FontFace UAF,     kernel read primitive          (via arb R/W        (Byepervisor)
+ browser entry)          #284/#305; Canvas UAF      (image base A/B open;          from WebKit)
+                         CVE-2026-43720)             IPV6_2292PKTOPTIONS stays
+                                                     blocked but is no longer
+                                                     the info-leak vehicle)
 ```
 
 **Stage 1 — Canvas UAF (CONFIRMED):** CVE-2026-43720 is confirmed on PS5 14.10
 (pastawithpesto). Canvas `getContext()` reentrancy triggers a UAF on a 768B FastMalloc
 slot. Same-type reclamation gives bidirectional R/W.
 
-**Stage 2 — Info Leak (BLOCKED):** The Prolapse chain uses `IPV6_2292PKTOPTIONS` to
-leak a raw heap pointer as a JS number. This option is **blocked on 14.10** (setsockopt
-returns -1). An alternative info leak mechanism is needed.
+**Stage 2 — WebProcess Read + RIP Control (CONFIRMED; module write NEED):** The old
+frame — Prolapse's `IPV6_2292PKTOPTIONS` leak blocked (setsockopt -1), therefore no
+info leak — is superseded. FontFace UAF gives a deterministic known-address read
+(#284) and a TEXT pointer via the oracle `+2` scan (#305), with RIP control confirmed
+on 14.10 (`README.md`). What remains is aiming a chosen module-address **write**
+(#284's stated remaining blocker) and resolving the image base (A vs B, above).
 
-**Stage 3 — Arbitrary R/W → Kernel:** With info leak + Canvas UAF write primitive,
-build arbitrary R/W in the WebProcess, then pivot to kernel exploitation (e.g. via
-syscall from the compromised WebProcess, or a second kernel vulnerability reachable
-from the browser's sandbox).
+**Stage 3 — Arbitrary R/W → Kernel:** With an aimed module write, complete arbitrary
+R/W in the WebProcess, then pivot to kernel exploitation (e.g. via syscall/import
+stub from the compromised WebProcess, or a second kernel vulnerability reachable
+from the browser's sandbox). A kernel read at a known address is still required —
+the fault-code oracle supplies the base, not the contents.
 
 **Stage 4 — Hypervisor:** With kernel R/W, apply Byepervisor technique.
 
@@ -48,7 +60,7 @@ from the browser's sandbox).
 | Primitive | Evidence | Limits |
 |---|---|---|
 | Lua code execution on TCP 9026 | loader | userland only; kernel surface exhausted |
-| WebKit Canvas UAF (CVE-2026-43720) | confirmed on device | write primitive; info leak blocked |
+| WebKit Canvas UAF (CVE-2026-43720) | confirmed on device | write primitive; WebProcess read now exists via FontFace UAF (#284/#305), aimed module write still open |
 | Arbitrary tested syscall invocation | `make_syscall` | kernel-side checks still apply |
 | Child thread ROP syscalls (5-arg) | 271g/272a/396f | pop rax/rdi/rsi/rdx/rcx/r8; max 5 args |
 | thr_new(455) with arg delivery | 56l | rdi=arg, simpler than thr_create(430) |
@@ -131,14 +143,20 @@ The TOCTOU window that 14.20 patches does not exist on 14.10.
 | Canvas getContext() UAF | **CONFIRMED** on 14.10 (pastawithpesto) |
 | 768B FastMalloc slot reclamation | Same-type only (no IsoHeap, no Gigacage) |
 | Write primitive | Claimed in p553 (bidirectional R/W via same-type reclaim) |
-| Info leak (IPV6_2292PKTOPTIONS) | **BLOCKED** on 14.10 |
-| Alternative info leak | **NOT IDENTIFIED** — the sole remaining blocker |
+| Info leak (IPV6_2292PKTOPTIONS) | **BLOCKED** on 14.10 — no longer the info-leak vehicle |
+| WebProcess read / RIP control | FontFace UAF: known-address read (#284), TEXT pointer via oracle +2 (#305), RIP control confirmed (`README.md`) |
+| Aimed module write | **OPEN** — #284's remaining blocker after the known-address read |
+| Image base | VP−text_base `0x724DB28` [M]; image base A vs B unresolved (p817 discriminator pending) |
+| Kernel read | **NOT DEMONSTRATED** — fault-code oracle gives base/slide per boot, not contents |
 | JIT | DISABLED (LLInt only) |
 | WebAssembly / SharedArrayBuffer / WebGL | NOT AVAILABLE |
 
-**Blocker:** The Prolapse info leak uses `IPV6_2292PKTOPTIONS` to read a raw heap
-pointer as a JS number. This option returns -1 on 14.10. Without it, the Canvas UAF
-write primitive cannot be aimed. Finding an alternative info leak is the critical path.
+**Blocker (2026-12-05):** The Prolapse `IPV6_2292PKTOPTIONS` leak still returns -1
+on 14.10, but a generic info leak is no longer the blocker: the FontFace read
+primitive and RIP control exist (#284/#305, `README.md`). What the chain lacks is
+an aimed module/text write, resolution of the image base (hypothesis A vs B —
+magic reads at VP−`0x724DB28` / VP−`0xC6A1B28` via the p817 rig), and a kernel
+*read* at a known address. See `docs/VP_RVA_ANCHOR_TAXONOMY_2026-12-02.md`.
 
 **Browser access:** The Lua loader runs in a game process, not the browser. Getting
 WebKit code running requires either:

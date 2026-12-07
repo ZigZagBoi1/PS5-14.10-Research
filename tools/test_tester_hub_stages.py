@@ -142,8 +142,13 @@ class TesterHubStageTests(unittest.TestCase):
         self.assertIn("BEACON_URL+'MOD-'", stage)
         # Reuses the hub run's UID instead of minting a second one.
         self.assertIn("/^[A-Z0-9]{6}$/.test(window.UID)", stage)
-        # Reports through the hub completion contract.
-        self.assertIn("window.__probeComplete", stage)
+        # Run-token contract (#329): capture during initial synchronous
+        # execution, before the hub clears window.__probeRunToken on
+        # onload, and pass it on every completion call — the pre-#329 hub
+        # signature ignores the extra argument, so both versions work.
+        self.assertIn("varRUN_TOKEN=(typeofwindow.__probeRunToken!=='undefined')?window.__probeRunToken:null;", stage)
+        self.assertIn("window.__probeComplete(false,RUN_TOKEN);", stage)
+        self.assertIn("window.__probeComplete(walkOK,RUN_TOKEN);", stage)
         # Complete only on a successful walk, like the source probe.
         self.assertIn("if(walkOK){b('COMPLETE');", stage)
 

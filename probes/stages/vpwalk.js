@@ -8,15 +8,23 @@
  * the two files cannot silently diverge.
  *
  * Hub contract (probes/phase14_rop/tester-hub.html, runProbeStage): the hub
- * loads this as a classic script and expects window.__probeComplete(success).
+ * loads this as a classic script and expects window.__probeComplete(success,
+ * capturedRunToken) per the #329 run-token contract.
  * Beacons use the MOD- prefix with the hub run's UID so one tester session
  * stays one parse unit in the beacon log.
  */
 
+/* Capture the hub run token during initial synchronous execution (#329
+   contract): the hub sets window.__probeRunToken before inserting this
+   script tag and clears it after onload, so the value must be taken now.
+   The old hub signature ignores the extra argument, so the token-passing
+   form works under both contract versions. */
+var RUN_TOKEN = (typeof window.__probeRunToken !== 'undefined') ? window.__probeRunToken : null;
+
 if (!/PlayStation 5\/1[4-9]/.test(navigator.userAgent)) {
   /* The hub only enables buttons after PS5 14+ verification; this guard is
      for direct /probes/vpwalk.js loads outside the hub. */
-  if (typeof window.__probeComplete === 'function') window.__probeComplete(false);
+  if (typeof window.__probeComplete === 'function') window.__probeComplete(false, RUN_TOKEN);
   throw new Error('blocked');
 }
 
@@ -28,7 +36,7 @@ var UID = (typeof window.UID === 'string' && /^[A-Z0-9]{6}$/.test(window.UID))
 var BEACON_URL = location.protocol + '//' + location.host + '/beacon/';
 
 function failStage() {
-  if (typeof window.__probeComplete === 'function') window.__probeComplete(false);
+  if (typeof window.__probeComplete === 'function') window.__probeComplete(false, RUN_TOKEN);
 }
 
 /* 'out' exists on the standalone probe page only; on the hub this write is a
@@ -252,7 +260,7 @@ function phase() {
         if (walkOK) {
           b('COMPLETE');
         }
-        if (typeof window.__probeComplete === 'function') window.__probeComplete(walkOK);
+        if (typeof window.__probeComplete === 'function') window.__probeComplete(walkOK, RUN_TOKEN);
       }, 60);
     }, 40);
   }, 60);

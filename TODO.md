@@ -30,15 +30,19 @@ distinct from heap `0x10XXXXXXXXXX`). The VP→text-base distance `0x724DB28` is
 per boot by the fault-code oracle (presence, not content), so a kernel *read*
 primitive is still missing. Kernel read/write remains not demonstrated (`README.md`).
 
-- [ ] ★★★ **Resolve image base A vs B** — magic reads at VP−`0x724DB28` and
-  VP−`0xC6A1B28` via the p817 rig (hypothesis A: ELF magic at VP−`0x724DB28`;
-  hypothesis B: ELF magic at VP−`0xC6A1B28` and execute-only kill at
-  VP−`0x724DB28`), plus bracket the text-top readable side at
-  VP−`0x324DB28`+`0x1000` (`docs/VP_RVA_ANCHOR_TAXONOMY_2026-12-02.md`).
-  p817 is offline-validated only (INDEX 2026-11-16, grade I: "needs on-console run
-  for M-grade RVA"); #337 follow-up and #339 cross-check are posted per
-  `results/STATE.md`. The rig hardcode `BASE=VP-0xC6A1B28` matches neither [M]
-  anchor and stays an unverified assumption until this lands.
+- [x] ★★★ **Resolve image base A vs B** — CLOSED offline 2026-12-09 by the
+  galberik statics (Andrew-dll/galberik-userland @ f453bcf, dump-backed
+  "verified against dump/14.10 (Neko.1400)"): the image base is hypothesis C,
+  `BASE = VP − 0x324DB28`, with all four arithmetic checks verified exactly
+  (canon 0x1B28, `VT−0x288 = 0x324D8A0`, `wk_ret = 0x1750`,
+  `slot0 = 0x1B3CFB0`). Hypothesis A (`0x724DB28`) is demoted to text-base
+  only — all A-anchor BASE reports carry a uniform −0x4000000 erratum and no
+  measurement is invalidated. `0xC6A1B28` (hypothesis B) provenance closed: a
+  13.60 s0 fingerprint, not a 14.00/14.10 base; the rig hardcode stays an
+  unverified assumption of known-wrong provenance. Closer:
+  `docs/ISSUE_339_BASE_ANCHOR_SETTLED_2026-12-09.md`; the p817 A/B magic-read
+  discriminator is overtaken (no boot needed); the raw 8-slot VT-ENTRY beacon
+  ask is now confirmatory only.
 - [ ] ★★★ **Aim a module/text write** — #284: no JS-visible write of a chosen module
   address yet; the source-verified design points the fake CSSFontFace variant at a
   zero page `A` so `MutableStyleProperties::setProperty` → `Vector::append` writes

@@ -79,6 +79,7 @@ class OfflineVerificationCliTests(unittest.TestCase):
             "tests.test_audit_research",
             "tools.test_analyze_oracle_scan",
             "tools.test_analyze_result",
+            "tools.test_audit_p693_walk",
             "tools.test_beacon_validity",
             "tools.test_browser_runner_capture",
             "tools.test_browser_runner_http",

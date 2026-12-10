@@ -281,10 +281,10 @@
   ],
   "inventory": {
     "lua_probe_files": 3539,
-    "js_probe_files": 81,
+    "js_probe_files": 82,
     "html_probe_files": 392,
     "text_result_files": 4366,
-    "phase_dirs": 60
+    "phase_dirs": 61
   },
   "retractions": [
     {

@@ -136,7 +136,7 @@ LOG_DIR = ROOT / 'beacon_logs'
 # Guide auto-reloads `/` every ~1.5s. A fast NOLEAK probe then saturates
 # the 192B lane and reclaim never lands. One-shot: first N homes go to the
 # live probe; later homes park on p676b.
-HOME_SHOT = '/p575b?f=3&k=1024&pf=12000&pw=250&sn=1'
+HOME_SHOT = '/p575b?f=3&k=1024&pf=12000&pw=250&sn=1&mw=6'
 HOME_PARK = '/p676b'
 _home_lock = threading.Lock()
 _home_remaining = 0  # start parked; GET /arm-p693 before a single Guide open

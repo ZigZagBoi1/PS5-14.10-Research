@@ -52,7 +52,7 @@ Issue #179 highlighted four critical contradictions across the repository regard
   +0x10: m_ptr               (void*, pointer to CSSFontFaceClient)
   +0x18: m_thread            (uint32_t, WeakPtrImplBase)
   ```
-  Therefore, fake `WeakPtrImpl` instances must write refcount at `+0x00` and target client pointer at `+0x10`.
+  Therefore, fake `WeakPtrImpl` instances on the 14.10 checking build must write refcount at `+0x00` and target client pointer at `+0x10`. This is not a universal cross-firmware rule: the measured 14.00 Release/NDEBUG build uses `m_ptr=+0x08` (`docs/FONTFACE_WEAKHASHSET_LAYOUT_1400.md`).
 
 ---
 

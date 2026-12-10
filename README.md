@@ -16,28 +16,6 @@ WebKit userland exploitation, kernel attack-surface analysis, and a reproducible
 
 ---
 
-## The drop
-
-I am sharing **everything**. Every proven primitive, every confirmed bug, every dead end, and every byte of analysis that took three weeks of roughly 20 to 30 hours each to produce. No other modder opens the gates like this, because doing so lets anyone build their own jailbreak instead of waiting to be handed one. That is the point. This is for the community.
-
-There are **no copyrighted Sony firmware or kernel dumps here** (that is Sony's, not mine). What is here is all of the analysis, the decompilations, the offsets, the chain code, and the exact steps. With the right tools and your own legally obtained dump you can reproduce every measurement and fill in anything this repo has not already calibrated. It is all open source, so if you think any of it is bluster, clone it and verify.
-
-> ### A note from the author
->
-> As I come close to wrapping up my work on V14.xx, I've decided to publicly share EVERYTHING, including every single kernel bug I found / am ready to share.
->
-> I am still working on a JB, but with the mix of usage limits and lack of time, I am just not making fast enough progress to keep up :{
->
-> Anyways, for all you vibecoders out there, the repo now holds some of the most powerful information you'd ever need to make your own JB and/or PR and help me :D
->
-> Thanks to @🌠Testers for the weeks of testing done over the month or so this server has been up :Dance:
->
-> Any worse case, Jordan will release something. I just wouldn't rely on him. Make your own JB :P Add the features YOU want, not what others give you.
->
-> Grind doesn't stop though, just sharing it all since people so desperately wanna steal my work with zero credit...
-
----
-
 ## What is in this drop
 
 Legend: **[PROVEN]** demonstrated on a real console, **[ANALYSIS]** designed or decompiled but not yet run on hardware, **[REPORTED]** asserted in notes or external, **[CLOSED]** tested and ruled out.

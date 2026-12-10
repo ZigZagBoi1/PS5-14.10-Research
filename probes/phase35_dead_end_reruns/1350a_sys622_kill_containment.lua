@@ -21,10 +21,10 @@
 --   the other measured killer of this family.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
---   results/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
---   results/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
---   results/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt
+--   details/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
+--   details/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
+--   details/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
+--   details/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt
 --   .local/1331a.lua (512 faulting thr_create children, parent survived)
 
 print("=== PROBE 1350a: 622 KILL CONTAINMENT ===")

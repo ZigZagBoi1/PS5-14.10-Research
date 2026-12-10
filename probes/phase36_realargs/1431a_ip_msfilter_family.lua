@@ -25,15 +25,15 @@
 --       group_source_req (interface + group + source, 264 bytes)
 --
 -- Prior art:
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
 --       the aligned v6 struct works: join 0, INCLUDE 1src 0, 148-byte struct -1
 --   50e2/50e3 (phase11) MCAST_MSFILTER(72), MCAST_JOIN_GROUP(42),
 --       MCAST_BLOCK_SOURCE(43) all -1 at every size 4..512 - WRONG STRUCTS
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
 --       v6 readback works per group, 128 sources accepted, 129 ENOSPC(55)
 --   1428a .../1428a_msfilter_readback_count_20261109_162635.txt
 --       v6 copy length = caller's numsrc: claim 0 -> 0 dwords, 1 -> 32, 128 -> 4096
---   docs/CVE-2026-49412-PS5-14.10.md
+--   findings/CVE-2026-49412-PS5-14.10.md
 
 print("=== PROBE 1431a: IPV4 MSFILTER FAMILY ===")
 print("")

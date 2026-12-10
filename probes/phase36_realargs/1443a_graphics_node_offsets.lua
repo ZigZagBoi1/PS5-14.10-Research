@@ -15,10 +15,10 @@
 -- Read-only: prot 1, no stores.  Every offset prints before the read.
 --
 -- Prior art:
---   1395a  results/phase36_realargs/1395a_dev_mmap_offset_wrap_20261109_141742.txt
---   1397b  results/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt
---   docs/DMEM_WINDOW_14_10.md
---   docs/DEVICE_IOCTL_14_10.md
+--   1395a  details/phase36_realargs/1395a_dev_mmap_offset_wrap_20261109_141742.txt
+--   1397b  details/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt
+--   findings/DMEM_WINDOW_14_10.md
+--   findings/DEVICE_IOCTL_14_10.md
 
 print("=== PROBE 1443a: GRAPHICS NODE OFFSET SPACE ===")
 print("")

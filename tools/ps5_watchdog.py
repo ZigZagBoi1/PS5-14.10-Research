@@ -3,7 +3,7 @@
 
 Usage:
     PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py [--ps5-ip 203.0.113.15] [--port 9026]
-        [--interval 5] [--duration 0] [--log results/watchdog_log.txt] [--ping]
+        [--interval 5] [--duration 0] [--log details/watchdog_log.txt] [--ping]
 
 Polls the PS5's Lua loader port every --interval seconds and classifies the
 console state:
@@ -102,8 +102,8 @@ def main():
     parser.add_argument("--port", type=int, default=9026, help="Lua loader port (default: 9026)")
     parser.add_argument("--interval", type=float, default=5.0, help="Seconds between checks (default: 5)")
     parser.add_argument("--duration", type=float, default=0, help="Run for N seconds, 0 = infinite (default: 0)")
-    parser.add_argument("--log", default=os.path.join("results", "watchdog_log.txt"),
-                        help="Log file path (default: results/watchdog_log.txt)")
+    parser.add_argument("--log", default=os.path.join("details", "watchdog_log.txt"),
+                        help="Log file path (default: details/watchdog_log.txt)")
     parser.add_argument("--ping", action="store_true",
                         help="Enable ICMP ping fallback to distinguish reboot from loader-down")
     args = parser.parse_args()

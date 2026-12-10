@@ -78,7 +78,7 @@ Ivan Milinski  ·  Felix Dietz  ·  Brian Alejandro Camacho  ·  Jonathan Moreau
 
 The PS5 security stack has multiple layers. This project researches all of them:
 
-![PS5 Security Architecture](docs/images/architecture.svg)
+![PS5 Security Architecture](findings/images/architecture.svg)
 
 ### Entry Vector 1: Lua 5.1 Loader (Research Foothold / Syscall Lane)
 
@@ -97,7 +97,7 @@ The game **Hamidashi Creative** (Artemis/Lua engine) loads a modified save file 
 
 The PS5's built-in browser runs **WebKit 605.1.15 / Safari 17.0** (confirmed p573, JIT disabled, LLInt only). This is the **only remaining path to kernel access**. This project maintains:
 
-- **FontFaceSet UAF heap leak** (CVE-2026-43715 variant): 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script. Cross-firmware confirmed on 14.00 and 14.10 (probes p563-html/p564-html; measured values in docs/FONTFACE_RECLAIM_LEAK_14_10.md; issue #155)
+- **FontFaceSet UAF heap leak** (CVE-2026-43715 variant): 192B ArrayBuffer reclaims freed CSSFontFace, engine writes two live heap pointers (+0x58/+0x68) readable by script. Cross-firmware confirmed on 14.00 and 14.10 (probes p563-html/p564-html; measured values in findings/FONTFACE_RECLAIM_LEAK_14_10.md; issue #155)
 - **Canvas same-type alias** (CVE-2026-43720): bidirectional R/W via same-type reclaim confirmed on 14.10 (p553)
 - **Cross-page bridge** via localStorage confirmed on 14.10
 - **JSC crash corpus** of post-Safari 17.0 regression tests (510 cases harvested by `tools/webkit_crash_corpus.py`)
@@ -107,18 +107,18 @@ The PS5's built-in browser runs **WebKit 605.1.15 / Safari 17.0** (confirmed p57
 
 **Upstream analysis (2026-10-31):** All three FontFace UAF fixes (WebKit bugs 312202, 313577, 322233) committed in 2026 — 3 years AFTER the 17.0 branch point. The vulnerable pattern (std::reference_wrapper + post-notify m_status assignment) is still present in 605.1.15.
 
-**Upstream convergence (2026-11-01):** RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch. V88 self-referential forge designed (single 192B lane). 100% reclaim recipe works on 14.10. `WeakPtrImpl` is build-scoped: the 14.10 checking/security-assertions build uses `{+0x00: m_refCount, +0x04: m_ownerThread, +0x08: m_areThreadChecks, +0x10: m_ptr, +0x18: m_thread}` (`docs/V88_FORGE_GEOMETRY_RECONCILIATION.md` §C4; `docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md` §1), while the measured 14.00 Release/NDEBUG build places `m_ptr` at `+0x08` (`docs/FONTFACE_WEAKHASHSET_LAYOUT_1400.md`). Do not transfer fake-impl geometry across builds. fontStateChanged slot is era-dual: vtable+0x28 upstream-header (source-derived) / vtable+0x18 PS5-14.00-fork (device bisect on this board). Remaining absolute-VA blocker: text base / landing mechanism — Lane_VA closed same-cycle by the corrected V102 run (#168 comment 6557880955). 10 physics laws established across 4 ARMs of the exploit chain.
+**Upstream convergence (2026-11-01):** RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch. V88 self-referential forge designed (single 192B lane). 100% reclaim recipe works on 14.10. `WeakPtrImpl` is build-scoped: the 14.10 checking/security-assertions build uses `{+0x00: m_refCount, +0x04: m_ownerThread, +0x08: m_areThreadChecks, +0x10: m_ptr, +0x18: m_thread}` (`findings/V88_FORGE_GEOMETRY_RECONCILIATION.md` §C4; `findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md` §1), while the measured 14.00 Release/NDEBUG build places `m_ptr` at `+0x08` (`findings/FONTFACE_WEAKHASHSET_LAYOUT_1400.md`). Do not transfer fake-impl geometry across builds. fontStateChanged slot is era-dual: vtable+0x28 upstream-header (source-derived) / vtable+0x18 PS5-14.00-fork (device bisect on this board). Remaining absolute-VA blocker: text base / landing mechanism — Lane_VA closed same-cycle by the corrected V102 run (#168 comment 6557880955). 10 physics laws established across 4 ARMs of the exploit chain.
 
 Key constraints: No WebAssembly, no SharedArrayBuffer, no WebGL. IsoHeap OFF, Gigacage DISABLED on x86_64 (plaintext backing-store pointers), JSC Config unfrozen. Popup isolation dead (all methods kill WebProcess). No JIT (ENABLE_JIT OFF, ENABLE_FTL_JIT OFF).
 
-See [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md), [docs/WEBKIT_CORPUS.md](docs/WEBKIT_CORPUS.md), [docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md), and [docs/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md](docs/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md).
+See [findings/WEBKIT_FINDINGS.md](findings/WEBKIT_FINDINGS.md), [findings/WEBKIT_CORPUS.md](findings/WEBKIT_CORPUS.md), [findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md), and [findings/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md](findings/GALBERIK_USERLAND_CROSSCHECK_2026-11-29.md).
 
 ---
 
 <!-- RESEARCH_PROGRESS:START -->
 ## Research progress
 
-[![14.10 evidence-weighted milestone estimate: 75/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
+[![14.10 evidence-weighted milestone estimate: 75/100](findings/images/research_progress.svg)](findings/PROGRESS_AUDIT.md)
 
 **75/100 (~75%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
@@ -178,7 +178,7 @@ These are the tools we can use right now on 14.10:
 | **No kernel pointers found** | 17+ syscall-side KASLR techniques tested across every accessible Lua interface; zero kernel pointers. The fault-code oracle below recovers the image base per boot without one (presence, not content), so the base is no longer the blocker. WebKit heap is the last search surface. |
 | **W^X enforced** | `mmap(RWX)` gives RW only. `mprotect(EXEC)` always fails. No bypass found. |
 | **Execute-only memory (XOM)** | System lib .text is XO (reading crashes past pcall). Eboot .text is RX (readable). |
-| **kldstat/kldnext are absent slots** | sys 307/308/337 terminate the caller under the default `SIGSYS` disposition; with `SIG_IGN` installed every one returns -1 and the process survives (`docs/SYSCALL_ABSENT_VS_LETHAL.md`). Host-only syscalls, not hostile handlers. |
+| **kldstat/kldnext are absent slots** | sys 307/308/337 terminate the caller under the default `SIGSYS` disposition; with `SIG_IGN` installed every one returns -1 and the process survives (`findings/SYSCALL_ABSENT_VS_LETHAL.md`). Host-only syscalls, not hostile handlers. |
 | **AF_ROUTE sanitized** | Kernel zeroes all pointers in route messages. Relapse KASLR technique is dead on 14.10. |
 | **RDMSR blocked** | sys 626 and sys 567 return -1 for all MSR indices. |
 | **SMAP enforced** | No timing differentiation between mapped/unmapped kernel VA. |
@@ -209,7 +209,7 @@ so it cannot locate objects or the sysent table. This also explains the earlier 
 logged below as "signal handler fault recovery oracle": the handler output only becomes
 reachable once the chain is rebuilt, which `992a`/`993b` establish.
 
-Write-up: [docs/FAULT_CODE_ORACLE_14_10.md](docs/FAULT_CODE_ORACLE_14_10.md). Probes
+Write-up: [findings/FAULT_CODE_ORACLE_14_10.md](findings/FAULT_CODE_ORACLE_14_10.md). Probes
 `995a`-`1006a` under `probes/phase17_new_vectors/`.
 
 ### Tested KASLR Candidates, Syscall Side (All Failed)
@@ -249,7 +249,7 @@ These are the active leads, ranked by potential:
 
 ### 1. ★ WebKit FontFaceSet UAF → V88 Self-Referential Forge → RIP Control (PRIMARY)
 
-**RIP control achieved on 14.00** (V59, upstream issue #168) via fontLoaded vtable dispatch through the WeakPtrImpl chain: `m_clients(+0x58) → HashTable → bucket[0] → WeakPtrImpl → m_ptr(+0x08 on the measured 14.00 Release/NDEBUG build; +0x10 on the 14.10 checking build) → Client → vtable → gadget`. V88 self-referential forge layout fully designed — a single 192B lane with no external Lane_VA needed. See `docs/FONTFACE_WEAKHASHSET_LAYOUT_1400.md` and `docs/V88_FORGE_GEOMETRY_RECONCILIATION.md` for the build-scoped layouts.
+**RIP control achieved on 14.00** (V59, upstream issue #168) via fontLoaded vtable dispatch through the WeakPtrImpl chain: `m_clients(+0x58) → HashTable → bucket[0] → WeakPtrImpl → m_ptr(+0x08 on the measured 14.00 Release/NDEBUG build; +0x10 on the 14.10 checking build) → Client → vtable → gadget`. V88 self-referential forge layout fully designed — a single 192B lane with no external Lane_VA needed. See `findings/FONTFACE_WEAKHASHSET_LAYOUT_1400.md` and `findings/V88_FORGE_GEOMETRY_RECONCILIATION.md` for the build-scoped layouts.
 
 **Confirmed on 14.10:**
 - FontFaceSet::load() UAF heap leak (p563-html/p564-html): 192B ArrayBuffer reclaim, +0x58/+0x68 readable
@@ -271,7 +271,7 @@ These are the active leads, ranked by potential:
 
 **Only absolute-VA blocker: text base / landing mechanism** — the forge itself is lane-relative (survives lane slide, needs no buffer VA — 6555568694 spec; the insured B+0x18 cell is defensive, not load-bearing). Pre-churn V102 consumed the leaked table VA same-cycle (6557880955; the 12:28:32Z retraction qualified the RIP label, not the landing). ARM-A refused immediate-class landing twice (17:47:37Z, reproduced 17:57:49Z — 6561712602), so exotic slot values await the ARM 5 artifact.
 
-See [docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md).
+See [findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md).
 
 ### 2. Canvas getContext() Reentrancy UAF (CVE-2026-43720) — Community WebKit Chain
 
@@ -279,7 +279,7 @@ See [docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](docs/WEBKIT_FONTFACE_EXPLOI
 
 ### 3. JSC crash corpus
 
-Post-Safari-17.0 regression tests targeting WebKit bugs the PS5 browser engine predates. Even one crash is a lead. Corpus generated by `webkit_crash_corpus.py` (PR #75). The wrapped cases have been run on-console: 507 of 510 completed, and the one engine assertion reached is debug-only (`docs/WEBKIT_CORPUS.md`). A separate 232-page layout replay finished with zero memory-safety deaths (`docs/WEBKIT_FINDINGS.md`, Finding 11).
+Post-Safari-17.0 regression tests targeting WebKit bugs the PS5 browser engine predates. Even one crash is a lead. Corpus generated by `webkit_crash_corpus.py` (PR #75). The wrapped cases have been run on-console: 507 of 510 completed, and the one engine assertion reached is debug-only (`findings/WEBKIT_CORPUS.md`). A separate 232-page layout replay finished with zero memory-safety deaths (`findings/WEBKIT_FINDINGS.md`, Finding 11).
 
 ### Closed Vectors (previously ranked)
 
@@ -296,20 +296,20 @@ This project has assessed 14 FreeBSD CVEs against the 14.10 attack surface:
 
 | CVE | Title | Status | Document |
 |-----|-------|--------|----------|
-| CVE-2026-49418 | msync device-pager UAF | **Closed** - MS_INVALIDATE returns EINVAL on all game-process mappings | [Assessment](docs/CVE-2026-49418-PS5-14.10.md) |
-| CVE-2024-43102 | UMTX SHM race | **Dead** - SHM stubbed | [Evidence](docs/UMTX_454_EVIDENCE.md) |
-| CVE-2026-49412 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-49412-PS5-14.10.md) |
-| CVE-2026-49419 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-49419-PS5-14.10.md) |
-| CVE-2026-49422 | RACK TCP | Assessed | [Assessment](docs/CVE-2026-49422-PS5-14.10.md) |
-| CVE-2026-49424 | Linuxulator | Assessed | [Assessment](docs/CVE-2026-49424-PS5-14.10.md) |
-| CVE-2026-49427 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-49427-PS5-14.10.md) |
-| CVE-2026-58083 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-58083-PS5-14.10.md) |
-| CVE-2026-58090 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-58090-PS5-14.10.md) |
-| CVE-2026-58093 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-58093-PS5-14.10.md) |
-| CVE-2026-45258 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-45258-PS5-14.10.md) |
-| CVE-2026-45256 | thr_kill2 permission check | **Dead** - `p_cansignal` result honored on 14.10 | [Assessment](docs/CVE-2026-45256-PS5-14.10.md) |
-| CVE-2026-7270 | Kernel vulnerability | Assessed | [Assessment](docs/CVE-2026-7270-ASSESSMENT.md) |
-| CVE-2019-5607 | SCM_RIGHTS | Binary verified | [Chain](docs/CVE-2019-5607-EXPLOIT-CHAIN.md) |
+| CVE-2026-49418 | msync device-pager UAF | **Closed** - MS_INVALIDATE returns EINVAL on all game-process mappings | [Assessment](findings/CVE-2026-49418-PS5-14.10.md) |
+| CVE-2024-43102 | UMTX SHM race | **Dead** - SHM stubbed | [Evidence](findings/UMTX_454_EVIDENCE.md) |
+| CVE-2026-49412 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-49412-PS5-14.10.md) |
+| CVE-2026-49419 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-49419-PS5-14.10.md) |
+| CVE-2026-49422 | RACK TCP | Assessed | [Assessment](findings/CVE-2026-49422-PS5-14.10.md) |
+| CVE-2026-49424 | Linuxulator | Assessed | [Assessment](findings/CVE-2026-49424-PS5-14.10.md) |
+| CVE-2026-49427 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-49427-PS5-14.10.md) |
+| CVE-2026-58083 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-58083-PS5-14.10.md) |
+| CVE-2026-58090 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-58090-PS5-14.10.md) |
+| CVE-2026-58093 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-58093-PS5-14.10.md) |
+| CVE-2026-45258 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-45258-PS5-14.10.md) |
+| CVE-2026-45256 | thr_kill2 permission check | **Dead** - `p_cansignal` result honored on 14.10 | [Assessment](findings/CVE-2026-45256-PS5-14.10.md) |
+| CVE-2026-7270 | Kernel vulnerability | Assessed | [Assessment](findings/CVE-2026-7270-ASSESSMENT.md) |
+| CVE-2019-5607 | SCM_RIGHTS | Binary verified | [Chain](findings/CVE-2019-5607-EXPLOIT-CHAIN.md) |
 
 ---
 
@@ -391,7 +391,7 @@ probes/                              # 4038 probe scripts (3539 Lua + 97 JS + 40
   phase33_umtx_exploit/              # UMTX exploit research
   ...                                # 60 phases total — see probes/ directory
 
-results/                             # 4366 raw output captures (same phase structure)
+details/                             # 4366 raw output captures (same phase structure)
 
 tools/                               # 65+ scripts and utilities
   send_probe.py                      # Primary probe sender (Python, TCP with 8B LE prefix)
@@ -411,7 +411,7 @@ tools/                               # 65+ scripts and utilities
   ghidra/                           # Ghidra analysis scripts for 13.60 kernel
   v1360-dumper/                     # 13.60 kernel dump tools (C payload + receiver)
 
-docs/                                # 413 technical documents
+findings/                                # 413 technical documents
   ATTACK_SURFACE.md                  # Complete syscall status map (676 entries)
   FINDINGS.md                        # Detailed technical findings
   PROBE_INDEX.md                     # Every probe with status and key result
@@ -494,7 +494,7 @@ graph TD
 - **Kernel offsets:** From [@hammer-83](https://github.com/hammer-83)'s [ps5-jar-loader](https://github.com/hammer-83/ps5-jar-loader) (fw 1.00-10.01 only). 14.10 symbol offsets are still unknown, but the image base no longer is: the [fault-code oracle](docs/FAULT_CODE_ORACLE_14_10.md) measures it per boot.
 - **Entry method:** Save file exploit via PS4 backwards compatibility
 
-See [docs/USERLAND_ENTRY.md](docs/USERLAND_ENTRY.md) for the full setup guide.
+See [findings/USERLAND_ENTRY.md](findings/USERLAND_ENTRY.md) for the full setup guide.
 
 ---
 
@@ -503,15 +503,15 @@ See [docs/USERLAND_ENTRY.md](docs/USERLAND_ENTRY.md) for the full setup guide.
 All research data is in this repo so anyone can feed it to their AI model of choice.
 
 **For maximum-context models (1M+ tokens):**
-- Feed `docs/ALL_RESULTS.md` + `docs/ALL_PROBES.md` for the entire research corpus
+- Feed `findings/ALL_RESULTS.md` + `findings/ALL_PROBES.md` for the entire research corpus
 - Ask the model to find novel KASLR defeat paths that haven't been tried
 - Ask it to cross-reference 13.60 kernel dumps against 14.10 behavior
 
 **For smaller context models:**
 1. Start with `README.md` for the full picture
-2. Feed `docs/STRATEGY.md` for what's been tried and what's next
-3. Feed `docs/FINDINGS.md` for all technical findings
-4. Point it at specific probe results in `results/` for raw data analysis
+2. Feed `findings/STRATEGY.md` for what's been tried and what's next
+3. Feed `findings/FINDINGS.md` for all technical findings
+4. Point it at specific probe results in `details/` for raw data analysis
 
 **What we need help with most:**
 - **WebKit FontFace UAF exploitation** — heap leak works, need to turn it into arbitrary R/W. Read-only stale pointer strategy is the current direction (issue #155)
@@ -534,7 +534,7 @@ The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Res
 - This repo: userland/kernel side (Lua loader, syscall surface, kernel exploitation) + FontFace UAF heap leak chain
 - MetadataTable overflow (CVE-2026-64784) confirmed on two 14.10 consoles
 - FontFaceSet UAF heap pointer leak confirmed on 14.10 (probes p563-html/p564-html), cross-firmware on 14.00 (issue #155)
-- Their Stage 3/4 kernel candidates validated against our [ATTACK_SURFACE.md](docs/ATTACK_SURFACE.md)
+- Their Stage 3/4 kernel candidates validated against our [ATTACK_SURFACE.md](findings/ATTACK_SURFACE.md)
 
 ---
 
@@ -560,21 +560,21 @@ The companion [PS5 V13.60 Research](https://github.com/ZigZagBoi1/PS5-V13.60-Res
 | [AGENT_PROMPT.md](AGENT_PROMPT.md) | AI agent guide: probe template, helpers, dead ends, current priorities |
 | [CHANGELOG.md](CHANGELOG.md) | Phase-by-phase progress timeline |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | How to contribute to this project |
-| [docs/ATTACK_SURFACE.md](docs/ATTACK_SURFACE.md) | Complete syscall status map (676 entries) |
-| [docs/FINDINGS.md](docs/FINDINGS.md) | Detailed technical findings |
-| [docs/PROBE_INDEX.md](docs/PROBE_INDEX.md) | Every probe with status and key result |
-| [docs/STRATEGY.md](docs/STRATEGY.md) | Exploit strategy, tiers, and dead ends |
-| [docs/UNTESTED_THEORIES.md](docs/UNTESTED_THEORIES.md) | Ranked exploit theories |
-| [docs/RESEARCH_PAPER.md](docs/RESEARCH_PAPER.md) | Full technical research paper |
-| [docs/RESEARCH_EVIDENCE.md](docs/RESEARCH_EVIDENCE.md) | Evidence ledger guide |
-| [docs/THREADING_ALIVE_14_10.md](docs/THREADING_ALIVE_14_10.md) | thr_create(430) full decode and mcontext layout |
-| [docs/WEBKIT_FINDINGS.md](docs/WEBKIT_FINDINGS.md) | WebKit engine findings and capability map |
-| [docs/WEBKIT_CORPUS.md](docs/WEBKIT_CORPUS.md) | JSC crash corpus documentation |
-| [docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](docs/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md) | FontFace UAF exploit chain analysis |
-| [docs/AIO_GATE_14_10.md](docs/AIO_GATE_14_10.md) | AIO double-free closure documentation |
-| [docs/USERLAND_ENTRY.md](docs/USERLAND_ENTRY.md) | Userland exploit setup guide |
-| [docs/ALL_RESULTS.md](docs/ALL_RESULTS.md) | Every result in one file (for AI ingestion) |
-| [docs/ALL_PROBES.md](docs/ALL_PROBES.md) | Every probe in one file (for AI ingestion) |
+| [findings/ATTACK_SURFACE.md](findings/ATTACK_SURFACE.md) | Complete syscall status map (676 entries) |
+| [findings/FINDINGS.md](findings/FINDINGS.md) | Detailed technical findings |
+| [findings/PROBE_INDEX.md](findings/PROBE_INDEX.md) | Every probe with status and key result |
+| [findings/STRATEGY.md](findings/STRATEGY.md) | Exploit strategy, tiers, and dead ends |
+| [findings/UNTESTED_THEORIES.md](findings/UNTESTED_THEORIES.md) | Ranked exploit theories |
+| [findings/RESEARCH_PAPER.md](findings/RESEARCH_PAPER.md) | Full technical research paper |
+| [findings/RESEARCH_EVIDENCE.md](findings/RESEARCH_EVIDENCE.md) | Evidence ledger guide |
+| [findings/THREADING_ALIVE_14_10.md](findings/THREADING_ALIVE_14_10.md) | thr_create(430) full decode and mcontext layout |
+| [findings/WEBKIT_FINDINGS.md](findings/WEBKIT_FINDINGS.md) | WebKit engine findings and capability map |
+| [findings/WEBKIT_CORPUS.md](findings/WEBKIT_CORPUS.md) | JSC crash corpus documentation |
+| [findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md](findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md) | FontFace UAF exploit chain analysis |
+| [findings/AIO_GATE_14_10.md](findings/AIO_GATE_14_10.md) | AIO double-free closure documentation |
+| [findings/USERLAND_ENTRY.md](findings/USERLAND_ENTRY.md) | Userland exploit setup guide |
+| [findings/ALL_RESULTS.md](findings/ALL_RESULTS.md) | Every result in one file (for AI ingestion) |
+| [findings/ALL_PROBES.md](findings/ALL_PROBES.md) | Every probe in one file (for AI ingestion) |
 
 ---
 
@@ -596,7 +596,7 @@ Contributors coordinate in Discord: **[discord.gg/aznssydKrx](https://discord.gg
 
 The channel exists for the parts that need a person faster than a pull request: asking who is on a 14.10 console before a probe is sent, checking whether a capture has already been mined before writing a new probe, and reviewing a claim that contradicts a saved result. Console time is the bottleneck — one process per machine, and a death costs a relaunch — so most of the traffic is scheduling and cross-checking.
 
-Chat is not the record. A finding still arrives here as a probe, a capture, a ledger row and a graded claim; see [docs/RESEARCH_EVIDENCE.md](docs/RESEARCH_EVIDENCE.md).
+Chat is not the record. A finding still arrives here as a probe, a capture, a ledger row and a graded claim; see [findings/RESEARCH_EVIDENCE.md](findings/RESEARCH_EVIDENCE.md).
 
 ---
 

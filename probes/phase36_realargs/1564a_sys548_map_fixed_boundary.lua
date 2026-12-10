@@ -21,16 +21,16 @@
 -- fault on the first store into it.
 --
 -- prior art:
---   results/phase36_realargs/1548a_map_fixed_over_device_entry_20261110_173458.txt
+--   details/phase36_realargs/1548a_map_fixed_over_device_entry_20261110_173458.txt
 --     -- 8/8 in-entry carves accepted, rv == at, boundary intact, carved page
 --        reads 0, uncarved neighbour still C0012800, fresh node mapping still
 --        C0012800.
---   results/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt
+--   details/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt
 --     -- op 3 at a free address returns the address; at a mapped address it
 --        returns 0.
---   results/phase36_realargs/1562a_sys548_subrange_maxprot_20261110_194204.txt
+--   details/phase36_realargs/1562a_sys548_subrange_maxprot_20261110_194204.txt
 --     -- an op 3 carve at 0xF0000C000 landed and read back as anon prot 3.
---   docs/VM_LAYER_14_10.md sections 15 and 22.
+--   findings/VM_LAYER_14_10.md sections 15 and 22.
 --
 -- Method:
 --   [A] 674 by name (buf, 72, 400, cnt, 0x40000000, 0) to find SceGnmTrapData;

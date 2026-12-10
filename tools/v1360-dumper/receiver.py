@@ -3,10 +3,10 @@
 PS5 Kernel Dump Receiver
 
 Listens on TCP port 8888, receives labeled kernel regions from the
-PS5 dumper payload, and saves them to docs/dumps_13.60/.
+PS5 dumper payload, and saves them to findings/dumps_13.60/.
 
 Usage:
-    python3 receiver.py [--port 8888] [--output-dir docs/dumps_13.60]
+    python3 receiver.py [--port 8888] [--output-dir findings/dumps_13.60]
 """
 
 import argparse
@@ -118,7 +118,7 @@ def save_region(region, output_dir):
 def main():
     parser = argparse.ArgumentParser(description="PS5 Kernel Dump Receiver")
     parser.add_argument("--port", type=int, default=8888)
-    parser.add_argument("--output-dir", default="docs/dumps_13.60")
+    parser.add_argument("--output-dir", default="findings/dumps_13.60")
     args = parser.parse_args()
 
     os.makedirs(args.output_dir, exist_ok=True)

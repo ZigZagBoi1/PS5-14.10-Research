@@ -2,7 +2,7 @@
 -- PROBE 1237b: does a thread suspended INSIDE a kernel syscall report any kernel state through
 -- thr_get_ucontext (634)? 1229a mapped the layout for an idle thread and found no supervisor-range
 -- qword, but that was measured while the thread was at the user-return boundary. The unresolved
--- claim in docs/UCONTEXT_FAMILY_14_10.md is that suspension "takes effect at the user-return
+-- claim in findings/UCONTEXT_FAMILY_14_10.md is that suspension "takes effect at the user-return
 -- boundary" and therefore can never surface an in-kernel frame. That is a reasoned claim, not a
 -- measured one. This probe parks exactly one child inside poll(), suspends it, copies its context,
 -- and scans the whole copy for supervisor-range values.

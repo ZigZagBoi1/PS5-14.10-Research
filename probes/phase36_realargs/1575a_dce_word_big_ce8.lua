@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 1575a_dce_word_big_ce8: /dev/dce command 0x9CE88211, one word per run.
 --
--- Context: docs/DEVICE_IOCTL_14_10.md lists thirteen 32-bit command words the
+-- Context: findings/DEVICE_IOCTL_14_10.md lists thirteen 32-bit command words the
 -- 13.60 /dev/dce dispatcher compares the command register against. Every earlier
 -- sweep fired 16-bit numbers or a fixed length set and could never have built
 -- these words, so the whole group is unmeasured on 14.10 except:
@@ -21,13 +21,13 @@
 -- Risk ranking: high: 3304-byte payload, largest of the set
 --
 -- prior art:
---   docs/DEVICE_IOCTL_14_10.md  "The real command words, recovered from the
+--   findings/DEVICE_IOCTL_14_10.md  "The real command words, recovered from the
 --     13.60 dispatcher" + "Complete 13.60 route for every /dev/dce word" +
 --     "CONSOLE-FATAL commands" (the 0x80208217 row).
---   results/phase36_realargs/1566a_dce_real_ioctl_words_20261110_201038.txt
+--   details/phase36_realargs/1566a_dce_real_ioctl_words_20261110_201038.txt
 --     pid 319 fd 22: 0x80088209 rv=0, 0x9CE88210 rv=-1, 0x80208217 never
 --     returned (IDLE_TIMEOUT 30s -> CONNECT_TIMEOUT).
---   docs/DEVICE_IOCTL_14_10.md "/dev/dce" - 277a: 0x80088209 copies in exactly
+--   findings/DEVICE_IOCTL_14_10.md "/dev/dce" - 277a: 0x80088209 copies in exactly
 --     8 bytes, ignores the content, idempotent.
 --
 -- Method: [A] open /dev/dce O_RDWR, [B] positive control 0x80088209, [C] the one

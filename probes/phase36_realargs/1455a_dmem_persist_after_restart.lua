@@ -15,11 +15,11 @@
 --                           in each process's own pages and the window is not a cross-process write
 --
 -- -- prior art:
---   results/phase36_realargs/1453a_dmem_persist_write_20261109_174007.txt (pid 439, the writes)
---   results/phase36_realargs/1454a_dmem_persist_read_20261109_174019.txt (pid 439, same process)
---   results/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (markers from a run two
+--   details/phase36_realargs/1453a_dmem_persist_write_20261109_174007.txt (pid 439, the writes)
+--   details/phase36_realargs/1454a_dmem_persist_read_20261109_174019.txt (pid 439, same process)
+--   details/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (markers from a run two
 --     pids earlier were gone: pages 0x01-0x04 read zero)
---   docs/DMEM_WINDOW_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1455a: DMEM PERSISTENCE ACROSS A PROCESS CHANGE ===")
 print("")

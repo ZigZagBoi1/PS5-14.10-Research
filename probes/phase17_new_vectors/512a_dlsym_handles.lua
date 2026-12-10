@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 512a: 591 dynlib_dlsym with a real handle.
 --
--- The 13.60 decode (docs/OFFLINE_HANDLER_DECODE_2026-10-23.md:44-64) says 591
+-- The 13.60 decode (findings/OFFLINE_HANDLER_DECODE_2026-10-23.md:44-64) says 591
 -- is ungated: 591(handle, name_ptr, out_addr_ptr) resolves a symbol in a loaded
 -- module and copyouts the address.  Every earlier 591 call used handle 0, which
 -- fails the handle lookup (error 3), so this asks 592 for the real handle list

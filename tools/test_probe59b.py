@@ -21,8 +21,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PROBE = ROOT / "probes" / "phase15_native_sysent" / "59b_thr_family_survey.lua"
-SYSENT_CSV = ROOT / "docs" / "sysent-names-13.60.csv"
-PROBE_INDEX = ROOT / "docs" / "PROBE_INDEX.md"
+SYSENT_CSV = ROOT / "findings" / "sysent-names-13.60.csv"
+PROBE_INDEX = ROOT / "findings" / "PROBE_INDEX.md"
 
 
 def probe_text():

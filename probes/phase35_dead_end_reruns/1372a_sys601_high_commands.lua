@@ -20,10 +20,10 @@
 -- it. Two shapes per command: arg2 null, then arg2 = a valid painted page.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (the block)
---   results/kernel_handlers/analysis/sys_601_deep.md:24 (dossier calls 0x10 this)
---   results/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (the block)
+--   details/kernel_handlers/analysis/sys_601_deep.md:24 (dossier calls 0x10 this)
+--   details/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
 
 print("=== PROBE 1372a: SYS 601 0x1D-0x26 ===")
 

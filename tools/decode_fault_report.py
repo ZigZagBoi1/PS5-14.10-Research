@@ -15,7 +15,7 @@ context layout beyond printing it, because that layout is the kernel's sigcontex
 was not verified here.
 
 Usage:
-    python tools/decode_fault_report.py results/phase17_new_vectors/988a_fault_channel_*.txt
+    python tools/decode_fault_report.py details/phase17_new_vectors/988a_fault_channel_*.txt
     python tools/decode_fault_report.py --scan results      # every capture with a report
 """
 

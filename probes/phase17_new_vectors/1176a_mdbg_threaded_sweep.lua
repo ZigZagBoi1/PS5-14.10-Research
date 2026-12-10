@@ -7,7 +7,7 @@
 -- survive either, so it is left to its own run.
 -- Each thread gets its own 0x1000 buffer, fills it with 0xA5A5A5A5, calls 601(cmd,buf,0x1000,0,0,0),
 -- and reports rv, changed dwords, first changed offset, ASCII of the first 64 bytes, and whether the
--- text "mDBG" appears in them (docs/HANDLER_SHAPE_HUNT_14_10.md finding 1).
+-- text "mDBG" appears in them (findings/HANDLER_SHAPE_HUNT_14_10.md finding 1).
 print("=== PROBE 1176a: 601 COMMAND SWEEP ON SACRIFICIAL THREADS ===")
 local function N(v) if type(v)=="table" and v.tonumber then return v:tonumber() end return tonumber(v) or 0 end
 local function spin(n) local x=0 for i=1,n do x=x+i end return x end

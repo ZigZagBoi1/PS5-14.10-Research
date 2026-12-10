@@ -3,7 +3,7 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1525a_mapdm_length_discriminator.lua
---     results/phase36_realargs/1525a_mapdm_length_discriminator_20261110_102146.txt
+--     details/phase36_realargs/1525a_mapdm_length_discriminator_20261110_102146.txt
 --     -> DECISIVE: the probe COMPLETED. map_fn(out, 0x4000, prot 0, flags 0, phys 0,
 --        align 0x4000) returned rv=0 and the process survived, where 1523b's byte-identical
 --        call crashed. map_fn(out, 0xFFFFFFFFFFFFF000, ...) also returned rv=0. So the earlier

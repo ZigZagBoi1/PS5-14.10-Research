@@ -4,19 +4,19 @@
 -- PROBE 1342a: arg1 pointer-class sweep, resumed at 589
 --
 -- prior art:
---   .local/1334a.lua + results/1334a_20261106_144023.txt  U/N survey 532..567, dies at 568 U
---   .local/1334b.lua + results/1334b_20261106_144105.txt  dies at 569 U, nothing else
---   .local/1334c.lua + results/1334c_20261106_145045.txt  U/N survey 574..588, dies at 589 U
---   .local/1332a.lua + results/1332a_20261106_143858.txt  K class for six calls (557/636/601/669/674/548),
+--   .local/1334a.lua + details/1334a_20261106_144023.txt  U/N survey 532..567, dies at 568 U
+--   .local/1334b.lua + details/1334b_20261106_144105.txt  dies at 569 U, nothing else
+--   .local/1334c.lua + details/1334c_20261106_145045.txt  U/N survey 574..588, dies at 589 U
+--   .local/1332a.lua + details/1332a_20261106_143858.txt  K class for six calls (557/636/601/669/674/548),
 --                                                        all EFAULT/EINVAL/EPERM -- no kernel read
---   docs/DEAD_ENDS.md  557 namedobj, 563-566 authid, 587 credential word, 547 query_memory_protection
---   docs/SYSCALL_ABSENT_VS_LETHAL.md  with SIGSYS ignored an absent slot answers ENOSYS
+--   findings/DEAD_ENDS.md  557 namedobj, 563-566 authid, 587 credential word, 547 query_memory_protection
+--   findings/SYSCALL_ABSENT_VS_LETHAL.md  with SIGSYS ignored an absent slot answers ENOSYS
 --
 -- Classes:
 --   U = mapped user page filled with 0x41
 --   N = absent user address 0x00007FFF00000000
 --   K = 0xFFFFFFFFC1000000, the kernel image base measured on this boot
---       (results/1331a_20261109_094441.txt: image 0xFFFFFFFFC1000000-0xFFFFFFFFC6C00000)
+--       (details/1331a_20261109_094441.txt: image 0xFFFFFFFFC1000000-0xFFFFFFFFC6C00000)
 --
 -- Coverage when this was written: U/N pairs exist for 532-567 (1334a) and 574-588
 -- (1334c); 568 U, 569 U and 589 U each killed their run; 568 N also kills (1342a
@@ -29,7 +29,7 @@
 --       trampoline terminates the caller (353a/353b), which makes an absent slot
 --       indistinguishable from a hostile handler -- rows 568 and 590 killed under
 --       the default and have not been classified since
--- Run 3 (2026-11-09 10:12, results/.../1342a_arg1_sweep_589_plus_20261109_101208.txt)
+-- Run 3 (2026-11-09 10:12, details/.../1342a_arg1_sweep_589_plus_20261109_101208.txt)
 -- installed SIG_IGN (rv=0) and swept 568..620: the numbers that killed under the
 -- default disposition now answer ENOSYS -- 568, 569, 589, 590, 597, 610, 619, 620 --
 -- so those kills were the nosys trampoline raising SIGSYS, not hostile handlers.

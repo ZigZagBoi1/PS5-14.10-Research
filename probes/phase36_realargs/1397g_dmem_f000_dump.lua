@@ -16,8 +16,8 @@
 -- 0x012-0x016, which is enough to size the structure and read its first records.
 --
 -- -- prior art:
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (the non-zero page list)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (page-0 table dump)
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (the non-zero page list)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (page-0 table dump)
 
 print("=== PROBE 1397g: dmem 0xF000-0x17000 ===")
 

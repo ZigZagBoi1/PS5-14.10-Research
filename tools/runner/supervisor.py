@@ -116,22 +116,22 @@ DESCRIPTION: {task.get('description', 'No description')}
 
 CONTEXT LOADING:
 1. Run: python tools/context.py 1 --estimate  (to see what's available)
-2. Read results/STATE.md for current research state
-3. Read docs/CAPABILITY_GRAPH.md for evidence chain
+2. Read details/STATE.md for current research state
+3. Read findings/CAPABILITY_GRAPH.md for evidence chain
 4. Use python tools/search_index.py search "<term>" for targeted lookups
 
 RULES:
 - This is OFFLINE ANALYSIS ONLY. Do NOT connect to any console or send probes.
 - Do NOT generate new Lua probes. Analyze existing evidence only.
 - Do NOT claim results without citing specific files and line numbers.
-- Do NOT re-investigate topics already in docs/DEAD_ENDS_REFERENCE.md.
+- Do NOT re-investigate topics already in findings/DEAD_ENDS_REFERENCE.md.
 - Distinguish VERIFIED [M], SUPPORTED [S], and INFERRED [I] evidence grades.
 - If you find a contradiction, document it precisely with both sources.
 - If evidence is insufficient, say so rather than speculating.
 
 OUTPUT:
 When done, write your findings to a file:
-  results/analysis/{task['id']}.md
+  details/analysis/{task['id']}.md
 
 Include:
 - What was investigated
@@ -153,7 +153,7 @@ def execute_task(task, config, run_id, db):
     timeout = config["supervisor"]["session_timeout_minutes"] * 60
 
     # Ensure analysis output directory exists
-    os.makedirs(os.path.join(ROOT, "results", "analysis"), exist_ok=True)
+    os.makedirs(os.path.join(ROOT, "details", "analysis"), exist_ok=True)
 
     # Write prompt to temp file for claude to read
     prompt_file = os.path.join(ROOT, "tools", "runner", f"_prompt_{task['id']}.txt")
@@ -174,7 +174,7 @@ def execute_task(task, config, run_id, db):
         success = result.returncode == 0
 
         # Check if analysis file was created
-        analysis_file = os.path.join(ROOT, "results", "analysis", f"{task['id']}.md")
+        analysis_file = os.path.join(ROOT, "details", "analysis", f"{task['id']}.md")
         has_output = os.path.exists(analysis_file)
 
         if success or has_output:
@@ -217,7 +217,7 @@ def update_file_checkpoint(db, run_id, tasks_done, start_time):
     db.save_checkpoint(run_id, state)
 
     # Also update the repo checkpoint
-    checkpoint_path = os.path.join(ROOT, "results", "CHECKPOINT.md")
+    checkpoint_path = os.path.join(ROOT, "details", "CHECKPOINT.md")
     now = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
     with open(checkpoint_path, "w", encoding="utf-8") as f:
         f.write(f"""# Research Checkpoint

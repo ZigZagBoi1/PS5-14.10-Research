@@ -39,21 +39,21 @@
 -- leaves a mapping behind releases it before the next one runs.
 --
 -- -- prior art:
---   results/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt
+--   details/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt
 --       op 0 EBUSY(16) at a free fixed address for every descriptor, including
 --       a bogus fd; EINVAL(22) for a misaligned position and arg2 0x400;
 --       EACCES(13) for dmem0 at 0x120000000; op 3 maps the same address
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
 --       op 0 rv=0 processed=1 on page A the probe already owned, arg1=0, 547
 --       unchanged; the same op at free 0x0/0x10000/0x40000/0x100000/0x310000000
 --       all EBUSY(16); op 1 and op 4 leave their pages mapped and readable
---   results/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
+--   details/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
 --       op 2 needs start and length 16 KiB aligned; anon 3 -> 7 gives EACCES(13)
---   results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
+--   details/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
 --       dmem0/dmem1 refuse positions above 0x120000000 with EACCES(13)
---   results/phase17_new_vectors/321a_physhm_ptr_20261022_122101.txt
+--   details/phase17_new_vectors/321a_physhm_ptr_20261022_122101.txt
 --       629 descriptor + 477 map returns an address whose first read faults
---   docs/VM_LAYER_14_10.md sections 6, 8, 9 and 10; docs/DEVICE_WINDOW_14_10.md
+--   findings/VM_LAYER_14_10.md sections 6, 8, 9 and 10; findings/DEVICE_WINDOW_14_10.md
 
 print("=== PROBE 1534c: SYS 548 OP 0 ON AN EXISTING MAPPING ===")
 print("")

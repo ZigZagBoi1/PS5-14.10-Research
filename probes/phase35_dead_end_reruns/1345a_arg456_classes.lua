@@ -4,18 +4,18 @@
 --
 -- prior art:
 --   probes/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus.lua
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 --       arg1 mapped vs absent: 8 numbers branch, 11 reject a supervisor pointer
 --   probes/phase35_dead_end_reruns/1343a_arg23_classes.lua
---   results/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
+--   details/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
 --       arg2/arg3 mapped vs absent: 20 and 10 numbers branch
 --   probes/phase35_dead_end_reruns/1344a_arg23_kernel_class.lua
---   results/phase35_dead_end_reruns/1344a_arg23_kernel_class_20261109_102818.txt
+--   details/phase35_dead_end_reruns/1344a_arg23_kernel_class_20261109_102818.txt
 --       arg2/arg3 = kernel image base: every handler that touches them answers EFAULT
---   docs/SYSENT_PRESENCE_14_10.md   "the -1 column is not a verdict" -- every sweep
+--   findings/SYSENT_PRESENCE_14_10.md   "the -1 column is not a verdict" -- every sweep
 --       in this project passed zeros for args 4-6, so a handler that needs a
 --       fourth pointer looks exactly like a credential gate
---   docs/ARG23_CLASSES_14_10.md     the arg2/arg3 table
+--   findings/ARG23_CLASSES_14_10.md     the arg2/arg3 table
 --
 -- Every class sweep so far varied args 1-3 and left args 4-6 at zero. Calls whose
 -- recovered contract names four or five arguments -- 548's operation array, 663's

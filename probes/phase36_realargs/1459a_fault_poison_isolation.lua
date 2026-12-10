@@ -24,9 +24,9 @@
 --   and [3] runs the user-page control chain to see whether chains still work afterwards.
 --
 -- -- prior art:
---   .local/1331a.lua + results/1331a_20261109_094441.txt (512 contained FETCH faults, process alive)
---   probes/phase36_realargs/1457a_kernel_readable_thrcreate.lua + results/..._174702.txt
---   probes/phase36_realargs/1458a_first_insn_data_fault.lua + results/..._174839.txt
+--   .local/1331a.lua + details/1331a_20261109_094441.txt (512 contained FETCH faults, process alive)
+--   probes/phase36_realargs/1457a_kernel_readable_thrcreate.lua + details/..._174702.txt
+--   probes/phase36_realargs/1458a_first_insn_data_fault.lua + details/..._174839.txt
 --     (control 0x41424344 both times; the next spawn after a chained child ended the process)
 --   probes/phase17_new_vectors/156d_thr_create_child_executes.lua:76-77 (ucontext GPR offsets)
 --   .local/loader_payload/signal.lua (handler installs for SIGILL/SIGBUS/SIGSEGV only)

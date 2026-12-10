@@ -11,7 +11,7 @@
 --   -> read it back -> native.fcall_with_rax(page, 0,0,0,0,0,0,0)
 --
 --   returned 0x1234  -> ring-3 code execution in a page we wrote.  The Spectre/CPU
---                       route in docs/SPECULATION_READ_14_10.md becomes runnable.
+--                       route in findings/SPECULATION_READ_14_10.md becomes runnable.
 --   loader dies      -> PROT_EXEC is stripped for vnode mappings too; W^X is total
 --                       and the CPU route is closed for good.
 --

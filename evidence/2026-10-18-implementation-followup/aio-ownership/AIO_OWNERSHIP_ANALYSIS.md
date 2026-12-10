@@ -8,7 +8,7 @@
 
 Every implementation statement here is **13.60-labeled; acquisition authenticity unresolved**. Only range-family R bytes are analyzed; recorded base `0xffffffff8a9c0000`. Browser-family 9448… and compatibility JSON remain separate. No 14.10 implementation or patch-state conclusion changes.
 
-Original source: `F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin` and `kernel_data.bin`, repository revision `0ccf250603b8b448045ec6405abfaf0346b88504`. All code locations below are **text-file offsets**, not authenticated VAs. Data offsets explicitly mean offsets in kernel_data.bin, mapped provisionally by manifest `/regions` offset `0x1000000`. Source manifest: `docs/dumps_13.60/kernel_dump_manifest.json`, Git blob `9a9982c27dceda183c892f3d7ac7f35a369643da` (inherited from `../retained-1360-reference-map/SOURCE_ARTIFACTS.json`). Text/data inherited SHA-256 values respectively:
+Original source: `F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin` and `kernel_data.bin`, repository revision `0ccf250603b8b448045ec6405abfaf0346b88504`. All code locations below are **text-file offsets**, not authenticated VAs. Data offsets explicitly mean offsets in kernel_data.bin, mapped provisionally by manifest `/regions` offset `0x1000000`. Source manifest: `findings/dumps_13.60/kernel_dump_manifest.json`, Git blob `9a9982c27dceda183c892f3d7ac7f35a369643da` (inherited from `../retained-1360-reference-map/SOURCE_ARTIFACTS.json`). Text/data inherited SHA-256 values respectively:
 
 - `406ab210236d4123e06495bcc8da82d8f89dac07266558dc8c0f80cc6cf55cf1`
 - `e46b98aa2155b29d33de3b11582a31051900f192058acaa10517e934dc2c5e46`

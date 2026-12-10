@@ -31,10 +31,10 @@
 -- [D] same on a /dev/dmem0 mapping (four different physical offsets, so a shift is visible)
 --
 -- -- prior art:
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 op2 splits device entries)
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (the split entries persist)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap collapses the whole entry)
---   results/phase19_posixshm/391a_shm_open_retest.lua (shm_open/ftruncate/mmap shapes)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 op2 splits device entries)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (the split entries persist)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap collapses the whole entry)
+--   details/phase19_posixshm/391a_shm_open_retest.lua (shm_open/ftruncate/mmap shapes)
 
 print("=== PROBE 1505a: CLIP AND THE SHARED OBJECT WINDOW ===")
 

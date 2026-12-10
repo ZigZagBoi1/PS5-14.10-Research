@@ -20,9 +20,9 @@
 -- KPTI, so the kernel and the user share page tables.
 --
 -- -- prior art:
---   docs/ATTACK_SURFACE.md (device inventory, /dev/dmem0-2 and the zeros at offset 0)
---   results/phase17_new_vectors/262a_dmem_retest.lua, 263a, 122a-122a4 (physhm)
---   docs/DEAD_ENDS.md ("/dev/dmem0 physical memory - GPU aperture only", "physhm mmap - not backed")
+--   findings/ATTACK_SURFACE.md (device inventory, /dev/dmem0-2 and the zeros at offset 0)
+--   details/phase17_new_vectors/262a_dmem_retest.lua, 263a, 122a-122a4 (physhm)
+--   findings/DEAD_ENDS.md ("/dev/dmem0 physical memory - GPU aperture only", "physhm mmap - not backed")
 
 print("=== PROBE 1395a: DEVICE MMAP OFFSET WRAP ===")
 

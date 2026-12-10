@@ -17,12 +17,12 @@
 -- gated on 547, and writes back the byte pattern that is already there.
 --
 -- -- prior art:
---   results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB rule, 3 -> 1)
---   results/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt
---   results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
---   results/kernel_handlers/asm/sys_548.asm (PART B, op 2 calls vm_map_protect at 0x8ac8bdb0)
---   docs/VM_LAYER_14_10.md section 6
---   docs/DEAD_ENDS.md (sys 588 DMEM page attribute modify: reports 0, PTE unchanged)
+--   details/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB rule, 3 -> 1)
+--   details/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt
+--   details/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
+--   details/kernel_handlers/asm/sys_548.asm (PART B, op 2 calls vm_map_protect at 0x8ac8bdb0)
+--   findings/VM_LAYER_14_10.md section 6
+--   findings/DEAD_ENDS.md (sys 588 DMEM page attribute modify: reports 0, PTE unchanged)
 
 print("=== PROBE 1480a: SYS 548 OP 2, DOES IT REACH FOREIGN PAGES ===")
 

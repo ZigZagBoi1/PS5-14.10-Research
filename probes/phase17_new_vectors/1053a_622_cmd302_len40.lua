@@ -11,7 +11,7 @@
 --   lea rsi,[rbp-0x70]   ; 0x40-byte stack buffer
 --   call 0x7ddbb0        ; copyin
 --   ... call 0x7df180(ctx, cmd, buf, &status)
---   (results/kernel_handlers/asm/sys_622_deep.asm:160-176, decompile :92)
+--   (details/kernel_handlers/asm/sys_622_deep.asm:160-176, decompile :92)
 -- With len=0 nothing is copied, so the per-command handler reads whatever the stack
 -- held.  Passing a full 0x40 bytes is the first run where the handler sees data we
 -- chose.  A survives -> the death was the uninitialised stack, and the arm is reachable.

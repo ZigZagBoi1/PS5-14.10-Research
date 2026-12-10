@@ -21,10 +21,10 @@
 -- 548 gate refuses cannot be misread as "the GPU regions are empty".
 --
 -- -- prior art:
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (32-byte heads of all 19)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 moves 0x33 -> 3)
---   results/1331a_20261109_200838.txt (this boot's image base)
---   docs/DEAD_ENDS.md (GPU device mappings read dead before this; 376a, 380a)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (32-byte heads of all 19)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 moves 0x33 -> 3)
+--   details/1331a_20261109_200838.txt (this boot's image base)
+--   findings/DEAD_ENDS.md (GPU device mappings read dead before this; 376a, 380a)
 
 print("=== PROBE 1481c: GPU REGION CONTENT ===")
 

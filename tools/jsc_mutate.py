@@ -11,7 +11,7 @@ or a timeout; the mutated source is written next to the report so it can be
 replayed with `jsc <file>`.
 
     python tools/jsc_mutate.py --jsc ~/webkit-7617/WebKitBuild/Debug/bin/jsc \
-        --src results/webkit/corpus/jsc_src --iterations 40 --jobs 4
+        --src details/webkit/corpus/jsc_src --iterations 40 --jobs 4
 """
 
 import argparse
@@ -29,7 +29,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from webkit_crash_corpus import JSC_SHIM_JS  # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-OUT = ROOT / "results" / "jsc_fuzz"
+OUT = ROOT / "details" / "jsc_fuzz"
 
 NUMBER = re.compile(r"(?<![\w.])(\d{1,7})(?![\w.])")
 COMPARE = re.compile(r"(<=|>=|<|>|===|!==|==|!=)")
@@ -158,7 +158,7 @@ def run_one(jsc, source, timeout):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--jsc", required=True, help="path to the jsc binary")
-    parser.add_argument("--src", default="results/webkit/corpus/jsc_src",
+    parser.add_argument("--src", default="details/webkit/corpus/jsc_src",
                         help="directory of .js sources to mutate")
     parser.add_argument("--iterations", type=int, default=20,
                         help="mutated runs per source")

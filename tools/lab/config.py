@@ -32,8 +32,8 @@ class LabConfig:
     reboot_detection_enabled: bool = True
 
     # Telemetry
-    telemetry_dir: str = "results/lab_runs"
-    hypothesis_file: str = "results/hypotheses.json"
+    telemetry_dir: str = "details/lab_runs"
+    hypothesis_file: str = "details/hypotheses.json"
 
     # Experiment queue
     experiment_queue: list = field(default_factory=list)

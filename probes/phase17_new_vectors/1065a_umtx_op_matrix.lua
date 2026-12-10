@@ -2,7 +2,7 @@
 -- PROBE 1065a: _umtx_op (454) op matrix on the FreeBSD 12 enum
 --
 -- Context: only UMTX_OP_MUTEX_LOCK (5) and UMTX_OP_NWAKE_PRIVATE (21) are measured on
--- 14.10 (docs/UMTX_454_EVIDENCE.md). The enum in FreeBSD 12 kern_umtx.c orders:
+-- 14.10 (findings/UMTX_454_EVIDENCE.md). The enum in FreeBSD 12 kern_umtx.c orders:
 --   0 LOCK, 1 UNLOCK, 2 WAIT, 3 WAKE, 4 MUTEX_TRYLOCK, 5 MUTEX_LOCK, 6 MUTEX_UNLOCK,
 --   7 SET_CEILING, 8 CV_WAIT, 9 CV_SIGNAL, 10 CV_BROADCAST, 11 WAIT_UINT,
 --   12 RW_RDLOCK, 13 RW_WRLOCK, 14 RW_UNLOCK, 15 WAIT_UINT_PRIVATE, 16 WAKE_PRIVATE,

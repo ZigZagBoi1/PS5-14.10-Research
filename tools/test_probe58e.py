@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Pins for probe 58e and docs/THR_CREATE_430_CONTEXT.md.
+"""Pins for probe 58e and findings/THR_CREATE_430_CONTEXT.md.
 
 Two jobs:
 
-1. Re-derive every 13.60 address the note cites from ``docs/dumps_13.60/`` and
+1. Re-derive every 13.60 address the note cites from ``findings/dumps_13.60/`` and
    fail if the bytes move. The note's whole argument is byte-level, so the
    bytes are the test.
 2. Execute ``probes/phase15_native_sysent/58e_thr_create_ucontext.lua`` under a
@@ -21,12 +21,12 @@ from pathlib import Path
 import lupa
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
+DUMPS = ROOT / "findings" / "dumps_13.60"
 KERNEL_TEXT = DUMPS / "kernel_text.bin"
 KERNEL_DATA = DUMPS / "kernel_data.bin"
 SYSENT_INDEX = DUMPS / "sysent_index.json"
 PROBE = ROOT / "probes" / "phase15_native_sysent" / "58e_thr_create_ucontext.lua"
-NOTE = ROOT / "docs" / "THR_CREATE_430_CONTEXT.md"
+NOTE = ROOT / "findings" / "THR_CREATE_430_CONTEXT.md"
 
 KERNEL_BASE = 0xFFFFFFFF8A9C0000
 DATA_RVA = 0x1000000  # kernel_data.bin's first RVA, from kernel_dump_manifest.json

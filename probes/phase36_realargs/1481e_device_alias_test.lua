@@ -19,10 +19,10 @@
 -- restores at once.
 --
 -- -- prior art:
---   results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (6 of 6 stores landed)
---   results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (windows are zeros)
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (the named extents)
---   docs/DEAD_ENDS.md (W^X: mprotect refuses bit 0x4 everywhere)
+--   details/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (6 of 6 stores landed)
+--   details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (windows are zeros)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (the named extents)
+--   findings/DEAD_ENDS.md (W^X: mprotect refuses bit 0x4 everywhere)
 
 print("=== PROBE 1481e: IS THE DEVICE WINDOW AN ALIAS OF CODE ===")
 

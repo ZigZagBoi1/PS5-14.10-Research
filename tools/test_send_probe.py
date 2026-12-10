@@ -10,8 +10,8 @@ controlled output bytes and closes, so the test can assert both the transport
 framing and the result file the sender leaves on disk.
 
 Saving must mirror the probe's path below the checkout's ``probes/`` directory
-under ``results/`` (creating missing directories); probes outside ``probes/``
-stay at the ``results/`` root.  ``results`` itself stays relative to the
+under ``details/`` (creating missing directories); probes outside ``probes/``
+stay at the ``details/`` root.  ``results`` itself stays relative to the
 caller's working directory.
 
 Run with::
@@ -19,7 +19,7 @@ Run with::
     python -m unittest discover -s tools -p "test_send_probe.py" -v
 
 All writes stay inside a per-case temporary directory; the repository's own
-``probes/`` and ``results/`` trees are never touched.
+``probes/`` and ``details/`` trees are never touched.
 """
 
 import os
@@ -248,7 +248,7 @@ class PhaseResultCaptureTests(unittest.TestCase):
             else:
                 run_cwd = fixture / cwd_rel
 
-            results_root = run_cwd / "results"
+            results_root = run_cwd / "details"
             for relative_dir in precreate:
                 (results_root / relative_dir).mkdir(parents=True, exist_ok=True)
 

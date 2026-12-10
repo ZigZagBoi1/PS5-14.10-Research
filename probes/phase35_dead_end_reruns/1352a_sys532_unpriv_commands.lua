@@ -5,10 +5,10 @@
 --   priv_check(td, 0x2aa)
 -- and when that fails only a fixed set of command codes is allowed through:
 -- `lea ecx,[r14-0x18]; cmp ecx,7; jb 0xaf02a6` plus the two explicit compares
--- for 0x2f and 0x20 (results/kernel_handlers/asm/sys_532_deep.asm:118-131).
+-- for 0x2f and 0x20 (details/kernel_handlers/asm/sys_532_deep.asm:118-131).
 -- Everything else answers 0x800d0203 "command not found" for a game process,
 -- which is exactly what the earlier 532 probes saw across the whole 0x00-0x46
--- range (results/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt).
+-- range (details/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt).
 --
 -- The allowed codes - 0x18..0x1F, 0x20, 0x2F - have never been called with a
 -- real input struct: 430a only called 0x18 with a null input pointer
@@ -20,10 +20,10 @@
 -- count is a copy-out path that no earlier probe exercised.
 --
 -- -- prior art:
---   results/phase17_new_vectors/430a_sys532_copyout_20261022_234902.txt
---   results/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt
+--   details/phase17_new_vectors/430a_sys532_copyout_20261022_234902.txt
+--   details/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt
 --   probes/phase17_new_vectors/430a_sys532_copyout.lua
---   results/kernel_handlers/analysis/sys_532_deep.md:35-48,255-292
+--   details/kernel_handlers/analysis/sys_532_deep.md:35-48,255-292
 
 print("=== PROBE 1352a: 532 UNPRIVILEGED COMMANDS ===")
 

@@ -1,5 +1,5 @@
 -- CRASH_CLASS: HIGH -- 725 killed a zero-arg caller and killed again on the 477-good shape
--- (results/phase17_new_vectors/277a_mmap2_realargs_20261109_180550.txt, capture stops at the [A]
+-- (details/phase17_new_vectors/277a_mmap2_realargs_20261109_180550.txt, capture stops at the [A]
 -- header).  One connection at risk.
 -- PROBE 1470a: mmap2(725) with SIGSYS ignored -- is it absent or hostile?
 --
@@ -20,10 +20,10 @@
 --   control uses the same arguments so a difference is attributable to the syscall, not the shape.
 --
 -- -- prior art:
---   results/phase17_new_vectors/277a_mmap2_realargs_20261109_180550.txt (killed without SIG_IGN)
---   results/phase17_new_vectors/353b_lethal_reclassify_20261022_163752.txt (SIG_IGN idiom + readback)
---   docs/SYSENT_PRESENCE_14_10.md:736 (725 mmap2 listed among the 677+ tail)
---   results/phase3_signals_codexec/424a-424c (the W^X wall as measured through 477/74)
+--   details/phase17_new_vectors/277a_mmap2_realargs_20261109_180550.txt (killed without SIG_IGN)
+--   details/phase17_new_vectors/353b_lethal_reclassify_20261022_163752.txt (SIG_IGN idiom + readback)
+--   findings/SYSENT_PRESENCE_14_10.md:736 (725 mmap2 listed among the 677+ tail)
+--   details/phase3_signals_codexec/424a-424c (the W^X wall as measured through 477/74)
 
 print("=== PROBE 1470a: mmap2(725) WITH SIGSYS IGNORED ===")
 print("")

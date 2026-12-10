@@ -9,8 +9,8 @@
 -- reads back as the original 08000000 pattern, the region is per-process and the family is closed.
 --
 -- -- prior art:
---   results/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (the marker and the restore)
---   results/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (prot 1 -> 3 -> 1)
+--   details/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (the marker and the restore)
+--   details/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (prot 1 -> 3 -> 1)
 
 print("=== PROBE 1489c: AO SHARED STATE PERSISTENCE ===")
 

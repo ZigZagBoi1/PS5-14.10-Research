@@ -22,9 +22,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SCRIPT = ROOT / "tools" / "ghidra_label_syscalls.py"
 GEN = ROOT / "tools" / "gen_syscall_labels.py"
-NATIVE = ROOT / "docs" / "sysent-names-13.60.csv"
-COMPAT = ROOT / "docs" / "sysent-compat-names-13.60.csv"
-INDEX = ROOT / "docs" / "dumps_13.60" / "sysent_index.json"
+NATIVE = ROOT / "findings" / "sysent-names-13.60.csv"
+COMPAT = ROOT / "findings" / "sysent-compat-names-13.60.csv"
+INDEX = ROOT / "findings" / "dumps_13.60" / "sysent_index.json"
 PROBE_57E = ROOT / "probes" / "phase15_native_sysent" / "57e_jail_reachability.lua"
 NOSYS_RVA = 0x265760
 

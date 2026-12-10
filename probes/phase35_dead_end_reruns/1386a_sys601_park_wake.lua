@@ -3,7 +3,7 @@
 -- PROBE 1386a: park one thread in 601 cmd 0x0C and see which other command wakes it, with what
 --
 -- Measured on 14.10: 601(0x0C, 0, 0) never returns and never kills - the connection stays open
--- and the caller is simply gone (results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_
+-- and the caller is simply gone (details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_
 -- 20261109_133353.txt ended in IDLE_TIMEOUT there). 1175a proved a parked thread inside
 -- run_lua_code_in_new_thread does not stop the main thread, so the pair can be driven from one
 -- connection. The 13.60 map calls 0x0D thread enumeration, 0x0E partial, 0x13+ device state and
@@ -17,10 +17,10 @@
 -- fresh global environment: 1350a died on `attempt to index global 'G'` for exactly that reason.
 --
 -- -- prior art:
---   results/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (park does not stop main)
---   results/phase35_dead_end_reruns/1350b_sys622_kill_in_thread_20261109_*.txt (a kill is not contained)
---   results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt (0x0C parks)
---   results/kernel_handlers/analysis/sys_601_deep.md (command map)
+--   details/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (park does not stop main)
+--   details/phase35_dead_end_reruns/1350b_sys622_kill_in_thread_20261109_*.txt (a kill is not contained)
+--   details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt (0x0C parks)
+--   details/kernel_handlers/analysis/sys_601_deep.md (command map)
 
 print("=== PROBE 1386a: 601 0x0C PARKED THREAD vs THE REST OF THE FAMILY ===")
 

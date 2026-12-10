@@ -24,7 +24,7 @@ import time
 from pathlib import Path
 
 PROBE_PATH = Path(__file__).resolve().parent.parent / "probes" / "phase21_next_vectors" / "400e_kaslr_stability.lua"
-RESULT_DIR = Path(__file__).resolve().parent.parent / "results" / "phase21_next_vectors"
+RESULT_DIR = Path(__file__).resolve().parent.parent / "details" / "phase21_next_vectors"
 
 PORT = 9026
 IDLE_TIMEOUT = 30.0

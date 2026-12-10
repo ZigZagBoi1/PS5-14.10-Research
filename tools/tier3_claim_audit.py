@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Audit TIER 3 claims 16-22 in docs/VERIFIED_HANDLER_ANALYSIS.md.
+"""Audit TIER 3 claims 16-22 in findings/VERIFIED_HANDLER_ANALYSIS.md.
 
 Complements ``handler_claim_audit.py`` (TIER 1 claims 1-3) and
 ``tier2_claim_audit.py`` (TIER 2 claims 9-15). This tool covers the five TIER 3
@@ -35,7 +35,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
+DUMPS = ROOT / "findings" / "dumps_13.60"
 
 SYSENT_RAW = DUMPS / "sysent_raw.bin"
 UCRED = DUMPS / "ucred.bin"
@@ -47,7 +47,7 @@ SYSENT_ENTRY = 48
 SONY_RANGE = range(532, 677)
 NATIVE_RANGE = range(0, 532)
 
-# struct sysent field offsets, by observation (see docs/TIER3_CLAIMS_AUDIT.md).
+# struct sysent field offsets, by observation (see findings/TIER3_CLAIMS_AUDIT.md).
 OFF_NARG = 0x00
 OFF_AUEVENT = 0x10
 OFF_SYCALL = 0x08

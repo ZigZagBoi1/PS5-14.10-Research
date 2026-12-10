@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1434a: IPv4 multicast source-filter surface, discovered not assumed
 --
--- docs/DEAD_ENDS.md records "IPV6_MSFILTER/MCAST_* all return -1" from probes
+-- findings/DEAD_ENDS.md records "IPV6_MSFILTER/MCAST_* all return -1" from probes
 -- 50e2/50e3, but 50e2/50e3 passed one fixed struct size to every option.  That is
 -- exactly the mistake that hid IPV6_MSFILTER from 50e2/50e3 for four months
 -- (50f later showed option 74 works with the 152-byte __msfilterreq, and 1427a
@@ -21,11 +21,11 @@
 --       struct, which is the corruption detector the v4 CVE work never had
 --
 -- Prior art:
---   50e2 results/phase11_network_attacks/50e2_msfilter_v4_*.txt
---   50f  results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
---   181a results/phase11_network_attacks/181a_*.txt  (opts 72/73 -> 0 with 16 B)
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
---   1433a results/phase36_realargs/1433a_msfilter_ifindex_family_20261109_163958.txt
+--   50e2 details/phase11_network_attacks/50e2_msfilter_v4_*.txt
+--   50f  details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   181a details/phase11_network_attacks/181a_*.txt  (opts 72/73 -> 0 with 16 B)
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1433a details/phase36_realargs/1433a_msfilter_ifindex_family_20261109_163958.txt
 
 print("=== PROBE 1434a: IPV4 MCAST SOURCE-FILTER SURFACE ===")
 print("")

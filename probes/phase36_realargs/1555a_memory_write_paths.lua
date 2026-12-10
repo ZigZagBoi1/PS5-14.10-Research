@@ -7,7 +7,7 @@
 -- page. The page was fresh (477 anon, mtype 0x1002), so it should have read 0.
 -- Two candidate explanations, and this probe separates them:
 --   (a) memory.write_dword is a silent no-op (or writes elsewhere) on these
---       pages, while memory.write_qword works -- docs/DEAD_ENDS.md already notes
+--       pages, while memory.write_qword works -- findings/DEAD_ENDS.md already notes
 --       "the write path swallows faults, so a store to an unmapped address also
 --       reports success" (probe 381a).
 --   (b) the page was not fresh: the pool handed back a page from a previous
@@ -15,11 +15,11 @@
 -- (a) matters far more: every probe in this tree zeroes buffers with write_dword.
 --
 -- prior art:
---   docs/DEAD_ENDS.md -- "the write path swallows faults, so a store to an
+--   findings/DEAD_ENDS.md -- "the write path swallows faults, so a store to an
 --     unmapped address also reports success (381a)".
 --   probes/phase36_realargs/1557a_unmap_pte_removal.lua -- its arm check used
 --     write_qword and read back 0 correctly, so qword stores are known to land.
---   results/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193300.txt
+--   details/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193300.txt
 --     -- the run that raised this question (it then died on an unrelated
 --     undefined-global bug before [B] reached the unmap).
 --

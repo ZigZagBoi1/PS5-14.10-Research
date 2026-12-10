@@ -21,11 +21,11 @@
 -- [D] verdict, canary
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_548.asm PART B (the op 2 transform)
---   docs/DEVICE_WINDOW_14_10.md section 7 (the measured protection matrix)
---   results/phase3_signals_codexec/424a..424c (mmap prot 5/7 maps, jump faults)
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (4/5/6/7 refused on prot 3)
---   results/phase17_new_vectors/156d_thr_create_child_executes.lua / 56l (thr_new arg delivery)
+--   details/kernel_handlers/asm/sys_548.asm PART B (the op 2 transform)
+--   findings/DEVICE_WINDOW_14_10.md section 7 (the measured protection matrix)
+--   details/phase3_signals_codexec/424a..424c (mmap prot 5/7 maps, jump faults)
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (4/5/6/7 refused on prot 3)
+--   details/phase17_new_vectors/156d_thr_create_child_executes.lua / 56l (thr_new arg delivery)
 
 print("=== PROBE 1496a: SYS 548 PROT 6 -> 7 ===")
 

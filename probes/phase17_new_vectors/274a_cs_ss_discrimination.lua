@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE (SS=0 variant may panic the kernel; separate connection)
 -- PROBE 274a: set_mcontext CS/SS discrimination (13.60 copy map)
 --
--- Context: the 13.60 copy map (docs/THR_CREATE_SETMCONTEXT_COPYMAP_13_60.md)
+-- Context: the 13.60 copy map (findings/THR_CREATE_SETMCONTEXT_COPYMAP_13_60.md)
 -- shows set_mcontext never reads the context CS field (+0xC0); it copies
 -- GPRs, RIP, RSP, SS (raw) and masked rflags. That predicts CS=0 and CS=0x40
 -- both yield live threads (189a confirmed CS=0x40), and the zeroed-context

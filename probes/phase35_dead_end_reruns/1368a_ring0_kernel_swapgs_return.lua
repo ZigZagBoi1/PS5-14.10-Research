@@ -5,7 +5,7 @@
 -- skips `swapgs` when the frame's CS has RPL 0, so userland resumes with GS = the
 -- kernel per-CPU base and libkernel's post-`syscall` code dies at si_addr 0x16.
 --
--- 13.60's return path (docs/dumps_13.60/kernel_text.bin base+0x257B28) is
+-- 13.60's return path (findings/dumps_13.60/kernel_text.bin base+0x257B28) is
 --
 --     test byte ptr [rsp+0xF0], 3
 --     je   +4
@@ -25,10 +25,10 @@
 -- begins at X+0xF0 (RIP, CS, RFLAGS, RSP, SS).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_*.txt
---   results/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
---   results/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
---   docs/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
+--   details/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_*.txt
+--   details/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
+--   details/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
+--   findings/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
 
 if _G.__p1368_ran then
     print("[!] RE-ENTRY")

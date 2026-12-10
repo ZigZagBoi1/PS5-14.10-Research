@@ -4,7 +4,7 @@
 -- PROBE 1359a: 417 installs a CALLER-CONTROLLED trapframe - prove the RIP field
 -- reaches the iretq, and see what a userland read of the kernel image answers
 --
--- 1358a (results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt)
+-- 1358a (details/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt)
 -- measured the mechanics: 421 fills a buffer with the live trapframe
 -- (RIP=0x82BD44B5C CS=0x43 RFLAGS=0x202 RSP=0x311220868 SS=0x3B) and
 -- 417(buffer) returned 0 and the caller kept running - so a full frame install
@@ -17,11 +17,11 @@
 --   * what does the kernel answer a userland read of its own image page.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
+--   details/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
 --   probes/phase35_dead_end_reruns/1358a_sys417_selectors.lua
---   results/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt
+--   details/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt
 --   probes/phase17_new_vectors/1166a_417_selector_control.lua (never ran)
---   results/phase17_new_vectors/424a_mmap_exec_20261022_232204.txt (no prot executes)
+--   details/phase17_new_vectors/424a_mmap_exec_20261022_232204.txt (no prot executes)
 --   .local/loader_payload/signal.lua:1-120 (handler: 0x13371337, signo, addr, mcontext)
 
 if _G.__p1359_ran then

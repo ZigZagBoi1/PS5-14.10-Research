@@ -41,7 +41,7 @@ end
 try("/dev/zero")
 try("/dev/no_such_node_1150a")
 
--- the twelve that list and refuse (docs/DEVFS_NAMESPACE_14_10.md)
+-- the twelve that list and refuse (findings/DEVFS_NAMESPACE_14_10.md)
 local names={"a53mm","a53mmsys","dbggc","sbl_srv","encdec","fttrm","duid","mp3","acm","lvd3","hmd2_image","hmd2_slam_trace"}
 for _,n in ipairs(names) do try("/dev/"..n) end
 

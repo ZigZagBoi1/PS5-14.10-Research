@@ -3,7 +3,7 @@
 --
 -- Context: every handler in 532 and 538-558 came back -1 for six zero
 -- arguments (sweep 20261020_193825). A -1 means the slot exists and the
--- handler rejected the call (docs/SYSCALL_ABSENT_VS_LETHAL.md); it says
+-- handler rejected the call (findings/SYSCALL_ABSENT_VS_LETHAL.md); it says
 -- nothing about which argument shape the handler wants. regmgr_call (532) was
 -- never measured at all, the sweep stopped below it.
 --

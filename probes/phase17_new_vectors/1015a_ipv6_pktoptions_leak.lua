@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1015a: does IPV6_PKTOPTIONS hand back a cached kernel structure?
 --
--- docs/UNTESTED_THEORIES.md:52 lists getsockopt(IPV6_PKTOPTIONS) on a socket that has
+-- findings/UNTESTED_THEORIES.md:52 lists getsockopt(IPV6_PKTOPTIONS) on a socket that has
 -- options set as never measured. FreeBSD caches an `ip6_pktopts` per socket and the
 -- loader's own kread layer is built on that object (setsockopt stores a kernel pointer
 -- at +0x10 of it). If getsockopt copies the cached structure back, the copy may carry a

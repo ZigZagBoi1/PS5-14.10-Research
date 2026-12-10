@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1438a: did the 1397j markers survive the process that wrote them?
 --
--- 1397j (results/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt)
+-- 1397j (details/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt)
 -- stored 0xAAAA5555 / 0x11112222 at window offset 0xBF0 and 0xBBBB6666 at
 -- 0x16F00, and read both back 500 ms later and through a second mapping.
 -- The loader process that made those stores is long dead -- pid 350 -> 357 ->
@@ -14,10 +14,10 @@
 --                           stores were private to the process that made them
 --
 -- Prior art:
---   1397j results/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt
---   1397i results/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt
---   1397g results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt
---   docs/DMEM_WINDOW_14_10.md
+--   1397j details/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt
+--   1397i details/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt
+--   1397g details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1438a: DMEM MARKER PERSISTENCE ===")
 print("")

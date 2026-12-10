@@ -39,8 +39,8 @@ Each tick, follow this priority order:
 - Check for new issues or PR comments: gh issue list --state open, gh pr list --state open
 - Write a probe, send it, analyze the results
 - Follow the attack priority below — but use your own judgment
-- Cross-reference everything against docs/FINDINGS.md and the dead ends in CLAUDE.md
-- Update docs/FINDINGS.md, docs/PROBE_INDEX.md, CHANGELOG.md, docs/ATTACK_SURFACE.md
+- Cross-reference everything against findings/FINDINGS.md and the dead ends in CLAUDE.md
+- Update findings/FINDINGS.md, findings/PROBE_INDEX.md, CHANGELOG.md, findings/ATTACK_SURFACE.md
 - Update CLAUDE.md dead ends list if you confirm something is dead
 - Git author: ZigZagBoi1 <redacted@users.noreply.github.com>
 - No AI attribution in commits, PRs, or code
@@ -64,10 +64,10 @@ Each tick, follow this priority order:
 152a/153a wrong libc_addrofs path: Both access native.addrofs.libc_addrofs.Thrd_create but correct global is just libc_addrofs.Thrd_create. 152a has fallback without threads. 153a aborts. Fix: native.addrofs.libc_addrofs → libc_addrofs.
 The loader’s kernel.lua has a complete chain template: KASLR defeat → allproc → kread8/kwrite8 → find curproc → ofiles → ipv6_kernel_rw.init(ofiles, kread8, kwrite8) → fast kernel R/W. PS5 offsets: PROC_FD=0x48, PROC_PID=0xBC, PROC_VM_SPACE=0x200. Offset table covers FW 1.00-10.01 but 14.10 is missing. Once we get a kernel pointer, this chain may work with offset adjustments.
 See CLAUDE.md for the full template. Key rules: CRASH_CLASS header, standard helpers, uint64 for addresses, pcall everything, NO goto/labels, NEVER read XO pages, fresh ASLR every connection, memory.alloc(N) for buffers. For threading: use libc_addrofs.Thrd_create (global). For syscalls: native.fcall_with_rax(syscall.pipe.fn_addr, syscall_number, args...).
-probes/ (phases 1-19)    results/ (same structure)    tools/    docs/
+probes/ (phases 1-19)    details/ (same structure)    tools/    findings/
 Stage only the files changed for the current task, then commit with a short descriptive message and push to origin main. Preserve unrelated working-tree changes.
 - Read existing results before writing new probes. Cross-reference everything.
 - The evidence audit (2026-10-17) downgraded many earlier claims. Respect those corrections.
-- Every probe output gets saved to results/. Analyze carefully.
+- Every probe output gets saved to details/. Analyze carefully.
 - When you find something promising, iterate fast.
 Get to work. Find the kernel bug. Ship the exploit.

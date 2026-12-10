@@ -3,7 +3,7 @@
 --
 -- Why: a public analysis of the 14.20 fix says aio_multi_delete (662) drops its
 -- table lock, re-looks-up the slot, and then frees the sub-objects of whatever
--- object it finds.  docs/AIO_DOUBLE_FREE_14_10.md retracted that as a
+-- object it finds.  findings/AIO_DOUBLE_FREE_14_10.md retracted that as a
 -- "double STATUS, not double free", but its evidence only ever raced 662
 -- against 662.  The remaining deterministic question is cheaper than the race:
 -- what does the id encode, and does the per-slot generation counter persist
@@ -37,8 +37,8 @@
 --   probes/phase16_kwrite/70e_race_refcount_impact.lua  (refcount unchanged, retraction)
 --   probes/phase16_kwrite/71a_aio_id_reuse_3thread.lua  (3-bit generation claim)
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (669/664 shapes)
---   docs/AIO_DOUBLE_FREE_14_10.md, docs/AIO_GATE_14_10.md, docs/AIO_BATCH_14_10.md
---   results/INDEX.md rows 65d-65w, 70d/70e, 71a, 352a-352k, 125a, 524a
+--   findings/AIO_DOUBLE_FREE_14_10.md, findings/AIO_GATE_14_10.md, findings/AIO_BATCH_14_10.md
+--   details/INDEX.md rows 65d-65w, 70d/70e, 71a, 352a-352k, 125a, 524a
 --   static: 13.60 kernel_text 0xffffffff8ad6f900 (662 body),
 --           0xffffffff8ad59ee0 (first lookup), 0xffffffff8ad5a2a0 (re-lookup)
 

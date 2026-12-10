@@ -14,8 +14,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-KERNEL_TEXT = ROOT / "docs" / "dumps_13.60" / "kernel_text.bin"
-NOTE = ROOT / "results" / "kernel_handlers" / "analysis" / "sys_622_deep.md"
+KERNEL_TEXT = ROOT / "findings" / "dumps_13.60" / "kernel_text.bin"
+NOTE = ROOT / "details" / "kernel_handlers" / "analysis" / "sys_622_deep.md"
 
 BITMAP1_RVA = 0x7DCE0E
 BITMAP1 = 0xF8FFF000000D5

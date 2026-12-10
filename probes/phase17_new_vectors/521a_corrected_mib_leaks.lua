@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 521a: corrected MIBs that were never actually sent (pcblist / kstack / ovmmap)
 --
--- Context: docs/CORRECTED_MIB_14_10_EVIDENCE.md section A: the committed
+-- Context: findings/CORRECTED_MIB_14_10_EVIDENCE.md section A: the committed
 -- "tcp.pcblist blocked" verdict came from {4,1,6,1}, which walks the PF_LOCAL
 -- tree, not PF_INET. The correct TCP pcblist leaf is {4,2,6,11}. Section B:
 -- kern.proc.kstack is {1,14,15} and was never sent. Both handlers return

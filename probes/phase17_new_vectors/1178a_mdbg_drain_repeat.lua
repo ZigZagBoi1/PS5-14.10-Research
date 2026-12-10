@@ -2,7 +2,7 @@
 -- PROBE 1178a: the two commands that write zero dwords are the drain candidates - do they fill on a
 -- second call? 1176b/1177a measured 601(cmd, buf, 0x1000, 0,0,0) for every command 0x00..0x2F:
 -- only 0x0E (8 zero bytes), 0x1A (4 zero bytes) and 0x00 (8 bytes, 0x00000100) wrote anything, and
--- nothing ever contained text. docs/HANDLER_SHAPE_HUNT_14_10.md says the log drain lazily CREATES the
+-- nothing ever contained text. findings/HANDLER_SHAPE_HUNT_14_10.md says the log drain lazily CREATES the
 -- "mdbglog" and every 601 call appends "mDBG: Debughandler starting(...)". If the log starts empty, the
 -- first call returns zero bytes and only a SECOND call can return text - which the sweep never tried.
 -- So: each candidate is called three times in a row, buffer refilled between calls, full first 128

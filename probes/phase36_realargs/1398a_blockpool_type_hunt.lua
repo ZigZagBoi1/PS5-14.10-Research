@@ -14,7 +14,7 @@
 -- question becomes measurable: walk the map and ask each region whether it is type 0xb.
 --
 -- The oracle is blockpool_move (673) with uap[1] == uap[0]. Its body
--- (results/kernel_handlers/asm/sys_673.asm:13154) runs the following in order:
+-- (details/kernel_handlers/asm/sys_673.asm:13154) runs the following in order:
 --   vmspace = proc+0x200; if addr < vmspace[0x20] or addr >= vmspace[0x28]  -> EINVAL
 --   (addr | uap[1]) & 0xFFFF != 0                                          -> EINVAL
 --   uap[2] & 0xFFFF != 0, uap[3] != 0, uap[2] > end-addr, uap[1] checks    -> EINVAL
@@ -27,11 +27,11 @@
 -- ever moved. An EINVAL answer cannot distinguish "no object" from "wrong type", but a 0 is decisive.
 --
 -- -- prior art:
---   results/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptor mint works)
---   results/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt (every plain mapping fails the gate)
---   results/kernel_handlers/asm/sys_673.asm:13154 (the body and the safe exit)
---   results/phase14_final_push/55e_vm_cred_survey.lua:67 (sys 674 call shape and record layout)
---   docs/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
+--   details/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptor mint works)
+--   details/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt (every plain mapping fails the gate)
+--   details/kernel_handlers/asm/sys_673.asm:13154 (the body and the safe exit)
+--   details/phase14_final_push/55e_vm_cred_survey.lua:67 (sys 674 call shape and record layout)
+--   findings/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
 
 print("=== PROBE 1398a: TYPE 0xB MAPPING HUNT ===")
 

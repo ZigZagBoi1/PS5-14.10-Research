@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH (the 0x578 consumer path ends in kfree)
 -- PROBE 1355a: sys 601 cmd 0x12 - the process-structure write, with the right arg shape
 --
--- Context: results/kernel_handlers/asm/sys_601_deep.asm:478-505 is the branch for
+-- Context: details/kernel_handlers/asm/sys_601_deep.asm:478-505 is the branch for
 -- 601 cmd 0x12 (13.60):
 --
 --   ca0e03  copyin(udaddr=[rsi+0x10] (arg2), kaddr=[rbp-0xf0], len=0x20)
@@ -16,7 +16,7 @@
 -- answered -1. The shape that reaches the two stores is arg2 = a mapped
 -- pointer to 0x20 bytes.
 --
--- The consumer (results/kernel_handlers/asm/sys_601_deep.asm:1253-1277) copies
+-- The consumer (details/kernel_handlers/asm/sys_601_deep.asm:1253-1277) copies
 -- 0x480 bytes to [proc+0x578] and then frees it:
 --   call 0x2591d0(rdi=r12 (=proc+0x578), rsi=r14, rdx=0x480)
 --   call 0xc08df0(r12)                                        ; kfree
@@ -31,10 +31,10 @@
 -- [C] a second 0x12 call to see the one-shot bit answer differently.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_601_deep.asm:478-505,1253-1277
---   results/kernel_handlers/analysis/sys_601_deep.md:28,47,72-79
---   results/phase17_new_vectors/1194b_601_arg2_write_leak_20261104_181707.txt
---   results/phase17_new_vectors/1195a_601_attach_hunt_20261104_184447.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:478-505,1253-1277
+--   details/kernel_handlers/analysis/sys_601_deep.md:28,47,72-79
+--   details/phase17_new_vectors/1194b_601_arg2_write_leak_20261104_181707.txt
+--   details/phase17_new_vectors/1195a_601_attach_hunt_20261104_184447.txt
 --   probes/phase17_new_vectors/322a_sys601_commands.lua
 
 print("=== PROBE 1355a: 601 CMD 0x12 WITH A REAL ARG2 ===")

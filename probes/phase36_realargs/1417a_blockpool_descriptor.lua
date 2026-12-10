@@ -2,7 +2,7 @@
 -- PROBE 1417a: what a blockpool descriptor does, and whether 654/655 act on a live mapping
 --
 -- prior art:
---   results/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
+--   details/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
 --     653(0) -> rv=26, 653(0x100000) -> rv=27, 653(0x400000) -> rv=711, 653(0x500000) ->
 --     -1 EMFILE; fstat then reports fd 26 and fd 27 valid. 653 returns the descriptor
 --     number, so blockpool_open is usable for a game process; 654/655 still answer EINVAL.
@@ -14,9 +14,9 @@
 --     then 0x8ac86c40(rbx, uap[0], &obj) looks uap[0] up, requires [obj+0x60]&2 == 0,
 --     [obj+0x50] != 0 and byte [vmobject+0x9d] == 0xb, and finally calls 0x8b3697a0 to
 --     install the mapping.  655 has the same prologue and gate and is the unmap.
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
 --     /dev/dmem0 maps RW at 64 KiB offsets over a 4 GiB range and read-only above.
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
 --     open(5) needs a real string buffer; passing a Lua string to uint64() raises.
 --
 -- Reading: if [proc+0x200] is the per-process map of *mapped* ranges, then 654 keyed on a

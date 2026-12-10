@@ -17,9 +17,9 @@
 -- The probe restores both records and the capture stops after [E]; nothing is left perturbed.
 --
 -- -- prior art:
---   results/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt (page 0 is writable RAM)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (the 0x14-stride table)
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (populated pages 0x0F-0x16)
+--   details/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt (page 0 is writable RAM)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (the 0x14-stride table)
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (populated pages 0x0F-0x16)
 
 print("=== PROBE 1397k: IS THE 0x800 RECORD TABLE THE MAP? ===")
 

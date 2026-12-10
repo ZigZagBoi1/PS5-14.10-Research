@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE  (unmeasured commands; a killer is possible, a panic is possible)
--- PROBE 1181a: 601 commands 0x50..0xFF, descending, one sacrificial thread each (docs/SACRIFICIAL_THREAD_14_10.md).
--- Everything below 0x30 is mapped in docs/MDBG_601_COMMAND_MAP_14_10.md: only 0x00, 0x0E and 0x1A
+-- PROBE 1181a: 601 commands 0x50..0xFF, descending, one sacrificial thread each (findings/SACRIFICIAL_THREAD_14_10.md).
+-- Everything below 0x30 is mapped in findings/MDBG_601_COMMAND_MAP_14_10.md: only 0x00, 0x0E and 0x1A
 -- ever write, nothing writes ASCII, and 0x03/0x04 panic while 0x08/0x0C park and 0x1B/0x27 kill.
 -- Child does one syscall and one print; main owns the buffer (1176a killed the process when the child
 -- did the memory work).

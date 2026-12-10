@@ -17,10 +17,10 @@
 -- [E] SceKernelInternalMemory 0x880AD0000, 16 MiB - sampled every 64 KiB, non-zero where
 --
 -- -- prior art:
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (the 19 windows)
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (first 16 bytes each)
---   results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (bulk read, 11 names)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the extents)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (the 19 windows)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (first 16 bytes each)
+--   details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (bulk read, 11 names)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the extents)
 
 print("=== PROBE 1483a: DRIVER WINDOW CONTENT ===")
 

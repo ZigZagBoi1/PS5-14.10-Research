@@ -20,11 +20,11 @@
 -- [D] the seven 16 KiB prot-3 heads, first 64 bytes each
 --
 -- -- prior art:
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the pool extents)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (the protect that works)
---   results/phase36_realargs/348a (348a dense scan of the 477-mapped pool: all zero)
---   results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (named windows only)
---   docs/DEAD_ENDS.md: "GPU device mappings ... reading any of them kills the process"
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the pool extents)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (the protect that works)
+--   details/phase36_realargs/348a (348a dense scan of the 477-mapped pool: all zero)
+--   details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (named windows only)
+--   findings/DEAD_ENDS.md: "GPU device mappings ... reading any of them kills the process"
 
 print("=== PROBE 1486a: THE GPU POOL ===")
 

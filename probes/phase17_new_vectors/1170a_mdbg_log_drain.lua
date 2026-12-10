@@ -1,5 +1,5 @@
 -- CRASH_CLASS: MODERATE
--- PROBE 1170a: the mdbg log drain. docs/HANDLER_SHAPE_HUNT_14_10.md finding 1 says a command in
+-- PROBE 1170a: the mdbg log drain. findings/HANDLER_SHAPE_HUNT_14_10.md finding 1 says a command in
 -- 601's table memcpy's the kernel log list (0x3e0d870) into a 0x4000 bounce buffer and uiomove's it
 -- to the caller, with the log created lazily by "mdbglog" and every 601 call appending
 -- "mDBG: Debughandler starting(...)". No probe has ever looked at returned BYTES for log text, so

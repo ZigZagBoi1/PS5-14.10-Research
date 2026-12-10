@@ -16,9 +16,9 @@
 -- [C] report which regions changed, and the 547 record for each that did
 --
 -- -- prior art:
---   results/phase36_realargs/1489c_ao_state_persist_20261109_215707.txt (AOSharedState is per process)
---   results/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (548 op 2 makes prot 1 writable)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the full named list)
+--   details/phase36_realargs/1489c_ao_state_persist_20261109_215707.txt (AOSharedState is per process)
+--   details/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (548 op 2 makes prot 1 writable)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the full named list)
 
 print("=== PROBE 1495a: NAMED REGION CHURN ===")
 

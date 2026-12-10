@@ -9,7 +9,7 @@
 -- a *negative epoch key* (two's complement -37242000 s) and 0xE10 is
 -- offset=3600, one hour. This probe settles it by walking every record.
 --
--- 13.60 body (results/kernel_handlers/decompiled/sys_638.c): table
+-- 13.60 body (details/kernel_handlers/decompiled/sys_638.c): table
 -- 0xffffffff8e2d5920 (RVA 0x42d5920), count 0xffffffff8e2d7920, mode
 -- 0xffffffff8e4305b0; the count global sits table+0x2000 = 512 slots, so a
 -- count above 512 would make the handler read past its table into .data.

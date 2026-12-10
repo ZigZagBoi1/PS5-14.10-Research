@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1244a: 663 aio_multi_wait - does the mode guard cover modes >= 3?
--- Lifetime census (docs/KERNEL_LIFETIME_CENSUS_14_10.md) survivor 1: in 13.60 the shared-node
+-- Lifetime census (findings/KERNEL_LIFETIME_CENSUS_14_10.md) survivor 1: in 13.60 the shared-node
 -- link at 0x3b0969/0x3b096d is taken by every mode except 1 and 2, the cleanup unlinks only from
 -- the last owner, and the node array is freed at 0x3b0f9e. On 14.10 mode 0 at count>1 returns
 -- EINVAL (1219a/1221a), but modes 3+ were never sent. This probe sends them with ids {0,0}: id 0

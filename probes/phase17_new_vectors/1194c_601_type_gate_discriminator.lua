@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE (arg3 = 0 everywhere; type-4 unlink path with an empty list is a no-op)
 -- PROBE 1194c: find 601's second-stage commands by the TYPE GATE signature.
--- Stage two dispatches on struct+0x24 (see docs/SYS601_SECOND_STAGE_14_10.md). With an out-of-range
+-- Stage two dispatches on struct+0x24 (see findings/SYS601_SECOND_STAGE_14_10.md). With an out-of-range
 -- type it returns 1 (userland: rv=-1 errno=1 EPERM); with type 4 and flags 0 it takes the unlink path
 -- and returns 0. A command whose answer flips between those two structs is a stage-two entry.
 print("=== PROBE 1194c: 601 STAGE-TWO TYPE-GATE DISCRIMINATION ===")

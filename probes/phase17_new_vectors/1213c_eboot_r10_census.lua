@@ -3,8 +3,8 @@
 --              the register shims that argument 4 needs.
 --
 -- Readable-text routes for "set r10 from rcx" were only ever searched in the first megabyte
--- (docs/SYSCALL_ARG4_R10_14_10.md 10.1). eboot .text is 0x494000 bytes and fully readable
--- (docs/EXEC_ONLY_LIBKERNEL_14_10.md), so the census is completed here with string.find in
+-- (findings/SYSCALL_ARG4_R10_14_10.md 10.1). eboot .text is 0x494000 bytes and fully readable
+-- (findings/EXEC_ONLY_LIBKERNEL_14_10.md), so the census is completed here with string.find in
 -- plain mode: no per-byte Lua loop, no hex dump, only hits and 24 bytes of their tail.
 --
 -- For each hit the next 24 bytes are printed so the tail can be disassembled offline and a

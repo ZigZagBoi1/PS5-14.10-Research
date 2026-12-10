@@ -1,11 +1,11 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1446a: select(93) / pselect(522) fd_set length bound — does nfds get clamped to FD_SETSIZE?
 --
--- Context: docs/MEMCPY_PROVENANCE.md section 6 lists 0x70322d as the highest-ranked unchecked
+-- Context: findings/MEMCPY_PROVENANCE.md section 6 lists 0x70322d as the highest-ranked unchecked
 --   memcpy: `memcpy(arg2+0x20, arg3, arg4)` straight-line, no capacity compare, no branch, then the
 --   payload length is stored into a single BYTE at +0x38 (truncated mod 256). Its level-2 callers
 --   all pass a CALLRET pointer, and the shallowest syscall-reachable route is through syscalls
---   93 (select) and 522 (pselect) -- docs/sysent-names-13.60.csv rows `93,select,0x265928` and
+--   93 (select) and 522 (pselect) -- findings/sysent-names-13.60.csv rows `93,select,0x265928` and
 --   `522,pselect,0x265ce0`.  A second candidate, 0x4ef6e6 `memcpy(*(arg2+0x10), src, len)`, is at
 --   depth 2 from the same pair.
 --
@@ -23,14 +23,14 @@
 --   a pattern is the whole instrument: if the kernel honours nfds it touches nfds/8 bytes and no
 --   more; if it clamps to FD_SETSIZE it touches exactly 128 bytes no matter how large nfds is.
 --
--- -- prior art: results/INDEX.md grep "select" -> only 1358a (sys 417 selectors, unrelated),
+-- -- prior art: details/INDEX.md grep "select" -> only 1358a (sys 417 selectors, unrelated),
 --   177a/189a/448a/794a/949b/1166a (syscall selectors, unrelated).  probes/ grep "mk(93)|make_syscall(93)"
 --   -> probes/phase11_network_attacks/50b_timer_manipulation.lua, probes/phase12_kernel_dump/51b_dynlib_cluster_fuzz.lua,
 --   probes/phase15_jailbreak/67b_poll_fd_uaf.lua, probes/phase17_new_vectors/484b_localhost_nonblock.lua,
 --   probes/phase17_new_vectors/484c_connect_diag.lua, probes/phase23_cve_2026/502a_select_close_heavy.lua,
 --   probes/phase34_shm_race/93e2_poll_close_race.lua -- all use select as a delay, none with an
 --   oversized nfds or a deliberately short fd_set.
---   docs/DEAD_ENDS.md has no select bullet; docs/MEMCPY_PROVENANCE.md:291 ranks 0x70322d C1.
+--   findings/DEAD_ENDS.md has no select bullet; findings/MEMCPY_PROVENANCE.md:291 ranks 0x70322d C1.
 --
 -- Discriminator: `changed` (dwords differing from 0xA5A5A5A5 after the call) on the 0x10000 buffer.
 --   changed == 32  -> 128 bytes written  -> clamped, guarded, dead end.

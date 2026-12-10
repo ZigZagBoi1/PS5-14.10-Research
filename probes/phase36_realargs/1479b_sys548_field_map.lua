@@ -25,11 +25,11 @@
 -- processed=1 — that is the "map my page" shape if one exists.
 --
 -- -- prior art:
---   results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract + op 2 executes)
---   results/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60; copyin 0x20 at 0xabbf86;
+--   details/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract + op 2 executes)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60; copyin 0x20 at 0xabbf86;
 --       opcode at [rbp-0x7c] = entry+0x1C; cmp ecx,4; table 0x18dbf54; arg5 written at 0xabc355)
---   results/phase17_new_vectors/55b_*.lua (the old opcode-in-arg1 reading, superseded)
---   docs/ARG23_CLASSES_14_10.md:34
+--   details/phase17_new_vectors/55b_*.lua (the old opcode-in-arg1 reading, superseded)
+--   findings/ARG23_CLASSES_14_10.md:34
 
 print("=== PROBE 1479b: SYS 548 ENTRY FIELD MAP ===")
 

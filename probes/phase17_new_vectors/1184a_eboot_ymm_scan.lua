@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE  (one 1 MB read_buffer per chunk; a hole kills the process but the chunk line localises it)
 -- PROBE 1184a: scan EBOOT (the game's own module) for a ymm0 store gadget, the last missing piece of H1 in
--- docs/MICROARCH_FEASIBILITY_14_10.md.
+-- findings/MICROARCH_FEASIBILITY_14_10.md.
 -- Why eboot and not libkernel: 1183b established that libkernel .text is EXECUTE-ONLY on 14.10 - the same page
 -- that holds *libc_gettimeofday_import+7 (an address the loader calls for every syscall) faults on a 4-byte read.
 -- libc is readable but has zero VEX ymm stores (1173a). eboot_base comes from luaB_auxwrap - addrof (lua.lua:269)

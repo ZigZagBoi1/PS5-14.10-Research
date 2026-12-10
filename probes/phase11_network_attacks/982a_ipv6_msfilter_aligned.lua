@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 982a: IPV6_MSFILTER with the correctly aligned request
 --
--- docs/research/IPV6_CORRECTION_FOR_RESEARCHER.md:24-25 records that 50e was
+-- findings/research/IPV6_CORRECTION_FOR_RESEARCHER.md:24-25 records that 50e was
 -- rejected at the interface-lookup stage with a 148-byte request, and that the
 -- lane stays open until a correctly formed one is sent. On amd64 the FreeBSD
 -- struct __msfilterreq is 152 bytes: ifindex(4) fmode(4) nsrcs(4) pad(4)

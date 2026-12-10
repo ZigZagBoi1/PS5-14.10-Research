@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 53c: Repeat kldstat syscall IDs, structure sizes, and kldsym lookups.
--- Reopens: results/43a_kldstat_kaslr_20261016_180703.txt (145 B) and
--- results/43b_kldsym_resolve_20261016_180719.txt (116 B) contain headers only.
+-- Reopens: details/43a_kldstat_kaslr_20261016_180703.txt (145 B) and
+-- details/43b_kldsym_resolve_20261016_180719.txt (116 B) contain headers only.
 -- A pointer-shaped value is only a candidate until checked against independent evidence.
 
 local function to_num(v)

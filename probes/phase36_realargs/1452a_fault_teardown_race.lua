@@ -11,8 +11,8 @@
 --   PTE after teardown has already freed the page.
 --
 --   CAVEAT: [A] deliberately faults a loader thread.  Both precedents point the same way --
---   results/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_110109.txt and
---   results/phase17_new_vectors/1042a_aio_lua_race_20261103_183752.txt both end at the spawn line
+--   details/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_110109.txt and
+--   details/phase17_new_vectors/1042a_aio_lua_race_20261103_183752.txt both end at the spawn line
 --   with nothing after -- so the EXPECTED outcome of [A] is a dead game process and a relaunch.
 --   [C] is gated on [A]'s marker and does not run unless the thread completed.
 --
@@ -30,13 +30,13 @@
 --   unmapped window does not kill it, and records its counters in shared memory.
 --
 -- -- prior art:
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (entry-scoped munmap)
---   results/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt (PTEs go with the entry)
---   results/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_XXXXXX.txt (a kill in a
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (entry-scoped munmap)
+--   details/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt (PTEs go with the entry)
+--   details/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_XXXXXX.txt (a kill in a
 --     loader thread takes the process; the thread sees separate globals, so format addresses in)
---   results/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (a parked thread does
+--   details/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (a parked thread does
 --     not stop main)
---   results/phase17_new_vectors/1199a (raw thr_create child faults are contained, 512 of them)
+--   details/phase17_new_vectors/1199a (raw thr_create child faults are contained, 512 of them)
 --   CLAUDE.md rule 5: reading unmapped/execute-only memory faults past pcall.
 
 print("=== PROBE 1452a: FAULT vs TEARDOWN RACE ===")

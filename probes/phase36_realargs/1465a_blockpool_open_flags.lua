@@ -23,11 +23,11 @@
 --   type-11 vm_object -- the gate that has blocked 673 and 657.
 --
 -- -- prior art:
---   results/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt (type-11 gate, no store of 0xb anywhere)
---   results/phase17_new_vectors/1344a_arg4_classes_*.txt / 1343b_* (654/655/657 writer rows)
+--   details/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt (type-11 gate, no store of 0xb anywhere)
+--   details/phase17_new_vectors/1344a_arg4_classes_*.txt / 1343b_* (654/655/657 writer rows)
 --   PR #71 (657 "still writes after close(h)")
---   results/kernel_handlers/asm/sys_653_deep.asm, sys_654.asm, sys_657.asm (13.60 bodies)
---   docs/VM_LAYER_14_10.md section 2
+--   details/kernel_handlers/asm/sys_653_deep.asm, sys_654.asm, sys_657.asm (13.60 bodies)
+--   findings/VM_LAYER_14_10.md section 2
 
 print("=== PROBE 1465a: BLOCKPOOL OPEN/MAP SHAPES ===")
 print("")

@@ -5,7 +5,7 @@
 -- request writes only 16 bytes (0x40000 / 0x4000, the 16 KiB kernel page size) and all 16 read 0x0B
 -- resident; the 0x00 above index 15 was never written by the kernel. mincore reports EVERY mapped
 -- page resident on this pager, so it cannot classify holes. See row 1503a-correction in
--- results/INDEX.md and 1544a for the page size. What follows therefore reads only what it reads. That unlocks the one region that matters: the aperture tops out at
+-- details/INDEX.md and 1544a for the page size. What follows therefore reads only what it reads. That unlocks the one region that matters: the aperture tops out at
 -- 0x11FFF0000 and the GPU direct-memory pool starts at 0x100000000, so the first 0x1FFF0000
 -- (511.9 MiB) of the pool is CPU-mappable read-only. If the GPU's page tables are allocated out
 -- of that pool, this is the only place a userland process could ever see them, and rewriting one
@@ -20,10 +20,10 @@
 --     0x100000000..0x1FFFFFFFF, i.e. a page-table entry pointing into this very pool.
 --
 -- -- prior art:
---   results/phase36_realargs/1503a_mincore_aperture_20261109_221835.txt (the residency oracle)
---   results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (device windows: no kernel values)
---   results/phase36_realargs/1486a_gpu_pool_scan_20261109_203940.txt (pool mostly empty via 674 + 548)
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (12 of 256 pages backed in the first 1 MiB)
+--   details/phase36_realargs/1503a_mincore_aperture_20261109_221835.txt (the residency oracle)
+--   details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (device windows: no kernel values)
+--   details/phase36_realargs/1486a_gpu_pool_scan_20261109_203940.txt (pool mostly empty via 674 + 548)
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (12 of 256 pages backed in the first 1 MiB)
 
 print("=== PROBE 1504a: POOL CONTENT INSIDE THE APERTURE ===")
 

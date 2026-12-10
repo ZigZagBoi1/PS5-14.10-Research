@@ -7,7 +7,7 @@
 -- copyin(arg0, stack, 0x500), so arg0 = NULL can only fault inside copyin.
 -- No capture in this repo has ever passed a readable context to 430.
 --
--- docs/THR_CREATE_430_CONTEXT.md decodes the 13.60 path. The entry copies 0x500
+-- findings/THR_CREATE_430_CONTEXT.md decodes the 13.60 path. The entry copies 0x500
 -- bytes from arg0, stores arg1 (the id out-pointer) at ctx+0x500 in its own
 -- frame, and calls the worker shared with 455 at 0x437f30. That worker
 -- allocates a thread and calls the ops entry 0x265fc8 -> 0x437d90, which

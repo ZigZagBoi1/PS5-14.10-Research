@@ -12,8 +12,8 @@
 -- driver walks.  If they are byte-identical after 1.5 s, they are a boot-time snapshot.
 --
 -- -- prior art:
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the records, the 0x17000 hole)
---   results/phase36_realargs/1397h_dmem_block_liveness_20261109_143213.txt (dies before the diff)
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the records, the 0x17000 hole)
+--   details/phase36_realargs/1397h_dmem_block_liveness_20261109_143213.txt (dies before the diff)
 
 print("=== PROBE 1397i: dmem BLOCK CHECKSUM DIFF ===")
 

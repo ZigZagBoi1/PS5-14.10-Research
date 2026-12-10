@@ -12,9 +12,9 @@
 -- of anything already readable.
 --
 -- -- prior art:
---   results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (11 named windows)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (19 moved to prot 3)
---   results/55e_*.txt / 55f_*.txt (an earlier 317-region map, before these moves)
+--   details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt (11 named windows)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (19 moved to prot 3)
+--   details/55e_*.txt / 55f_*.txt (an earlier 317-region map, before these moves)
 
 print("=== PROBE 1481f: FULL 674 MAP ===")
 

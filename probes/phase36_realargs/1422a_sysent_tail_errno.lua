@@ -2,18 +2,18 @@
 -- PROBE 1422a: is the 14.10 sysent really empty above 676, or just refusing?
 --
 -- prior art:
---   results/phase17_new_vectors/275b_sysent_tail_guarded_20261022_223712.txt
+--   details/phase17_new_vectors/275b_sysent_tail_guarded_20261022_223712.txt
 --     with SIGSYS ignored, 676 and 677 and 687/689/690/705-734 ALL returned -1 and
 --     the probe printed "*** 705 RETURNED - SYSENT EXTENDS PAST 676! ***". That banner
 --     is wrong on its own evidence: 353a/353b established that an absent slot answers
 --     -1 once SIGSYS is ignored, so -1 proves nothing. 275b never printed errno.
---   docs/SYSENT_PRESENCE_14_10.md:413 and the docs/DEAD_ENDS.md bullet say 677..707
+--   findings/SYSENT_PRESENCE_14_10.md:413 and the findings/DEAD_ENDS.md bullet say 677..707
 --     "each killed the process", measured WITHOUT SIG_IGN - that is SIGSYS from nosys.
---   docs/sysent-names-13.60.csv says 677-735 are REAL handlers on 13.60: 677 wait6,
+--   findings/sysent-names-13.60.csv says 677-735 are REAL handlers on 13.60: 677 wait6,
 --     687 pipe2, 689 procctl, 690 ppoll, 705 get_phys_page_size, 715 ioreq,
 --     717 dl_get_info_2, 724 dynlib_get_lid_mid_info, 725 mmap2,
 --     728 virtual_query_by_pid, 732 cffmgr_call, 733 get_resident_fmem_count2.
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101208.txt
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101208.txt
 --     used errno ENOSYS(78) as the discriminator that identified 568/569/574-584/589/
 --     590/597/610/619/620 as nosys. That test has never been applied above 676.
 --

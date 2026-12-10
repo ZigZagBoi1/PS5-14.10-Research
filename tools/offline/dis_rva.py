@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Disassemble arbitrary RVAs from docs/dumps_13.60/kernel_text.bin."""
+"""Disassemble arbitrary RVAs from findings/dumps_13.60/kernel_text.bin."""
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-TEXT = open(os.path.join(ROOT, "docs", "dumps_13.60", "kernel_text.bin"), "rb").read()
+TEXT = open(os.path.join(ROOT, "findings", "dumps_13.60", "kernel_text.bin"), "rb").read()
 md = Cs(CS_ARCH_X86, CS_MODE_64)
 
 def dis(rva, size=0x200):

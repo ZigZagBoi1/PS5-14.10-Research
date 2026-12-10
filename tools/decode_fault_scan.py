@@ -25,7 +25,7 @@ CLI summary labels are Total probes, Mapped (present), Unmapped, and Unknown.
 Unknown counts records whose discriminator nibble is neither 4 nor 5.
 
 Usage:
-    python3 tools/decode_fault_scan.py results/phase17_new_vectors/1199a_*.txt
+    python3 tools/decode_fault_scan.py details/phase17_new_vectors/1199a_*.txt
 """
 
 import re

@@ -22,10 +22,10 @@
 -- targets are chosen for being cold.
 --
 -- -- prior art:
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (prot 5 and 7 -> EACCES)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (.sprx text prot 4 refused)
---   results/374a_sprx_text_read_fatal_*.txt (a text read kills the process)
---   docs/DEAD_ENDS.md (Execute-only memory: system lib .text is XO, reading crashes)
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (prot 5 and 7 -> EACCES)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (.sprx text prot 4 refused)
+--   details/374a_sprx_text_read_fatal_*.txt (a text read kills the process)
+--   findings/DEAD_ENDS.md (Execute-only memory: system lib .text is XO, reading crashes)
 
 print("=== PROBE 1481d: SPRX TEXT PROTECTION VIA 548 OP 2 ===")
 

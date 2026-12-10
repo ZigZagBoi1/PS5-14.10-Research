@@ -2,10 +2,10 @@
 -- PROBE 1347a: the 622 commands below 0x100 (resumable), plus 0x372/0x520 sub sweep
 --
 -- Context: 1346a called cmd 0x00 with arg3 null and size 0x40 and the process
--- died before printing a line (results/phase35_dead_end_reruns/
+-- died before printing a line (details/phase35_dead_end_reruns/
 -- 1346a_sys622_low_commands_20261109_104306.txt holds the header and the [A]
 -- banner only), so table slot 0 of the low dispatch is live and lethal. The
--- dispatch is read out of the 13.60 body (results/kernel_handlers/asm/
+-- dispatch is read out of the 13.60 body (details/kernel_handlers/asm/
 -- sys_622_deep.asm:79-90): commands <= 0x270 that are not in 0x100..0x133 or
 -- 0x201..0x271 index a table at 0x178057c by the raw command, so 0x01..0xFF
 -- reaches real entries. 305a measured only the fifteen unauthenticated
@@ -19,11 +19,11 @@
 -- START_C resumes the sweep. Move it past a command that kills and re-send.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
+--   details/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
 --   probes/phase17_new_vectors/241a_sys622_layout.lua (one cmd per table)
 --   probes/phase17_new_vectors/305a_sys622_unauth.lua (the 15 unauthenticated cmds)
---   results/kernel_handlers/analysis/sys_622_deep.md (dispatch and sub-handlers)
---   docs/ATTACK_SURFACE.md:98 (0x400 group kills after a successful copyin)
+--   details/kernel_handlers/analysis/sys_622_deep.md (dispatch and sub-handlers)
+--   findings/ATTACK_SURFACE.md:98 (0x400 group kills after a successful copyin)
 --
 -- Every call prints its own line before the next one, so a death names it.
 

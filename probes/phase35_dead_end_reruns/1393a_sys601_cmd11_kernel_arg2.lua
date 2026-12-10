@@ -3,13 +3,13 @@
 -- way to tell a supervisor-access fault from a body that simply dereferences arg2.
 -- PROBE 1393a: 601 cmd 0x11 - user pointer versus kernel pointer in arg2.
 --
--- 1383b (`results/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt`) measured
+-- 1383b (`details/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt`) measured
 -- three shapes of `0x11`: arg2 null -> EFAULT(14), arg1 non-null -> EINVAL(22), **arg2 = a mapped
 -- user page -> the process dies**. A copyout destination would have accepted a mapped user page, so
 -- `0x11` is not doing a checked copyout into arg2: it faults on something else, or it dereferences
 -- arg2 directly and the supervisor denies it.
 --
--- 1391a (`results/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt`) never tried
+-- 1391a (`details/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt`) never tried
 -- `0x11` with a kernel address - it only swept 0x00/0x0D/0x0E/0x13/0x14/0x19/0x1A in phase B, and
 -- left 0x11 off the list precisely because it kills. That leaves a decision this probe can settle:
 --
@@ -24,10 +24,10 @@
 -- the null-arg1 variant. Every call prints a line BEFORE it is made, so a kill identifies itself.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt (0x11 kills on arg2)
---   results/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt (K-class on other cmds)
---   results/1331a_20261109_141053.txt (this boot's present/absent kernel map)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the 14.10 command table)
+--   details/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt (0x11 kills on arg2)
+--   details/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt (K-class on other cmds)
+--   details/1331a_20261109_141053.txt (this boot's present/absent kernel map)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the 14.10 command table)
 
 print("=== PROBE 1393a: 601 0x11 USER vs KERNEL ARG2 ===")
 

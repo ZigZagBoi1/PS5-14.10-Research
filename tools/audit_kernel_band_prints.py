@@ -20,7 +20,7 @@ PATTERN = re.compile(
 def main() -> None:
     found = defaultdict(list)
     raw_found = defaultdict(list)
-    for path in (ROOT / "results").rglob("*.txt"):
+    for path in (ROOT / "details").rglob("*.txt"):
         binary = path.read_bytes()
         for offset in range(len(binary) - 7):
             value = struct.unpack_from("<Q", binary, offset)[0]

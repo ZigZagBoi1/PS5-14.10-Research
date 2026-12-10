@@ -26,11 +26,11 @@
 -- "arg2 must be mapped" from "arg2 may be anything".
 --
 -- -- prior art:
---   results/phase36_realargs/1542a_sys601_cmd1b_arg3_pointer_20261110_161943.txt (arg3 = mapped page)
---   results/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (arg3 = 9, struct valid)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (arg3 = 0x100)
---   results/phase17_new_vectors/1177a_mdbg_sweep_high_20261104_160845.txt (arg3 = 0x1000)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B row and the nine channel literals)
+--   details/phase36_realargs/1542a_sys601_cmd1b_arg3_pointer_20261110_161943.txt (arg3 = mapped page)
+--   details/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (arg3 = 9, struct valid)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (arg3 = 0x100)
+--   details/phase17_new_vectors/1177a_mdbg_sweep_high_20261104_160845.txt (arg3 = 0x1000)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B row and the nine channel literals)
 --   note: 1404a's "idx=0x1B" line is an INDEX in arg2 with arg1 fixed at 0x12, not command 0x1B
 
 print("=== PROBE 1543a: 601 cmd 0x1B, arg3 = 0 ===")

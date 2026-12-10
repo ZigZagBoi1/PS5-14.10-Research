@@ -22,13 +22,13 @@
 -- before the next one so the address space does not fill.
 --
 -- -- prior art:
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry-scoped)
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (huge offsets/lengths)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GiB maps, 0x200000000 EACCES)
---   results/phase36_realargs/1410a (two ACL windows, lone rung at 0x1000000000), 1411a, 1412a
---   results/phase36_realargs/1463a_dev_mmap_census_20261109_175504.txt (which nodes map at all)
---   results/phase36_realargs/1475a_dev_pager_exec_20261109_181728.txt (prot 4..7 EACCES)
---   docs/DMEM_WINDOW_14_10.md, docs/VM_LAYER_14_10.md
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry-scoped)
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (huge offsets/lengths)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GiB maps, 0x200000000 EACCES)
+--   details/phase36_realargs/1410a (two ACL windows, lone rung at 0x1000000000), 1411a, 1412a
+--   details/phase36_realargs/1463a_dev_mmap_census_20261109_175504.txt (which nodes map at all)
+--   details/phase36_realargs/1475a_dev_pager_exec_20261109_181728.txt (prot 4..7 EACCES)
+--   findings/DMEM_WINDOW_14_10.md, findings/VM_LAYER_14_10.md
 
 print("=== PROBE 1478a: DEVICE MMAP WRAP + FTRUNCATE ===")
 

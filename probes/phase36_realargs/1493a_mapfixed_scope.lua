@@ -24,9 +24,9 @@
 -- [E] op 3 without MAP_FIXED at the same place, as the control that the flag is what changed it
 --
 -- -- prior art:
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
---   results/phase36_realargs/1492a_sys548_map_ceiling_20261109_220048.txt (start is a hint without MAP_FIXED)
---   results/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 creates an entry at the hint)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
+--   details/phase36_realargs/1492a_sys548_map_ceiling_20261109_220048.txt (start is a hint without MAP_FIXED)
+--   details/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 creates an entry at the hint)
 
 print("=== PROBE 1493a: MAP_FIXED SCOPE IN 548 ===")
 

@@ -73,7 +73,7 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
 
     @property
     def legacy_dir(self):
-        return self.run_dir / "results" / "phase_collision"
+        return self.run_dir / "details" / "phase_collision"
 
     @property
     def legacy_stem(self):
@@ -85,14 +85,14 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
 
         self.assertEqual(first_txt.name, self.legacy_stem + ".txt")
         self.assertEqual(first_json.name, self.legacy_stem + ".json")
-        self.assertEqual(first_txt.parent, Path("results/phase_collision"))
+        self.assertEqual(first_txt.parent, Path("details/phase_collision"))
         self.assertNotEqual(first_txt, second_txt)
         self.assertEqual(second_txt.name, first_txt.name)
         self.assertEqual(second_json.name, first_json.name)
         self.assertEqual(second_txt.parent, second_json.parent)
 
-        saved_txt = sorted((self.run_dir / "results").rglob("*.txt"))
-        saved_json = sorted((self.run_dir / "results").rglob("*.json"))
+        saved_txt = sorted((self.run_dir / "details").rglob("*.txt"))
+        saved_json = sorted((self.run_dir / "details").rglob("*.json"))
         self.assertEqual(len(saved_txt), 2)
         self.assertEqual(len(saved_json), 2)
         self.assertEqual({path.read_bytes() for path in saved_txt},
@@ -116,7 +116,7 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
         self.assertEqual((self.run_dir / second_txt).read_bytes(), b"")
         records = [
             json.loads(path.read_text(encoding="utf-8"))
-            for path in sorted((self.run_dir / "results").rglob("*.json"))
+            for path in sorted((self.run_dir / "details").rglob("*.json"))
         ]
         self.assertEqual({record["run"] for record in records}, {"first", "second"})
 
@@ -125,7 +125,7 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
             b"ordinary", {"unused": True}, write_metadata=False
         )
 
-        self.assertEqual(out_path, Path("results/phase_collision") /
+        self.assertEqual(out_path, Path("details/phase_collision") /
                          (self.legacy_stem + ".txt"))
         self.assertIsNone(meta_path)
         self.assertEqual((self.run_dir / out_path).read_bytes(), b"ordinary")
@@ -134,7 +134,7 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
         with self.assertRaises(TypeError):
             self._save(b"response", {"not_json": object()})
 
-        results = self.run_dir / "results"
+        results = self.run_dir / "details"
         saved_files = list(results.rglob("*")) if results.exists() else []
         self.assertEqual([path for path in saved_files if path.is_file()], [])
 
@@ -188,7 +188,7 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
     def test_symlinked_results_component_does_not_create_phase_outside(self):
         outside = self.checkout / "outside"
         outside.mkdir()
-        _symlink_or_skip(self, self.run_dir / "results", outside, target_is_directory=True)
+        _symlink_or_skip(self, self.run_dir / "details", outside, target_is_directory=True)
 
         with self.assertRaisesRegex(OSError, "symlinked capture directory"):
             self._save(b"capture", {"run": "safe"})

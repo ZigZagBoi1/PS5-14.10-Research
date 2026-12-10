@@ -3,7 +3,7 @@
 -- PROBE 1392a: the smuggled-pointer sweep - a USER struct whose CONTENTS are kernel addresses.
 --
 -- 1391a proved that no handler accepts a kernel address in a pointer ARGUMENT: the supervisor bit
--- is enforced everywhere (results/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt).
+-- is enforced everywhere (details/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt).
 -- That check cannot help a handler that copies a struct IN and then uses a field of it as an
 -- address, because the copyin source is a legitimate user page and the field is just data. The
 -- distinction matters: copyin validates the source range and copyout validates the destination
@@ -12,7 +12,7 @@
 -- and the answer lands in user memory.
 --
 -- So this probe hands every number a user page whose every qword is 0xFFFFFFFFC1000000 - this
--- boot's kernel image base per results/1331a_20261109_141053.txt - and a second page whose every
+-- boot's kernel image base per details/1331a_20261109_141053.txt - and a second page whose every
 -- qword is 0x100 so a length-shaped field stays sane. The output buffer is painted 0xA5 and scanned
 -- for changed dwords and for kernel-band values (high dword at +4 >= 0xFF800000).
 --
@@ -25,9 +25,9 @@
 -- 0xFFFFFFFFC1000000 is above 2^53 and a Lua number would silently target the wrong page.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt (pointer ARGUMENTS refused)
---   docs/ARG1_CLASSES_14_10.md, docs/ARG23_CLASSES_14_10.md (U/N/K classes, writers)
---   results/kernel_handlers/asm/sys_532_deep.asm (the 0x2F payload slot and its size gate)
+--   details/phase35_dead_end_reruns/1391a_kernel_arg_sweep_20261109_141210.txt (pointer ARGUMENTS refused)
+--   findings/ARG1_CLASSES_14_10.md, findings/ARG23_CLASSES_14_10.md (U/N/K classes, writers)
+--   details/kernel_handlers/asm/sys_532_deep.asm (the 0x2F payload slot and its size gate)
 
 print("=== PROBE 1392a: SMUGGLED-POINTER STRUCT SWEEP ===")
 

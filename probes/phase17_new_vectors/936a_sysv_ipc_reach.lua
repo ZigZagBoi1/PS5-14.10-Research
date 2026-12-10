@@ -1,14 +1,14 @@
 -- CRASH_CLASS: RISKY
 -- PROBE 936a: can the SysV IPC creators be reached with valid arguments?
 --
--- The isolation sweep (results/phase15_native_sysent/syscall_isolation_sweep_20261029_233635.txt)
+-- The isolation sweep (details/phase15_native_sysent/syscall_isolation_sweep_20261029_233635.txt)
 -- killed the process on 221 semget, 222 semop, 225 msgget, 226 msgsnd, 227 msgrcv,
 -- 228 shmat, 230 shmdt and 231 shmget when every register held zero, while
 -- 220/223/224/229 (the compat entry points) returned -1. Six zeros are not a
 -- valid shape for any of them, so this probe sends the real shape: key
 -- IPC_PRIVATE, one object, flags IPC_CREAT|0600 = 0x380.
 --
--- 13.60 names, for reference (docs/sysent-names-13.60.csv):
+-- 13.60 names, for reference (findings/sysent-names-13.60.csv):
 --   220 compat7.__semctl  221 semget    222 semop   223 (unnamed)
 --   224 compat7.msgctl    225 msgget    226 msgsnd  227 msgrcv
 --   228 shmat              229 compat7.shmctl  230 shmdt  231 shmget

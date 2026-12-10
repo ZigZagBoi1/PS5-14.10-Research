@@ -17,10 +17,10 @@
 -- line, so a death names the command after the last printed one.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
---   results/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
+--   details/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
+--   details/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
 --   probes/phase17_new_vectors/305a_sys622_unauth.lua
---   results/kernel_handlers/asm/sys_622_deep.asm:79-90
+--   details/kernel_handlers/asm/sys_622_deep.asm:79-90
 --
 local START_C = 0x01
 local USE_PAGE = true

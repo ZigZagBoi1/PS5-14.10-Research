@@ -2,18 +2,18 @@
 -- PROBE 1411a: does /dev/dmem0 validate the whole offset range, or only its start?
 --
 -- prior art:
---   results/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
+--   details/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
 --     1 GiB ladder 0..0x2000000000 (512 rungs): only 0, 0x40000000, 0x80000000,
 --     0xC0000000, 0x100000000 and 0x1000000000 map; first refusal at 0x140000000 (EACCES).
 --     256 MiB ladder 0..0x100000000: all 17 rungs map. Every mapped rung reads zero
 --     except offset 0 (GPU register block).
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
 --     0x100000000 maps, 0x200000000 EACCES; single mappings up to len 0x80000000 succeed.
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
 --     two descriptors share one backing store; a store lands and is visible twice.
---   results/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt
+--   details/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt
 --     a store into a prot=1 mapping faults (killed the process).
---   docs/DMEM_WINDOW_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 --
 -- Shape of the accepted set: [0, 0x140000000) contiguous, then nothing until a single rung
 -- at 0x1000000000. Two questions follow.

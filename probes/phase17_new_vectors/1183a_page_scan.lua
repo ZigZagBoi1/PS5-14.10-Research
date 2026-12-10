@@ -3,7 +3,7 @@
 -- 1182a tried 0x40000 at a time and died inside the first chunk of libkernel_base = 0x81A8AC000 with no
 -- chunk line, so the window (or the mapping) ends inside it. Here every 0x1000 page prints its own line,
 -- so a fault names the exact page and the next run resumes at PAGE_START+1.
--- Gadgets wanted (docs/MICROARCH_FEASIBILITY_14_10.md H1): a userland store from ymm0 - vmovdqu [rdi],ymm0
+-- Gadgets wanted (findings/MICROARCH_FEASIBILITY_14_10.md H1): a userland store from ymm0 - vmovdqu [rdi],ymm0
 --  (c5 fe 7f 07), vmovupd (c5 fd 11 07), vmovups (c5 fc 11 07) - plus vzeroupper (c5 f8 77) as a proxy for
 -- AVX code density. libc (0x120000, 1173a) has none of the stores.
 print("=== PROBE 1183a: PAGE SCAN FOR AVX STORES ===")

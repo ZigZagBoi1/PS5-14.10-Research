@@ -3,15 +3,15 @@
 --              user pointer. Sweep it.
 --
 -- prior art:
---   results/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt
+--   details/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt
 --     arg2 points at a struct; setting dword +0x08 or +0x0C non-zero flips the answer from
 --     EFAULT(14) to ENOENT(2). Every other dword (+0x00,+0x04,+0x10..+0x100) leaves it at
 --     EFAULT. Values written at +0x00 have no effect, so the consumed field is the qword at
 --     +0x08 tested for non-zero, not a pointer at +0x00.
---   results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
+--   details/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
 --     index (arg1) 0 = ENOENT with a non-zero page, 0x01..0xFFFFFFFF = EINVAL(22), and
 --     nothing is ever written to the destination (ch=0 in every shape).
---   results/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 is a copyin+store to
+--   details/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 is a copyin+store to
 --     proc+0x578, which does not match this behaviour, so 14.10's 0x12 is different code)
 --
 -- Two models still fit:

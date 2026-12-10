@@ -9,7 +9,7 @@
 -- stub+7 executes exactly "mov r10, rcx; syscall; ret" and leaves rax alone: that is a
 -- generic trampoline for any syscall number and any argument 4.
 --
--- libkernel .text cannot be read (PKU, docs/EXEC_ONLY_LIBKERNEL_14_10.md), but the ADDRESSES
+-- libkernel .text cannot be read (PKU, findings/EXEC_ONLY_LIBKERNEL_14_10.md), but the ADDRESSES
 -- of its stubs sit in plain readable data: the import slots of libc / eboot. This probe reads
 -- those tables, keeps every qword inside the libkernel text range, and reports the offsets.
 -- Nothing here guesses an address: every candidate tested for execution came out of a table.

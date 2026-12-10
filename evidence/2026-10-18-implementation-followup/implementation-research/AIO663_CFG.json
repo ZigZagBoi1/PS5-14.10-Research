@@ -1,6 +1,6 @@
 {
   "evidence_id": "E02-CFG",
-  "source": "F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin",
+  "source": "F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin",
   "analysis_start": "0x3b0210",
   "analysis_end_exclusive": "0x3b0fb0",
   "instructions": [

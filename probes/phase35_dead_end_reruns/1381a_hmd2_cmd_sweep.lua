@@ -1,9 +1,9 @@
 -- CRASH_CLASS: MODERATE -- full-ish ioctl sweep of a command node that has a live dispatcher.
 -- PROBE 1381a: /dev/hmd2_cmd, dir x len x type x num, printing only what is not the generic status
 --
--- 360a (results/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt) found the
+-- 360a (details/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt) found the
 -- hmd2_* family answering 0x8A721003 to five fixed codes - a Sony status word, not an errno,
--- which means a real d_ioctl dispatcher runs and rejects those codes itself. docs/DEVFS_GAP_ANALYSIS_14_10.md
+-- which means a real d_ioctl dispatcher runs and rejects those codes itself. findings/DEVFS_GAP_ANALYSIS_14_10.md
 -- ranks the never-swept command nodes first for exactly that reason: hmd2_cmd and hmd_cmd are
 -- literally named command nodes, were only ever called at group 0 or with 5-26 fixed codes,
 -- and no probe has walked their type byte.
@@ -17,10 +17,10 @@
 -- The write scan is byte-exact against the 0xAA fill; changed dwords are printed little-endian.
 --
 -- -- prior art:
---   results/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt (the 0x8A721003 beacon)
---   results/phase17_new_vectors/279a_node_ioc_sweep_20261022_100333.txt (the group-0 sweep)
---   results/phase17_new_vectors/286a_gc_sweep_remainder_20261022_*.txt (11.5M-call sweep method)
---   docs/DEVFS_GAP_ANALYSIS_14_10.md (rank 1, the unswept command nodes)
+--   details/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt (the 0x8A721003 beacon)
+--   details/phase17_new_vectors/279a_node_ioc_sweep_20261022_100333.txt (the group-0 sweep)
+--   details/phase17_new_vectors/286a_gc_sweep_remainder_20261022_*.txt (11.5M-call sweep method)
+--   findings/DEVFS_GAP_ANALYSIS_14_10.md (rank 1, the unswept command nodes)
 
 print("=== PROBE 1381a: /dev/hmd2_cmd FULL-SPACE IOCTL SWEEP ===")
 

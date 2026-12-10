@@ -4,23 +4,23 @@
 --
 -- prior art:
 --   probes/phase36_realargs/1553a_munmap_vs_store_race.lua and its capture
---     results/phase36_realargs/1553a_munmap_vs_store_race_20261110_192006.txt —
+--     details/phase36_realargs/1553a_munmap_vs_store_race_20261110_192006.txt —
 --     a child storing into a page that 548 op1 then unmapped faulted at RIP =
 --     the store gadget with rdi = the unmapped page, and the loader died right
 --     afterwards (9026 CONNECTION_REFUSED). No verdict line ever printed, so
 --     that run is graded V. The fault itself is the correct-kernel signature,
 --     but whether the loader can survive such a fault was never established.
---   CLAUDE.md and 1331a (results/1331a_202609??) — "a child contains an ordinary
+--   CLAUDE.md and 1331a (details/1331a_202609??) — "a child contains an ordinary
 --     fault, not a call that terminates the process": 1331a spawned 512 children
 --     that each faulted on a KERNEL-half address and the parent kept running.
 --     That is the opposite of what 1553a saw, so one of the two is about a
 --     different kind of fault.
---   docs/THREADING_ALIVE_14_10.md — thr_create(430) gates: +0x108 = 0x480,
+--   findings/THREADING_ALIVE_14_10.md — thr_create(430) gates: +0x108 = 0x480,
 --     +0x0d0 = 0, +0x110 = 0x10000, CS +0x0c0 = 0x43, SS +0x100 = 0x3B,
 --     RIP +0x0e0, RSP +0x0f8; GP registers come from +0x048..+0x0b8.
 --   CLAUDE.md gadget catalogue: `mov [rdi],rax;ret` at eboot+0x92C67 (child
 --     verified in 56l).
---   157a (results/phase17_new_vectors/157a_syscall_loop_thread_20261020_172245.txt)
+--   157a (details/phase17_new_vectors/157a_syscall_loop_thread_20261020_172245.txt)
 --     — a child walking a stack filled with ONE repeated gadget address loops
 --     without ever leaving the fill, which is why the fill here is a single
 --     repeated qword rather than a multi-gadget pattern.

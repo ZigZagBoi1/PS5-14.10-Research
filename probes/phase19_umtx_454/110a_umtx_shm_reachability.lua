@@ -3,7 +3,7 @@
 --
 -- Context: the phase-1/2 "umtx" probes (04/10/11/12/13) and prepared probe 82a bound
 -- sc_umtx_op to syscall 557, but the 13.60 capture labels 557 as namedobj_create and
--- 454 as _umtx_op (see docs/UMTX_454_EVIDENCE.md). The only saved 454 executions are
+-- 454 as _umtx_op (see findings/UMTX_454_EVIDENCE.md). The only saved 454 executions are
 -- 56i2's [F] section: op 5 (MUTEX_LOCK) ret=0 with a TID-shaped owner writeback, and
 -- op 21 (NWAKE_PRIVATE) ret=0. UMTX_OP_SHM(25) and UMTX_OP_ROBUST_LISTS(26) have never
 -- run against 454, and FreeBSD 11 reads their key/params pointer from uaddr1 (4th

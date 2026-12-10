@@ -4,7 +4,7 @@
 -- PROBE 1549a: 601 cmd 0x03 with a pre-printed call, so the death is attributed
 --
 -- WHY THIS IS WORTH A CONSOLE LIFE.
---   docs/DEAD_ENDS.md has recorded "601 commands 0x03 and 0x04 terminate the process" since 2026-10-22.
+--   findings/DEAD_ENDS.md has recorded "601 commands 0x03 and 0x04 terminate the process" since 2026-10-22.
 --   The two halves of that bullet are carried very differently:
 --     * 0x04 is MEASURED. 1341d calls `601(0x04, ...)` from a child thread and prints
 --       `[B] 601 cmd 0x04 from a child -- if the next 3 lines are missing, the death was process-wide`
@@ -30,12 +30,12 @@
 --   leave open that 323a died on its arguments rather than on the command.
 --
 -- Prior art:
---   results/phase17_new_vectors/323a_sys601_sweep_20261022_122329.txt (prints 0x00-0x02, then stops)
---   results/phase35_dead_end_reruns/1341d_sys601_cmd04_child_20261109_100048.txt (0x04, pre-printed, process-wide)
---   results/phase17_new_vectors/322a_sys601_commands_20261022_122315.txt (0x05-0x14 measured, none lethal)
---   results/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (0x00-0x26 swept, 0x03/0x04/0x1B in its SKIP list)
---   results/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (the pre-print kill shape)
---   docs/MDBG_601_COMMAND_MAP_14_10.md, docs/DEAD_ENDS.md
+--   details/phase17_new_vectors/323a_sys601_sweep_20261022_122329.txt (prints 0x00-0x02, then stops)
+--   details/phase35_dead_end_reruns/1341d_sys601_cmd04_child_20261109_100048.txt (0x04, pre-printed, process-wide)
+--   details/phase17_new_vectors/322a_sys601_commands_20261022_122315.txt (0x05-0x14 measured, none lethal)
+--   details/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (0x00-0x26 swept, 0x03/0x04/0x1B in its SKIP list)
+--   details/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (the pre-print kill shape)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md, findings/DEAD_ENDS.md
 --
 -- WHAT THIS CANNOT SHOW. One command, one shape. It says nothing about 0x04 (already carried by 1341d)
 -- and nothing about why the command is lethal -- only 601's own 13.60 body could answer that, and its

@@ -20,11 +20,11 @@
 -- dword only when 547 says the protection really moved.
 --
 -- -- prior art:
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 works, bit 0x4 refused)
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (ops 0/1/3/4 are no-ops)
---   results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB rule)
---   docs/DEAD_ENDS.md (GPU device mappings read dead: 376a, 380a)
---   docs/DMEM_WINDOW_14_10.md (the one device window that is readable)
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 works, bit 0x4 refused)
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (ops 0/1/3/4 are no-ops)
+--   details/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB rule)
+--   findings/DEAD_ENDS.md (GPU device mappings read dead: 376a, 380a)
+--   findings/DMEM_WINDOW_14_10.md (the one device window that is readable)
 
 print("=== PROBE 1480c: SYS 548 OP 2 AGAINST THE DEVICE MAPPINGS ===")
 

@@ -27,10 +27,10 @@
 -- [D] only reached if [C] survived: pr_base = kernel image base + 0x1000000 (kernel data)
 --
 -- -- prior art:
---   results/phase36_realargs/1506b_profil_clean_20261109_222420.txt (profil is live, single fixed
+--   details/phase36_realargs/1506b_profil_clean_20261109_222420.txt (profil is live, single fixed
 --     tick index 0x4D9)
---   results/phase36_realargs/1506a_profil_consumer_live_20261109_222347.txt (first attempt, stale)
---   results/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with the
+--   details/phase36_realargs/1506a_profil_consumer_live_20261109_222347.txt (first attempt, stale)
+--   details/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with the
 --     kernel image base returned 0 and the process survived)
 
 print("=== PROBE 1507a: IS THE profil TICK A RAW KERNEL STORE? ===")

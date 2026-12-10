@@ -7,21 +7,21 @@ over a temporary result text file, and candidates are compared as integers
 so an assertion cannot be satisfied by an echoed source line.
 
 Input shapes come from committed captures and their probe sources:
-results/phase2_kernel_objects/13_nwake_oracle_20261015_190841.txt:39
+details/phase2_kernel_objects/13_nwake_oracle_20261015_190841.txt:39
     ("0xfffff80000000000: 68318 ns") — DMAP list in
     probes/phase2_kernel_objects/13_nwake_oracle.lua:190-195.
-results/phase3_signals_codexec/25b_sigalt_ign_20261015_194744.txt:15
+details/phase3_signals_codexec/25b_sigalt_ign_20261015_194744.txt:15
     ("verify: sp=0xfffff80010000000 flags=0x0") — read-back of the dword
     pair the probe wrote at probes/phase3_signals_codexec/25b_sigalt_ign.lua:102-103.
-results/phase3_signals_codexec/26d_find_ret_20261015_195332.txt:9
+details/phase3_signals_codexec/26d_find_ret_20261015_195332.txt:9
     ("offset to code: 0xfffffffd42945a14 (-11767883244)") — one offset
     formatted two ways at probes/phase3_signals_codexec/26d_find_ret.lua:58.
-results/phase14_final_push/56i9_kaslr_bruteforce_20261018_121926.txt:16
+details/phase14_final_push/56i9_kaslr_bruteforce_20261018_121926.txt:16
     ("0xFFFF800000000000 avg=0.0: 0,0,0,0,0") — literal list in
     probes/phase14_final_push/56i9_kaslr_bruteforce.lua:150-157.
 
 Readback shapes come from committed read sites:
-results/phase14_final_push/56i8_eboot_data_kptr_20261018_121608.txt:12-16
+details/phase14_final_push/56i8_eboot_data_kptr_20261018_121608.txt:12-16
     ("[0] 0xFFFF8270_00014E08") — one live safe_rq value per index at
     probes/phase14_final_push/56i8_eboot_data_kptr.lua:143-144.
 """

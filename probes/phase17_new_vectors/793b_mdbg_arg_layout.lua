@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 793b: mdbg 601 argument layout, both orders
 --
--- Context: the 13.60 dispatcher (results/kernel_handlers/asm/sys_601_deep.asm)
+-- Context: the 13.60 dispatcher (details/kernel_handlers/asm/sys_601_deep.asm)
 -- loads the user arguments as
 --     r15 = uap[1]     (arg 2 in Lua)
 --     r12 = uap[2]     (arg 3 in Lua)

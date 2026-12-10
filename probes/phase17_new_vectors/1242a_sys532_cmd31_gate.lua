@@ -1,6 +1,6 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1242a: is command 0x31 reachable on syscall 532?
--- Static reading (docs/SYS532_OOB_GATE_14_10.md): the only unbounded caller index in
+-- Static reading (findings/SYS532_OOB_GATE_14_10.md): the only unbounded caller index in
 -- the image is at 532+0xaf06d9 (movzx eax,word ptr [rax+rcx*2+4]), and that
 -- instruction sits on the cmd == 0x31 branch (af0688 cmp r14d,0x31). The other
 -- commands 0x18-0x1E/0x20/0x2F take separate early exits at 0xaf00f6-0xaf0117, so

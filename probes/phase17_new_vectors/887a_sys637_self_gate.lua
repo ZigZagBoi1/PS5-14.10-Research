@@ -3,7 +3,7 @@
 --
 -- Context: 13.60 Ghidra naming gives 637 = set_phys_fmem_limit, and every
 -- earlier test of it returned -1: probe 51b called sc637(buf, 0x200) and got
--- 0xFFFFFFFF_FFFFFFFF (docs/ALL_RESULTS.md:4577, docs/ATTACK_SURFACE.md:202).
+-- 0xFFFFFFFF_FFFFFFFF (findings/ALL_RESULTS.md:4577, findings/ATTACK_SURFACE.md:202).
 -- A public claim (X, kuzi, 2026-10-23, unverified) says that when the target
 -- PID argument is 0/SELF, sys 637 skips its capability check and writes a
 -- 64-bit value into kernel structures. If true, the shape we tested was wrong

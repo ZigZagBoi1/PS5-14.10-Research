@@ -4,14 +4,14 @@
 --
 -- prior art:
 --   probes/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus.lua
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 --       the arg1 class map for 532-676: 131 numbers measured, only 8 branch on
 --       arg1, none copies anything back from a supervisor pointer
---   docs/ARG1_CLASSES_14_10.md   the same result in table form
+--   findings/ARG1_CLASSES_14_10.md   the same result in table form
 --   probes/phase17_new_vectors/1194b_601_arg2_write_leak.lua, 1194d_601_arg2_struct_consumers.lua
 --       601's arg2 as a write destination and as a struct pointer -- specific
 --       to one syscall, not a range sweep
---   docs/SYSENT_PRESENCE_14_10.md  a -1 is not a verdict: the handler may only
+--   findings/SYSENT_PRESENCE_14_10.md  a -1 is not a verdict: the handler may only
 --       reject because a later argument was never reached
 --
 -- The arg1 sweep answered "does the handler read its first argument". It cannot

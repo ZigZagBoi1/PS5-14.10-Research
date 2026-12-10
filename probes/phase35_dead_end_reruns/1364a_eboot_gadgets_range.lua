@@ -4,10 +4,10 @@
 -- 1361a failed for a reason this probe removes: it asked 547 per 64 KB block and
 -- read the protection dword from a buffer it never touched first, and every block
 -- came back as 0, so nothing was scanned
--- (results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt).
+-- (details/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt).
 -- 1362a then poisoned the record buffer with 0xDEADBEEF before each call and got
 -- a coherent answer every time
--- (results/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt):
+-- (details/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt):
 --
 --   +0x00 region start (u32)   +0x04 prot (u32)
 --   +0x08 region end   (u32)   +0x0C prot (u32)
@@ -24,10 +24,10 @@
 -- used it over 1.1 MB twice).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt
---   results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt
---   results/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt
---   results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt
+--   details/phase35_dead_end_reruns/1362a_sys547_record_shape_20261109_113946.txt
+--   details/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt
+--   details/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt
+--   details/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt
 --   probes/phase17_new_vectors/106a_sigreturn_srop.lua:80-95 (593 eboot base)
 
 print("=== PROBE 1364a: EBOOT GADGET INVENTORY (547 range) ===")

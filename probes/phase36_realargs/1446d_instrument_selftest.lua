@@ -4,17 +4,17 @@
 -- Context: probes 1446b and 1446c both died inside their setup, before printing a
 --   single measurement line, so the failure is in the instrument and not in the
 --   kernel surface under test.  1446c's capture
---   (results/phase36_realargs/1446c_select_fdset_len_20261109_171018.txt) is a raw
+--   (details/phase36_realargs/1446c_select_fdset_len_20261109_171018.txt) is a raw
 --   loader mcontext dump: 0x13371337, then 0, then 0x0b (SIGSEGV), i.e. a userland
 --   fault inside the mmap/zero-marker prologue.
 --
 --   This probe does nothing but print a step number before each action, so the
 --   capture names the exact instruction group that faults.
 --
--- -- prior art: 1446a (results/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt)
+-- -- prior art: 1446a (details/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt)
 --   successfully mapped 0x10000 and wrote the whole region with the identical `wr`
 --   helper, so `map`+`wr` is proven; the difference here is the region size and the
---   munmap.  docs/DEAD_ENDS.md has no select bullet.
+--   munmap.  findings/DEAD_ENDS.md has no select bullet.
 
 print("=== PROBE 1446d: INSTRUMENT SELF-TEST ===")
 print("")

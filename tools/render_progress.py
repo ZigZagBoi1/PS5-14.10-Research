@@ -32,7 +32,7 @@ def bar_color(earned, weight):
 
 
 def render():
-    data = json.loads((ROOT / 'docs/progress.json').read_text(encoding='utf-8'))
+    data = json.loads((ROOT / 'findings/progress.json').read_text(encoding='utf-8'))
     rows = data['milestones']
     assert sum(r['weight'] for r in rows) == 100
     for row in rows:
@@ -48,10 +48,10 @@ def render():
         'lua_probe_files': len(list(probes.rglob('*.lua'))),
         'js_probe_files': len(list(probes.rglob('*.js'))),
         'html_probe_files': len(list(probes.rglob('*.html'))),
-        'text_result_files': len(list((ROOT / 'results').rglob('*.txt'))),
+        'text_result_files': len(list((ROOT / 'details').rglob('*.txt'))),
         'phase_dirs': sum(1 for path in probes.iterdir() if path.is_dir()),
     }
-    assert inventory == data['inventory'], 'Inventory changed: re-audit docs/progress.json'
+    assert inventory == data['inventory'], 'Inventory changed: re-audit findings/progress.json'
     score = sum(r['earned'] for r in rows)
 
     W = 800
@@ -120,7 +120,7 @@ def render():
     block = f'''{START}
 ## Research progress
 
-[![14.10 evidence-weighted milestone estimate: {score}/100](docs/images/research_progress.svg)](docs/PROGRESS_AUDIT.md)
+[![14.10 evidence-weighted milestone estimate: {score}/100](findings/images/research_progress.svg)](findings/PROGRESS_AUDIT.md)
 
 **{score}/100 (~{score}%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
 
@@ -141,7 +141,7 @@ Audited {data['audit_date']}. [Evidence and counting rules](docs/PROGRESS_AUDIT.
         marker = '## Exploit Chain Overview'
         assert marker in readme
         readme = readme.replace(marker, block + '\n\n' + marker, 1)
-    return {ROOT / 'docs/images/research_progress.svg': svg, ROOT / 'README.md': readme}
+    return {ROOT / 'findings/images/research_progress.svg': svg, ROOT / 'README.md': readme}
 
 
 def main():

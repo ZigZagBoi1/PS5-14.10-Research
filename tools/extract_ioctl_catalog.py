@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Extract candidate ioctl command codes from the 13.60 kernel text capture.
 
-Reads docs/dumps_13.60/kernel_text.bin (KASLR base 0xffffffff8a9c0000), scans
+Reads findings/dumps_13.60/kernel_text.bin (KASLR base 0xffffffff8a9c0000), scans
 cmp/mov imm32 instruction bytes for ioctl-shaped constants, and clusters them
 by code proximity to locate driver ioctl dispatchers.
 
@@ -10,7 +10,7 @@ Usage:
 
 Output: JSON list of {cluster_rva, va, code, dir, size, group, ordinal} plus a
 human-readable table on stdout. 13.60-labeled capture; codes may differ on
-other firmwares. See docs/IOCTL_CATALOG_13_60.md.
+other firmwares. See findings/IOCTL_CATALOG_13_60.md.
 """
 import argparse
 import json
@@ -18,7 +18,7 @@ import re
 import struct
 from pathlib import Path
 
-DEFAULT_TEXT = Path(__file__).resolve().parent.parent / "docs/dumps_13.60/kernel_text.bin"
+DEFAULT_TEXT = Path(__file__).resolve().parent.parent / "findings/dumps_13.60/kernel_text.bin"
 KERNEL_BASE = 0xFFFFFFFF8A9C0000
 
 CMP_R32_IMM = re.compile(rb"\x81[\xF8-\xFF]")

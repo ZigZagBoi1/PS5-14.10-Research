@@ -3,7 +3,7 @@
 --
 -- Why 80a/156a could not answer the question: they wrote CS/RIP/RSP/SS at
 -- ctx+0x90..0xB0 and the magic at ctx+0x118. The 13.60 decode of the handler
--- (docs/THR_CREATE_430_CONTEXT.md §5, docs/THR_CREATE_PANIC_PATH_13.60.md §3)
+-- (findings/THR_CREATE_430_CONTEXT.md §5, findings/THR_CREATE_PANIC_PATH_13.60.md §3)
 -- puts them elsewhere, and the handler rejects the context before it ever
 -- looks at CS unless the magic matches:
 --

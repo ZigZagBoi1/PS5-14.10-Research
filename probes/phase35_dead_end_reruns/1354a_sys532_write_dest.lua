@@ -1,18 +1,18 @@
 -- CRASH_CLASS: MODERATE (phase E touches an unmapped user address on purpose)
 -- PROBE 1354a: 532 cmd 0x2F zeroes 0x30 bytes at arg3 - is that destination checked?
 --
--- Context: 1353a (results/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt)
+-- Context: 1353a (details/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt)
 -- showed, with arg3 pointing at a page filled with 0x11223344:
 --
 --   0x1E  rv=0, status = 3, input page untouched
 --   0x2F  rv=0, status = 0, 12 dwords of the input page turned to zero
 --
 -- Twelve dwords is 0x30 bytes, and cmd 0x20 is the one the doc calls "fixed
--- 0x30 size" (results/kernel_handlers/analysis/sys_532_deep.md:275). So 0x2F is
+-- 0x30 size" (details/kernel_handlers/analysis/sys_532_deep.md:275). So 0x2F is
 -- a fixed-size 0x30-byte zero fill whose destination is arg3. Whether that
 -- destination is range-checked decides if it is a primitive or a nothing:
 -- the 13.60 copyout helper 0x2591d0 validates the destination
--- (results/kernel_handlers/asm/sys_646.asm:8569-8619), the bzero helper
+-- (details/kernel_handlers/asm/sys_646.asm:8569-8619), the bzero helper
 -- 0x258ff0 does not.
 --
 -- [A] 0x2F with arg3 at a mapped page +0x800, sentinel-filled: confirm the
@@ -27,10 +27,10 @@
 --     before each call so a death is attributable.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt
---   results/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
---   results/kernel_handlers/asm/sys_646.asm (copyout predicate 0x2591f0-0x25921b)
---   results/kernel_handlers/analysis/sys_532_deep.md:255-292
+--   details/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt
+--   details/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
+--   details/kernel_handlers/asm/sys_646.asm (copyout predicate 0x2591f0-0x25921b)
+--   details/kernel_handlers/analysis/sys_532_deep.md:255-292
 
 print("=== PROBE 1354a: 532 CMD 0x2F WRITE DESTINATION ===")
 

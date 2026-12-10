@@ -57,7 +57,7 @@ from pathlib import Path
 
 probe = Path(sys.argv[1])
 probe_mtime = probe.stat().st_mtime
-results = [path for path in Path("results").rglob("*.txt") if path.is_file()]
+results = [path for path in Path("details").rglob("*.txt") if path.is_file()]
 newer = [path for path in results if path.stat().st_mtime > probe_mtime]
 candidates = newer or results
 if candidates:
@@ -70,5 +70,5 @@ if [ -n "$LATEST" ]; then
     echo ""
     "$PYTHON" tools/analyze_result.py "$LATEST"
 else
-    echo "WARNING: No result file found. Check results/ directory."
+    echo "WARNING: No result file found. Check details/ directory."
 fi

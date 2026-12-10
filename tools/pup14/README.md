@@ -1,6 +1,6 @@
 # PS5 14.10 recovery PUP research package
 
-Status (2026-10-21): The SDK-built LAN collector completed outer decryption of both 14.10 recovery PUP entries on the jailbroken 13.60 PS5. The saved run is `manual-sdk-updaterid-20261020`; the website serves the SDK ELF (SHA-256 `087f9828971478efe2e665b58ee1cae7380cbab1ff64a6e771a22ed62968eff0`). The unpacker wrote 40 components but crashed while processing one nested image. The extracted `kernel.bin` is complete and hash-matched to the decrypted PUP segment, yet remains opaque rather than plaintext kernel code. See [the extraction analysis](../../docs/PUP14_EXTRACTION_ANALYSIS_2026-10-21.md) for measured results and limits.
+Status (2026-10-21): The SDK-built LAN collector completed outer decryption of both 14.10 recovery PUP entries on the jailbroken 13.60 PS5. The saved run is `manual-sdk-updaterid-20261020`; the website serves the SDK ELF (SHA-256 `087f9828971478efe2e665b58ee1cae7380cbab1ff64a6e771a22ed62968eff0`). The unpacker wrote 40 components but crashed while processing one nested image. The extracted `kernel.bin` is complete and hash-matched to the decrypted PUP segment, yet remains opaque rather than plaintext kernel code. See [the extraction analysis](../../findings/PUP14_EXTRACTION_ANALYSIS_2026-10-21.md) for measured results and limits.
 
 ## Primary path: automatic LAN extraction, no USB
 

@@ -3,9 +3,9 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1522b_mapdm_fcall_offsets.lua
---     results/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
+--     details/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
 --   probes/phase36_realargs/1523a_mapdm_prot_matrix.lua
---     results/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
+--     details/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
 --     -> libkernel+0x15020 (sceKernelMapDirectMemory) returns Sony status 0x80020016 for a
 --        zero-length request, and libkernel+0x17EF0 (AllocateDirectMemory) returns rv=0 with
 --        phys 0x110010000. The first request with a real length takes SIGSEGV 0x0b -- with the

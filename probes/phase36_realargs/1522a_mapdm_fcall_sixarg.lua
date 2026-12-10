@@ -5,9 +5,9 @@
 --   probes/phase27_phys_memory/528f_mainthread_mapdm.lua  -- AllocateDirectMemory via
 --     native.fcall_with_rax worked (phys=0x110010000) but MapDirectMemory was attempted
 --     with a 7-arg main-thread SROP and died at "[B] [1] flags=0x0".
---     results/phase27_phys_memory/528f_mainthread_mapdm_20261025_093141.txt
+--     details/phase27_phys_memory/528f_mainthread_mapdm_20261025_093141.txt
 --   probes/phase27_phys_memory/528h_mapdm_debug.lua -- GetDirectMemorySize via SROP = 0x50000000,
---     MapDirectMemory via SROP (with hint) died. results/.../528h_mapdm_debug_20261025_093940.txt
+--     MapDirectMemory via SROP (with hint) died. details/.../528h_mapdm_debug_20261025_093940.txt
 --   probes/phase17_new_vectors/1188a_fcall_validate.lua -- native.fcall(fn, rdi..r9) works.
 --   .local/loader_payload/gpu.lua:344 alloc_main_dmem -- the payload's own working call shape:
 --     sceKernelMapDirectMemory(out, size, prot, flag, phys_addr, size)  == SIX arguments,
@@ -15,7 +15,7 @@
 --   .local/loader_payload/misc.lua:487 dlsym -- syscall 0x24f, and the payload itself uses
 --     dlsym(LIBKERNEL_HANDLE, "sceKernelGetModuleInfo") successfully, so the resolver is live;
 --     the hardcoded libkernel+0x17EF0/+0x15020 offsets in 528f were never necessary.
---   docs/DEAD_ENDS.md MapDM bullet -- "MapDirectMemory was never called" is false for 546c/552a
+--   findings/DEAD_ENDS.md MapDM bullet -- "MapDirectMemory was never called" is false for 546c/552a
 --     (they died in a fault dump while entering it); no run has ever returned from it.
 --
 -- Why this probe: every previous MapDirectMemory attempt went through a hand-built SROP frame

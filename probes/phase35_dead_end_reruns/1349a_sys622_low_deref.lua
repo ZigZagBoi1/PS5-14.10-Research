@@ -18,10 +18,10 @@
 --   [C] the self-pointer fill again with size 0, so no copyin happens
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
---   results/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
---   results/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
---   results/kernel_handlers/asm/sys_622_deep.asm:79-90
+--   details/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
+--   details/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
+--   details/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
+--   details/kernel_handlers/asm/sys_622_deep.asm:79-90
 
 print("=== PROBE 1349a: LOW 622 DEREF SHAPE ===")
 print("")

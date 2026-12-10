@@ -3,16 +3,16 @@
 --              and arg2 = a canary page, and count what the command writes back into each.
 --
 -- prior art:
---   results/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
+--   details/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
 --     shape A (arg1=0, arg2=OUT) for 22 commands: no command wrote to OUT; errno map
 --     0x0A/0x0F/0x18=EPERM, 0x02/0x05/0x06/0x16/0x17=ENOSYS, 0x10/0x15=EINVAL,
 --     0x07/0x09/0x0B/0x0D/0x13/0x14/0x19=0, 0x01/0x0E/0x1A=EFAULT, 0x12=ENOENT.
 --     Its shape-B block is INVALID: it zeroed the first 0x20 bytes of the watched page and
 --     then counted those 8 dwords as "changed", so its in_ch=8 means nothing and its
 --     out_ch was never measured (it watched OUT only in shape A).
---   results/phase35_dead_end_reruns/1383a_*: 601(0x00, buf) writes 00000100 00000000 into
+--   details/phase35_dead_end_reruns/1383a_*: 601(0x00, buf) writes 00000100 00000000 into
 --     BUF, i.e. 0x00 writes to arg1, not to arg2.
---   results/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
+--   details/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
 --     0x12 needs struct+0x08 non-zero (a canary page satisfies that) and then answers
 --     ENOENT for every key, so a canary-filled arg1 gets 0x12 past its null gate.
 --

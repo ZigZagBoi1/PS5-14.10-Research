@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 888a: sys 637 -- cross-target gate and limit enforcement
 --
--- Context: 887a (results/phase17_new_vectors/887a_sys637_self_gate_*.txt) showed
+-- Context: 887a (details/phase17_new_vectors/887a_sys637_self_gate_*.txt) showed
 -- that 637 takes (pid, limit) and returns 0 for BOTH pid 0 and the caller's own
 -- pid, while 637(pid, 0) returns -1. The old -1 in ATTACK_SURFACE.md came from
 -- calling it as (buffer, size), which is the wrong shape entirely.

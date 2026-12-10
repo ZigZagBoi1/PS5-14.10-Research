@@ -48,17 +48,17 @@
 -- so 547 alone is not backing evidence and this probe does not pretend it is.
 --
 -- -- prior art:
---   results/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
+--   details/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
 --       op 2 is a working mprotect; start and length must be 16 KiB aligned
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt
 --       entry layout +0x00 start, +0x08 offset, +0x10 length, +0x18 prot, +0x1C op
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
 --       op 2 on a device window (0x33 taken on SceGnmTrapData)
---   results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
+--   details/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
 --       dmem0/dmem1 refuse offsets above 0x120000000 with EACCES(13)
---   results/phase36_realargs/1396b_dev_map_writable_*.txt
+--   details/phase36_realargs/1396b_dev_map_writable_*.txt
 --       open(5) with 0x4002 (O_RDWR|O_NONBLOCK), 477 with mtype 1 and an fd
---   docs/VM_LAYER_14_10.md sections 6, 8 and 9; docs/DEVICE_WINDOW_14_10.md
+--   findings/VM_LAYER_14_10.md sections 6, 8 and 9; findings/DEVICE_WINDOW_14_10.md
 
 print("=== PROBE 1534b: SYS 548 OP 0, DESCRIPTOR-BACKED MMAP ===")
 print("")

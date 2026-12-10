@@ -5,7 +5,7 @@
 -- every gadget address was an offset and no child ever reached the syscall.
 -- 939c fixed the base lookup (zero the record, base = +0x108/+0x10C, size = +0x110)
 -- and located a verified `mov [rsi],rax; ret`, which is the store convention
--- docs/THREADING_ALIVE_14_10.md:243 records as the only one that returns the
+-- findings/THREADING_ALIVE_14_10.md:243 records as the only one that returns the
 -- real syscall value.
 
 print("=== PROBE 938d ===")

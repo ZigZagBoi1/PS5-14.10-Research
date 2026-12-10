@@ -2,7 +2,7 @@
 -- PROBE 1062a: does syscall 615 copy uninitialised kernel stack to user memory?
 --
 -- Context: in the 13.60 decompile of sys_615
--- (results/kernel_handlers/decompiled/sys_674.c:736-760) the handler copies 8 bytes out of a
+-- (details/kernel_handlers/decompiled/sys_674.c:736-760) the handler copies 8 bytes out of a
 -- kernel stack buffer that nothing writes:
 --
 --   iVar3 = sub_abccc0(param_1, *param_2, local_d8);        -- uap[0] selects an object

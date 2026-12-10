@@ -21,8 +21,8 @@ DB_PATH = ROOT / "tools" / "research.db"
 
 SCAN_DIRS = {
     "probes":   ROOT / "probes",
-    "results":  ROOT / "results",
-    "docs":     ROOT / "docs",
+    "details":  ROOT / "details",
+    "findings":     ROOT / "findings",
     "evidence": ROOT / "evidence",
 }
 
@@ -156,7 +156,7 @@ def _build(full=False):
             meta = ""
             if path.suffix.lower() == ".lua":
                 meta = _extract_lua_meta(text)
-            elif ftype == "results":
+            elif ftype == "details":
                 meta = _extract_result_probe(path)
 
             if rel in existing:

@@ -2,16 +2,16 @@
 -- PROBE 1401a (v2): 601 cmd 0x12 - print the errno for every plausible argument shape
 --
 -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
 --     601(0x12, 0, mapped struct) = -1 twice; the errno was never printed, so it is
 --     unknown whether the 20-byte copyin failed or the [proc+0x528] & 0x400 gate refused.
---   results/kernel_handlers/asm/sys_601_deep.asm (case 0x12 at VA 0xffffffff8b660de6):
+--   details/kernel_handlers/asm/sys_601_deep.asm (case 0x12 at VA 0xffffffff8b660de6):
 --     copyin(arg2 -> rbp-0xf0, 0x20), on error return that code; lock proc+0x148,
 --     test [proc+0x528] & 0x400, if set jump to 0x8b661573 (unlock, return td), else
 --     store qword0 -> proc+0x578, qword1 -> proc+0x580.
---   results/kernel_handlers/asm/sys_601_deep.asm (consumer at VA 0xffffffff8b661b2c):
+--   details/kernel_handlers/asm/sys_601_deep.asm (consumer at VA 0xffffffff8b661b2c):
 --     0x480-byte copyout sourced from [proc+0x578] to the caller buffer, then free().
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 --
 -- Why the struct is eight zero qwords: if 0x12 ever succeeds it writes proc+0x578 = 0,
 -- and the consumer's `test r12,r12 / je` then skips both the 0x480 copyout and the

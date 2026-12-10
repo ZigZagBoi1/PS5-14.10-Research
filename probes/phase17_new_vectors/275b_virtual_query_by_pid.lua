@@ -2,7 +2,7 @@
 -- probe is in the kill range, one connection at risk)
 -- PROBE 275b: virtual_query_by_pid(728) real-args survey
 --
--- Context: 13.60 handler at rva 0xabb660 (docs/SYSENT_PRESENCE_14_10.md):
+-- Context: 13.60 handler at rva 0xabb660 (findings/SYSENT_PRESENCE_14_10.md):
 --   arg0 u32 pid        -> pfind() at 0x8aefc170; NULL takes a second path
 --   arg1 u64 addr       -> masked and bounds-checked against p_vmspace->[0x28]
 --   arg2 u32 flags/mode -> byte at +0x12 must have bit 0x20000 set or EINVAL

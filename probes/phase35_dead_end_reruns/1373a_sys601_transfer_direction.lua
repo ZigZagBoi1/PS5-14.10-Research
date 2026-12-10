@@ -2,7 +2,7 @@
 -- PROBE 1373a: does any 601 command move 0x1000 bytes through arg1?
 --
 -- 1371a, 1372a and 1372b only counted dwords that changed in arg1, which catches a
--- copyout and nothing else. The block they were looking for (results/kernel_handlers/
+-- copyout and nothing else. The block they were looking for (details/kernel_handlers/
 -- asm/sys_601_deep.asm:ca0d6c) loads rdi = r15 (arg1, a user address) and rsi = the
 -- fresh 0x1000-byte allocation before `call 0x259900`, which is the mirror of the
 -- copyout helper 0x2591d0 (rdi = kernel source, rsi = user destination). If 0x259900
@@ -19,9 +19,9 @@
 -- (EFAULT from the copy helper itself).
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9
---   results/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
---   results/phase35_dead_end_reruns/1372b_sys601_high_null_20261109_124221.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9
+--   details/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
+--   details/phase35_dead_end_reruns/1372b_sys601_high_null_20261109_124221.txt
 --   agent://ProbeReview2 (finding 2: 0x259900 is the mirror of the copyout helper)
 
 print("=== PROBE 1373a: SYS 601 BLOCK TRANSFER DIRECTION ===")

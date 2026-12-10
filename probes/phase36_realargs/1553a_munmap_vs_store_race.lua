@@ -3,20 +3,20 @@
 --              racing it can still land through?
 --
 -- prior art:
---   docs/VM_LAYER_14_10.md §15 — op 1 is a precise munmap: 1537a removed four
+--   findings/VM_LAYER_14_10.md §15 — op 1 is a precise munmap: 1537a removed four
 --     ranges created by four different paths, and 1537b removed the MIDDLE page
 --     of a 256 KiB entry, splitting it (both halves survived, the middle page
 --     gone). Every one of those removals used entry prot = 3, which is why this
 --     probe uses prot 3 and not the withdrawn "prot 0" row of 1480b.
---   docs/VM_LAYER_14_10.md §19 — the protect-versus-munmap race is closed
+--   findings/VM_LAYER_14_10.md §19 — the protect-versus-munmap race is closed
 --     statically. That analysis covers op 2. It does NOT cover a concurrent
 --     STORE racing op 1, which is a different lock user: vm_fault enters
 --     pmap_enter with only the pmap lock after dropping the map lock.
---   docs/VM_LAYER_14_10.md §7, 1529b/1530a/1531a — the fault-versus-REPLACE
+--   findings/VM_LAYER_14_10.md §7, 1529b/1530a/1531a — the fault-versus-REPLACE
 --     race was measured clean, but the protocol could not produce the dangerous
 --     pair: the access before each MAP_FIXED replace hit a resident PTE, so
 --     pmap_remove_all ran and zapped it. An UNMAP is where that inverts.
---   docs/VM_LAYER_14_10.md §13.1 — results/phase17_new_vectors/
+--   findings/VM_LAYER_14_10.md §13.1 — details/phase17_new_vectors/
 --     157a_syscall_loop_thread_20261020_172245.txt measured a native child
 --     looping with the parent alive, using thr_create(430), RSP = stack base,
 --     and every stack slot the same gadget address.
@@ -25,7 +25,7 @@
 --   CLAUDE.md — gadget catalogue: `mov [rdi],rax;ret` at eboot+0x92C67 (bytes
 --     48 89 07 C3, child-verified in 56l), `pop rdi;ret` at eboot+0xC9DFE
 --     (5F C3), `pop rax;ret` at eboot+0x992 (58 C3).
---   1331a (results/1331a_20261109_200838.txt) — 512 children each took a
+--   1331a (details/1331a_20261109_200838.txt) — 512 children each took a
 --     deliberate fault and the parent still printed `=== COMPLETE ===`, so a
 --     child fault is contained. 1541a/1542a are the counter-example for the
 --     MAIN thread, which is why every decisive print here happens before the
@@ -354,7 +354,7 @@ local okK, rvK = pcall(function()
     return sc_thr_kill(uint64(tidn), uint64(0))
 end)
 print(string.format("[G] thr_kill(tid,0) ok=%s rv=%s (0 = the thread record still"
-    .. " resolved, -1 = not resolved; docs/FINDINGS.md:1507 records a live-thread"
+    .. " resolved, -1 = not resolved; findings/FINDINGS.md:1507 records a live-thread"
     .. " -1, so this is not a liveness oracle)",
     tostring(okK), tostring(okK and to_num(rvK) or "err")))
 print("=== PROBE 1553a COMPLETE ===")

@@ -2,10 +2,10 @@
 -- PROBE 1416a: the blockpool family (653 open / 654 map / 655 unmap / 657 batch) with real args
 --
 -- prior art:
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 --     653 answers EINVAL(22) to a six-zero call and -1 to a mapped arg1, i.e. the syscall
 --     dispatches for a game process; it was never called with a flag value it accepts.
---   docs/DEAD_ENDS.md - "sys 645/647/648/653/654/655/658/660/667 (653(0)=22 EINVAL,
+--   findings/DEAD_ENDS.md - "sys 645/647/648/653/654/655/658/660/667 (653(0)=22 EINVAL,
 --     everything else -1)"; 654/655/657 are listed only as "returns -1".
 --   13.60 body of 653 at 0xffffffff8b367d10 (dump VA = 0x8a9c0000 + RVA):
 --       mov r15d,[rsi]            ; uap[0] = flags

@@ -18,7 +18,7 @@
 -- Section C: sys 620 from CHILD THREAD (different target page)
 -- Section D: sys 617 byte sweep + sys 620 combined
 --
--- Threading layout per docs/THR_CREATE_430_CONTEXT.md §5 and probe 157a:
+-- Threading layout per findings/THR_CREATE_430_CONTEXT.md §5 and probe 157a:
 --   +0x108 = mc_len (0x480)
 --   +0x0D0 = uc_flags (0)
 --   +0x110 = mc_fpformat (0x10000)

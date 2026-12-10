@@ -1,6 +1,6 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1245a: uninitialised-copyout, dynamic test
--- The static census (docs/UNINIT_COPYOUT_SCAN_14_10.md) cannot distinguish a stack buffer that is
+-- The static census (findings/UNINIT_COPYOUT_SCAN_14_10.md) cannot distinguish a stack buffer that is
 -- fully filled from one that is filled only in part, because the fill may happen inside a callee.
 -- The decisive test is dynamic: call the same syscall twice with the same buffer and compare the
 -- output byte for byte. Bytes that differ were never written by the kernel, i.e. the buffer is a

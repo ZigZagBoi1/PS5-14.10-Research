@@ -54,21 +54,21 @@
 -- spins instead, which is harmless in a process that ends with the probe.
 --
 -- -- prior art:
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
 --       prot 0x0/0x1/0x3/0x10/0x20/0x33 accepted on SceGnmTrapData, bit 0x8
 --       refused, 547 readback matches; no accepted value carried bit 0x4
---   results/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
+--   details/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
 --       op 2 needs start and length 16 KiB aligned; anon 3 -> 7 gives EACCES(13)
---   results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt
+--   details/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt
 --       six named GPU windows accept stores and read back; all restored
---   results/phase13_53batch/56l_thr_new_real_20261023_105601.txt
+--   details/phase13_53batch/56l_thr_new_real_20261023_105601.txt
 --       thr_new delivers arg in rdi; `mov [rdi],rax;ret` wrote rax=455
 --   probes/phase17_new_vectors/424b_mmap_rwx.lua
 --       a child fetching from a non-executable mapping produces a fault-dump
 --       loop, not one clean death
 --   probes/phase36_realargs/1468a_dual_map_wx.lua, 1459a capture
 --       the same class, declared HIGH for the same reason
---   docs/DEVICE_WINDOW_14_10.md; docs/VM_LAYER_14_10.md sections 8, 9 and 10
+--   findings/DEVICE_WINDOW_14_10.md; findings/VM_LAYER_14_10.md sections 8, 9 and 10
 
 print("=== PROBE 1535a: EXECUTABLE DEVICE WINDOW VIA 548 OP 2 ===")
 print("")

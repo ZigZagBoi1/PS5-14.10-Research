@@ -2,18 +2,18 @@
 -- PROBE 1410a: the /dev/dmem0 offset space - which GPU addresses map and what is there.
 --
 -- prior art:
---   results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
+--   details/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
 --     off 0x100000000 maps, 0x200000000 EACCES, 0x400000000 EACCES,
 --     0x1000000000 (64 GiB) MAPS and reads zero, 0x10000000000 EACCES.
 --     So the refusal is not a simple ceiling: two far offsets are refused while a farther
 --     one is accepted. 637(0, 0xFFFFFFFFFFFFF000) answers EINVAL, so the physical-memory
 --     limit is not the thing being clamped and 637 does not open the window.
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
 --     offsets 0..0x100000000 map with prot 1 and 3; above 0x200000000 -> EACCES.
---   results/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt
+--   details/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt
 --     page 0 +0x800 holds 48 records of stride 0x14, all (C0038000, E0000C00, F, 0x100, N)
 --     with N = index*0x400; rewriting a record's address does not steer the mapping.
---   docs/DMEM_WINDOW_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 --
 -- Question: is the accepted set a per-container chunk list (in which case an offset inside
 -- another container's chunk would expose someone else's GPU memory) or a bit pattern test

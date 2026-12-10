@@ -4,7 +4,7 @@
 -- poll reject a handle minted by the other family?
 --
 -- 96b proved the handle encoding is slot|generation with a 3 bit generation and a period of 8
--- (results/phase17_new_vectors/96b_handle_generation_wrap_20261028_194828.txt: one namedobj slot
+-- (details/phase17_new_vectors/96b_handle_generation_wrap_20261028_194828.txt: one namedobj slot
 -- 0x206 cycled gen 7,0,1..7,0,1 and the id repeated exactly). 96b then tried to recycle that slot
 -- with a semaphore, but osem_create returns -1 on 14.10, so the slot was never recycled by a live
 -- family and the cross family half of the test proved nothing.
@@ -24,11 +24,11 @@
 -- [G] report both directions
 --
 -- -- prior art:
---   results/phase17_new_vectors/96b_handle_generation_wrap_20261028_194828.txt
---   results/phase16_kwrite/70a_generation_wraparound_20261025_154511.txt
---   results/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt
+--   details/phase17_new_vectors/96b_handle_generation_wrap_20261028_194828.txt
+--   details/phase16_kwrite/70a_generation_wraparound_20261025_154511.txt
+--   details/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (the 669/664 shapes used here)
---   docs/DEAD_ENDS.md (object handles are predictable and generation checked)
+--   findings/DEAD_ENDS.md (object handles are predictable and generation checked)
 
 print("=== PROBE 1501a: CROSS FAMILY HANDLE SLOTS ===")
 

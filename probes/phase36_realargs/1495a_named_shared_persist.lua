@@ -23,10 +23,10 @@
 -- [E] re-read every marker through a fresh 674 record and re-check 547, then the final canary
 --
 -- -- prior art:
---   results/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (./AOSharedState is prot 1)
---   results/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (548 op 2 makes it writable)
---   results/phase36_realargs/1489c_ao_state_persist_20261109_215707.txt (regenerated per process)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the named regions)
+--   details/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (./AOSharedState is prot 1)
+--   details/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt (548 op 2 makes it writable)
+--   details/phase36_realargs/1489c_ao_state_persist_20261109_215707.txt (regenerated per process)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the named regions)
 
 print("=== PROBE 1495a: NAMED REGION CROSS-PROCESS TEST ===")
 

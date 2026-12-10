@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE -- length ladder on the one ioctl type byte that answers on hmd2_cmd.
 -- PROBE 1382a: /dev/hmd2_cmd, type 0xBC, len 0..0x200, dir 0x80/0xC0/0x40
 --
--- 1381a (results/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt) swept
+-- 1381a (details/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt) swept
 -- dir x len x type x num on /dev/hmd2_cmd: 1 376 256 calls, 1 376 229 of them the generic
 -- 0x8A721003, and every one of the 26 survivors sits in **type 0xBC** with direction
 -- 0x80000000 (IOW):
@@ -24,10 +24,10 @@
 -- a 0x400-byte 0xAA page (the driver may write up to its declared length).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt
---   results/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt
---   results/phase17_new_vectors/283a_gc_struct_commands_20261022_*.txt (the pointer-follow test)
---   docs/DEVFS_GAP_ANALYSIS_14_10.md (rank 1)
+--   details/phase35_dead_end_reruns/1381a_hmd2_cmd_sweep_20261109_133040.txt
+--   details/phase17_new_vectors/360a_encrypt_ioctl_matrix_20261022_175029.txt
+--   details/phase17_new_vectors/283a_gc_struct_commands_20261022_*.txt (the pointer-follow test)
+--   findings/DEVFS_GAP_ANALYSIS_14_10.md (rank 1)
 
 print("=== PROBE 1382a: /dev/hmd2_cmd, TYPE 0xBC LENGTH LADDER ===")
 

@@ -2,12 +2,12 @@
 -- attach may park the caller or install a session object. Nothing here has killed before.
 -- PROBE 1384a: find the argument shape 601 cmd 0x01 accepts
 --
--- Measured on 14.10 (results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt):
+-- Measured on 14.10 (details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt):
 --   601(0x01, 0,   0)   -> -1 EFAULT(14)
 --   601(0x01, B,   0)   -> -1
 --   601(0x01, 0,   B)   -> -1
 --   601(0x01, B,   B)   -> -1 EINVAL(22)     (B = 0x200 page painted 0xA5)
--- The 13.60 body for this command (results/kernel_handlers/asm/sys_601_deep.asm, body at
+-- The 13.60 body for this command (details/kernel_handlers/asm/sys_601_deep.asm, body at
 -- 0xca067f, shared with cmd 0x24 which differs only in r13 = 2 instead of 1) is:
 --   movzx eax,BYTE [rbp-0x118] / mov r13b,al / inc r13d      ; r13 = 1 (cmd 0x01) or 2 (cmd 0x24)
 --   copyin(arg1 -> [rbp-0xf0], 0x10)                          ; EFAULT on a null arg1
@@ -30,10 +30,10 @@
 -- A return of 0 is the discovery; anything else is a data point about the predicate.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt
---   results/phase17_new_vectors/1192a_601_dispatcher_command.lua (skip list 0x03/0x04/0x08/0x0C/0x1B/0x27)
---   results/kernel_handlers/asm/sys_601_deep.asm (body 0xca067f, tail 0xca1a16/0xca19c3/0xca1ae5)
---   results/kernel_handlers/analysis/sys_601_deep.md (command map)
+--   details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt
+--   details/phase17_new_vectors/1192a_601_dispatcher_command.lua (skip list 0x03/0x04/0x08/0x0C/0x1B/0x27)
+--   details/kernel_handlers/asm/sys_601_deep.asm (body 0xca067f, tail 0xca1a16/0xca19c3/0xca1ae5)
+--   details/kernel_handlers/analysis/sys_601_deep.md (command map)
 
 print("=== PROBE 1384a: 601 cmd 0x01 ARGUMENT SHAPE ===")
 

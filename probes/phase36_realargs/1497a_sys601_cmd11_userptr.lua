@@ -20,10 +20,10 @@
 -- [D] if it returns: errno, the page's first dwords, and every marker dword that changed
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
---   results/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt
---   results/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt
---   results/phase36_realargs/1476a_sys601_cmd11_pointer_field.lua (designed, never sent)
+--   details/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
+--   details/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt
+--   details/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt
+--   details/phase36_realargs/1476a_sys601_cmd11_pointer_field.lua (designed, never sent)
 
 print("=== PROBE 1497a: 601 CMD 0x11 WITH A VALID USER POINTER ===")
 

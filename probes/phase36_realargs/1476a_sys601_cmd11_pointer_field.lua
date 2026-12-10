@@ -26,10 +26,10 @@
 --   afterwards, because a write through our pointer would land there.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt (arg shape)
---   results/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt (K1 fill dies)
---   results/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt (zero page dies)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (command map; 0x11 is not in the 13.60 table)
+--   details/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt (arg shape)
+--   details/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt (K1 fill dies)
+--   details/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt (zero page dies)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (command map; 0x11 is not in the 13.60 table)
 
 print("=== PROBE 1476a: 601 CMD 0x11, POINTER FIELD ===")
 print("")

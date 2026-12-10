@@ -17,7 +17,7 @@
 
   Writing 1 into +0x68 is exactly as fatal as writing 1 into +0x58, the field that
   is a WeakHashSet impl pointer, so +0x68 is dereferenced rather than read as a
-  count.  See docs/FONTFACE_MEMBER_MAP_14_10.md.
+  count.  See findings/FONTFACE_MEMBER_MAP_14_10.md.
 -->
 <!--
   p565: two-stage FontFace UAF measuring the bmalloc allocation delta between

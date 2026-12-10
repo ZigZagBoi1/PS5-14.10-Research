@@ -17,9 +17,9 @@
 -- [E] 674 again: did the entry survive the protection round trip
 --
 -- -- prior art:
---   results/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (prot 1 -> 3 -> 1)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the /AO records, flags 0xC)
---   results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (the store oracle)
+--   details/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt (prot 1 -> 3 -> 1)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the /AO records, flags 0xC)
+--   details/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (the store oracle)
 
 print("=== PROBE 1489b: AO SHARED STATE WRITE ===")
 

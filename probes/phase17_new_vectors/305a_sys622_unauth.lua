@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 305a: the 622 commands that skip the credential gate
 --
--- results/kernel_handlers/analysis/sys_622_deep.md section 4.1: commands
+-- details/kernel_handlers/analysis/sys_622_deep.md section 4.1: commands
 -- 0x100-0x133 pass through a bitmap test, and the commands whose bit is zero
 -- skip the privilege check entirely:
 --   0x101 0x103 0x105 0x108-0x10F 0x11B 0x11C 0x11D 0x12C 0x12E 0x12F

@@ -16,7 +16,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-RESULTS_DIR = Path(__file__).parent.parent / "results"
+RESULTS_DIR = Path(__file__).parent.parent / "details"
 
 # Regex to find hex values in output
 HEX64_RE = re.compile(r'0x([0-9a-fA-F]{8,16})\b')

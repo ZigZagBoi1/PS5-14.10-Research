@@ -35,7 +35,7 @@ This produces `ps5-final-dumper.elf`.
 
 ```bash
 cd /path/to/PS5-14.10-Research
-python3 tools/v1360-dumper/receiver.py --output-dir docs/dumps_13.60
+python3 tools/v1360-dumper/receiver.py --output-dir findings/dumps_13.60
 ```
 
 It will print "Waiting for PS5 connection..." and listen on port 8888.
@@ -68,7 +68,7 @@ When you see `[DONE] All regions received.`, everything is saved.
 
 ```bash
 cd /path/to/PS5-14.10-Research
-git add docs/dumps_13.60/
+git add findings/dumps_13.60/
 git commit -m "Add final V13.60 kernel dumps — data gap, extended data, full handlers, proc structs"
 git push
 ```

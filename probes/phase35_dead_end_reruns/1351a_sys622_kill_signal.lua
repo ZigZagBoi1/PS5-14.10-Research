@@ -17,9 +17,9 @@
 -- SIGKILL; the range stays one relaunch per command.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
---   results/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
---   results/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
+--   details/phase35_dead_end_reruns/1346a_sys622_low_commands_20261109_104306.txt
+--   details/phase35_dead_end_reruns/1347a_sys622_low_resume_20261109_104444.txt
+--   details/phase35_dead_end_reruns/1348a_sys622_low_page_20261109_104528.txt
 --   .local/loader_payload/signal.lua:1-20
 --   probes/phase17_new_vectors/353b_lethal_reclassify.lua:41-57
 

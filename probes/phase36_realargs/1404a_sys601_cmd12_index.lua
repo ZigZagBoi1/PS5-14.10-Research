@@ -2,16 +2,16 @@
 -- PROBE 1404a: 601 cmd 0x12 - is arg1 an index (get-by-slot) rather than a pointer?
 --
 -- prior art:
---   results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
+--   details/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
 --     12(0, NULL)=EFAULT, 12(0, mapped)=EFAULT, 12(struct, NULL)=EINVAL,
 --     12(struct, mapped)=EINVAL, and struct+0x10000-0x08 = EFAULT.
---   results/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
+--   details/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
 --     12(0, OUT) = -1 errno=2 ENOENT, 12(0, 0) = -1 errno=14 EFAULT,
 --     12(IN=page, OUT) = -1 errno=22 EINVAL.  ENOENT contradicts the 1401a EFAULT row,
 --     so the two runs disagree about arg2=mapped and the difference is the buffer contents
 --     (1401a used a zeroed page, 1403a a 0x5A5A5A5A canary page).
---   results/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 copies 0x20 from arg2)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 copies 0x20 from arg2)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 --
 -- Model under test: 0x12 takes an index in arg1 and a destination in arg2;
 --   index out of range -> EINVAL, destination unusable -> EFAULT, slot empty -> ENOENT.

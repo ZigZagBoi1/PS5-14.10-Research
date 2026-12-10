@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pins for docs/REMAINING_CVE_TRIAGE.md.
+"""Pins for findings/REMAINING_CVE_TRIAGE.md.
 
 The triage note's value is that every "blocked" or "untested" verdict points at
 a committed line. These tests hold those lines: the 54a capture, the FINDINGS
@@ -16,13 +16,13 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
-NOTE = ROOT / "docs" / "REMAINING_CVE_TRIAGE.md"
-SCENE = ROOT / "docs" / "research" / "scene_research_oct2026.md"
-FINDINGS = ROOT / "docs" / "FINDINGS.md"
-ATTACK = ROOT / "docs" / "ATTACK_SURFACE.md"
-INDEX = ROOT / "docs" / "PROBE_INDEX.md"
-RESULT_54A = ROOT / "results" / "54a_dsp_access_check_20261018_032254.txt"
+DUMPS = ROOT / "findings" / "dumps_13.60"
+NOTE = ROOT / "findings" / "REMAINING_CVE_TRIAGE.md"
+SCENE = ROOT / "findings" / "research" / "scene_research_oct2026.md"
+FINDINGS = ROOT / "findings" / "FINDINGS.md"
+ATTACK = ROOT / "findings" / "ATTACK_SURFACE.md"
+INDEX = ROOT / "findings" / "PROBE_INDEX.md"
+RESULT_54A = ROOT / "details" / "54a_dsp_access_check_20261018_032254.txt"
 PROBE_54A = ROOT / "probes" / "phase10_untested_theories" / "54a_dsp_access_check.lua"
 
 
@@ -103,12 +103,12 @@ class CorpusAbsenceTests(unittest.TestCase):
 
     def _corpus_text(self) -> str:
         chunks = []
-        for path in ROOT.glob("results/**/*.txt"):
+        for path in ROOT.glob("details/**/*.txt"):
             chunks.append(path.read_text(encoding="utf-8", errors="replace"))
         return "\n".join(chunks)
 
     def test_sendfile_live_capture_records_failed_shapes(self):
-        capture = ROOT / "results/phase15_native_sysent/58d_shm_sendfile_reachability_20261019_185429.txt"
+        capture = ROOT / "details/phase15_native_sysent/58d_shm_sendfile_reachability_20261019_185429.txt"
         output = capture.read_text(encoding="utf-8", errors="replace")
         self.assertIn("sendfile(flags=0): ret=-1", output)
         self.assertIn("sendfile(SF_NOCACHE): ret=-1", output)
@@ -127,14 +127,14 @@ class CorpusAbsenceTests(unittest.TestCase):
             "93d8_mmap_noread_20261105_091044.txt",
         }
         elsewhere = []
-        for path in ROOT.glob("results/**/*.txt"):
+        for path in ROOT.glob("details/**/*.txt"):
             if path.name in allowed:
                 continue
             if "execve(" in path.read_text(encoding="utf-8", errors="replace").lower():
                 elsewhere.append(str(path.relative_to(ROOT)))
         self.assertEqual(elsewhere, [], "execve( recorded outside allowed captures")
         capture = (
-            ROOT / "results/phase22_cve_hunt" / capture_name
+            ROOT / "details/phase22_cve_hunt" / capture_name
         ).read_text(encoding="utf-8", errors="replace")
         self.assertIn("execve(/nonexistent)=-1", capture)
         self.assertIn("execve(/bin/sh)=-1", capture)
@@ -175,7 +175,7 @@ class NoteTests(unittest.TestCase):
         text = NOTE.read_text(encoding="utf-8")
         import re
         for target in re.findall(r"\]\(([A-Za-z0-9_.-]+\.md)\)", text):
-            candidates = [ROOT / "docs" / target, ROOT / target]
+            candidates = [ROOT / "findings" / target, ROOT / target]
             self.assertTrue(any(p.exists() for p in candidates), target)
 
 

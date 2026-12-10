@@ -1,12 +1,12 @@
 -- CRASH_CLASS: RISKY (section [D] can panic the kernel; it is last)
 -- PROBE 1357a: sys 601 cmd 0x12 - the EFAULT was a struct-content gate
 --
--- Context: 1356a (results/phase35_dead_end_reruns/1356a_sys601_eno_20261109_110852.txt)
+-- Context: 1356a (details/phase35_dead_end_reruns/1356a_sys601_eno_20261109_110852.txt)
 -- measured cmd 0x12 returning -1/EFAULT(14) for a mapped, an unmapped and a
 -- null arg2 alike, and EINVAL(22) when arg1 was nonzero. That read like "the
 -- copyin source is rejected", but the body says otherwise.
 --
--- results/kernel_handlers/asm/sys_601_deep.asm:626-646 (block ca1032, the 0x12
+-- details/kernel_handlers/asm/sys_601_deep.asm:626-646 (block ca1032, the 0x12
 -- family) is:
 --     copyin(src = arg2, dst = [rbp-0xf0], len = 0x18)
 --     if (error) return error
@@ -42,12 +42,12 @@
 --     qwords.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
---   results/phase35_dead_end_reruns/1356a_sys601_eno_20261109_110852.txt
---   results/kernel_handlers/asm/sys_601_deep.asm:478-520 (store block ca0de6)
---   results/kernel_handlers/asm/sys_601_deep.asm:626-646 (block ca1032, the gate)
---   results/kernel_handlers/asm/sys_601_deep.asm:1253-1277 (the consumer)
---   results/kernel_handlers/analysis/sys_601_deep.md:28,72-79
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1356a_sys601_eno_20261109_110852.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:478-520 (store block ca0de6)
+--   details/kernel_handlers/asm/sys_601_deep.asm:626-646 (block ca1032, the gate)
+--   details/kernel_handlers/asm/sys_601_deep.asm:1253-1277 (the consumer)
+--   details/kernel_handlers/analysis/sys_601_deep.md:28,72-79
 
 print("=== PROBE 1357a: SYS 601 CMD 0x12 GATE ===")
 

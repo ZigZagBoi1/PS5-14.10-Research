@@ -13,7 +13,7 @@ Run with::
     python -m unittest discover -s tools -p "test_state.py" -v
 
 Read-only outside its own temp directory: no console contact, no writes to the
-repository's real ``results/``.
+repository's real ``details/``.
 """
 
 import contextlib
@@ -30,14 +30,14 @@ class StateToolTests(unittest.TestCase):
     def setUp(self):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
-        (self.root / "results" / "phase1").mkdir(parents=True)
+        (self.root / "details" / "phase1").mkdir(parents=True)
         state._set_root(str(self.root))
 
     def tearDown(self):
         self._tmp.cleanup()
 
     def _capture(self, rel, body="x"):
-        path = self.root / "results" / rel
+        path = self.root / "details" / rel
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(body, encoding="utf-8")
         return path
@@ -87,7 +87,7 @@ class StateToolTests(unittest.TestCase):
         last = self._ledger()[-1]
         self.assertIn("| 1340f |", last)
         self.assertIn("| V |", last)
-        self.assertTrue(last.rstrip().endswith("results/1340f_second_20261106_232418.txt |"))
+        self.assertTrue(last.rstrip().endswith("details/1340f_second_20261106_232418.txt |"))
 
     def test_row_without_a_capture_records_a_dash(self):
         code, _ = self._run(["row", "9999z", "--claim", "no capture", "--grade", "I"])
@@ -128,12 +128,12 @@ class StateToolTests(unittest.TestCase):
         self._capture("phase13_webkit/p560_sort_oob_write_20261027.txt")
         _code, out = self._run(["seed"])
         self.assertIn("seeded 1 row", out)
-        text = (self.root / "results" / "INDEX.md").read_text(encoding="utf-8")
+        text = (self.root / "details" / "INDEX.md").read_text(encoding="utf-8")
         self.assertIn("p560_sort_oob_write_20261027.txt", text)
         self.assertIn("| 2026-10-27 |", text)
 
     def test_empty_ledger_gets_the_header_before_a_row(self):
-        index = self.root / "results" / "INDEX.md"
+        index = self.root / "details" / "INDEX.md"
         index.parent.mkdir(exist_ok=True)
         index.write_text("", encoding="utf-8")
         _code, _out = self._run(["row", "9999z", "--claim", "c", "--result", "r"])
@@ -142,7 +142,7 @@ class StateToolTests(unittest.TestCase):
         self.assertTrue(any(line.startswith("| 20") for line in lines))
 
     def test_existing_ledger_without_a_final_newline_stays_one_row_per_line(self):
-        index = self.root / "results" / "INDEX.md"
+        index = self.root / "details" / "INDEX.md"
         index.parent.mkdir(exist_ok=True)
         index.write_text("| 2026-01-01 00:00 | old | c | r | M | - |", encoding="utf-8")
         _code, _out = self._run(["row", "9999z", "--claim", "c", "--result", "r"])
@@ -150,7 +150,7 @@ class StateToolTests(unittest.TestCase):
         self.assertEqual(len([line for line in lines if line.startswith("| 20")]), 2)
     def test_explicit_windows_capture_path_is_normalized(self):
         self._capture("phase1/1a_cap_20260101_000000.txt")
-        capture = r"results\phase1\1a_cap_20260101_000000.txt"
+        capture = r"details\phase1\1a_cap_20260101_000000.txt"
         _code, out = self._run([
             "row", "1a", "--claim", "c", "--result", "r", "--capture", capture,
         ])
@@ -179,11 +179,11 @@ class StateToolTests(unittest.TestCase):
 
     def test_newline_in_a_state_value_is_refused(self):
         self._run(["set", "notes=calm"])
-        before = (self.root / "results" / "STATE.md").read_text(encoding="utf-8")
+        before = (self.root / "details" / "STATE.md").read_text(encoding="utf-8")
         with self.assertRaises(SystemExit):
             self._run(["set", "notes=first\n- injected: yes"])
         self.assertEqual(
-            before, (self.root / "results" / "STATE.md").read_text(encoding="utf-8"))
+            before, (self.root / "details" / "STATE.md").read_text(encoding="utf-8"))
 
     def test_check_prints_ten_ledger_rows(self):
         for i in range(12):
@@ -196,7 +196,7 @@ class StateToolTests(unittest.TestCase):
         self.assertEqual(len(rows), 10)
 
     def test_state_key_with_a_colon_is_refused(self):
-        before = (self.root / "results" / "STATE.md")
+        before = (self.root / "details" / "STATE.md")
         with self.assertRaises(SystemExit):
             self._run(["set", "bad:key=value"])
         self.assertFalse(before.exists())
@@ -205,7 +205,7 @@ class StateToolTests(unittest.TestCase):
         for key in (" leading", "trailing ", " both "):
             with self.assertRaises(SystemExit):
                 self._run(["set", key + "=value"])
-        self.assertFalse((self.root / "results" / "STATE.md").exists())
+        self.assertFalse((self.root / "details" / "STATE.md").exists())
 
 
     def test_state_marker_in_a_value_round_trips(self):
@@ -215,12 +215,12 @@ class StateToolTests(unittest.TestCase):
 
     def test_every_splitlines_separator_is_refused_in_state(self):
         self._run(["set", "notes=calm"])
-        before = (self.root / "results" / "STATE.md").read_text(encoding="utf-8")
+        before = (self.root / "details" / "STATE.md").read_text(encoding="utf-8")
         for separator in "\v\f\x1c\x1d\x1e\x85\u2028\u2029":
             with self.assertRaises(SystemExit):
                 self._run(["set", "notes=first" + separator + "second"])
         self.assertEqual(
-            before, (self.root / "results" / "STATE.md").read_text(encoding="utf-8"))
+            before, (self.root / "details" / "STATE.md").read_text(encoding="utf-8"))
 
     def test_regrading_a_capture_replaces_its_row(self):
         """A seed row and a graded row for one capture must not both survive."""
@@ -231,7 +231,7 @@ class StateToolTests(unittest.TestCase):
         _code, out = self._run([
             "row", "55c_probe", "--claim", "void: rejected at the entry check",
             "--result", "0x800E0001 on every read", "--grade", "V",
-            "--capture", "results/phase14_final_push/55c_probe_20261018_095816.txt"])
+            "--capture", "details/phase14_final_push/55c_probe_20261018_095816.txt"])
         self.assertIn("replaced 1 row", out)
         rows = [l for l in self._ledger() if l.startswith("| 20")]
         self.assertEqual(len(rows), 1)
@@ -242,7 +242,7 @@ class StateToolTests(unittest.TestCase):
         self._capture("phase1/p690_bad_20260230.txt")
         _code, out = self._run(["seed"])
         self.assertIn("seeded 1 row", out)
-        text = (self.root / "results" / "INDEX.md").read_text(encoding="utf-8")
+        text = (self.root / "details" / "INDEX.md").read_text(encoding="utf-8")
         self.assertIn("p690_bad_20260230.txt", text)
         self.assertIn("~ |", text)
 
@@ -251,7 +251,7 @@ class StateToolTests(unittest.TestCase):
         os.utime(path, (1_700_000_000, 1_700_000_000))
         _code, out = self._run(["seed"])
         self.assertIn("seeded 1 row", out)
-        text = (self.root / "results" / "INDEX.md").read_text(encoding="utf-8")
+        text = (self.root / "details" / "INDEX.md").read_text(encoding="utf-8")
         self.assertIn("| 2023-11-14~ |", text)
 
     def test_underscore_files_are_logs_and_are_skipped(self):

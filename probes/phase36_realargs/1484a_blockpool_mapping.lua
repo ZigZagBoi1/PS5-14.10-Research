@@ -22,10 +22,10 @@
 -- [D] if a new entry appeared: 654 on it with the flag words that pass its own decode
 --
 -- -- prior art:
---   results/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt (653 handle 804)
---   results/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt (no flavour is type 11)
---   results/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt (673 gate chain)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (record layout)
+--   details/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt (653 handle 804)
+--   details/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt (no flavour is type 11)
+--   details/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt (673 gate chain)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (record layout)
 
 print("=== PROBE 1484a: BLOCKPOOL MAPPING ===")
 

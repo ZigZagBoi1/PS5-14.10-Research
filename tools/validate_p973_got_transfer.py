@@ -28,7 +28,7 @@ def main() -> int:
         errors.append(f"WKBASE + GOT_OFFSET != GOT_TARGET: {got_target():#x} != {GOT_TARGET:#x}")
     if control_read() != CONTROL_READ:
         errors.append(f"VP - 0x100 != control read: {control_read():#x} != {CONTROL_READ:#x}")
-    doc = ROOT / "results" / "p973_fw1400_got_transfer_20261118.md"
+    doc = ROOT / "details" / "p973_fw1400_got_transfer_20261118.md"
     text = doc.read_text(encoding="utf-8")
     if "DG-TRY-i1-0x80a3a5850" not in text:
         errors.append("missing TRY-i1 beacon in p973 doc")

@@ -21,9 +21,9 @@
 -- offset 0 is never issued: the GPU must not be poked blind.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (offsets, contents)
---   results/phase36_realargs/1399a_blockpool_device_20261109_142445.txt (write path -> ENXIO on the pool fd)
---   docs/DEVICE_IOCTL_14_10.md (the /dev node census)
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (offsets, contents)
+--   details/phase36_realargs/1399a_blockpool_device_20261109_142445.txt (write path -> ENXIO on the pool fd)
+--   findings/DEVICE_IOCTL_14_10.md (the /dev node census)
 
 print("=== PROBE 1396b: DEVICE MAPPING WRITABILITY ===")
 

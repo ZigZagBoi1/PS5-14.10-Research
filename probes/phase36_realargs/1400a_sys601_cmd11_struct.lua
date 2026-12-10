@@ -15,8 +15,8 @@
 --   [C] arg2 = one user pointer + zeros   -> narrows which field is followed
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
---   results/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt
+--   details/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
+--   details/phase35_dead_end_reruns/1394a_sys601_cmd11_field_deref_20261109_141535.txt
 
 print("=== PROBE 1400a: 601 CMD 0x11 WITH A BENIGN STRUCT ===")
 

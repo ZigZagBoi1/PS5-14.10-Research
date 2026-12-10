@@ -14,8 +14,8 @@
 -- The game is running (a loader process on a live console), so a live ring must move.
 --
 -- -- prior art:
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the dump, and the 0x17000 hole)
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (only these pages are non-zero)
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the dump, and the 0x17000 hole)
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (only these pages are non-zero)
 
 print("=== PROBE 1397h: dmem 0xF000 BLOCK LIVENESS ===")
 

@@ -23,10 +23,10 @@
 -- [D] one guarded read of any address that became mapped, last
 --
 -- -- prior art:
---   results/phase36_realargs/1395a_dev_mmap_offset_wrap_20261109_141742.txt (the mmap ceiling)
---   results/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 returns the address)
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (op 0 at an occupied address)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
+--   details/phase36_realargs/1395a_dev_mmap_offset_wrap_20261109_141742.txt (the mmap ceiling)
+--   details/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 returns the address)
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (op 0 at an occupied address)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
 
 print("=== PROBE 1492a: SYS 548 MAP CEILING ===")
 

@@ -16,7 +16,7 @@ Checks each expanded experiment ID against exact names or explicit terminal-`*`
 prefixes, reports ambiguous membership without assigning coverage, and verifies
 the ledger's evidence hashes/anchors. Inventory notices do not imply integrity
 failure or scientific verdicts. No console contact or Lua evaluation. See the
-[ledger guide](../docs/RESEARCH_EVIDENCE.md) for matching rules, exit codes,
+[ledger guide](../findings/RESEARCH_EVIDENCE.md) for matching rules, exit codes,
 provenance limits and how this complements the existing upstream audits.
 
 ## audit_p693_walk.py
@@ -31,20 +31,20 @@ python tools/audit_p693_walk.py capture.log --json
 Pairs `P693-WALK` / `P693-WALK-VT` / `P693-BASE` beacons per log, decodes the
 nine little-endian vtable slots, and checks the eight VP-relative deltas and
 the `S1 == S0 + 0x30` / `S2 == S4 == S5` / `S8 == 0` structural invariants from
-`docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`. It also reports base alignment
+`findings/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`. It also reports base alignment
 and distinctness as an ASLR class for the capture set only, and repeats the
 caveat that `VP - BASE` is the probe's own assumption, not an anchored RVA.
 Only `*.log` files are read; the mirrored `.jsonl` captures are excluded.
 Malformed, failed, incomplete, or non-matching walks fail closed. On the
 committed corpus all 19 walks validate and fingerprint; see
-[`docs/P693_OFFLINE_FINGERPRINT_AUDIT.md`](../docs/P693_OFFLINE_FINGERPRINT_AUDIT.md).
+[`findings/P693_OFFLINE_FINGERPRINT_AUDIT.md`](../findings/P693_OFFLINE_FINGERPRINT_AUDIT.md).
 
 ## send_probe.py / send_probe.ps1
 
 Sends one Lua probe script to the PS5 loader over TCP. The sender never retries
 automatically. The Python sender supports `--timeout` as an idle read timeout
 and `--total-timeout` as an optional wall-clock cap. `--save` mirrors probe
-subdirectories below this checkout's `probes/` directory into `results/`.
+subdirectories below this checkout's `probes/` directory into `details/`.
 Use `--metadata` with the Python sender to add a JSON sidecar containing the
 transport status, elapsed time, probe hash, and target address; it also records
 silent/reset runs as empty captures.
@@ -87,7 +87,7 @@ second probe to be sent automatically.
 Reviews saved probe output locally, without connecting to a console:
 
 ```bash
-python tools/analyze_result.py "results/*.txt"
+python tools/analyze_result.py "details/*.txt"
 ```
 
 Marked pointer lines use the same 64-bit value scan and address classifier as
@@ -101,7 +101,7 @@ and the kernel-base/sysent estimates are not verified firmware 14.10 addresses.
 
 ## deep_result_scanner.py
 
-Walks every `results/**/*.txt` capture and rewrites
+Walks every `details/**/*.txt` capture and rewrites
 `evidence/deep_result_scan.md` in place:
 
 ```bash
@@ -116,7 +116,7 @@ Other buckets, the report layout, and the entrypoint are unchanged.
 
 ## handler_claim_audit.py
 
-Re-checks the tier-1 claims in `docs/VERIFIED_HANDLER_ANALYSIS.md` against the
+Re-checks the tier-1 claims in `findings/VERIFIED_HANDLER_ANALYSIS.md` against the
 committed 13.60 artifacts, offline:
 
 ```bash
@@ -124,10 +124,10 @@ python tools/handler_claim_audit.py
 python tools/handler_claim_audit.py --check   # exit 1 if any claim drifts
 ```
 
-The audit needs `docs/dumps_13.60/` (sysent index, `handler_*.bin`,
-`kernel_text.bin`) and `results/kernel_handlers/asm/`; it reports which checks
+The audit needs `findings/dumps_13.60/` (sysent index, `handler_*.bin`,
+`kernel_text.bin`) and `details/kernel_handlers/asm/`; it reports which checks
 were skipped when they are absent. Findings are written up in
-[../docs/HANDLER_CLAIM_CORRECTIONS.md](../docs/HANDLER_CLAIM_CORRECTIONS.md).
+[../findings/HANDLER_CLAIM_CORRECTIONS.md](../findings/HANDLER_CLAIM_CORRECTIONS.md).
 
 Three facts the audit establishes, all easy to get wrong by eye:
 
@@ -163,12 +163,12 @@ python tools/gen_syscall_labels.py --check  # exit 1 if the block is stale
 ```
 
 The table must not be hand-edited. It is derived from
-`docs/sysent-names-13.60.csv` (735 native entries) and covers every named slot
+`findings/sysent-names-13.60.csv` (735 native entries) and covers every named slot
 below 532; the Ghidra script labels 532-676 as `sony_syscall_N` itself. The
 previous hand list was a compacted FreeBSD-9 sequence that dropped
 unimplemented slots without renumbering, which shifted entries by up to sixteen
 numbers. See
-[../docs/SYSCALL_LABEL_CORRECTION.md](../docs/SYSCALL_LABEL_CORRECTION.md).
+[../findings/SYSCALL_LABEL_CORRECTION.md](../findings/SYSCALL_LABEL_CORRECTION.md).
 
 ## parse_beacons.py
 
@@ -188,7 +188,7 @@ The per-run report is the default. `--summary` replaces it with an aggregate:
 total/valid/matching counts, verdict breakdown, validation-error frequencies,
 invalid UIDs, and the set of distinct VPs across valid matching runs (useful
 for spotting ASLR-slide variance across a cross-firmware review batch, per
-issue #295 and `docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`). `--summary`
+issue #295 and `findings/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`). `--summary`
 composes with `--uid` and `--json`. Exit code is unchanged by `--summary`:
 0 if at least one valid run matches a recognized reference-relative
 fingerprint, 1 otherwise — matching the fail-closed semantics the per-run
@@ -216,15 +216,15 @@ capture lines, sysent slots, body RVAs, and handler head bytes behind the
 kevent and 430 evidence notes; a stale citation fails by name.
 
 `tier2_claim_audit.py` (with `test_tier2_claim_audit.py`) re-checks TIER 2
-claims 9-15 of `docs/VERIFIED_HANDLER_ANALYSIS.md` against the committed 13.60
+claims 9-15 of `findings/VERIFIED_HANDLER_ANALYSIS.md` against the committed 13.60
 dump: it resolves each syscall's body through `sysent_index.json`, disassembles
 it, and reports CONFIRMED / PARTIAL / REFUTED / UNRESOLVED with the decisive
 RVA. `--check` exits 1 on drift. It complements `handler_claim_audit.py`, which
 covers TIER 1 claims 1-3.
 
 `test_probe58e.py` does both jobs for the thr_create(430) work: it re-derives
-every 13.60 address cited by `docs/THR_CREATE_430_CONTEXT.md` from
-`docs/dumps_13.60/kernel_text.bin` (trampolines, body heads, branch targets,
+every 13.60 address cited by `findings/THR_CREATE_430_CONTEXT.md` from
+`findings/dumps_13.60/kernel_text.bin` (trampolines, body heads, branch targets,
 the CFI bound, the context-field compares), then executes
 `probes/phase15_native_sysent/58e_thr_create_ucontext.lua` under a stub loader
 in Lua 5.1 and asserts the exact syscall number, argument shapes, context-field
@@ -283,7 +283,7 @@ python -c "from lupa.lua51 import LuaRuntime; LuaRuntime().globals().dofile('too
 python -c "from lupa.lua51 import LuaRuntime; LuaRuntime().globals().dofile('tools/test_probe57e.lua')"
 ```
 
-The 46a harness executes the actual probe in isolated memory/syscall sandboxes, checking unchanged zero/sentinel buffers, injected writes, and checked-range boundaries. The 56l harness scripts three handlers (upstream-shaped, all-refused, all-empty) against the unmodified probe, asserting MIB bytes, call shapes, record parsing, and ktimer verdict text. The 57e harness scripts lookup-succeeds, errno-refusal, sentinel-rejection, pcall-failure, and unverified-string handlers against the unmodified probe, asserting echo rows, verdict text, and summary counts. All harnesses never connect to a console and do not validate kernel behavior. See [the 14.10 evidence correction](../docs/SYSCALL_557_14_10_EVIDENCE.md), [the corrected-MIB note](../docs/CORRECTED_MIB_14_10_EVIDENCE.md), and [the kldsym note](../docs/KLDSYM_14_10_EVIDENCE.md).
+The 46a harness executes the actual probe in isolated memory/syscall sandboxes, checking unchanged zero/sentinel buffers, injected writes, and checked-range boundaries. The 56l harness scripts three handlers (upstream-shaped, all-refused, all-empty) against the unmodified probe, asserting MIB bytes, call shapes, record parsing, and ktimer verdict text. The 57e harness scripts lookup-succeeds, errno-refusal, sentinel-rejection, pcall-failure, and unverified-string handlers against the unmodified probe, asserting echo rows, verdict text, and summary counts. All harnesses never connect to a console and do not validate kernel behavior. See [the 14.10 evidence correction](../findings/SYSCALL_557_14_10_EVIDENCE.md), [the corrected-MIB note](../findings/CORRECTED_MIB_14_10_EVIDENCE.md), and [the kldsym note](../findings/KLDSYM_14_10_EVIDENCE.md).
 
 ## `syscall_isolation_sweep.py`
 
@@ -293,8 +293,8 @@ sentinel line before the call, wraps `make_syscall(N)` (six zero args) in
 `pcall`, and prints a result line; the driver classifies each number as
 `RETURNED`, `RAISED`, `KILLED_IN_CALL`, `NO_OUTPUT` or `CONNECT_FAILED`
 (which aborts the sweep). `--repeat` re-runs each number; `--save` writes the
-table and JSON under `results/phase15_native_sysent/`. See
-`docs/AIO_RANGE_14_10_EVIDENCE.md` for the measurement gap that motivated it.
+table and JSON under `details/phase15_native_sysent/`. See
+`findings/AIO_RANGE_14_10_EVIDENCE.md` for the measurement gap that motivated it.
 
 `--save` writes the record after every number, not only at the end, so a console
 that freezes mid-range still leaves the measurements taken before it on disk. A
@@ -309,7 +309,7 @@ The wedge guard (on by default, `--no-wedge-guard` disables it) retries a number
 that answers nothing and aborts if it answers nothing again: a call that parks
 the Lua thread in the kernel leaves the socket accepting while every later probe
 times out. `--resume` drops every number that already has a record under
-`results/`, so an interrupted range can be restarted where it stopped rather
+`details/`, so an interrupted range can be restarted where it stopped rather
 than from the top.
 
 ## `bounds_fuzz.py`
@@ -332,7 +332,7 @@ python tools/bounds_fuzz.py --ps5-ip 203.0.113.26 --range 574-660 \
     --layouts a1_buf_size --sizes 0,0x100 --save
 ```
 
-Every record is appended to `results/phase17_new_vectors/bounds_fuzz_<stamp>.jsonl`
+Every record is appended to `details/phase17_new_vectors/bounds_fuzz_<stamp>.jsonl`
 as it lands, so a crash, a closed laptop or a console power cycle costs one probe
 instead of the run. `--resume` reads the newest journal (or the one named by
 `--journal`) and skips the triples already in it, so the same command can be
@@ -350,7 +350,7 @@ warning and is an explicit flag.
 Measures what a killed loader leaves behind. Every kill costs one loader process,
 and the game needs longer and longer to bring it back as the kills accumulate on
 one boot: nine seconds at first, then tens of seconds, and eventually the port
-stops accepting until the console is power cycled (`docs/SYSCALL_ABSENT_VS_LETHAL.md`).
+stops accepting until the console is power cycled (`findings/SYSCALL_ABSENT_VS_LETHAL.md`).
 
 Each round runs `probes/phase17_new_vectors/217a_restart_pressure.lua`, which prints
 one `SAMPLE` line of the counters a fresh process starts with (624 VM operation

@@ -10,7 +10,7 @@ This is a refined implementation model, not a demonstrated invalid access or an 
 
 ## Sources and method
 
-Reused ../aio-ownership/aio_following_bodies.asm.txt, lookup_complete.asm.txt and lookup_tail.asm.txt; ../implementation-research/aio663_body.asm.txt; ../aio-mode-ledger/AIO_MODE_LEDGER.md. All code locations are **kernel_text.bin file offsets**, not authenticated VAs. Original artifact: F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin; inherited SHA-256 406ab210236d4123e06495bcc8da82d8f89dac07266558dc8c0f80cc6cf55cf1. No original digest/byte comparison repeated.
+Reused ../aio-ownership/aio_following_bodies.asm.txt, lookup_complete.asm.txt and lookup_tail.asm.txt; ../implementation-research/aio663_body.asm.txt; ../aio-mode-ledger/AIO_MODE_LEDGER.md. All code locations are **kernel_text.bin file offsets**, not authenticated VAs. Original artifact: F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin; inherited SHA-256 406ab210236d4123e06495bcc8da82d8f89dac07266558dc8c0f80cc6cf55cf1. No original digest/byte comparison repeated.
 
 New narrow Capstone 5.0.7 decoding: descriptor publication at 0x399de0–0x399e20, preserved in descriptor_publish.asm.txt and NEW_WINDOW.json with a selected-window hash. Decoder script is preserved as data/procedure; repository code and original binary were not executed. Current source revision: 7e25a1174b5a3086b7e90d860d85f8ab7bad7a70. Original repositories and evidence unchanged.
 

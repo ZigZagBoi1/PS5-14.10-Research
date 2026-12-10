@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 825a: does destroying an osem object leave its name lookup live?
 --
--- Context (13.60 decode, base = file offset inside docs/dumps_13.60/kernel_text.bin):
+-- Context (13.60 decode, base = file offset inside findings/dumps_13.60/kernel_text.bin):
 --   549 create   @0xC16020  flags&0x100 -> [obj+0x54]=1 and name-table insert 0x8b354870
 --                           register(table, 0x120, obj, name); id returned in RAX
 --   550 destroy  @0xC16270  lookup(table,id,0x120); remove entry; unlock;

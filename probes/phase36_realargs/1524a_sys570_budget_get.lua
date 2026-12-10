@@ -2,9 +2,9 @@
 -- PROBE 1524a: syscall 570 budget_get -- the unclamped record loop
 --
 -- -- prior art:
---   docs/sysent-names-13.60.csv -- 570,budget_get,0x266350; the thunk at VA 0x8ac26350 is
+--   findings/sysent-names-13.60.csv -- 570,budget_get,0x266350; the thunk at VA 0x8ac26350 is
 --     "jmp 0xffffffff8af67610", so the body is 0xffffffff8af67610..0xffffffff8af67900.
---   docs/SYSENT_PRESENCE_14_10.md -- 570 has never been measured; the 532-676 sweeps skipped it
+--   findings/SYSENT_PRESENCE_14_10.md -- 570 has never been measured; the 532-676 sweeps skipped it
 --     (578a run 3 skip list 570/571/573/609/614/621) and the 1342a arg1 sweep covered 131 of 145
 --     numbers without it. probes/phase17_new_vectors/172a_sysctlbyname.lua called 570 as
 --     "sysctlbyname", which the 13.60 table contradicts -- this is the first real call shape.

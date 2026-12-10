@@ -1,6 +1,6 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1214a: dump eboot .text [0x100000, +0x100000) as hex, one line per 0x1000.
--- eboot .text is RX and readable (docs/EXEC_ONLY_LIBKERNEL_14_10.md); this completes the
+-- eboot .text is RX and readable (findings/EXEC_ONLY_LIBKERNEL_14_10.md); this completes the
 -- 4.6 MB image so that r10 shims and syscall sites can be disassembled offline.
 print("=== PROBE 1214a: eboot dump ===")
 local function N(v) if type(v)=="table" and v.tonumber then return v:tonumber() end return tonumber(v) or 0 end

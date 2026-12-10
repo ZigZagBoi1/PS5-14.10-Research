@@ -21,7 +21,7 @@
 --   security_flags = DATA_BASE + 0x0DA4064 (if the offset table is right)
 --   We can read security_flags from kernel memory and verify.
 --
--- prior art: 01_kernel_dump.lua, docs/DEBUG_SETTINGS_CHAIN_14_10.md
+-- prior art: 01_kernel_dump.lua, findings/DEBUG_SETTINGS_CHAIN_14_10.md
 
 print("=== PAYLOAD 07: KERNEL SEGMENT OFFSETS ===")
 print("FIRMWARE: 13.60 (jailbroken)")

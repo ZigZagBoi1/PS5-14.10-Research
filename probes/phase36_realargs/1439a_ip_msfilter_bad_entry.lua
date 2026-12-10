@@ -23,11 +23,11 @@
 --   set rejects AND get faults or answers a wild numsrc -> corruption
 --
 -- Prior art:
---   1435a results/phase36_realargs/1435a_ip_msfilter_ifindex_20261109_164339.txt
---   1434a results/phase36_realargs/1434a_ip_mcast_surface_20261109_164244.txt
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
---   1432a results/phase36_realargs/1432a_msfilter_tail_reuse_20261109_163702.txt
---   docs/PRIVATE_IPV6_MSFILTER_1360_STATIC_2026-10-22.md
+--   1435a details/phase36_realargs/1435a_ip_msfilter_ifindex_20261109_164339.txt
+--   1434a details/phase36_realargs/1434a_ip_mcast_surface_20261109_164244.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1432a details/phase36_realargs/1432a_msfilter_tail_reuse_20261109_163702.txt
+--   findings/PRIVATE_IPV6_MSFILTER_1360_STATIC_2026-10-22.md
 
 print("=== PROBE 1439a: V4 MSFILTER BAD-ENTRY STATE ===")
 print("")

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Audit the 13.60 Sony handler bodies for copyin/free aliasing.
 
-Only useful with the offline dump in docs/dumps_13.60/. Resolves each
+Only useful with the offline dump in findings/dumps_13.60/. Resolves each
 sysent sy_call through its `jmp rel32` stub chain, disassembles the body
 linearly, and reports handlers where the destination slot of a copyin is
 later passed to free - the shape where a failed copyin leaves a stack
 slot holding a stale pointer that is then freed.
 
-Usage: python tools/handler_audit.py [--dump docs/dumps_13.60]
+Usage: python tools/handler_audit.py [--dump findings/dumps_13.60]
 """
 import argparse
 import os
@@ -87,7 +87,7 @@ def audit(kt, narg, body):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dump", default="docs/dumps_13.60")
+    ap.add_argument("--dump", default="findings/dumps_13.60")
     args = ap.parse_args()
     kt, se = load(args.dump)
     rows = []

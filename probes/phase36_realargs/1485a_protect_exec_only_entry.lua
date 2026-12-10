@@ -19,10 +19,10 @@
 -- [C] 547 on whatever changed, to confirm the vm_map really moved
 --
 -- -- prior art:
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (the prot matrix)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (which entries are prot 4)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (device windows moved)
---   docs/DEAD_ENDS.md: "Module data is unreadable" (377a/378a)
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (the prot matrix)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (which entries are prot 4)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (device windows moved)
+--   findings/DEAD_ENDS.md: "Module data is unreadable" (377a/378a)
 
 print("=== PROBE 1485a: PROTECT AN EXECUTE-ONLY ENTRY ===")
 

@@ -15,11 +15,11 @@
 -- the read-back; a store the pmap refuses leaves it.
 --
 -- -- prior art:
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (contents, 4 kernel-shaped qwords)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 moves 0x33 -> 3)
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (store oracle calibration)
---   docs/DEAD_ENDS.md (GPU device mappings read dead before this; 376a, 380a)
---   docs/DMEM_WINDOW_14_10.md (the dmem0 window is already writable RAM)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (contents, 4 kernel-shaped qwords)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 moves 0x33 -> 3)
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (store oracle calibration)
+--   findings/DEAD_ENDS.md (GPU device mappings read dead before this; 376a, 380a)
+--   findings/DMEM_WINDOW_14_10.md (the dmem0 window is already writable RAM)
 
 print("=== PROBE 1481b: ARE THE GPU WINDOWS WRITABLE ===")
 

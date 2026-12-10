@@ -239,7 +239,7 @@ def summarize(results):
     survived validation, how many matched a known fingerprint, and which
     validation failures dominate.  Distinct VPs among valid matching runs are
     reported to make ASLR-slide variance visible for cross-firmware review
-    (see docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md and issue #295).
+    (see findings/DATA_GATHER_FAIL_CLOSED_2026-11-25.md and issue #295).
     """
     verdict_counts = Counter()
     error_counts = Counter()

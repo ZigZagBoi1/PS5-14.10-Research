@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1221a: does the STOCK loader stub deliver argument 4 after all?
 --
--- docs/THREADING_ALIVE_14_10.md (upstream) describes the loader's syscall address as
+-- findings/THREADING_ALIVE_14_10.md (upstream) describes the loader's syscall address as
 --   mov rax, 116 ; mov r10, rcx ; syscall ; ret
 -- and the loader takes gettimeofday_import + 7. If that shape is right, +7 is "mov r10, rcx",
 -- not "0f 05", and argument 4 has always been delivered. That contradicts this session's

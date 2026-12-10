@@ -19,11 +19,11 @@
 -- [D] drain the socket and prove it is still a working descriptor
 --
 -- -- prior art:
---   results/phase36_realargs/1515a_sys548_op3_fault_race_20261109_230554.txt (the user-read
+--   details/phase36_realargs/1515a_sys548_op3_fault_race_20261109_230554.txt (the user-read
 --     version: control clean in 200 rounds, then the process died during the racing phase)
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry and
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry and
 --     the carve page reads zero)
---   results/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (quiescent clip clean)
+--   details/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (quiescent clip clean)
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (the socketpair shape used here:
 --     mk(135)(1, 1, 0, &pair, 0, 0))
 --   probes/phase35_dead_end_reruns/1350b_sys622_kill_containment.lua (thread spawn convention; the

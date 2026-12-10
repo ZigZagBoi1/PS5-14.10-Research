@@ -2,7 +2,7 @@
 -- PROBE 275a: real-args discrimination for the 677+ kill range
 --
 -- Context: the 14.10 isolation sweep killed on all of 677-707 with six zero
--- arguments. The 13.60 sysent names CSV (docs/sysent-names-13.60.csv) lists
+-- arguments. The 13.60 sysent names CSV (findings/sysent-names-13.60.csv) lists
 -- 735 entries, and the recovered kernel text resolves every 677-734 thunk:
 -- 53 real handlers (wait6 677, cap_* 678-682, bindat 683 ... pipe2 687,
 -- ppoll 690, numa_* 693/694, apr_* 700-704, get_phys_page_size 705 ...),

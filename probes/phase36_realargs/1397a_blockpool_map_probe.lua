@@ -15,7 +15,7 @@
 --
 -- Question 2 - the type gate. blockpool_map (654), blockpool_unmap (655) and blockpool_move (673)
 -- take a user VA, look it up in the process's own vm_map (proc+0x200 -> vmspace), and require
--- `entry->object->type == 0xb` (byte at object+0x9d). Nothing else. docs/DEAD_ENDS.md:85 records
+-- `entry->object->type == 0xb` (byte at object+0x9d). Nothing else. findings/DEAD_ENDS.md:85 records
 -- 673 refusing the GPU anonymous mapping, but an anonymous MAP_PRIVATE page has no backing object
 -- at all, so that test could never have reached the type comparison. The candidates below are the
 -- mappings that DO have an object: a MAP_SHARED file mapping (/app0/eboot.bin), MAP_SHARED device
@@ -25,12 +25,12 @@
 -- operation actually ran.
 --
 -- -- prior art:
---   results/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptor mint works)
---   results/kernel_handlers/asm/sys_654.asm:11469 (blockpool_map, the 0xb gate)
---   results/kernel_handlers/asm/sys_655.asm (blockpool_unmap, same gate)
---   results/kernel_handlers/asm/sys_657.asm:4114 (blockpool_batch, opcode jump table 1..5)
---   results/kernel_handlers/asm/sys_673.asm:13154 (blockpool_move, same gate)
---   docs/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
+--   details/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptor mint works)
+--   details/kernel_handlers/asm/sys_654.asm:11469 (blockpool_map, the 0xb gate)
+--   details/kernel_handlers/asm/sys_655.asm (blockpool_unmap, same gate)
+--   details/kernel_handlers/asm/sys_657.asm:4114 (blockpool_batch, opcode jump table 1..5)
+--   details/kernel_handlers/asm/sys_673.asm:13154 (blockpool_move, same gate)
+--   findings/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
 
 print("=== PROBE 1397a: BLOCKPOOL DESCRIPTOR AND THE TYPE 0xB GATE ===")
 

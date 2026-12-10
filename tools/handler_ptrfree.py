@@ -14,7 +14,7 @@ If such a site is reachable, the kernel frees an address chosen by the
 caller. Sites where the copied value is only compared or copied out are
 not reported.
 
-Usage: python tools/handler_ptrfree.py [--dump docs/dumps_13.60]
+Usage: python tools/handler_ptrfree.py [--dump findings/dumps_13.60]
 """
 import argparse
 import os
@@ -41,7 +41,7 @@ def slot(op):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dump", default="docs/dumps_13.60")
+    ap.add_argument("--dump", default="findings/dumps_13.60")
     args = ap.parse_args()
     with open(os.path.join(args.dump, "kernel_text.bin"), "rb") as handle:
         kt = handle.read()

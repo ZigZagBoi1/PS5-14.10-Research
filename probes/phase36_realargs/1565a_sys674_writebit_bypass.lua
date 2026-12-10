@@ -27,12 +27,12 @@
 -- write into text will almost certainly kill the loader at the next call.
 --
 -- prior art:
---   results/phase36_realargs/1563a_sys674_record_bound_20261110_194414.txt
+--   details/phase36_realargs/1563a_sys674_record_bound_20261110_194414.txt
 --     -- 674 writes min(entries, 400) * 72 bytes to an attacker-chosen address.
---   docs/ARG1_CLASSES_14_10.md:308 -- copyout argument order (user = rsi).
---   docs/HANDLER_CLAIM_CORRECTIONS.md:554 -- per-record copy is min(0x48, uap[8]).
+--   findings/ARG1_CLASSES_14_10.md:308 -- copyout argument order (user = rsi).
+--   findings/HANDLER_CLAIM_CORRECTIONS.md:554 -- per-record copy is min(0x48, uap[8]).
 --   424a-424c -- mprotect refuses the execute bit; 1535a/1562a -- 548 op 2 too.
---   docs/DEAD_ENDS.md "Module data is unreadable" -- p=1 and p=4 pages fault on
+--   findings/DEAD_ENDS.md "Module data is unreadable" -- p=1 and p=4 pages fault on
 --     read, so eboot text (p=5) is the only readback-capable target.
 
 print("=== PROBE 1565a: does 674's copyout respect the user page write bit? ===")

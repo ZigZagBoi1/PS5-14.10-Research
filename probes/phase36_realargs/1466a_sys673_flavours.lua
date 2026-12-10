@@ -21,11 +21,11 @@
 --   refused every address for the same reason, so the same flavour sweep is run for 654 afterwards.
 --
 -- -- prior art:
---   results/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt
---   results/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt
---   results/phase36_realargs/1452a_fault_teardown_race_20261109_174104.txt (a loader thread fault kills the process)
---   docs/VM_LAYER_14_10.md section 2
---   docs/DMEM_WINDOW_14_10.md
+--   details/phase36_realargs/1451a_sys673_object_type_20261109_172829.txt
+--   details/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt
+--   details/phase36_realargs/1452a_fault_teardown_race_20261109_174104.txt (a loader thread fault kills the process)
+--   findings/VM_LAYER_14_10.md section 2
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1466a: 673/654 ACROSS MAPPING FLAVOURS ===")
 print("")

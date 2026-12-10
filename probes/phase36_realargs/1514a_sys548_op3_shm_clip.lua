@@ -25,13 +25,13 @@
 --     neither the written pattern nor zeros
 --
 -- -- prior art:
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 SPLITS an entry;
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 SPLITS an entry;
 --     three entries afterwards, markers outside the carve survive)
---   results/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (the clip leaves a
+--   details/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (the clip leaves a
 --     vnode page-cache object readable through a second mapping)
---   results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10)
---   results/phase34_shm_race/932b_*.txt (shm lifecycle correct across unlink/close)
---   results/phase34_shm_race/933a_*.txt (eight stale mappings unchanged after unlink+close --
+--   details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10)
+--   details/phase34_shm_race/932b_*.txt (shm lifecycle correct across unlink/close)
+--   details/phase34_shm_race/933a_*.txt (eight stale mappings unchanged after unlink+close --
 --     refcounting held for the unlink path, but the CLIP path was never exercised)
 --   probes/phase19_posixshm/391a_shm_open_retest.lua (the shm_open/ftruncate/mmap shape used here)
 

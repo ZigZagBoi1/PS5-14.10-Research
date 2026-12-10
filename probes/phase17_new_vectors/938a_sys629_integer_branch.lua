@@ -2,7 +2,7 @@
 -- PROBE 938a: sys 629 with arg1 == 1 (the branch that skips the name copy and the
 --             authority test)
 --
--- Context: the 13.60 decompilation in results/kernel_handlers/decompiled/sys_629.c
+-- Context: the 13.60 decompilation in details/kernel_handlers/decompiled/sys_629.c
 -- shows two paths:
 --     if (uap[0] == 1)  prison = NULL;                      <- no copyinstr, no gate
 --     else { copyinstr(uap[0] -> 0x400 buf, max 0x400); require buf[0] == '/';

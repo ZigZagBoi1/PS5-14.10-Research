@@ -109,7 +109,7 @@ def main():
     if args.save:
         os.makedirs("results", exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        path = Path("results") / ("probe_batch_%s.json" % stamp)
+        path = Path("details") / ("probe_batch_%s.json" % stamp)
         content = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
         try:
             _write_new_file(path, content)

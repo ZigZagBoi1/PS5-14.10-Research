@@ -15,10 +15,10 @@
 --   0x11, 0x12, 0x1B, 0x1C and 0x03/0x04/0x08/0x0C are excluded: they kill or park.
 --
 -- -- prior art:
---   results/phase36_realargs/1462a_sys601_cmd12_name_20261109_175525.txt
---   results/phase36_realargs/1461a_sys601_matrix_tail_20261109_175346.txt
---   results/phase36_realargs/1383a_601_command_matrix_*.txt (0x00 -> 00000100 00000000)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/phase36_realargs/1462a_sys601_cmd12_name_20261109_175525.txt
+--   details/phase36_realargs/1461a_sys601_matrix_tail_20261109_175346.txt
+--   details/phase36_realargs/1383a_601_command_matrix_*.txt (0x00 -> 00000100 00000000)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 
 print("=== PROBE 1464a: SYS 601 FULL BUFFER DUMP ===")
 print("")

@@ -20,10 +20,10 @@
 -- [E] one guarded dword read on any entry that became prot 3
 --
 -- -- prior art:
---   results/phase36_realargs/1410a_* and 1411a_* (the ACL boundary and the lone 0x1000000000 rung)
---   results/phase36_realargs/1412a_* (this window accepts only prot 0/1)
---   results/phase36_realargs/1490a_rx_to_rw_20261109_215813.txt (a read-only POLICY still refuses 548)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 does move device entries)
+--   details/phase36_realargs/1410a_* and 1411a_* (the ACL boundary and the lone 0x1000000000 rung)
+--   details/phase36_realargs/1412a_* (this window accepts only prot 0/1)
+--   details/phase36_realargs/1490a_rx_to_rw_20261109_215813.txt (a read-only POLICY still refuses 548)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 does move device entries)
 
 print("=== PROBE 1491a: DMEM READ-ONLY WINDOW UNDER 548 ===")
 

@@ -1,10 +1,10 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1075a: ioctl on the newly enumerated device nodes. This extends probe 43n rather than
 -- opening a new surface: 43n already opened /dev/hid (fd 23) and issued ioctl(54) on that fd,
--- recording Sony error 0x80740004 for every code (docs/PROBE_INDEX.md:115). Many earlier ioctl
+-- recording Sony error 0x80740004 for every code (findings/PROBE_INDEX.md:115). Many earlier ioctl
 -- probes used the loader's own tty, so "ioctl was never tested on a device" is false; what was
 -- never done is a sweep across the thirteen nodes that this devfs actually exposes
--- (docs/DEVFS_NAMESPACE_14_10.md), including the ones whose read() returns -1.
+-- (findings/DEVFS_NAMESPACE_14_10.md), including the ones whose read() returns -1.
 --
 -- Two measurement rules this probe follows:
 --   rv != -1 is not success. 22 is EINVAL and also the fd number camera returned, so EINVAL is

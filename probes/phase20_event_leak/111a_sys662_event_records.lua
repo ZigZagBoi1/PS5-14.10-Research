@@ -2,7 +2,7 @@
 -- PROBE 111a: sys 662 event records — the shared helper that leaks a kernel pointer
 --
 -- Context: the 13.60 dump resolves sys 662 to body 0x3af900 -> shared helper
--- 0x3af920 (docs/HANDLER_CLAIM_CORRECTIONS.md §5). That helper:
+-- 0x3af920 (findings/HANDLER_CLAIM_CORRECTIONS.md §5). That helper:
 --   * reads a count from uap and accepts every count >= 0x81 (lower bound, not
 --     an upper bound),
 --   * allocates count*4 bytes with a 32-bit `lea` and copies count*4 bytes with

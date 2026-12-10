@@ -21,12 +21,12 @@
 --   [A] is a user-page control and must change the marker.
 --
 -- -- prior art:
---   probes/phase36_realargs/1456a_kernel_readable.lua + results/..._20261109_174438.txt (thr_new
+--   probes/phase36_realargs/1456a_kernel_readable.lua + details/..._20261109_174438.txt (thr_new
 --     child: control OK, first kernel target killed the process)
---   .local/1331a.lua + results/1331a_20261109_094441.txt (thr_create presence sweep, 25/512 present)
---   results/phase17_new_vectors/1199a/1199b/1199c (512 contained faults)
---   results/phase17_new_vectors/384b_child_write_minimal.lua (chain shapes)
---   docs/FAULT_CODE_ORACLE_14_10.md
+--   .local/1331a.lua + details/1331a_20261109_094441.txt (thr_create presence sweep, 25/512 present)
+--   details/phase17_new_vectors/1199a/1199b/1199c (512 contained faults)
+--   details/phase17_new_vectors/384b_child_write_minimal.lua (chain shapes)
+--   findings/FAULT_CODE_ORACLE_14_10.md
 
 print("=== PROBE 1457a: KERNEL READABILITY VIA THR_CREATE CHILDREN ===")
 print("")

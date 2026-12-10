@@ -3,7 +3,7 @@
 --
 -- 1409a measured 628(phys, 0x4000) for phys = 0x100000000 / 0x200000000 /
 -- 0x1000000000 and got EBUSY(16) where earlier probes recorded EINVAL.  EBUSY is
--- not a shape rejection: per docs/DMEM_628_AND_SYSCALL_585_14_10.md the worker
+-- not a shape rejection: per findings/DMEM_628_AND_SYSCALL_585_14_10.md the worker
 -- looks for a descriptor of the named container whose state byte 0x69 == 0xfe and
 -- whose [base, base+len) covers the request, so EBUSY means the lookup ran and
 -- found something in the wrong state.  That is the first sign of life on this call.
@@ -17,10 +17,10 @@
 -- at container_table-0xE8, which panics the console (a fixed-address kernel write).
 --
 -- Prior art:
---   1409a results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
---   1397d results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
---   docs/DMEM_628_AND_SYSCALL_585_14_10.md
---   docs/DMEM_WINDOW_14_10.md
+--   1409a details/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
+--   1397d details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
+--   findings/DMEM_628_AND_SYSCALL_585_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1436a: 628 mmap_dmem PHYSICAL SWEEP ===")
 print("")

@@ -21,15 +21,15 @@
 -- [E] unmap A, reopen the file, read the same bytes back and confirm the file is intact
 --
 -- -- prior art:
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits: 16 MiB ->
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits: 16 MiB ->
 --     0x4000 / 0x4000 / 0xFF8000, markers outside the carve survive)
---   results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10;
+--   details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10;
 --     rv equals the requested address)
---   results/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt (op 3 strips exec then
+--   details/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt (op 3 strips exec then
 --     applies write-implies-read)
---   results/phase36_realargs/1490a_rx_to_rw_20261109_215813.txt (op 2 refuses to lower any of the
+--   details/phase36_realargs/1490a_rx_to_rw_20261109_215813.txt (op 2 refuses to lower any of the
 --     41 executable entries -- but those are not vnode entries, so the clip path never ran)
---   results/phase34_shm_race/932b_*.txt, 933a_*.txt (shm objects refcount correctly; a shm object
+--   details/phase34_shm_race/932b_*.txt, 933a_*.txt (shm objects refcount correctly; a shm object
 --     is OBJT_SWAP, not OBJT_VNODE)
 --   probe 56o (fstat on /app0/eboot.bin: size 0x63192E, so 0x40000 is well inside the file)
 

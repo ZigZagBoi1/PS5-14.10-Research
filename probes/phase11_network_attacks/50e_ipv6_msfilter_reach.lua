@@ -6,7 +6,7 @@
 -- issued on 14.10: the 31 sockopt sweep covers gets for options 1-73 and only
 -- three IPv6 sets (1, 63, 50). This probe does NOT attempt the race. It answers
 -- the prior question: is a handler present behind option 74, and is it shaped
--- like upstream? See docs/CVE-2026-49412-PS5-14.10.md.
+-- like upstream? See findings/CVE-2026-49412-PS5-14.10.md.
 --
 -- Layout: sockaddr_storage (128), __msfilterreq (12 + 128 + 8 = 148).
 

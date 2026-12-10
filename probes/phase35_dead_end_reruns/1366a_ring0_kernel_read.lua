@@ -51,11 +51,11 @@
 -- userdata, not a plain Lua number (`addr + off` on the userdata gives a uint64).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
---   results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
---   results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
---   docs/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b33)
+--   details/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
+--   details/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   details/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
+--   findings/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b33)
 
 if _G.__p1366_ran then
     print("[!] RE-ENTRY - the installed frame resumed the old RIP. Stopping.")

@@ -14,7 +14,7 @@
 --   +0x18 protection (dword)      +0x1C op (byte)
 -- which is SceKernelBatchMapEntry, i.e. 548 is the syscall under sceKernelBatchMap2.
 --
--- The 13.60 body (VA 0xffffffff8b47be60, decoded from docs/dumps_13.60) shows op 2's case at
+-- The 13.60 body (VA 0xffffffff8b47be60, decoded from findings/dumps_13.60) shows op 2's case at
 -- 0xffffffff8b47c0b0: it checks start and length alignment with `test esi,0x3fff` / `test edx,0x3fff`
 -- (32-bit, so only the low half of each qword), refuses protection bit 0x8 (`and ecx,8; jne`),
 -- normalises WRITE into READ|WRITE (`shr ecx,1; and ecx,0xffffffc1; or ecx,edi`), then calls
@@ -29,13 +29,13 @@
 -- without ever asking for an executable page.
 --
 -- -- prior art:
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (the byte map above)
---   results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract, op 2 works)
---   results/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
---   docs/dumps_13.60/kernel_text.bin (op 2 body decoded at 0xffffffff8b47c0b0)
---   results/phase14_final_push/55f_674_deep_dump_20261018_100958.txt (674 record layout)
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (the byte map above)
+--   details/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract, op 2 works)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
+--   findings/dumps_13.60/kernel_text.bin (op 2 body decoded at 0xffffffff8b47c0b0)
+--   details/phase14_final_push/55f_674_deep_dump_20261018_100958.txt (674 record layout)
 --   results 1362a (547 whole-record dump: {start_lo, start_hi, end_lo, end_hi, prot, flags})
---   docs/VM_LAYER_14_10.md (munmap/mprotect/673 behaviour already measured)
+--   findings/VM_LAYER_14_10.md (munmap/mprotect/673 behaviour already measured)
 
 print("=== PROBE 1479c: SYS 548 PROTECT SEMANTICS ===")
 

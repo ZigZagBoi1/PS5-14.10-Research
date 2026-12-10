@@ -11,7 +11,7 @@ Probe 562m injects 64 bytes into stdout via child ROP write(1):
   +0x30: 0xDEADFACECAFEBABE (end marker — confirms child completed reads)
   +0x38: 0xFEEDBABE12345678 (end marker 2 — pre-filled, unchanged if child dies)
 
-Usage: python3 tools/extract_phys_read.py results/phase32_aio_race/562m_*.txt
+Usage: python3 tools/extract_phys_read.py details/phase32_aio_race/562m_*.txt
 """
 import sys, struct
 

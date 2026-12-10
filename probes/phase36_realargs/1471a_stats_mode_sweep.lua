@@ -16,9 +16,9 @@
 --   space is credential-gated.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (671 in the arg1 sweep)
---   results/phase17_new_vectors/55e*.txt (671 modes 1/2, 642 never swept)
---   docs/SYSENT_PRESENCE_14_10.md
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (671 in the arg1 sweep)
+--   details/phase17_new_vectors/55e*.txt (671 modes 1/2, 642 never swept)
+--   findings/SYSENT_PRESENCE_14_10.md
 
 print("=== PROBE 1471a: 671 / 642 MODE SWEEP ===")
 print("")

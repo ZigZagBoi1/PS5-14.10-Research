@@ -2,11 +2,11 @@
 -- PROBE 1413a: /dev/dmem driver ioctls - the ACL / set_pid_and_prot path - and the full /dev name list.
 --
 -- prior art:
---   results/phase36_realargs/1412a_dmem_64g_window_20261109_153207.txt
+--   details/phase36_realargs/1412a_dmem_64g_window_20261109_153207.txt
 --     the aperture is [0, ~0x110000000) RW plus a second window at exactly 0x1000000000 that
 --     accepts prot 0 and prot 1 and refuses prot 2/3/5/7/0x13 - granted READ-ONLY. MAP_PRIVATE
 --     is refused EINVAL. The 64 GiB page reads all zero except +0x120 = 2.
---   results/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
+--   details/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
 --     the driver checks offset+length, not offset alone.
 --   agent://DmemDriver (scout, this session): 13.60 dmem dispatch at 0xffffffff8ad91ec9; the
 --     arm at 0xffffffff8ad92213 covers commands 0x80108002 / 0x80108015 / 0xC010801A and
@@ -15,7 +15,7 @@
 --   probes/phase17_new_vectors/278a_node_ioctl_sweep.lua - the earlier sweep used only
 --     16-bit command numbers 0x0000..0xFFFF on /dev/<name>, so the 0x80-group IOC-encoded
 --     dmem commands were never sent.
---   docs/DEVICE_IOCTL_14_10.md
+--   findings/DEVICE_IOCTL_14_10.md
 --
 -- Why: the read-only grant at 64 GiB is probably dmem_acl's doing. If one of these ioctls
 -- sets pid+prot for a GPU range - the names in the dump say exactly that - then a range we

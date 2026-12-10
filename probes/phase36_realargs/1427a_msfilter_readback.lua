@@ -9,14 +9,14 @@
 -- changes - and the race gets a detector.
 --
 -- Prior art:
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
 --       aligned 152-byte __msfilterreq: join 0, INCLUDE/EXCLUDE 0src 0, INCLUDE 1src 0,
 --       invalid mode 99 -1, 148-byte struct -1, invalid family -1
 --   50g .../50g_ipv6_msfilter_source_sizes_20261022_184026.txt
 --       1/16/64/128 sources accepted, 256 rejected
 --   50w .../50w_ipv6_msfilter_valid_call_race_20261022_195515.txt
 --       173 accepted / 1875 rejected during 2048 leave/rejoin pairs, no UAF
---   docs/CVE-2026-49412-PS5-14.10.md, docs/IPV6_ANCILLARY_14_10.md
+--   findings/CVE-2026-49412-PS5-14.10.md, findings/IPV6_ANCILLARY_14_10.md
 --   CLAUDE.md still claims option 74 is uniformly refused; 50f refutes that with
 --   the corrected layout, so the claim is a stale defect artefact.
 --

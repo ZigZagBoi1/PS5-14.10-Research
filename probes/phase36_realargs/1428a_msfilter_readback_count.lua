@@ -16,12 +16,12 @@
 -- the real list is visible immediately, and kernel heap contents land in it.
 --
 -- Prior art:
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
 --       correct 152-byte __msfilterreq; INCLUDE/EXCLUDE 0src 0, INCLUDE 1src 0
 --   50g .../50g_ipv6_msfilter_source_sizes_20261022_184026.txt  128 accepted, 256 not
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
 --       oracle works; 128 sources accepted, 129 ENOSPC(55)
---   docs/CVE-2026-49412-PS5-14.10.md
+--   findings/CVE-2026-49412-PS5-14.10.md
 
 print("=== PROBE 1428a: MSFILTER READBACK COUNT TRUST ===")
 print("")

@@ -21,9 +21,9 @@
 -- [D] 548 control on an anon page so a blanket refusal is distinguishable from a dead syscall
 --
 -- -- prior art:
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the /AO records and flags 0xC)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 on a device entry)
---   results/phase36_realargs/1485a_protect_exec_only_entry_20261109_203825.txt (an EACCES refusal)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the /AO records and flags 0xC)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (op 2 on a device entry)
+--   details/phase36_realargs/1485a_protect_exec_only_entry_20261109_203825.txt (an EACCES refusal)
 --   probes/phase17_new_vectors/1251a_674_calibration.lua (the 674 call shape used here)
 
 print("=== PROBE 1489a: /AO SHARED STATE UNDER 548 ===")

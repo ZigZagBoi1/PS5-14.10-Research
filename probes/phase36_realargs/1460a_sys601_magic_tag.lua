@@ -6,7 +6,7 @@
 --   shapes could never have worked: the branch that copies a caller struct into the process write
 --   slots is preceded by a magic compare, and the caller struct is not even read until it matches.
 --
---   docs/dumps_13.60/kernel_text.bin, VA 0xffffffff8b6614c0 (601 handler 0xffffffff8b660630):
+--   findings/dumps_13.60/kernel_text.bin, VA 0xffffffff8b6614c0 (601 handler 0xffffffff8b660630):
 --
 --       8b6614c1  cmp eax, 0xa0020102          <- MAGIC in eax
 --       8b6614c6  jne 0xffffffff8b661838      -> refusal path
@@ -36,11 +36,11 @@
 --   601's real command table, rv=-1 keeps 601 closed.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (arg1=0 -> -1 twice)
---   results/phase36_realargs/1383a (601 command matrix: 0x00 writes 0x100, 0x01 EINVAL/EFAULT,
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (arg1=0 -> -1 twice)
+--   details/phase36_realargs/1383a (601 command matrix: 0x00 writes 0x100, 0x01 EINVAL/EFAULT,
 --     0x02/0x05/0x06 ENOSYS, 0x07/0x09/0x0B rv=0 no write, 0x0A EPERM, 0x0C parks)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
---   docs/dumps_13.60/kernel_text.bin (the body quoted above, VA 0xffffffff8b6614c0)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
+--   findings/dumps_13.60/kernel_text.bin (the body quoted above, VA 0xffffffff8b6614c0)
 
 print("=== PROBE 1460a: SYS 601 COMMAND 0x12 WITH THE MAGIC TAG ===")
 print("")

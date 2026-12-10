@@ -25,10 +25,10 @@
 -- every step reports only rv, errno, processed and the 547 record; nothing is dereferenced
 --
 -- -- prior art:
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (ops 0/1/3/4 with +0x08 = 0)
---   results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (len must be 0x4000)
---   probes/phase22_devices/122a_mmap_dmem_direct.lua and results/phase17_new_vectors/122a4_* (628 refused)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the full 336-entry map)
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (ops 0/1/3/4 with +0x08 = 0)
+--   details/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (len must be 0x4000)
+--   probes/phase22_devices/122a_mmap_dmem_direct.lua and details/phase17_new_vectors/122a4_* (628 refused)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the full 336-entry map)
 
 print("=== PROBE 1488b: SYS 548 MAP OPS AND A DESCRIPTOR ===")
 

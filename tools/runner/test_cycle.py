@@ -38,7 +38,7 @@ def test_full_cycle():
     # Simulate analysis work
     db.complete_task(task1["id"],
         result="UMA zone allocator confirmed via FreeBSD source",
-        evidence_refs=["docs/FINDINGS.md:42"])
+        evidence_refs=["findings/FINDINGS.md:42"])
     print(f"  Completed with result")
 
     # Checkpoint
@@ -67,7 +67,7 @@ def test_full_cycle():
 
     db2.complete_task(task2["id"],
         result="No evidence of double-free in captures",
-        evidence_refs=["results/phase2_kernel_objects/10_umtx_stress_20261015_190047.txt"])
+        evidence_refs=["details/phase2_kernel_objects/10_umtx_stress_20261015_190047.txt"])
     db2.save_checkpoint("session-2", {"tasks_done": 2})
     print(f"  Completed and checkpointed")
     print()

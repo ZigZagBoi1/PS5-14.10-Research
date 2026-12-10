@@ -14,11 +14,11 @@
 -- read back with claim 1 and 128, and count how many dwords the kernel writes.
 --
 -- Prior art:
---   1434a results/phase36_realargs/1434a_ip_mcast_surface_20261109_164244.txt
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
---   1428a results/phase36_realargs/1428a_msfilter_readback_count_20261109_162635.txt
---   1432a results/phase36_realargs/1432a_msfilter_tail_reuse_20261109_163702.txt
---   docs/PRIVATE_IPV6_MSFILTER_1360_STATIC_2026-10-22.md
+--   1434a details/phase36_realargs/1434a_ip_mcast_surface_20261109_164244.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1428a details/phase36_realargs/1428a_msfilter_readback_count_20261109_162635.txt
+--   1432a details/phase36_realargs/1432a_msfilter_tail_reuse_20261109_163702.txt
+--   findings/PRIVATE_IPV6_MSFILTER_1360_STATIC_2026-10-22.md
 
 print("=== PROBE 1435a: IP_MSFILTER IFINDEX DISCOVERY ===")
 print("")

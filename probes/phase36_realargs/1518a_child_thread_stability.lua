@@ -19,14 +19,14 @@
 --     "blocking on a full socket buffer" from "the loop is unstable"
 --
 -- -- prior art:
---   results/phase36_realargs/1517a_sys548_op3_race_bisect_20261109_231611.txt ([C] spawn=OK then the
+--   details/phase36_realargs/1517a_sys548_op3_race_bisect_20261109_231611.txt ([C] spawn=OK then the
 --     connection ended with no op 3 in the process -- the death this probe explains)
---   results/phase36_realargs/1516a_sys548_op3_kernel_fault_race_20261109_231009.txt
---   results/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (a Lua thread printing to
+--   details/phase36_realargs/1516a_sys548_op3_kernel_fault_race_20261109_231009.txt
+--   details/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt (a Lua thread printing to
 --     the same socket while main printed -- concurrent Lua threads CAN work)
---   results/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_105*.txt (spawned thread,
+--   details/phase35_dead_end_reruns/1350b_sys622_kill_containment_20261109_105*.txt (spawned thread,
 --     process ended)
---   docs/THREADING_ALIVE_14_10.md
+--   findings/THREADING_ALIVE_14_10.md
 
 print("=== PROBE 1518a: WHAT KILLS A SPAWNED LUA THREAD ===")
 

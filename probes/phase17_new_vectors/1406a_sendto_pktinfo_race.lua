@@ -17,7 +17,7 @@
 -- scan in recv buffer, process survival.
 --
 -- prior art: 1402a (dual setsockopt), 564a (IPv6 option test),
--- docs/EXPLOIT_SURFACE_ANALYSIS_13.60.md (CVE-2020-7457 analysis)
+-- findings/EXPLOIT_SURFACE_ANALYSIS_13.60.md (CVE-2020-7457 analysis)
 
 print("=== PROBE 1406a: SENDTO vs PKTINFO RACE ===")
 print("")

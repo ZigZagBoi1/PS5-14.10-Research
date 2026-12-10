@@ -1,7 +1,7 @@
 [
   {
     "path": "F:\\PS5-14.10-Research\\results\\42f2_fast_phys_scan_20261016_070400.txt",
-    "relative_path": "results/42f2_fast_phys_scan_20261016_070400.txt",
+    "relative_path": "details/42f2_fast_phys_scan_20261016_070400.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "d6d5ece42d8c00d87859c039093be95fc15341e5",
     "sha256_inherited": "1a7073705ce8a110e733cbfd45a90fdfdff47ea33a313d2b034fff70a519cba7",
@@ -39,7 +39,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43a_kldstat_kaslr_20261016_180703.txt",
-    "relative_path": "results/43a_kldstat_kaslr_20261016_180703.txt",
+    "relative_path": "details/43a_kldstat_kaslr_20261016_180703.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "089625a515ffa9939919deabd26a34d246ec442e",
     "sha256_inherited": "bc85f375a32407fe3d841d66de40289770015f6c0772496d22d112811a040209",
@@ -68,7 +68,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43b_kldsym_resolve_20261016_180719.txt",
-    "relative_path": "results/43b_kldsym_resolve_20261016_180719.txt",
+    "relative_path": "details/43b_kldsym_resolve_20261016_180719.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "1dd4a323d298d92204174083210eea8481b1a3d0",
     "sha256_inherited": "05d9a2ca84a6e0d663db4049f0ec40ec6e3ed9991e1a055813137ab30e0e0ae1",
@@ -93,7 +93,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43c_sysarch_gsbase_20261016_180744.txt",
-    "relative_path": "results/43c_sysarch_gsbase_20261016_180744.txt",
+    "relative_path": "details/43c_sysarch_gsbase_20261016_180744.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "574fe3a466358b6c37c855442e55ec54bb2ce622",
     "sha256_inherited": "924a68a3b0c6b1bd3c5ff3f1e37b2beac48f2e2f55b5f3a16dcc3d845fbd24c1",
@@ -135,7 +135,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43d_kinfo_proc_full_20261016_180723.txt",
-    "relative_path": "results/43d_kinfo_proc_full_20261016_180723.txt",
+    "relative_path": "details/43d_kinfo_proc_full_20261016_180723.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "d69025481e8cb291004e7212f21d93d2472b2556",
     "sha256_inherited": "19f8826bb7226e254fc36db983cfea88bdf9025f1979598d51403605139d144c",
@@ -177,7 +177,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43e_blocked_syscall_bypass_20261016_180750.txt",
-    "relative_path": "results/43e_blocked_syscall_bypass_20261016_180750.txt",
+    "relative_path": "details/43e_blocked_syscall_bypass_20261016_180750.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "76396b6f5775036eec340ca9fbf214234a0f251a",
     "sha256_inherited": "1d69ef489facb68b9e20a241237272f3beb4074b2ad8cb8c7e7bd996fa281f70",
@@ -218,7 +218,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43f_sysctl_write_20261016_180756.txt",
-    "relative_path": "results/43f_sysctl_write_20261016_180756.txt",
+    "relative_path": "details/43f_sysctl_write_20261016_180756.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "aeaf9d1f4efe85340d1799c58490f4ca3682ae9e",
     "sha256_inherited": "0100a804665350736c9d4c09e893d7d5ccc6f131fe8859cb77c6add507c74e79",
@@ -260,7 +260,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43l_mincore_kaslr_20261016_180845.txt",
-    "relative_path": "results/43l_mincore_kaslr_20261016_180845.txt",
+    "relative_path": "details/43l_mincore_kaslr_20261016_180845.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "857fb05cdcbaefaf55abc8f56614df3312fc34ac",
     "sha256_inherited": "06130b5db740209959f91b9341dacc893bea625587e813ca4282c438e5472dc9",
@@ -306,7 +306,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43m_sockopt_overflow_20261016_180851.txt",
-    "relative_path": "results/43m_sockopt_overflow_20261016_180851.txt",
+    "relative_path": "details/43m_sockopt_overflow_20261016_180851.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "b550b97f8e9bf5f0766909dc82a582d2fb41e4ea",
     "sha256_inherited": "82e851b6c08263539fb68cc2088cb151190d879dd9a8fe2d71ff50842a9f8129",
@@ -352,7 +352,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43o_afroute_kaslr_20261016_180647.txt",
-    "relative_path": "results/43o_afroute_kaslr_20261016_180647.txt",
+    "relative_path": "details/43o_afroute_kaslr_20261016_180647.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "7b14ff4093ea515d18fe9fe771b1cf84619c035d",
     "sha256_inherited": "ea85c902713360cda909cff29509142ef11c2a18e26978d010425d99f9e9b44c",
@@ -394,7 +394,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\43p_aio_bypass_20261016_180656.txt",
-    "relative_path": "results/43p_aio_bypass_20261016_180656.txt",
+    "relative_path": "details/43p_aio_bypass_20261016_180656.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "67be9cc458232814fb89e1a30437b16a8d2faa00",
     "sha256_inherited": "92c9a53e833e5e04fe36933f658b528a93392069a48cc18174c2098ddabd4eda",
@@ -427,7 +427,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\44c_sockopt_heap_corrupt_20261016_182537.txt",
-    "relative_path": "results/44c_sockopt_heap_corrupt_20261016_182537.txt",
+    "relative_path": "details/44c_sockopt_heap_corrupt_20261016_182537.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "8c10c03287681799c82e262a1d9d40f8b1e8eb0f",
     "sha256_inherited": "e71b453371bc8f43bd32d4ad60129c25256f9bb15f1fb96ea6b34bdbe99bae88",
@@ -465,7 +465,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\45c_execution_reality_check_20261016_192713.txt",
-    "relative_path": "results/45c_execution_reality_check_20261016_192713.txt",
+    "relative_path": "details/45c_execution_reality_check_20261016_192713.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "0ad0bde6bff2ffbfa450bf76788a84467585b2e8",
     "sha256_inherited": "5515271b9128072d6296e329c8d41006650dfefe6a4a5ae0bf5a2fe9ecbb5fb6",
@@ -507,7 +507,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\46a_sony_syscall_deep_20261016_195704.txt",
-    "relative_path": "results/46a_sony_syscall_deep_20261016_195704.txt",
+    "relative_path": "details/46a_sony_syscall_deep_20261016_195704.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "83cf66191883e5ed07bc3a89a240d401d79777a1",
     "sha256_inherited": "a8845cb5091ca1a4cfee3e375434b3a83dc2d885c8085e3ef511db8abfef5669",
@@ -548,7 +548,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\47a_dispatch_deep_20261016_195632.txt",
-    "relative_path": "results/47a_dispatch_deep_20261016_195632.txt",
+    "relative_path": "details/47a_dispatch_deep_20261016_195632.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "2daf945ba85b50370dfe112ccd91475fe68988ea",
     "sha256_inherited": "86f501e280c74691cad81b2dc32686afcfccf8dd62b1abc65d59bfc9b00854fa",
@@ -594,7 +594,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\47b_cclosure_hijack_20261016_200432.txt",
-    "relative_path": "results/47b_cclosure_hijack_20261016_200432.txt",
+    "relative_path": "details/47b_cclosure_hijack_20261016_200432.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "a30fbcd61ec91e98005a3041ef5b77e0d7140a98",
     "sha256_inherited": "207bef77e8387866adc762e10c34be25845c969c702a004d92ed79f33c8a725f",
@@ -639,7 +639,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\47b_cclosure_hijack_20261016_200459.txt",
-    "relative_path": "results/47b_cclosure_hijack_20261016_200459.txt",
+    "relative_path": "details/47b_cclosure_hijack_20261016_200459.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "3dc48a37db775a81646ba6331e0e6b1c86546e8d",
     "sha256_inherited": "5c72d26c302bec926f1a949a9e33f76bb6e5636da230c1b50efe83c32b26dd1b",
@@ -685,7 +685,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\48b_sctp_loopback_fuzz_20261016_202732.txt",
-    "relative_path": "results/48b_sctp_loopback_fuzz_20261016_202732.txt",
+    "relative_path": "details/48b_sctp_loopback_fuzz_20261016_202732.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "619cd8c4b79126dd4a2f9e02a553599d540cc125",
     "sha256_inherited": "f4dfa4e6d92f5b2c7b16642be7009cd03c1ac35d06ab2d4d80f4bef5e5be2930",
@@ -731,7 +731,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\48c_ipv6_exthdr_fuzz_20261016_202737.txt",
-    "relative_path": "results/48c_ipv6_exthdr_fuzz_20261016_202737.txt",
+    "relative_path": "details/48c_ipv6_exthdr_fuzz_20261016_202737.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "0e93ec0a82c19d579ceabeb65815d4dd02eb1715",
     "sha256_inherited": "2e7cc6389e501012aa22b1149ded8768842ab4440ddea9a52e5f82615fcddd89",
@@ -777,7 +777,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\49a_tcp_inject_loopback_20261016_205919.txt",
-    "relative_path": "results/49a_tcp_inject_loopback_20261016_205919.txt",
+    "relative_path": "details/49a_tcp_inject_loopback_20261016_205919.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "cf547e79f9a733e8e283592d1d8c6dc23895c99e",
     "sha256_inherited": "c85cc72ce8f36f7999711b2d5424d1adf76c20d5ba40b99de0eb1980eb3466d3",
@@ -823,7 +823,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\49b_ipv6_frag_reassembly_20261016_205926.txt",
-    "relative_path": "results/49b_ipv6_frag_reassembly_20261016_205926.txt",
+    "relative_path": "details/49b_ipv6_frag_reassembly_20261016_205926.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "dc85baba5ea7f2df50ff8b004058ae7e0755b798",
     "sha256_inherited": "1bc1c834b1b9ebd48aa9af6d8dc4744fd7b707fee0c6d2e6fcdf8382c839cae5",
@@ -865,7 +865,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\50a_exotic_protocols_20261016_212850.txt",
-    "relative_path": "results/50a_exotic_protocols_20261016_212850.txt",
+    "relative_path": "details/50a_exotic_protocols_20261016_212850.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "c094f6fe0ba510e48fa7d38d85fe77a54c1f82ae",
     "sha256_inherited": "c8e2bf3a56d71f5702c12cafbaccf00ae1c1674a7be139ae9460ce17bf773240",
@@ -907,7 +907,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\50b_timer_manipulation_20261016_212925.txt",
-    "relative_path": "results/50b_timer_manipulation_20261016_212925.txt",
+    "relative_path": "details/50b_timer_manipulation_20261016_212925.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "8a57ac55b06bbd7ab7500a17e7ecd234a3629041",
     "sha256_inherited": "3b55eeb1795f013acb601ebc8c00c8c38e7fe5fa2dacdd052db5d676841f922d",
@@ -952,7 +952,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\50c_resource_exhaustion_20261016_213603.txt",
-    "relative_path": "results/50c_resource_exhaustion_20261016_213603.txt",
+    "relative_path": "details/50c_resource_exhaustion_20261016_213603.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "5cec41bdb38174137e24e3352ef0139092d58475",
     "sha256_inherited": "a5f5f9b86b8f7278a302d783a15fd0d71824bd725c286f3460917c717d78d958",
@@ -985,7 +985,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\51a_sony_syscall_survey_20261016_214814.txt",
-    "relative_path": "results/51a_sony_syscall_survey_20261016_214814.txt",
+    "relative_path": "details/51a_sony_syscall_survey_20261016_214814.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "4bd484d52b60a6e81ea2133200cad9fb31fa1caa",
     "sha256_inherited": "e9754fc21b47cd9faf1742996f4194212b4a842642cd1ecaa815d12191a60f9f",
@@ -1030,7 +1030,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\51a_sony_syscall_survey_20261016_220811.txt",
-    "relative_path": "results/51a_sony_syscall_survey_20261016_220811.txt",
+    "relative_path": "details/51a_sony_syscall_survey_20261016_220811.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "3fddf8d65ae25f334bc2de0e57e1474d5f8cd86f",
     "sha256_inherited": "98e5c608dfeea23a7f19a89fbb7203c85d8f356f10124b9694f31efdb618ec26",
@@ -1075,7 +1075,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\51b_accessible_syscall_deep_20261016_214832.txt",
-    "relative_path": "results/51b_accessible_syscall_deep_20261016_214832.txt",
+    "relative_path": "details/51b_accessible_syscall_deep_20261016_214832.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "f650e0e48e8c358d2d1781138afcedfaaf627bd0",
     "sha256_inherited": "dc6291a5c5e40f3bc738b9c6af0a3b8f7c416b8c6add75b9d06711c9e6f95c8a",
@@ -1121,7 +1121,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\51b_dynlib_cluster_fuzz_20261016_230416.txt",
-    "relative_path": "results/51b_dynlib_cluster_fuzz_20261016_230416.txt",
+    "relative_path": "details/51b_dynlib_cluster_fuzz_20261016_230416.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "129a06158cac5f3c6868e4ca63eaa021f0fb8cb0",
     "sha256_inherited": "7e5f6df2cc98582f5a50f2efa72b691fc62ee7caedbef03756bed74071501f2a",
@@ -1150,7 +1150,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\51c_sony_survey_part2_20261016_215838.txt",
-    "relative_path": "results/51c_sony_survey_part2_20261016_215838.txt",
+    "relative_path": "details/51c_sony_survey_part2_20261016_215838.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "811d6d07203e5770c34f09e5ec35bc1a2ef09186",
     "sha256_inherited": "2148c479901f42b67e67807d674102f1a7eb9160990f843d8f88be1f515620bb",
@@ -1183,7 +1183,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase2_kernel_objects\\09_ipv6_stress_20261015_185645.txt",
-    "relative_path": "results/phase2_kernel_objects/09_ipv6_stress_20261015_185645.txt",
+    "relative_path": "details/phase2_kernel_objects/09_ipv6_stress_20261015_185645.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "d246c4592feecbb8efb59a93f914ade710bb193c",
     "sha256_inherited": "b39de9baeb816e6dc221848009b27459986f0957064443555d73974094776b4c",
@@ -1224,7 +1224,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase2_kernel_objects\\19b_aio_safe_20261015_192814.txt",
-    "relative_path": "results/phase2_kernel_objects/19b_aio_safe_20261015_192814.txt",
+    "relative_path": "details/phase2_kernel_objects/19b_aio_safe_20261015_192814.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "b695acd02afffe5eafff56eb3e45ebef20376fa9",
     "sha256_inherited": "6d75511171dfd35593bd557b0e3bf2a9c3cce729c3d7cb47bd8f1ee7fcba31c6",
@@ -1265,7 +1265,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase2_kernel_objects\\19c_aio_pipes_20261015_192919.txt",
-    "relative_path": "results/phase2_kernel_objects/19c_aio_pipes_20261015_192919.txt",
+    "relative_path": "details/phase2_kernel_objects/19c_aio_pipes_20261015_192919.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "4c593a505a19277f52a7b84a27c6951c31808bb0",
     "sha256_inherited": "149aed8a278b2197b1e05f5bfbdf88702a19f173e18d1bf6829d70938b5ec345",
@@ -1302,7 +1302,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase2_kernel_objects\\19e_aio_nocrash_20261015_193047.txt",
-    "relative_path": "results/phase2_kernel_objects/19e_aio_nocrash_20261015_193047.txt",
+    "relative_path": "details/phase2_kernel_objects/19e_aio_nocrash_20261015_193047.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "4a0c6b07d88fcf52dd3dfbbb9d66378ebb5e3916",
     "sha256_inherited": "9fd1105799e219f48cf5fc3af87ac82d6805fa006da91e560fb2cde3852a37e5",
@@ -1343,7 +1343,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase2_kernel_objects\\19g_aio_debug_20261015_193320.txt",
-    "relative_path": "results/phase2_kernel_objects/19g_aio_debug_20261015_193320.txt",
+    "relative_path": "details/phase2_kernel_objects/19g_aio_debug_20261015_193320.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "8ddcb20efb80439181f016eb763f425e4f84a037",
     "sha256_inherited": "a1b9496056b50331946baef2c19d2360c5bed2b8b1701ac451ef41dfa0992e4f",
@@ -1380,7 +1380,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase3_signals_codexec\\25_sigalt_safe_20261015_194601.txt",
-    "relative_path": "results/phase3_signals_codexec/25_sigalt_safe_20261015_194601.txt",
+    "relative_path": "details/phase3_signals_codexec/25_sigalt_safe_20261015_194601.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "10ed76248dc1deb1dfeb5b2f166b6f1138631831",
     "sha256_inherited": "c13b312d43de8189f43a2d843a2f4290bb72616f88d762a655134bc1b02077f6",
@@ -1421,7 +1421,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase4_ipc_network\\27_thread_and_fd_20261015_195948.txt",
-    "relative_path": "results/phase4_ipc_network/27_thread_and_fd_20261015_195948.txt",
+    "relative_path": "details/phase4_ipc_network/27_thread_and_fd_20261015_195948.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "f614c6395cd553d5492d932f899ab943ca2e0401",
     "sha256_inherited": "a9db28806ba352424e033bad043632f26ef7e8d34014b749900792edf04bbed9",
@@ -1462,7 +1462,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase4_ipc_network\\30b_fcntl_scm_20261015_201028.txt",
-    "relative_path": "results/phase4_ipc_network/30b_fcntl_scm_20261015_201028.txt",
+    "relative_path": "details/phase4_ipc_network/30b_fcntl_scm_20261015_201028.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "7e0c50b1891e80c90ee011d42d9b27f823786717",
     "sha256_inherited": "811007dd9e85cdbc0668b57147b2778d1eca04bc25eeb3335298506cb74bef31",
@@ -1499,7 +1499,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase4_ipc_network\\31c_ps5opts_fuzz_20261015_203000.txt",
-    "relative_path": "results/phase4_ipc_network/31c_ps5opts_fuzz_20261015_203000.txt",
+    "relative_path": "details/phase4_ipc_network/31c_ps5opts_fuzz_20261015_203000.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "f81459cee200024b411db039315a5475ed94940b",
     "sha256_inherited": "4740688821b3cc90b145af9694ed5ded791306ad5e7ae94ab5a72d617fbecea8",
@@ -1532,7 +1532,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase8_live_network\\42a_ktimer_deep_20261015_233834.txt",
-    "relative_path": "results/phase8_live_network/42a_ktimer_deep_20261015_233834.txt",
+    "relative_path": "details/phase8_live_network/42a_ktimer_deep_20261015_233834.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "3681af8eeb0924ad8715cf5a7806f748e74b4949",
     "sha256_inherited": "7db4d5dcbe9009d16cc80d2f3017a2ee746be47b5938931f41b38b4254457963",
@@ -1573,7 +1573,7 @@
   },
   {
     "path": "F:\\PS5-14.10-Research\\results\\phase9_kaslr_defeat\\42j_thread_ptrace_20261016_071002.txt",
-    "relative_path": "results/phase9_kaslr_defeat/42j_thread_ptrace_20261016_071002.txt",
+    "relative_path": "details/phase9_kaslr_defeat/42j_thread_ptrace_20261016_071002.txt",
     "revision": "0ccf250603b8b448045ec6405abfaf0346b88504",
     "git_blob": "aaf0284c200afae458e92279379105071500fd62",
     "sha256_inherited": "f12663da2547b4303be56b82f957bb977ae86226dd91c34d13380576b650b031",

@@ -44,9 +44,9 @@ offset to the module base, then walking back to the ELF base (see v701.html).
   16KB pages looking for the ELF header. Uses `readQWORD` (defined inline).
 - `walk0_ref.html` — reference walk bootstrap (T9F). Spray + leak + walk
   reference implementation. Start here to verify the bootstrap on your bench.
-- `docs/c305-t14s.md` — the `rr()` decode rule and getter-write physics
+- `findings/c305-t14s.md` — the `rr()` decode rule and getter-write physics
   (T14S outbox post).
-- `docs/c305-t14t.md` — paste-ready `rr()` algorithm (verbatim
+- `findings/c305-t14t.md` — paste-ready `rr()` algorithm (verbatim
   `oracle_walki.js` source) plus corrected cost accounting (T14T outbox post).
 
 ## Run order

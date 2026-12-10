@@ -20,7 +20,7 @@
 // resumes after it: reloading the console page walks the whole corpus.
 //
 // The case list is /corpus/list.json (path, file, subject) served from
-// results/webkit/corpus by tools/webkit_server.py --corpus.
+// details/webkit/corpus by tools/webkit_server.py --corpus.
 
 (function() {
   var BASE = location.protocol + '//' + location.host;

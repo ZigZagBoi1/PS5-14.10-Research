@@ -15,8 +15,8 @@
 -- time; the record only matters if something re-reads it.  Everything is restored in [F].
 --
 -- -- prior art:
---   results/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt (records 0..3, 61..63 zero)
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (0xF000 = BEEB03FF ...)
+--   details/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt (records 0..3, 61..63 zero)
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (0xF000 = BEEB03FF ...)
 
 print("=== PROBE 1397l: DOES RECORD[0] STEER 0xF000? ===")
 

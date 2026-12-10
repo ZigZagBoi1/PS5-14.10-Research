@@ -27,10 +27,10 @@
 -- through the RIP slot alone, and only for a canonical user-range value.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_20261109_120047.txt
---   results/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
---   docs/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
+--   details/phase35_dead_end_reruns/1367c_ring0_two_qword_dump_20261109_120047.txt
+--   details/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   findings/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
 
 if _G.__p1367d_ran then
     print("=== PROBE 1367d RE-ENTRY ===")

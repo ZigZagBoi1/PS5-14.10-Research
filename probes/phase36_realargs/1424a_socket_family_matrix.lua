@@ -3,7 +3,7 @@
 --             non-stream/dgram/raw socket types
 --
 -- prior art:
---   results/phase36_realargs/1423a_af_space_20261109_160029.txt
+--   details/phase36_realargs/1423a_af_space_20261109_160029.txt
 --     family sweep with proto 0 and types 1/2/3 only. Every family except
 --     AF_UNIX(1), AF_INET(2), AF_ROUTE(17) and AF_INET6(28) answered -1.
 --     FreeBSD 11 numbering (sys/socket.h): 28 AF_INET6, 29 AF_NATM, 30 AF_ATM,
@@ -11,7 +11,7 @@
 --     So netgraph(32) is genuinely refused, but PF_KEY (pseudo_AF_KEY 27,
 --     SOCK_RAW, PF_KEY_V2=2), AF_BLUETOOTH(36) with proto 1/2 and AF_INET_SDP(40)
 --     were never asked with their real protocols.
---   results/48a_sctp_ipv6_icmp_20261016_201145.txt lines 29-36 attempted family 32
+--   details/48a_sctp_ipv6_icmp_20261016_201145.txt lines 29-36 attempted family 32
 --     for netgraph/bluetooth, i.e. the wrong numbers for bluetooth.
 --   No probe in the tree has ever used SOCK_SEQPACKET(5) or SOCK_RDM(4).
 --

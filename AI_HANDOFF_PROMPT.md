@@ -1,6 +1,6 @@
 # PS5 14.10 Kernel Exploit Research — AI Handoff Prompt
 
-Historical handoff notes follow. For current scope, read [the ledger guide](docs/RESEARCH_EVIDENCE.md) and the probe index: later 56c/56f record selected existing Lua C redirects, distinct from the unsupported fn_addr/ROP model. Internal dispatch, arbitrary ABI and kernel access remain unverified.
+Historical handoff notes follow. For current scope, read [the ledger guide](findings/RESEARCH_EVIDENCE.md) and the probe index: later 56c/56f record selected existing Lua C redirects, distinct from the unsupported fn_addr/ROP model. Internal dispatch, arbitrary ABI and kernel access remain unverified.
 
 ---
 
@@ -101,17 +101,17 @@ These need a `kernel_base` value filled in from the leak. The sysent table is at
 
 ## KEY REFERENCE FILES
 - `CLAUDE.md` — environment, constraints, probe template, ALL dead ends
-- `docs/VERIFIED_HANDLER_ANALYSIS.md` — 8 critical findings from 13.60 handler RE (4 byte-verified, 4 plausible)
-- `docs/WEBKIT_FINDINGS.md` — WebKit entry vector (JSC Bug 317632, heap corruption + OOB read on 14.10)
-- `docs/FINDINGS.md` — detailed technical findings
-- `docs/ATTACK_SURFACE.md` — complete syscall status map
+- `findings/VERIFIED_HANDLER_ANALYSIS.md` — 8 critical findings from 13.60 handler RE (4 byte-verified, 4 plausible)
+- `findings/WEBKIT_FINDINGS.md` — WebKit entry vector (JSC Bug 317632, heap corruption + OOB read on 14.10)
+- `findings/FINDINGS.md` — detailed technical findings
+- `findings/ATTACK_SURFACE.md` — complete syscall status map
 - `evidence/2026-10-18-implementation-followup/implementation-research/IMPLEMENTATION_RESEARCH_REPORT.md` — deep AIO 663 handler analysis (801 instructions)
 - `evidence/deep_result_scan.md` — forensic scan of all existing results
 - `tools/analyze_result.py` — auto-analyzer for probe output (if it exists)
 
 ## RULES
 1. **Read CLAUDE.md fully before writing any probe.** It has Lua 5.1 constraints, the make_syscall pattern, uint64 requirements, and 50+ documented dead ends.
-2. **Verify claims against raw bytes before acting on them.** The overnight batch had syscall mislabeling errors. Cross-check handler numbers against `docs/ps5_13.60_sysent.json`.
+2. **Verify claims against raw bytes before acting on them.** The overnight batch had syscall mislabeling errors. Cross-check handler numbers against `findings/ps5_13.60_sysent.json`.
 3. **Every address must be re-derived per connection.** Never hardcode addresses. Use dynlib_get_info or tostring(syscall.pipe).
 4. **pcall everything.** XO page reads and bad syscall args kill the process.
 5. **Kernel pointers: h >= 0xFFFF8000 AND h < 0xFFFFFFFF.** Values like 0xFFFFFFFF_00000000 are bitmasks/sentinels, NOT pointers.

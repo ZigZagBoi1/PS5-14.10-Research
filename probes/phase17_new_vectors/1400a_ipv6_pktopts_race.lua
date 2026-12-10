@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 1400a: IPv6 pktopts race — close vs setsockopt
 --
--- prior art: grep "IPV6.*race\|pktopts\|overlapping" results/INDEX.md docs/
+-- prior art: grep "IPV6.*race\|pktopts\|overlapping" details/INDEX.md findings/
 --   - SDK v0.45 kernel R/W uses overlapped IPV6_PKTINFO setsockopt
 --   - poll/close UAF (500a-500o) confirmed but zone isolation blocked spray
 --   - No IPv6-specific close/setsockopt race attempted from Lua loader
@@ -128,7 +128,7 @@ end
 -- Use eboot text instead (it's RX) - but eboot has no syscall;ret (56s confirmed)
 -- We need to use the fn_addr stub which IS the syscall path
 -- For child thread ROP, the chain uses pop_rax + syscall from somewhere
--- The child thread syscall pattern from docs/CHAIN_14_10.md:
+-- The child thread syscall pattern from findings/CHAIN_14_10.md:
 --   pop rax; ret → syscall number
 --   syscall; ret → make the call
 -- But 56s confirmed no syscall;ret in eboot. So where does child ROP get it?

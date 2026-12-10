@@ -5,7 +5,7 @@
 -- delete drops the table lock, re-acquires the object, and only then frees
 -- the request's sub-objects. A racing thread can free and reallocate that
 -- slot in the window, so <=14.10 frees the sub-objects of a swapped object.
--- 13.60 disassembly (docs/AIO_RANGE_14_10_EVIDENCE.md):
+-- 13.60 disassembly (findings/AIO_RANGE_14_10_EVIDENCE.md):
 --   0x3afc67 unlock -> 0x3afd0c read [obj+0x28] unlocked
 --   -> 0x3afe63 second unlock -> 0x3afe6c second lookup -> 0x3afeb7 free C
 -- Earlier attempts used the loader's Lua threads, which corrupt the Lua VM

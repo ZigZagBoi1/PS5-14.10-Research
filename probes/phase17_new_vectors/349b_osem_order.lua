@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 349b: the osem family, with the slot order 349a actually produced
 --
--- results/kernel_handlers/analysis/sys_549.md names four slots
+-- details/kernel_handlers/analysis/sys_549.md names four slots
 -- (attributes, initial, maximum, name). 349a called that layout five times and
 -- every call failed, then called (0x310bd0800, 0, 0, 1) - a name pointer in
 -- slot 0 - and got a handle back. So on 14.10 the name is the first slot:

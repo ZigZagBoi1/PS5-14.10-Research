@@ -21,10 +21,10 @@
 -- [C] sanity: read phys 0 (known populated) so the capture proves the mapping works.
 --
 -- -- prior art:
---   results/43l_mincore_kaslr_20261016_180845.txt (mincore works; GPU mmap 32/32 resident)
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the 0xF000 block; died on a hole)
---   results/phase36_realargs/1502a_dmem_aperture_edge_20261109_221730.txt (aperture top 0x11FFF0000)
---   results/phase36_realargs/1410a_* / 1411a_* (ACL windows)
+--   details/43l_mincore_kaslr_20261016_180845.txt (mincore works; GPU mmap 32/32 resident)
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the 0xF000 block; died on a hole)
+--   details/phase36_realargs/1502a_dmem_aperture_edge_20261109_221730.txt (aperture top 0x11FFF0000)
+--   details/phase36_realargs/1410a_* / 1411a_* (ACL windows)
 
 print("=== PROBE 1503a: MINCORE OVER THE DMEM APERTURE ===")
 

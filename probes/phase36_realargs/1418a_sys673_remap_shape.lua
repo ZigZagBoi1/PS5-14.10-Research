@@ -2,11 +2,11 @@
 -- PROBE 1418a: 673 page-remap with the correct arg shape, across mapping types; page-0 mmap
 --
 -- prior art:
---   results/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
+--   details/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
 --     653 opens descriptors for a game process; 654/655/657 answer EINVAL to every shape.
---   results/phase36_realargs/1417a_blockpool_descriptor_20261109_154513.txt
+--   details/phase36_realargs/1417a_blockpool_descriptor_20261109_154513.txt
 --     654/655 keyed on real user VAs (dmem prot 3, dmem prot 1, anon) all EINVAL.
---   docs/sysent-names-13.60.csv / results/kernel_handlers: 673 page remap, body
+--   findings/sysent-names-13.60.csv / details/kernel_handlers: 673 page remap, body
 --     0xffffffff8b36b1f0, decoded this session:
 --       rax=[td+8]; rbx=[rax+0x200]; rdi=[rbx+0x20]; rcx=[rbx+0x28]
 --       reject unless  [rbx+0x20] <= uap[0] < [rbx+0x28]  and (uap[0]&0xffff)==0
@@ -17,10 +17,10 @@
 --       entry must have byte [entry+0x60]&2 == 0, qword [entry+0x50] != 0 and
 --       byte [[entry+0x50]+0x9d] == 0xb, then the entry bounds are re-checked against
 --       uap[1]/uap[2].  654 and 655 have the same prologue and the same 0xb object test.
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
 --     MAP_FIXED at 0xFFFFFFFFC0000000 / 0xFFFFFFFFC1000000 / 0xFFFFFFFFD0000000 /
 --     0x7FFFFFFF0000 / 0x7FFFFFFFFFF000 all EINVAL; page 0 was never tried.
---   docs/DEAD_ENDS.md:85  673 returned -1 "GPU mmap backing object isn't type 11".
+--   findings/DEAD_ENDS.md:85  673 returned -1 "GPU mmap backing object isn't type 11".
 --
 -- Reading: 673 wants three 64 KiB-aligned addresses and an object type of 0xb behind the
 -- range.  Earlier probes called it with 4 KiB values, which the alignment gate rejects

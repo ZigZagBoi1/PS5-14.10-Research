@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE -- out-of-range syscall numbers, 677..750, with SIGSYS ignored.
 -- PROBE 1378a: does SIG_IGN turn the "past the end" kills into ENOSYS?
 --
--- The presence sweep that produced docs/SYSENT_PRESENCE_14_10.md called 677..707 with six
+-- The presence sweep that produced findings/SYSENT_PRESENCE_14_10.md called 677..707 with six
 -- zeros and every one of them killed the process, which was read as "the table ends at 676".
 -- That sweep did NOT install SIG_IGN for SIGSYS, so a kill there proves the caller died on
 -- the signal -- the same signal an absent slot raises. The 13.60 CSV, however, resolves
@@ -20,10 +20,10 @@
 -- Every number is printed before its call, so a kill names itself in the capture.
 --
 -- -- prior art:
---   results/phase15_native_sent/syscall_isolation_sweep_20261020_*.txt (677-707 kills, no SIG_IGN)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (SIG_IGN method)
---   docs/SYSENT_PRESENCE_14_10.md ("The table ends at 676"), docs/sysent-names-13.60.csv
---   docs/SYSCALL_ABSENT_VS_LETHAL.md (a kill is a result about the call)
+--   details/phase15_native_sent/syscall_isolation_sweep_20261020_*.txt (677-707 kills, no SIG_IGN)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (SIG_IGN method)
+--   findings/SYSENT_PRESENCE_14_10.md ("The table ends at 676"), findings/sysent-names-13.60.csv
+--   findings/SYSCALL_ABSENT_VS_LETHAL.md (a kill is a result about the call)
 
 print("=== PROBE 1378a: SYSCALLS 677-750 WITH SIGSYS IGNORED ===")
 

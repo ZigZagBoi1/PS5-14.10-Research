@@ -1,6 +1,6 @@
 # Offline analysis tooling (13.60 capture)
 
-Tools for decoding the retained 13.60 kernel capture in `docs/dumps_13.60/`
+Tools for decoding the retained 13.60 kernel capture in `findings/dumps_13.60/`
 without a console. Python scripts run under the repo venv
 (`uv venv .venv && uv pip install capstone pyelftools`); Java scripts run as
 Ghidra headless post-scripts.
@@ -23,7 +23,7 @@ Project setup (one-time):
 
 ```bash
 ~/tools/ghidra_12.2_PUBLIC/support/analyzeHeadless ~/tools/ghidra_proj ps5kernel \
-  -import docs/dumps_13.60/kernel_text.bin \
+  -import findings/dumps_13.60/kernel_text.bin \
   -processor "x86:LE:64:default" -loader BinaryLoader \
   -loader-baseAddr 0xffffffff8a9c0000 -cspec gcc
 ```

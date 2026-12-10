@@ -2,7 +2,7 @@
 """Regression tests for the kevent and 430 evidence corrections.
 
 Each case pins a committed artifact to the claim made about it in
-``docs/KEVENT_TIMEOUT_VARIABLE.md`` and ``docs/SYSCALL_430_MISLABEL.md``:
+``findings/KEVENT_TIMEOUT_VARIABLE.md`` and ``findings/SYSCALL_430_MISLABEL.md``:
 the exact probe source lines that build each kevent call, the exact capture
 lines that record each return, and the exact handler bytes that name 430.
 If a probe, capture, or dump is edited, the affected case names the stale
@@ -66,9 +66,9 @@ class KevenCallShapeTests(unittest.TestCase):
 
 
 class KevenCaptureTests(unittest.TestCase):
-    C20 = "results/phase2_kernel_objects/20_kqueue_stress_20261015_193513.txt"
-    C21 = "results/phase2_kernel_objects/21_kqueue_deep_20261015_193640.txt"
-    C30C = "results/phase4_ipc_network/30c_fcntl_bypass_20261015_201500.txt"
+    C20 = "details/phase2_kernel_objects/20_kqueue_stress_20261015_193513.txt"
+    C21 = "details/phase2_kernel_objects/21_kqueue_deep_20261015_193640.txt"
+    C30C = "details/phase4_ipc_network/30c_fcntl_bypass_20261015_201500.txt"
 
     def test_probe20_registered_and_delivered(self):
         cap = lines(self.C20)
@@ -91,10 +91,10 @@ class KevenCaptureTests(unittest.TestCase):
 
 class Syscall430Tests(unittest.TestCase):
     PROBE = "probes/phase14_final_push/54b_jail_bypass.lua"
-    CAPTURE = "results/54b_jail_bypass_20261018_090446.txt"
+    CAPTURE = "details/54b_jail_bypass_20261018_090446.txt"
     P27 = "probes/phase4_ipc_network/27_thread_and_fd.lua"
-    INDEX = "docs/dumps_13.60/sysent_index.json"
-    KTEXT = "docs/dumps_13.60/kernel_text.bin"
+    INDEX = "findings/dumps_13.60/sysent_index.json"
+    KTEXT = "findings/dumps_13.60/kernel_text.bin"
 
     def test_phase2_labels_430_thr_new(self):
         src = lines(self.PROBE)

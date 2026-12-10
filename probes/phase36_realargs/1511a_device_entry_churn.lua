@@ -23,10 +23,10 @@
 -- Chunk sync trap: this probe keeps NO cross-iteration state, only counters,
 -- because a large table of addresses would be its own 8 MB.
 --
--- prior art: results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
---            results/phase36_realargs/1509a_graft_kernel_pages_20261109_225814.txt
---            results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
---            results/phase36_realargs/1503a_mincore_aperture_20261109_221835.txt -- NOTE: 1503a's mincore 'oracle' reading is retracted,
+-- prior art: details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
+--            details/phase36_realargs/1509a_graft_kernel_pages_20261109_225814.txt
+--            details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
+--            details/phase36_realargs/1503a_mincore_aperture_20261109_221835.txt -- NOTE: 1503a's mincore 'oracle' reading is retracted,
 -- see row 1503a-correction; a 0x40000 mincore writes 16 bytes, all resident
 
 print("=== PROBE 1511a: DEVICE ENTRY DESTRUCTION LOOP ===")

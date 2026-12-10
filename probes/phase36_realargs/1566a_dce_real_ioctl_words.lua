@@ -2,7 +2,7 @@
 -- PROBE 1566a: /dev/dce's REAL ioctl command words, recovered statically from the
 --              13.60 kernel text, tested on 14.10 for the first time.
 --
--- Context: docs/DEVICE_IOCTL_14_10.md records that every earlier sweep fired
+-- Context: findings/DEVICE_IOCTL_14_10.md records that every earlier sweep fired
 -- 16-bit command numbers (0x0000..0xFFFF) or 32-bit words built from a fixed
 -- length set {0, 4, 8, 0x10, 0x20, 0x40, 0x100}. Only 0x80088209 answered. The
 -- 13.60 dispatcher for /dev/dce compares the command register against thirteen
@@ -29,11 +29,11 @@
 -- /dev/gc) blocks the thread forever and is not in this list.
 --
 -- prior art:
---   docs/DEVICE_IOCTL_14_10.md "The sweeps" -- 274a/275a/278a/279a/280a/284a/286a
+--   findings/DEVICE_IOCTL_14_10.md "The sweeps" -- 274a/275a/278a/279a/280a/284a/286a
 --     all used 16-bit bases or the fixed length set; only 0x80088209 answered.
---   docs/DEVICE_IOCTL_14_10.md "/dev/dce" -- 0x80088209 copies in exactly 8
+--   findings/DEVICE_IOCTL_14_10.md "/dev/dce" -- 0x80088209 copies in exactly 8
 --     bytes, ignores its content, and is idempotent (277a).
---   results/... 276a separated the four file-layer commands.
+--   details/... 276a separated the four file-layer commands.
 --   The constants above were read from .local/ktext_ins.pkl at the VAs quoted.
 --
 -- Method:

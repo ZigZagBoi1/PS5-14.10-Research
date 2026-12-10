@@ -3,7 +3,7 @@
 -- PROBE 1371a: which sys 601 command writes kernel data into a caller buffer?
 --
 -- The cmd 0x10 branch in the 13.60 listing allocates 0x1000 bytes and copies them
--- straight out (results/kernel_handlers/asm/sys_601_deep.asm):
+-- straight out (details/kernel_handlers/asm/sys_601_deep.asm):
 --
 --     ca0d6c  lea rsi,[rip+0x1f5b30d]      ; 0x2bfc080, the uma zone name
 --     ca0d73  mov edi,0x1000
@@ -19,7 +19,7 @@
 -- Nothing between the allocation and the copyout writes the buffer, so if zone
 -- 0x2bfc080 hands back recycled memory this is a 4 KiB kernel-heap disclosure -- the
 -- first real address leak this project would have. cmd 0x10 has only ever been called
--- as 601(0x10, 0x100, buf) (results/phase35_dead_end_reruns/1355a_...:34-35) and as a
+-- as 601(0x10, 0x100, buf) (details/phase35_dead_end_reruns/1355a_...:34-35) and as a
 -- state probe in 1357a, never with a real destination in arg1, so the branch above has
 -- not actually been exercised.
 --
@@ -30,11 +30,11 @@
 -- happens) still leaves the interesting rows on the wire.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (alloc + 0x1000 copyout)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
---   results/phase35_dead_end_reruns/1357a_sys601_cmd12_gate_20261109_111650.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (alloc + 0x1000 copyout)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1357a_sys601_cmd12_gate_20261109_111650.txt
 --   probes/phase17_new_vectors/1192a_601_dispatcher_command.lua:33 (kill list)
---   docs/SYS_601_PROCESS_CONTROL_14_10.md
+--   findings/SYS_601_PROCESS_CONTROL_14_10.md
 
 print("=== PROBE 1371a: SYS 601 CALLER-BUFFER WRITERS ===")
 

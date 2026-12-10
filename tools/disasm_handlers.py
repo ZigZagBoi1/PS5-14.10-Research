@@ -16,7 +16,7 @@ This script:
 
 Usage:
     pip install capstone
-    python tools/disasm_handlers.py [--dir docs/dumps_13.60] [--json sysent_index.json]
+    python tools/disasm_handlers.py [--dir findings/dumps_13.60] [--json sysent_index.json]
                                      [--full NNN] [--out report.txt]
 """
 
@@ -96,7 +96,7 @@ def main():
 
     script_dir = os.path.dirname(os.path.abspath(__file__))
     repo_root = os.path.dirname(script_dir)
-    dump_dir = args.dir or os.path.join(repo_root, "docs", "dumps_13.60")
+    dump_dir = args.dir or os.path.join(repo_root, "findings", "dumps_13.60")
     json_path = args.json or os.path.join(dump_dir, "sysent_index.json")
 
     if not os.path.isdir(dump_dir):

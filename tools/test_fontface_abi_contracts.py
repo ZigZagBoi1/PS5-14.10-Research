@@ -14,8 +14,8 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class FontFaceAbiContractsTests(unittest.TestCase):
     PROBE = ROOT / "probes" / "phase13_webkit" / "p654-fontface-abi-slot-readback.html"
-    DOC = ROOT / "docs" / "FONTFACE_ITANIUM_ABI_RESOLUTION.md"
-    EXPLOIT_DOC = ROOT / "docs" / "WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md"
+    DOC = ROOT / "findings" / "FONTFACE_ITANIUM_ABI_RESOLUTION.md"
+    EXPLOIT_DOC = ROOT / "findings" / "WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md"
 
     def test_probe_exists_and_is_well_formed(self):
         self.assertTrue(self.PROBE.is_file(), "p654 probe file missing")

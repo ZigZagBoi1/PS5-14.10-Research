@@ -2,13 +2,13 @@
 -- PROBE 1407a: 601 cmd 0x12 - is the +0x08 key a pid/tid? (a process-control lookup)
 --
 -- prior art:
---   results/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
+--   details/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
 --     struct+0x08 is consumed as a SCALAR: zero = EFAULT(14), every non-zero value =
 --     ENOENT(2), including a mapped user page, the kernel stub, the kernel image base and
 --     an unmapped kernel VA - so the value is never dereferenced, it is a key.
---   results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
+--   details/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
 --     601(0x12, 0, struct) is the only accepted index; 0x01..0xFFFFFFFF = EINVAL(22).
---   docs/MDBG_601_COMMAND_MAP_14_10.md   results/kernel_handlers/analysis/sys_601_deep.md
+--   findings/MDBG_601_COMMAND_MAP_14_10.md   details/kernel_handlers/analysis/sys_601_deep.md
 --
 -- 601 is Sony's process-control / debugger multiplexer (13.60: 0x00 state, 0x05 0xb8-byte
 -- proc info, 0x0D thread list, 0x10 alloc+copyout).  The measured 14.10 shape "refuse a

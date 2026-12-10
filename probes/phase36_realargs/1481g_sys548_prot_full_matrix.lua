@@ -18,10 +18,10 @@
 -- actually took, not what the syscall returned.
 --
 -- -- prior art:
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (prot 5/7 EACCES)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (0x33 -> 3 works)
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the device windows)
---   docs/DEAD_ENDS.md (mprotect refuses the execute bit everywhere)
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (prot 5/7 EACCES)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (0x33 -> 3 works)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (the device windows)
+--   findings/DEAD_ENDS.md (mprotect refuses the execute bit everywhere)
 
 print("=== PROBE 1481g: 548 OP-2 PROTECTION MATRIX ===")
 

@@ -17,13 +17,13 @@
 -- [E] afterwards: drain the socket, read the page, confirm the descriptor still works
 --
 -- -- prior art:
---   results/phase36_realargs/1516a_sys548_op3_kernel_fault_race_20261109_231009.txt (spawn OK, then
+--   details/phase36_realargs/1516a_sys548_op3_kernel_fault_race_20261109_231009.txt (spawn OK, then
 --     the capture ends; [A] had already proved EFAULT from an unmapped source)
---   results/phase36_realargs/1515a_sys548_op3_fault_race_20261109_230554.txt (the user-read version,
+--   details/phase36_realargs/1515a_sys548_op3_fault_race_20261109_230554.txt (the user-read version,
 --     ambiguous because a user read in the delete-to-insert window is an honest SIGSEGV)
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry)
---   results/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (a quiescent clip is clean)
---   results/phase36_realargs/1381a_store_to_unmapped_kills_or_silent.txt (a store to an unmapped
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry)
+--   details/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (a quiescent clip is clean)
+--   details/phase36_realargs/1381a_store_to_unmapped_kills_or_silent.txt (a store to an unmapped
 --     address is swallowed by the loader's write path, so a write cannot be assumed to fault loudly)
 
 print("=== PROBE 1517a: BISECT THE op 3 / copyin-FAULT RACE ===")

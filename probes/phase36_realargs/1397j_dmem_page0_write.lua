@@ -14,9 +14,9 @@
 -- page is memory-mapped device state that ignores writes.
 --
 -- -- prior art:
---   results/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (static over 1.5 s)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (full page-0 dump)
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the 0x80-stride records)
+--   details/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (static over 1.5 s)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (full page-0 dump)
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the 0x80-stride records)
 
 print("=== PROBE 1397j: PAGE 0 AND RECORD BLOCK WRITABILITY ===")
 

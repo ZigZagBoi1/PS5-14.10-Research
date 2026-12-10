@@ -3,7 +3,7 @@
 --
 -- Why: the whole existing 601 command map was built with rv only, and the loader's syscall wrapper
 -- returns -1 for EVERY error (errno lives in libc's errno, read with get_error_string()). So "-1"
--- in docs/MDBG_601_COMMAND_MAP_14_10.md cannot separate EPERM from EINVAL from ENOSYS. This probe
+-- in findings/MDBG_601_COMMAND_MAP_14_10.md cannot separate EPERM from EINVAL from ENOSYS. This probe
 -- prints errno per command, then calls 0x00 (the suspected attach: its case body at 0xca12d5 does
 -- "or qword [td+0x528], 0x100"), then repeats the whole sweep. The command whose answer flips after
 -- the attach is the second-stage dispatcher target (0xca0cda: test byte [td+0x529],1 -> jne 0xca180c).

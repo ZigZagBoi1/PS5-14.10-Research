@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Audit the tier-1 handler claims in docs/VERIFIED_HANDLER_ANALYSIS.md
+"""Audit the tier-1 handler claims in findings/VERIFIED_HANDLER_ANALYSIS.md
 against the committed 13.60 artifacts.
 
 The audit is offline and read-only. It reads only repository files:
 
-  docs/dumps_13.60/sysent_index.json        syscall -> thunk RVA
-  docs/dumps_13.60/handler_NNN.bin          4096-byte window at each thunk
-  docs/dumps_13.60/kernel_text.bin          handler bodies
-  results/kernel_handlers/asm/sys_NNN.asm   committed disassembly
+  findings/dumps_13.60/sysent_index.json        syscall -> thunk RVA
+  findings/dumps_13.60/handler_NNN.bin          4096-byte window at each thunk
+  findings/dumps_13.60/kernel_text.bin          handler bodies
+  details/kernel_handlers/asm/sys_NNN.asm   committed disassembly
 
 Usage:
 
@@ -30,8 +30,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
-ASM = ROOT / "results" / "kernel_handlers" / "asm"
+DUMPS = ROOT / "findings" / "dumps_13.60"
+ASM = ROOT / "details" / "kernel_handlers" / "asm"
 
 # The pointer transform f(x) = x ^ (x >> 4) as it appears in kernel_text.bin.
 # Site 1 (0x3b072e) uses rcx; site 2 (0x3b1b04) uses rdx for the shift copy.

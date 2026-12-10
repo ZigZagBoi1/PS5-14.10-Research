@@ -17,12 +17,12 @@
 --   whichever comes back is the finding, and every phase prints before it calls.
 --
 -- -- prior art:
---   docs/MDBG_601_COMMAND_MAP_14_10.md:54   (0x1B kills, no crash blob)
---   docs/MDBG_601_COMMAND_MAP_14_10.md:108  (the kill list is 0x1B and 0x27)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt:54  (last line is
+--   findings/MDBG_601_COMMAND_MAP_14_10.md:54   (0x1B kills, no crash blob)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md:108  (the kill list is 0x1B and 0x27)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt:54  (last line is
 --     "calling 0x1B ...", so the death is inside the call)
 --   probes/phase35_dead_end_reruns/1355a_sys601_cmd12_shape.lua:116  (the sweep's shape)
---   docs/HANDLER_SHAPE_HUNT_14_10.md  (the 13.60 601 tail stores caller qwords at fixed offsets of a
+--   findings/HANDLER_SHAPE_HUNT_14_10.md  (the 13.60 601 tail stores caller qwords at fixed offsets of a
 --     kernel object; if 0x1B is that family the fields are data, not pointers, and every phase returns)
 
 print("=== PROBE 1477a: 601 CMD 0x1B WITH KERNEL FIELDS ===")

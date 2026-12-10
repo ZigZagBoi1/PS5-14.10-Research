@@ -2,7 +2,7 @@
 -- PROBE 235a: run the recovered 13.60 argument contracts for 657/659/660/662-664
 --
 -- Context: every earlier sweep of these numbers passed six zero uint64s. The
--- 13.60 decompile in results/kernel_handlers/decompiled/ carries analyst
+-- 13.60 decompile in details/kernel_handlers/decompiled/ carries analyst
 -- recovered ABI views, and they show those calls were malformed:
 --   659  { handles_out, capacity, count_out }        capacity 0 -> error 12
 --   660  { module_handle, pad, info_inout }          info_inout[0] must be 0x160

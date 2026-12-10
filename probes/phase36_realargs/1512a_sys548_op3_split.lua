@@ -23,15 +23,15 @@
 -- [E] munmap(base, 0x1000000) and a final 547 -- does the tail still disappear cleanly
 --
 -- -- prior art:
---   results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (op 3 honours MAP_FIXED
+--   details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (op 3 honours MAP_FIXED
 --     bit 0x10; rv equals the requested address; the marker at +0x100 dies)
---   results/phase36_realargs/1510a_low_address_ladder_20261109_225354.txt (0x4000 alignment and
+--   details/phase36_realargs/1510a_low_address_ladder_20261109_225354.txt (0x4000 alignment and
 --     floor; 0x0 refused)
---   results/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt (op 3 strips exec bit 0x4
+--   details/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt (op 3 strips exec bit 0x4
 --     then applies write-implies-read)
---   results/phase36_realargs/1486a_gpu_pool_scan_20261109_203940.txt (op 2 protects a 3.9 GB
+--   details/phase36_realargs/1486a_gpu_pool_scan_20261109_203940.txt (op 2 protects a 3.9 GB
 --     entry in one call, so entries that large exist in this map)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (plain munmap removes the
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (plain munmap removes the
 --     whole entry, not the requested sub-range -- op 3 may inherit the same habit)
 
 print("=== PROBE 1512a: 548 op 3 SPLIT OR WHOLESALE ===")

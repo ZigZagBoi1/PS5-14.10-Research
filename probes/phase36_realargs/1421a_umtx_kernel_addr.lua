@@ -5,16 +5,16 @@
 --   probes/phase17_new_vectors/543a_umtx_contested_bit.lua
 --     call shape: mk(454)(obj, op, val, uaddr1, uaddr2); op 5 MUTEX_LOCK writes a
 --     TID-shaped owner word, op 6 MUTEX_UNLOCK clears it.
---   results/... 56i2 section [F] and 152k: op 5 / op 21 return 0 and op 5 writes the
+--   details/... 56i2 section [F] and 152k: op 5 / op 21 return 0 and op 5 writes the
 --     owner word on a USER page.  UMTX_OP_WAIT blocks on a value match; NWAKE returns 0;
 --     UMTX_OP_SHM (25) and ROBUST_LISTS (26) are stubs.
---   docs/UMTX_454_EVIDENCE.md: the phase-1/2 "umtx" probes actually called 557, so the
+--   findings/UMTX_454_EVIDENCE.md: the phase-1/2 "umtx" probes actually called 557, so the
 --     only saved 454 bodies are 56i2's section [F] and 152k.
 --   Every one of the ~20 umtx probes in probes/ passes a USER address.  The 532-676
---     arg1 class sweep (results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt)
+--     arg1 class sweep (details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt)
 --     covered the K class for 11 Sony syscalls only; 454 is a BSD-range syscall and was
 --     never tested with a supervisor pointer.
---   docs/FAULT_CODE_ORACLE_14_10.md: 0xFFFFFFFFC0000000 is a present stub page and the
+--   findings/FAULT_CODE_ORACLE_14_10.md: 0xFFFFFFFFC0000000 is a present stub page and the
 --     kernel image is at 0xFFFFFFFFC1000000 (102 MB); 0xFFFFFFFFD0000000 is ABSENT.
 --
 -- Reading: FreeBSD's umtx accessors use fueword/suword-style macros that rely on the

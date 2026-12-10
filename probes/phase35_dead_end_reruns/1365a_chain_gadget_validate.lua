@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW (reads eboot text + calls 421, which only fills a buffer)
 -- PROBE 1365a: validate the ring-0 chain gadgets and the 421 frame layout
 --
--- 1364a mapped the eboot text with read_dword (results/phase35_dead_end_reruns/
+-- 1364a mapped the eboot text with read_dword (details/phase35_dead_end_reruns/
 -- 1364a_eboot_gadgets_range_20261109_114214.txt) and found, relative to the base
 -- 593 reports:
 --
@@ -26,7 +26,7 @@
 -- Why the chain works at all: 417 installs the caller's frame verbatim (1359a),
 -- and the kernel's return path swaps GS before its iretq
 -- (`swapgs; add rsp,0xE8; iretq` at 13.60 base+0x257B33,
--- docs/dumps_13.60/kernel_text.bin), so a same-CPL iret to CS=0x08 leaves the
+-- findings/dumps_13.60/kernel_text.bin), so a same-CPL iret to CS=0x08 leaves the
 -- thread at CPL0 with RSP pointing at the frame's own rsp field. `pop rsp; ret`
 -- turns that into a user ROP stack; the chain ends with a plain iretq back to
 -- CS=0x43, which is also the state the kernel already prepared for userland.
@@ -35,9 +35,9 @@
 -- here performs it.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
---   results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
+--   details/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   details/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
 --   probes/phase17_new_vectors/816a_rflags_iopl.lua (421 fills the frame)
 
 print("=== PROBE 1365a: GADGET + FRAME VALIDATION ===")

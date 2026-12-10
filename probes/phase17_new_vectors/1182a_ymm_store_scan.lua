@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE  (reads the start of libkernel and the game eboot; a read past a mapping kills the process, not the kernel)
 -- PROBE 1182a: is there a VEX ymm0 store anywhere in userland?
--- docs/MICROARCH_FEASIBILITY_14_10.md H1: the kernel's AVX code leaves kernel data in the YMM registers
+-- findings/MICROARCH_FEASIBILITY_14_10.md H1: the kernel's AVX code leaves kernel data in the YMM registers
 -- across a syscall, and the only thing needed to read it is a userland gadget that stores ymm0 to memory:
 -- vmovdqu [rdi],ymm0  (c5 fe 7f 07  /  c5 fd 11 07  /  c5 fc 11 07). 1173a found ZERO such gadget in
 -- libc (0x120000 bytes). libkernel and the game eboot are the other two userland images and neither has

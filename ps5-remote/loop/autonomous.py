@@ -33,7 +33,7 @@ BASE_DIR = os.path.dirname(os.path.dirname(__file__))
 
 def latest_probe_transport(ip, port, results_dir=None):
     """Read the newest sender sidecar for this console without probing it."""
-    root = Path(results_dir or Path(BASE_DIR).parent / "results")
+    root = Path(results_dir or Path(BASE_DIR).parent / "details")
     newest = None
     newest_mtime = -1
     for path in root.rglob("*.json"):

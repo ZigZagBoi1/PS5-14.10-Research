@@ -3,15 +3,15 @@
 --              pointer in that field is used for.
 --
 -- prior art:
---   results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
+--   details/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
 --     12(0, page-zeroed) = -1 EFAULT(14); 12(0, page-0x5A5A5A5A) = -1 ENOENT(2);
 --     same for 0x01010101 and 0xFFFFFFFF fills; deterministic across repeats and
 --     interleaved with 0x0A (which proves errno is fresh, not stale);
 --     index 0x00 = ENOENT, index 0x01..0x40 and 0x41..0xFFFFFFFF = EINVAL(22);
 --     no dword in the first 0x100 of the destination is ever modified (ch=0).
---   results/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
+--   details/phase36_realargs/1403a_sys601_write_dest_map_20261109_152155.txt
 --     the same ENOENT appears there; 1401a saw EFAULT only because its page was zeroed.
---   results/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 is a copyin+store,
+--   details/kernel_handlers/analysis/sys_601_deep.md (13.60 case 0x12 is a copyin+store,
 --     which does not match this behaviour - 14.10's 0x12 is different code)
 --
 -- Model: arg1 is a small enum (only 0 passes), arg2 points at a struct whose first

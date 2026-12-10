@@ -2,7 +2,7 @@
 -- shape here allocates kernel objects or faults)
 -- PROBE 313a: sys 629 physhm_open called with its recovered four slots
 --
--- results/kernel_handlers/analysis/sys_629.md: narg 4, slots (arg0 u64,
+-- details/kernel_handlers/analysis/sys_629.md: narg 4, slots (arg0 u64,
 -- arg1 u32, arg2 u16, arg3 u32). arg0 == 1 is a sentinel that goes straight to
 -- the delegate; every other arg0 is a POINTER to a NUL-terminated string that
 -- is copied with a 0x400 bound, must begin with '/', and then passes a prefix

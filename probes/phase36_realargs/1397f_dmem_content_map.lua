@@ -16,9 +16,9 @@
 -- kernel heap, and every loaded module live somewhere in 0..4 GiB on this machine.
 --
 -- -- prior art:
---   results/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt (contiguous, static page 0)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GB of offsets, page-0 dump)
---   results/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs writable)
+--   details/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt (contiguous, static page 0)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GB of offsets, page-0 dump)
+--   details/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs writable)
 
 print("=== PROBE 1397f: dmem CONTENT MAP ===")
 

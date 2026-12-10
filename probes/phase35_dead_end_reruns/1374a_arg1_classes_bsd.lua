@@ -5,7 +5,7 @@
 -- The arg1-class method (1342a/1343a) found eight Sony handler numbers whose return
 -- value changes with the class of the first argument -- 538, 557, 563-566, 572, 653 --
 -- and that sweep covered only 532-676. Numbers 1-531 have been called exactly once,
--- with six zeros (docs/SYSENT_PRESENCE_14_10.md), and 161 of them are recorded there as
+-- with six zeros (findings/SYSENT_PRESENCE_14_10.md), and 161 of them are recorded there as
 -- "kills", a mark that mostly predates the SIGSYS correction (probes/phase17_new_vectors/
 -- 353b_lethal_reclassify.lua:41-57): the reserved nosys trampoline raises signal 12, so a
 -- stub looks hostile until SIG_IGN is installed.
@@ -18,17 +18,17 @@
 --
 -- exit (1) and execve (59) are skipped: the first ends the connection, the second would
 -- replace the process under us. 95 (fsync), 432 (thr_self) and 530 are skipped too: the
--- per-connection presence sweep recorded NO_OUTPUT for all three (docs/SYSENT_PRESENCE_14_10.md),
+-- per-connection presence sweep recorded NO_OUTPUT for all three (findings/SYSENT_PRESENCE_14_10.md),
 -- i.e. a call that never returns, and 1374a's first attempt hung inside the baseline pass
 -- before n=100 -- 95 is the only one of them below that mark and the only candidate.
 -- Every number prints "Z<n>"/"U<n>" before its call, so a hang names its own culprit.
--- First attempt: results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt
+-- First attempt: details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt
 -- (89 bytes: pid, sigign=10/10, then nothing).
 --
 -- -- prior art:
---   docs/SYSENT_PRESENCE_14_10.md (per-number zero-arg results, 161 kill marks)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
---   results/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
+--   findings/SYSENT_PRESENCE_14_10.md (per-number zero-arg results, 161 kill marks)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   details/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
 --   probes/phase17_new_vectors/353b_lethal_reclassify.lua:41-57 (the SIG_IGN idiom)
 
 print("=== PROBE 1374a: ARG1 CLASSES 1-531 ===")

@@ -23,7 +23,7 @@
 --   E     poll-only zero     recovery check on D's kqueue
 --
 -- Live-tested 2026-10-19: split and combined 100ms cells both returned events.
--- See docs/LIVE_TEST_SESSION_2026-10-19.md, run 49.
+-- See findings/LIVE_TEST_SESSION_2026-10-19.md, run 49.
 
 print("=== PROBE 58f: KEVENT TIMEOUT MATRIX ===")
 print("")

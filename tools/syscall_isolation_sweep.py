@@ -15,7 +15,7 @@ that follows, which is why this driver aborts on the first connect failure.
 
 That is what happened to `probes/phase14_final_push/54c_aio_full_attack.lua`.
 Its survival matrix lists 661-670, and the saved capture
-(`results/54c_aio_full_attack_20261018_090527.txt`) contains the header and
+(`details/54c_aio_full_attack_20261018_090527.txt`) contains the header and
 `[BEFORE] sys 661` and nothing else. Probe 54f's section G stops at the same
 number. Neither run executed 662-670, so neither run can support a conclusion
 about them.
@@ -132,7 +132,7 @@ def classify(output, num):
 
     make_syscall(4095) also terminates the process, and 4095 cannot have a handler, so a
     kill is evidence of a missing sysent entry. A ``-1`` return proves the opposite: the
-    handler exists and rejected these arguments. See docs/SYSCALL_ABSENT_VS_LETHAL.md.
+    handler exists and rejected these arguments. See findings/SYSCALL_ABSENT_VS_LETHAL.md.
     """
     """Classify one run's response.
 
@@ -307,8 +307,8 @@ def format_report(records):
 
 
 def save_report(report, records, numbers, stamp=None):
-    """Write the table and a JSON record under results/phase15_native_sysent/."""
-    out_dir = Path("results") / "phase15_native_sysent"
+    """Write the table and a JSON record under details/phase15_native_sysent/."""
+    out_dir = Path("details") / "phase15_native_sysent"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = stamp or datetime.now().strftime("%Y%m%d_%H%M%S")
     txt_path = out_dir / ("syscall_isolation_sweep_%s.txt" % stamp)
@@ -352,7 +352,7 @@ def main(argv=None):
                              "the game) and resume from that number; 0 disables")
     parser.add_argument("--resume", action="store_true",
                         help="skip every number that already has a record in "
-                             "results/**/syscall_isolation_sweep_*.json, so an "
+                             "details/**/syscall_isolation_sweep_*.json, so an "
                              "interrupted range can be picked up where it stopped")
     parser.add_argument("--no-wedge-guard", dest="wedge_guard",
                         action="store_false",

@@ -1,0 +1,11 @@
+F ffffffff80eccd70 mdbg_eccd70
+F ffffffff80ec9fe0 mdbg_ec9fe0
+F ffffffff808119c0 ucred_chk_8119c0
+F ffffffff808117c0 ucred_chk_8117c0
+F ffffffff80811840 ucred_chk_811840
+F ffffffff80811800 ucred_authid_is_07
+F ffffffff80811730 ucred_authid_is_06
+F ffffffff80811680 ucred_caps0_bit62
+F ffffffff807adee0 chk_7adee0
+F ffffffff80555d80 sysctl_libkernel_text_segment
+F ffffffff80c7eae0 ipmi_destroyClient_c7eae0

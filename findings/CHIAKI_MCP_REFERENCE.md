@@ -80,15 +80,15 @@ Button names: `cross`, `circle`, `square`, `triangle`, `dpad_up`, `dpad_down`, `
 ## PS5 details
 
 - **PS5 name:** PS5-054
-- **PS5 IP:** 203.0.113.15
+- **PS5 IP:** 203.0.113.21
 - **Game:** Hamidashi Creative (PS4 version running on PS5)
-- **Lua loader port:** 9026 (check with `Test-NetConnection -ComputerName 203.0.113.15 -Port 9026`)
+- **Lua loader port:** 9026 (check with `Test-NetConnection -ComputerName 203.0.113.21 -Port 9026`)
 
 ## Common workflows
 
 ### Check if game is running
 ```powershell
-Test-NetConnection -ComputerName 203.0.113.15 -Port 9026 -WarningAction SilentlyContinue
+Test-NetConnection -ComputerName 203.0.113.21 -Port 9026 -WarningAction SilentlyContinue
 ```
 
 ### Relaunch game after crash
@@ -111,7 +111,7 @@ Start-Sleep -Seconds 8
 # wait_for_stream state=video
 # controller_input buttons=["cross"]  (launches game)
 Start-Sleep -Seconds 60
-Test-NetConnection -ComputerName 203.0.113.15 -Port 9026
+Test-NetConnection -ComputerName 203.0.113.21 -Port 9026
 ```
 
 ### Saved routines available

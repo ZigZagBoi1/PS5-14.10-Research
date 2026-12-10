@@ -2,7 +2,7 @@ p599: GC destructor path test — removeClient dereferences +0x58
 ================================================================
 Date: 2026-11-04 04:01-04:04
 Probe: probes/phase13_webkit/p599-gc-destructor-test.html (v1 + v2)
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   Test whether the GC destructor path (~FontFace → removeClient) reaches

@@ -91,8 +91,8 @@ the #1 hard blocker) or look for new vulnerability vectors.
 
 ## Operational Notes
 
-- **PS5 IP:** 203.0.113.23
-- **Send probes:** `PYTHONIOENCODING=utf-8 python3 tools/send_probe.py --ip 203.0.113.23 --save probes/phase23_cve_2026/<name>.lua`
+- **PS5 IP:** 203.0.113.46
+- **Send probes:** `PYTHONIOENCODING=utf-8 python3 tools/send_probe.py --ip 203.0.113.46 --save probes/phase23_cve_2026/<name>.lua`
 - **Thread budget:** 25/11/9 per loader connection (use ≤9 children to be safe)
 - **Per-connection ASLR:** all addresses re-derived each run
 - **Lua 5.1 precision:** ALWAYS use `uint64("0x...")` string constructor for 64-bit values

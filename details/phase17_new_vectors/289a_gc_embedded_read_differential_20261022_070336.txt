@@ -1,0 +1,10 @@
+=== PROBE 289a: gc embedded-read differential ===
+open=25
+valid_target=0x3115aece0
+cmd=0x40088137 mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC0088101 mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC0088111 mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC008811B mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC0088133 mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC010810B mapped=true/0 invalid=true/0 output_diff=false
+cmd=0xC0108120 mapped=true/0 invalid=true/0 output_diff=false

@@ -1,6 +1,6 @@
 """Beacon monitor: polls telemetry API and classifies experiment outcomes.
 
-Talks to the existing /api/events endpoint on 203.0.113.14:8081 (proxied
+Talks to the existing /api/events endpoint on 203.0.113.20:8081 (proxied
 through nginx at /api/).  Also parses nginx access log lines for
 GET /beacon requests from the PS5.
 """
@@ -62,7 +62,7 @@ def ssh_cmd(server, cmd, timeout=10):
 
 
 class BeaconMonitor:
-    def __init__(self, server="marwanserver@203.0.113.14", console_ip="203.0.113.15"):
+    def __init__(self, server="marwanserver@203.0.113.20", console_ip="203.0.113.21"):
         self.server = server
         self.console_ip = console_ip
         self.api_base = "http://127.0.0.1:8081"

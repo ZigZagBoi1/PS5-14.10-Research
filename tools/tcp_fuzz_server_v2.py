@@ -7,7 +7,7 @@ block storms to the original variant set from tcp_fuzz_server.py.
 
 Usage:
     pip install scapy
-    sudo python tcp_fuzz_server_v2.py --ps5-ip 203.0.113.15 [--port 31337]
+    sudo python tcp_fuzz_server_v2.py --ps5-ip 203.0.113.21 [--port 31337]
 
 Run the PS5 side with:
     python send_probe.py --save probes/phase11_network_attacks/46b_tcp_enhanced_listener.lua

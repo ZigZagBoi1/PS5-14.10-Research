@@ -1,6 +1,6 @@
 # SysV IPC and the 641/642/646 statistics handlers on 14.10
 
-Measured 2026-10-29 on firmware 14.10 (`203.0.113.26:9026`, Lua loader).
+Measured 2026-10-29 on firmware 14.10 (`203.0.113.43:9026`, Lua loader).
 Syscall numbers come from the 13.60 capture, `findings/sysent-names-13.60.csv`:
 
 ```

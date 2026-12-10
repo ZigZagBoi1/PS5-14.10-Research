@@ -309,7 +309,7 @@ class Handler(BaseHTTPRequestHandler):
             address = ipaddress.ip_address(self.client_ip())
         except ValueError:
             return None
-        if address not in ipaddress.ip_network('10.0.0.0/24') or address == ipaddress.ip_address('203.0.113.14'):
+        if address not in ipaddress.ip_network('10.0.0.0/24') or address == ipaddress.ip_address('203.0.113.20'):
             return None
         return str(address)
 
@@ -325,7 +325,7 @@ class Handler(BaseHTTPRequestHandler):
             address = ipaddress.ip_address(self.client_ip())
         except ValueError:
             return None
-        if address not in ipaddress.ip_network('10.0.0.0/24') or address == ipaddress.ip_address('203.0.113.14'):
+        if address not in ipaddress.ip_network('10.0.0.0/24') or address == ipaddress.ip_address('203.0.113.20'):
             return None
         return str(address)
 
@@ -603,7 +603,7 @@ class Handler(BaseHTTPRequestHandler):
                 bridge = subprocess.Popen(
                     [sys.executable, str(ROOT / 'server' / 'pup_bridge.py'),
                      '--source', str(pup_path), '--out', str(out), '--unpacker', str(unpacker),
-                     '--bind', '203.0.113.14', '--expect-ip', target],
+                     '--bind', '203.0.113.20', '--expect-ip', target],
                     stdin=subprocess.DEVNULL, stdout=bridge_log, stderr=subprocess.STDOUT,
                     start_new_session=True)
             deadline = time.monotonic() + 20

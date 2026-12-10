@@ -8,10 +8,10 @@ import socket
 OUTPUT = Path("artifacts/private_1360_umtx_454/umtx_table_live.txt")
 with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as server:
     server.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    server.bind(("203.0.113.16", 8889))
+    server.bind(("203.0.113.15", 8889))
     server.listen(1)
     server.settimeout(60)
-    print("Waiting for 13.60 collector on 203.0.113.16:8889", flush=True)
+    print("Waiting for 13.60 collector on 203.0.113.15:8889", flush=True)
     with server.accept()[0] as connection:
         connection.settimeout(10)
         record = connection.recv(512)

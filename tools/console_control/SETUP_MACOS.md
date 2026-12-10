@@ -59,7 +59,7 @@ nohup ./ps5_watchdog_macos &
 | `PS5_BEACON_LOG` | `~/ps5-lab/https.log` | Path to beacon log file |
 | `PS5_WATCHDOG_LOG` | `~/ps5-lab/watchdog.log` | Watchdog's own log |
 | `PS5_CHIAKI_CMD` | (none) | chiaki binary path for auto-relaunch |
-| `PS5_IP` | `203.0.113.15` | PS5 IP for stream relaunch |
+| `PS5_IP` | `203.0.113.21` | PS5 IP for stream relaunch |
 | `PS5_CHIAKI_PROFILE` | `PS5` | chiaki profile name |
 
 ## Differences from Linux Version

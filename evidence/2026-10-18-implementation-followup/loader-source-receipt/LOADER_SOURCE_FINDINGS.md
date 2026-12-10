@@ -1,6 +1,6 @@
 # Present-day loader source receipt and dispatch findings
 
-2026-10-18. New, explicitly authorized userland read-only collection from 203.0.113.15:9026. This supersedes the earlier local-source-availability gap **only for the five files received now**. Historical archive searches remain closed; their original negative findings are unchanged.
+2026-10-18. New, explicitly authorized userland read-only collection from 203.0.113.21:9026. This supersedes the earlier local-source-availability gap **only for the five files received now**. Historical archive searches remain closed; their original negative findings are unchanged.
 
 ## Collection and custody
 

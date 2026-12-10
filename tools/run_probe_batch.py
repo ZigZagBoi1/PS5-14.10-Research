@@ -37,7 +37,7 @@ def _iso_timestamp():
 def main():
     parser = argparse.ArgumentParser(description="Run a bounded Lua probe batch")
     parser.add_argument("probes", nargs="+", help="Probe files, in execution order")
-    parser.add_argument("--ip", default="203.0.113.15", help="PS5 IP (default: 203.0.113.15)")
+    parser.add_argument("--ip", default="203.0.113.21", help="PS5 IP (default: 203.0.113.21)")
     parser.add_argument("--port", type=int, default=9026, help="Lua loader port (default: 9026)")
     parser.add_argument("--timeout", type=float, default=30.0,
                         help="Idle read timeout per probe (default: 30)")

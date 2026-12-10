@@ -1,0 +1,14 @@
+F ffffffff80ce47a0 fmem_count_helper_ce47a0
+F ffffffff80ce2e90 vq_fill_ce2e90
+F ffffffff80745120 pget_like_745120
+F ffffffff807b11a0 budget_check_7b11a0
+F ffffffff8080d390 opmc_hw_d390
+F ffffffff8080d130 opmc_hw_d130
+F ffffffff80ce26e0 vq_copyout_ce26e0
+F ffffffff805bc830 aio_copyout_5bc830
+F ffffffff80475510 cred_475510
+F ffffffff80475518 cred_475518
+F ffffffff80cf4b80 mode_cf4b80
+F ffffffff80cf4bc0 mode_cf4bc0
+F ffffffff80811f80 cred_811f80
+F ffffffff805bc880 aio_queue_5bc880

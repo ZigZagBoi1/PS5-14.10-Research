@@ -6,7 +6,7 @@ import json
 import platform
 
 DEFAULT_CONFIG = {
-    "ps5_ip": "203.0.113.13",
+    "ps5_ip": "203.0.113.18",
     "ps5_mac": "00:00:00:00:00:00",
     "capture_device": "auto",
     "screenshot_interval": 2.0,
@@ -16,7 +16,7 @@ DEFAULT_CONFIG = {
     "crash_timeout": 30,
     "freeze_timeout": 15,
     "probe_port": 9026,
-    "dns_server": "203.0.113.14",
+    "dns_server": "203.0.113.20",
     "dualsense_usb": True,
     "screenshot_dir": "screenshots",
     "log_file": "ps5_remote.log",

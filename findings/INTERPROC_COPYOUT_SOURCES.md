@@ -666,7 +666,7 @@ classification; `provenance` is the resolved origin.
 
 ## Appendix B — reproduction
 
-All passes are pure capstone over `kernel_text.bin`; nothing was executed against 203.0.113.26.
+All passes are pure capstone over `kernel_text.bin`; nothing was executed against 203.0.113.43.
 Scripts (in `%TEMP%`):
 
 - `stageD.py` — loader, function-start set, call graph, writes `g2.json` (301 bodies / 2,077 funcs / 4,274 edges).

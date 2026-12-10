@@ -286,7 +286,7 @@ until true
 repeat
     local pkt = memory.alloc(256)
     write_ipv4_hdr(pkt, 0, 4, 0, 64, 127,0,0,1, 127,0,0,1)
-    -- Inner claims to be from 203.0.113.10 to 203.0.113.11 (spoofed)
+    -- Inner claims to be from 203.0.113.10 to 203.0.113.13 (spoofed)
     write_ipv4_hdr(pkt, 20, 17, 28, 64, 10,0,0,1, 10,0,0,2)
     for i = 40, 47 do safe_wb(pkt + i, 0xCD) end
     send_pkt(pkt, 48, "IPIP spoofed inner addrs")

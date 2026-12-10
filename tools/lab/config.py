@@ -11,9 +11,9 @@ CONFIG_PATH = ROOT / "tools" / "lab" / "lab_config.json"
 
 @dataclass
 class LabConfig:
-    ps5_ip: str = "203.0.113.15"
+    ps5_ip: str = "203.0.113.21"
     lua_port: int = 9026
-    server_ip: str = "203.0.113.14"
+    server_ip: str = "203.0.113.20"
     server_user: str = "marwanserver"
     beacon_port: int = 8082
     serve_port: int = 443

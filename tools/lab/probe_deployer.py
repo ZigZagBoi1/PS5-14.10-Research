@@ -1,6 +1,6 @@
 """Deploy probe HTML files to the PS5 research server.
 
-SCP to /var/www/ps5-guide-entry/ on 203.0.113.14, optionally as index.html
+SCP to /var/www/ps5-guide-entry/ on 203.0.113.20, optionally as index.html
 or under /probes/<name>.html.  Verifies deployment via HTTP GET.
 """
 
@@ -11,7 +11,7 @@ import time
 from pathlib import Path
 
 
-SERVER = "marwanserver@203.0.113.14"
+SERVER = "marwanserver@203.0.113.20"
 WEBROOT = "/var/www/ps5-guide-entry"
 
 

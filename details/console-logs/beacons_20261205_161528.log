@@ -1,0 +1,17 @@
+[16:16:26] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=800|faceSpray=300|backend=classic-bmalloc|earlyStringIdx=670|earlyDashIdx=673|stageBiasCells=11|keyNonce=0x00100ff0
+[16:16:26] SETUP independentContexts=800|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[16:16:26] LOG [+] trigger armed
+[16:16:26] MIX_DONE strings=800|copies=800|order=S,D|thenJob=1|stages=12|stringBase=0x00000010011bd130|dashBase=0x00000010011bcf00
+[16:16:26] WINNER idx=40|table=0x00000010011bce70|wrapper=0x000000100100d140|tableOff=0x0000000000000e70|stringIdx=677|dashIdx=680
+[16:16:26] LOAD_ENTER arm=trigger
+[16:16:26] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[16:16:26] RESOLVE faces=2
+[16:16:26] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=300|strings=800|copies=800|stages=12
+[16:16:26] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[16:16:26] SPLIT_TARGET branch=string|calIndex=677|chunk=0x0000001001100000|packedProperties=0x00000010011c0370|packedSource=0x00000010011c0410|allocBase=0x00000010011bd130|graphBase=0x00000010011bd130|postChecks=72
+[16:16:26] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=800|scanned=800|unexpected=
+[16:16:26] STRING_SCAN hits=1|idx=677|off=28|val=0x000000100100dde0
+[16:16:26] CAL_ADD_EXIT tableNow=0x00000010011c00d0|opBefore=0|opAfter=1|disarmed=1
+[16:16:26] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=800|scanned=800|unexpected=
+[16:16:26] CAL_TARGET page0=0x00000010011c0000|slot=0|table=0x00000010011c00d0
+[16:16:26] CAL_ADD_ENTER set=0|table=0x00000010011c00d0

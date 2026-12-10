@@ -480,7 +480,7 @@ print("")
 -- ============================================
 -- SECTION C: SCTP to PS5's own LAN IP (different path)
 -- ============================================
-print("=== C: SCTP TO LAN IP (203.0.113.15) ===")
+print("=== C: SCTP TO LAN IP (203.0.113.21) ===")
 -- Some kernels handle loopback differently from LAN delivery
 -- Send the most dangerous variants to the LAN IP too
 
@@ -488,7 +488,7 @@ local lan_sa = memory.alloc(16)
 for i = 0, 15 do safe_wb(lan_sa + i, 0) end
 safe_wb(lan_sa + 0, 16)
 safe_wb(lan_sa + 1, 2)       -- AF_INET
-safe_wb(lan_sa + 4, 10)      -- 203.0.113.15
+safe_wb(lan_sa + 4, 10)      -- 203.0.113.21
 safe_wb(lan_sa + 5, 0)
 safe_wb(lan_sa + 6, 0)
 safe_wb(lan_sa + 7, 96)
@@ -496,7 +496,7 @@ safe_wb(lan_sa + 7, 96)
 -- Change dst in IP header too
 local function send_pkt_lan(total_len, name)
     build_ip_header(total_len)
-    -- Override dst to 203.0.113.15
+    -- Override dst to 203.0.113.21
     safe_wb(pkt + 16, 10); safe_wb(pkt + 17, 0)
     safe_wb(pkt + 18, 0);  safe_wb(pkt + 19, 96)
     local ok_tx, rv_tx = pcall(function()

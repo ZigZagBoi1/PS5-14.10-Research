@@ -3,7 +3,7 @@
 ## Infrastructure Map
 
 ```
- Windows (this machine)                Linux (203.0.113.14)
+ Windows (this machine)                Linux (203.0.113.20)
  ========================              ============================
  orchestrator.py (main)   --SCP-->    /var/www/ps5-guide-entry/
  chiaki_control.py        --SSH-->    nginx (80/443) -> PS5 browser
@@ -13,7 +13,7 @@
                                       chromedriver on 9515 (unused)
               |
               v
- Chiaki-ng (remote play) ----------> PS5 (203.0.113.15)
+ Chiaki-ng (remote play) ----------> PS5 (203.0.113.21)
                                       :9026 Lua handler (game process)
                                       :9021 elfldr (when jailbroken)
                                       Browser (WebKit 605.1.15)
@@ -37,7 +37,7 @@
 - Calls other components as needed
 
 ### beacon_monitor.py (NEW)
-- Polls /api/events on 203.0.113.14 for new telemetry
+- Polls /api/events on 203.0.113.20 for new telemetry
 - Also tails nginx access log for GET /beacon requests
 - Classifies beacon patterns into outcomes
 - Returns structured results to orchestrator

@@ -1,0 +1,5 @@
+F ffffffff80d0ba80 procctl_dispatch_d0ba80
+F ffffffff80e14440 kern_wait6_e14440
+F ffffffff80ce6500 mmap_fd_ce6500
+F ffffffff80ce1a40 mmap_core_ce1a40
+F ffffffff807395d0 kern_bindat_7395d0

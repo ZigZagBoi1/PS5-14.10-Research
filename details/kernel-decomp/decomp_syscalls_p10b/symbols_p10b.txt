@@ -1,0 +1,12 @@
+F ffffffff80904dc0 cpumode_904dc0
+F ffffffff80d0b7e0 kern_procctl_d0b7e0
+F ffffffff806f7600 kern_poll_6f7600
+F ffffffff80a4b820 cpuset_which_a4b820
+F ffffffff80ccadc0 domain_get_ccadc0
+F ffffffff80ccae00 domain_set_ccae00
+F ffffffff80ccae50 domain_validate_ccae50
+F ffffffff806ffaa0 dl_get_info2_body_6ffaa0
+F ffffffff80ecb480 apprestore_ecb480
+F ffffffff80b0acb0 getutimens_b0acb0
+F ffffffff80c0d800 appstate_c0d800
+F ffffffff80b06e80 kern_openat_b06e80

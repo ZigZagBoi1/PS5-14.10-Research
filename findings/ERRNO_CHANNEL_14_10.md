@@ -1,6 +1,6 @@
 # The errno channel: the loader's return value is not rax, and what that invalidates
 
-Boot of 2026-11-04, sixteenth/seventeenth, live console at 203.0.113.26:9026, firmware 14.10.
+Boot of 2026-11-04, sixteenth/seventeenth, live console at 203.0.113.43:9026, firmware 14.10.
 Everything below is measured on the console unless marked STATIC.
 
 ## 1. The measurement

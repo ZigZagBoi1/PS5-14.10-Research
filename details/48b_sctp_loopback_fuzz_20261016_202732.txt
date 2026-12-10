@@ -62,7 +62,7 @@ Each variant targets sctp_input() chunk processing
   B38: FWD_TSN max                    len=40 ret=40
   B39: FWD_TSN 48 streams             len=232 ret=232
 
-=== C: SCTP TO LAN IP (203.0.113.15) ===
+=== C: SCTP TO LAN IP (203.0.113.21) ===
   C1: INIT len=0 → LAN              len=36 ret=36
   C2: INIT len=1 → LAN              len=36 ret=36
   C3: COOKIE garbage → LAN          len=132 ret=132

@@ -1,6 +1,6 @@
 # PS5 14.10 live test session — 2026-10-19
 
-Target: retail PS5 Lua loader at `203.0.113.15:9026`. The user will relaunch the game if it crashes. Each sender invocation uses `--save --metadata` so the raw console response, transport status, probe SHA-256, and timestamps are retained. A `COMPLETE` transport status means the loader returned output and closed; it does not mean the probe's hypothesis succeeded.
+Target: retail PS5 Lua loader at `203.0.113.21:9026`. The user will relaunch the game if it crashes. Each sender invocation uses `--save --metadata` so the raw console response, transport status, probe SHA-256, and timestamps are retained. A `COMPLETE` transport status means the loader returned output and closed; it does not mean the probe's hypothesis succeeded.
 
 ## Preflight
 

@@ -9,7 +9,7 @@ Usage:
     python server.py                    # HTTP on :80, DNS on :53
     python server.py --port 8080        # Custom HTTP port
     python server.py --no-dns           # HTTP only, no DNS
-    python server.py --ps5-ip 203.0.113.15 # Override PS5 IP
+    python server.py --ps5-ip 203.0.113.21 # Override PS5 IP
 
 Requirements: Python 3.7+ (stdlib only, no pip packages)
 """
@@ -46,7 +46,7 @@ UPSTREAM_DNS = "8.8.8.8"
 class JailbreakHandler(SimpleHTTPRequestHandler):
     """Serves the jailbreak page and handles API calls."""
 
-    def __init__(self, *args, ps5_ip="203.0.113.15", server_ip="203.0.113.14",
+    def __init__(self, *args, ps5_ip="203.0.113.21", server_ip="203.0.113.20",
                  research_port=9100, **kwargs):
         self.ps5_ip = ps5_ip
         self.server_ip = server_ip
@@ -446,8 +446,8 @@ def main():
     parser.add_argument("--port", type=int, default=80, help="HTTP port (default: 80)")
     parser.add_argument("--dns-port", type=int, default=53, help="DNS port (default: 53)")
     parser.add_argument("--no-dns", action="store_true", help="Disable DNS responder")
-    parser.add_argument("--ps5-ip", default="203.0.113.15", help="PS5 IP address")
-    parser.add_argument("--server-ip", default="203.0.113.14", help="This server's IP")
+    parser.add_argument("--ps5-ip", default="203.0.113.21", help="PS5 IP address")
+    parser.add_argument("--server-ip", default="203.0.113.20", help="This server's IP")
     parser.add_argument("--research-port", type=int, default=9100, help="Research app port")
     args = parser.parse_args()
 

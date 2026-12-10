@@ -1,6 +1,6 @@
 === p641 v2: Canvas2D UAF stale read (no spray) ===
 Date: 2026-11-05 08:34:02
-Source: PS5 14.10 browser (203.0.113.23) via beacon logs
+Source: PS5 14.10 browser (203.0.113.46) via beacon logs
 Runs: 4 (all crashed identically at section C)
 
 --- RAW BEACONS ---

@@ -11,7 +11,7 @@ deeper kernel code.
 This does NOT require port 9026 — just network reachability.
 Requires root/sudo for raw sockets.
 
-Usage: sudo python3 tools/ip_options_fuzz.py [--ps5-ip 203.0.113.15] [--check-alive]
+Usage: sudo python3 tools/ip_options_fuzz.py [--ps5-ip 203.0.113.21] [--check-alive]
 """
 
 import argparse
@@ -30,7 +30,7 @@ def check_alive(ip):
 
 def main():
     parser = argparse.ArgumentParser(description="IP options fuzzer for PS5 kernel")
-    parser.add_argument("--ps5-ip", default="203.0.113.15")
+    parser.add_argument("--ps5-ip", default="203.0.113.21")
     parser.add_argument("--check-alive", action="store_true",
                        help="Check PS5 reachability between batches")
     parser.add_argument("--batch", type=int, default=0,

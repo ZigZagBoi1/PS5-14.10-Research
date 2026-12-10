@@ -2,7 +2,7 @@
 
 Date: 2026-11-12
 Probe: p816-diag.html (v2, no backptr scan)
-Console: 203.0.113.23
+Console: 203.0.113.46
 Grade: M (measured, 3 independent runs)
 
 ## CSSFontFace Layout on PS5 WebKit 605.x (192-byte bmalloc class)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Tiny beacon logger for PS5 WebKit probes.
 
-Runs on the server (203.0.113.14) behind nginx. Captures beacon GET/POST
+Runs on the server (203.0.113.20) behind nginx. Captures beacon GET/POST
 requests and writes them to a JSONL log file. Nginx proxies /beacon to
 this on port 8082.
 

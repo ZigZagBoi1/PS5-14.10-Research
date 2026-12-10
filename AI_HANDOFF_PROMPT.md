@@ -10,7 +10,7 @@ You are continuing PS5 firmware 14.10 kernel exploit research. The repo is at `h
 
 ## WHAT EXISTS
 
-**Target:** PS5 at 203.0.113.15:9026, firmware 14.10, FreeBSD r230171, 16KB pages.
+**Target:** PS5 at 203.0.113.21:9026, firmware 14.10, FreeBSD r230171, 16KB pages.
 **Entry:** Lua 5.1 scripts sent via `python tools/send_probe.py --save <probe.lua>`.
 **Per-connection ASLR:** Every TCP connection spawns a fresh process. All addresses must be re-derived each run.
 

@@ -42,7 +42,7 @@ def find_chiaki() -> str:
 class PS5Recovery:
     """Automated crash recovery for the PS5 loader."""
 
-    def __init__(self, ps5_connection, ps5_ip: str = "203.0.113.15"):
+    def __init__(self, ps5_connection, ps5_ip: str = "203.0.113.21"):
         self.ps5 = ps5_connection
         self.ps5_ip = ps5_ip
         self.chiaki_path = find_chiaki()

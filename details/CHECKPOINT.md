@@ -39,7 +39,7 @@
 ## Console Probe Batch — 2026-11-12
 
 ### Infrastructure
-- PS5 browser accessed via User Guide page (DNS interception: manuals.playstation.net → 203.0.113.14)
+- PS5 browser accessed via User Guide page (DNS interception: manuals.playstation.net → 203.0.113.20)
 - nginx serves probes from /var/www/ps5-guide-entry/probes/, telemetry server on port 8081
 - Automation: PostMessage to chiaki-ng window (key "2" = page refresh), no focus required
 - Entry: index.html auto-redirects to current probe after 2s
@@ -167,4 +167,4 @@ These are negative observations from specific test patterns. The CVEs may still 
 4. If game process relaunched: run queued Lua probes
 
 ## Continuation
-Run `python tools/state.py check --ip 203.0.113.15` then read STATE.md and tail of INDEX.md.
+Run `python tools/state.py check --ip 203.0.113.21` then read STATE.md and tail of INDEX.md.

@@ -6,7 +6,7 @@
 ## Background
 
 PR #240's walk chain leaked VP = `0x80f4b9b28` and 8 vtable slots from one
-successful capture on 203.0.113.23. The PR's summary published inter-slot
+successful capture on 203.0.113.46. The PR's summary published inter-slot
 deltas, but the arithmetic contained transcription errors. Corrected values
 below are computed from the committed beacon log.
 

@@ -173,7 +173,7 @@ print("")
 print("[E] Testing found SysService function pointers...")
 
 if native and native.fcall_with_rax and #found_ptrs > 0 then
-    local url_str = "http://203.0.113.16/"
+    local url_str = "http://203.0.113.15/"
     local url_buf = memory.alloc(256)
     for i = 1, #url_str do
         safe_wd(url_buf + i - 1, string.byte(url_str, i))

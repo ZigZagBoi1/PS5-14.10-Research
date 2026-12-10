@@ -6,8 +6,8 @@ to point to this PC's IP. Forwards all other queries to a real upstream DNS.
 
 Usage (run as admin for port 53):
     python dns_spoof.py
-    python dns_spoof.py --ip 203.0.113.24
-    python dns_spoof.py --ip 203.0.113.24 --upstream 1.1.1.1
+    python dns_spoof.py --ip 203.0.113.42
+    python dns_spoof.py --ip 203.0.113.42 --upstream 1.1.1.1
 """
 
 import argparse

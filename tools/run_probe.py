@@ -2,7 +2,7 @@
 """Send a Lua probe to the PS5 loader and capture output.
 
 Usage:
-    python3 tools/run_probe.py <probe.lua> [--section B] [--ip 203.0.113.22] [--port 9026]
+    python3 tools/run_probe.py <probe.lua> [--section B] [--ip 203.0.113.45] [--port 9026]
     python3 tools/run_probe.py --batch 93a:A 96a:A 89a:B 92a:D
 
 Output is printed to stdout AND saved to details/<probe>_<section>_<timestamp>.txt
@@ -183,7 +183,7 @@ def run_one(ip: str, port: int, probe_spec: str) -> bool:
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("probes", nargs="*", help="probe:section (e.g. 93a:A 96a:B)")
-    ap.add_argument("--ip", default="203.0.113.22")
+    ap.add_argument("--ip", default="203.0.113.45")
     ap.add_argument("--port", type=int, default=9026)
     ap.add_argument("--section", default=None, help="Override section for single probe")
     args = ap.parse_args()

@@ -48,13 +48,13 @@ Open a second terminal:
 # Make sure your PS5 is jailbroken (Relapse + Byepervisor)
 # elfldr should be running on port 9021
 
-nc 203.0.113.12 9021 < tools/v1360-dumper/ps5-final-dumper.elf
+nc 203.0.113.17 9021 < tools/v1360-dumper/ps5-final-dumper.elf
 ```
 
 Or if you have the elfldr sender tool:
 
 ```bash
-elfldr-send 203.0.113.12 tools/v1360-dumper/ps5-final-dumper.elf
+elfldr-send 203.0.113.17 tools/v1360-dumper/ps5-final-dumper.elf
 ```
 
 ### Step 3: Watch the receiver
@@ -78,7 +78,7 @@ git push
 Edit `main.c` line 15-16:
 
 ```c
-#define RECEIVER_IP   "203.0.113.16"   // your laptop IP
+#define RECEIVER_IP   "203.0.113.15"   // your laptop IP
 #define RECEIVER_PORT 8888
 ```
 

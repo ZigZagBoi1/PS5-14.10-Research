@@ -1,6 +1,6 @@
 >> Parsed 1 rules from C:\Users\renat\Projects\galberik-userland\config\dns.conf
 >> FakeDNS is listening on 0.0.0.0:53
-[LOG] serving[203.0.113.31]:443
+[LOG] serving[203.0.113.21]:443
 [LOG] GET /document/en/ps5/index.html 200
 [LOG] GET /document/en/ps5/index.html 200
 >> Matched Request - manuals.playstation.net.

@@ -182,7 +182,7 @@ if TEST_SECTION == "A" then
     write_ipv4_hdr(buf, 0, 4, 48, 64)
     write_ipv4_hdr(buf, 20, 59, 28, 64)
     wb(buf+32, 10); wb(buf+33, 0); wb(buf+34, 0); wb(buf+35, 1) -- inner src=203.0.113.10
-    wb(buf+36, 10); wb(buf+37, 0); wb(buf+38, 0); wb(buf+39, 2) -- inner dst=203.0.113.11
+    wb(buf+36, 10); wb(buf+37, 0); wb(buf+38, 0); wb(buf+39, 2) -- inner dst=203.0.113.13
     send_pkt(buf, 48, "A8: IPIP mismatched addrs")
 
 -- ==============================

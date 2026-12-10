@@ -15726,7 +15726,7 @@ print("=== PROBE 46c COMPLETE ===")
 --
 -- BEFORE SENDING: Set PC_IP below to your PC's LAN IP address.
 
-local PC_IP = "203.0.113.11"    -- *** CHANGE THIS TO YOUR PC's IP ***
+local PC_IP = "203.0.113.13"    -- *** CHANGE THIS TO YOUR PC's IP ***
 local PC_PORT = 31337
 
 print("=== PROBE 46c: SOCKET BYPASS + TCP CONNECT-BACK ===")
@@ -18360,7 +18360,7 @@ print("")
 -- ============================================
 -- SECTION C: SCTP to PS5's own LAN IP (different path)
 -- ============================================
-print("=== C: SCTP TO LAN IP (203.0.113.15) ===")
+print("=== C: SCTP TO LAN IP (203.0.113.21) ===")
 -- Some kernels handle loopback differently from LAN delivery
 -- Send the most dangerous variants to the LAN IP too
 
@@ -18368,7 +18368,7 @@ local lan_sa = memory.alloc(16)
 for i = 0, 15 do safe_wb(lan_sa + i, 0) end
 safe_wb(lan_sa + 0, 16)
 safe_wb(lan_sa + 1, 2)       -- AF_INET
-safe_wb(lan_sa + 4, 10)      -- 203.0.113.15
+safe_wb(lan_sa + 4, 10)      -- 203.0.113.21
 safe_wb(lan_sa + 5, 0)
 safe_wb(lan_sa + 6, 0)
 safe_wb(lan_sa + 7, 96)
@@ -18376,7 +18376,7 @@ safe_wb(lan_sa + 7, 96)
 -- Change dst in IP header too
 local function send_pkt_lan(total_len, name)
     build_ip_header(total_len)
-    -- Override dst to 203.0.113.15
+    -- Override dst to 203.0.113.21
     safe_wb(pkt + 16, 10); safe_wb(pkt + 17, 0)
     safe_wb(pkt + 18, 0);  safe_wb(pkt + 19, 96)
     local ok_tx, rv_tx = pcall(function()
@@ -24690,7 +24690,7 @@ until true
 repeat
     local pkt = memory.alloc(256)
     write_ipv4_hdr(pkt, 0, 4, 0, 64, 127,0,0,1, 127,0,0,1)
-    -- Inner claims to be from 203.0.113.10 to 203.0.113.11 (spoofed)
+    -- Inner claims to be from 203.0.113.10 to 203.0.113.13 (spoofed)
     write_ipv4_hdr(pkt, 20, 17, 28, 64, 10,0,0,1, 10,0,0,2)
     for i = 40, 47 do safe_wb(pkt + i, 0xCD) end
     send_pkt(pkt, 48, "IPIP spoofed inner addrs")
@@ -63611,7 +63611,7 @@ print("[E] Attempting browser launch via native.fcall_with_rax...")
 
 if native and native.fcall_with_rax then
     -- Prepare URL string
-    local url_str = "http://203.0.113.16/"
+    local url_str = "http://203.0.113.15/"
     local url_buf = memory.alloc(256)
     for i = 1, #url_str do
         safe_wd(url_buf + i - 1, string.byte(url_str, i))
@@ -63656,7 +63656,7 @@ local sc_622 = make_syscall(622)
 local cmd_buf = memory.alloc(0x100)
 
 -- Command 0x220 (arbitrary) with URL
-local url_str2 = "http://203.0.113.16/\0"
+local url_str2 = "http://203.0.113.15/\0"
 local url_buf2 = memory.alloc(256)
 for i = 1, #url_str2 do
     safe_wd(url_buf2 + i - 1, string.byte(url_str2, i))
@@ -64019,7 +64019,7 @@ print("")
 print("[E] Testing found SysService function pointers...")
 
 if native and native.fcall_with_rax and #found_ptrs > 0 then
-    local url_str = "http://203.0.113.16/"
+    local url_str = "http://203.0.113.15/"
     local url_buf = memory.alloc(256)
     for i = 1, #url_str do
         safe_wd(url_buf + i - 1, string.byte(url_str, i))
@@ -145117,7 +145117,7 @@ try{
     /(?:(?:\r\n|\r|\n)(?:[ \t]+))+/g,
     /^(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)$/
   ];
-  var testStr='Hello World 203.0.113.21 Test123 foo.bar.com\r\n  continued Password1!';
+  var testStr='Hello World 203.0.113.41 Test123 foo.bar.com\r\n  continued Password1!';
 
   var aHits=0;
   var SIZES=[48,64,96,128,192,256,384,512];
@@ -145173,7 +145173,7 @@ try{
     {name:'complex', src:'(?:(?:[a-z][\\w-]*(?:\\.[a-z][\\w-]*)*@(?:[a-z][\\w-]*\\.)+[a-z]{2,})|(?:\\d{1,3}(?:\\.\\d{1,3}){3}))'}
   ];
 
-  var input='Hello World 203.0.113.21 user@example.com Test Test Password1Abc repeated repeated';
+  var input='Hello World 203.0.113.41 user@example.com Test Test Password1Abc repeated repeated';
 
   for(var ci=0;ci<complexPatterns.length;ci++){
     var cp=complexPatterns[ci];
@@ -462170,7 +462170,7 @@ if TEST_SECTION == "A" then
     write_ipv4_hdr(buf, 0, 4, 48, 64)
     write_ipv4_hdr(buf, 20, 59, 28, 64)
     wb(buf+32, 10); wb(buf+33, 0); wb(buf+34, 0); wb(buf+35, 1) -- inner src=203.0.113.10
-    wb(buf+36, 10); wb(buf+37, 0); wb(buf+38, 0); wb(buf+39, 2) -- inner dst=203.0.113.11
+    wb(buf+36, 10); wb(buf+37, 0); wb(buf+38, 0); wb(buf+39, 2) -- inner dst=203.0.113.13
     send_pkt(buf, 48, "A8: IPIP mismatched addrs")
 
 -- ==============================
@@ -517583,7 +517583,7 @@ print("=== PROBE 95a COMPLETE ===")
 -- Usage from host:
 --   for i in $(seq 1 5); do
 --     python3 tools/send_probe.py probes/phase17_new_vectors/95a_pmu_cross_connection_stability.lua \
---       --ip 203.0.113.22 --save --metadata --timeout 60
+--       --ip 203.0.113.45 --save --metadata --timeout 60
 --     sleep 0.5
 --   done
 --
@@ -620935,8 +620935,8 @@ print("--- [E] DIFFERENT DESTINATIONS ---")
 local dests = {
     {0, 0, 0, 0, "0.0.0.0"},
     {10, 0, 0, 1, "203.0.113.10"},
-    {10, 0, 0, 96, "203.0.113.15"},
-    {192, 168, 1, 1, "203.0.113.21"},
+    {10, 0, 0, 96, "203.0.113.21"},
+    {192, 168, 1, 1, "203.0.113.41"},
     {8, 8, 8, 8, "8.8.8.8"},
     {255, 255, 255, 255, "255.255.255.255"},
 }
@@ -851451,26 +851451,26 @@ end
 print("")
 print("--- STEP E: to real IP ---")
 
--- We know 203.0.113.15 is the PS5. Try sending to self via real IP.
+-- We know 203.0.113.21 is the PS5. Try sending to self via real IP.
 local udp2_fd = -1
 local ok_u2, rv_u2 = pcall(function() return syscall.sc_socket(2, 2, 17) end)
 udp2_fd = ok_u2 and rv_u2:tonumber() or -1
 if udp2_fd >= 0 then
     local sa2 = make_sa(10, 0, 0, 96, 55556)
     local ok_b2, rv_b2 = pcall(function() return syscall.sc_bind(udp2_fd, sa2, 16) end)
-    print("bind(203.0.113.15:55556): rv=" .. (ok_b2 and rv_b2:tonumber() or -999))
+    print("bind(203.0.113.21:55556): rv=" .. (ok_b2 and rv_b2:tonumber() or -999))
 
     -- Unfragmented first
     memory.write_byte(pkt + 3, 32)
     memory.write_byte(pkt + 5, 0x90)
     memory.write_byte(pkt + 6, 0x40)    -- DF
     memory.write_byte(pkt + 7, 0x00)
-    -- src=203.0.113.15
+    -- src=203.0.113.21
     memory.write_byte(pkt + 12, 10)
     memory.write_byte(pkt + 13, 0)
     memory.write_byte(pkt + 14, 0)
     memory.write_byte(pkt + 15, 96)
-    -- dst=203.0.113.15
+    -- dst=203.0.113.21
     memory.write_byte(pkt + 16, 10)
     memory.write_byte(pkt + 17, 0)
     memory.write_byte(pkt + 18, 0)
@@ -851485,7 +851485,7 @@ if udp2_fd >= 0 then
 
     local dst2 = make_sa(10, 0, 0, 96, 0)
     send_raw(raw_fd, pkt, 32, dst2)
-    print("sent unfrag to 203.0.113.15")
+    print("sent unfrag to 203.0.113.21")
 
     prv, prev = poll_fd(udp2_fd, 200)
     print("poll: rv=" .. prv .. " rev=0x" .. string.format("%04x", prev))

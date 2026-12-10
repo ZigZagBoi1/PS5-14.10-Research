@@ -4,7 +4,7 @@ manuals.playstation.net to a chosen IP, forwarding everything else to
 a real upstream (default 8.8.8.8).
 
 Usage:
-    python dns_hijack.py --ip 203.0.113.16 [--port 53] [--upstream 8.8.8.8]
+    python dns_hijack.py --ip 203.0.113.15 [--port 53] [--upstream 8.8.8.8]
 """
 
 import argparse

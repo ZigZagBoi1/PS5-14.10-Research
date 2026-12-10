@@ -10,9 +10,9 @@ this script sends them one after another, saves every result, and
 auto-retries on crash (each TCP connection gets a fresh process).
 
 Usage:
-    python research_orchestrator.py --ps5-ip 203.0.113.15
-    python research_orchestrator.py --ps5-ip 203.0.113.15 --campaign kernel_dump
-    python research_orchestrator.py --ps5-ip 203.0.113.15 --campaign overnight
+    python research_orchestrator.py --ps5-ip 203.0.113.21
+    python research_orchestrator.py --ps5-ip 203.0.113.21 --campaign kernel_dump
+    python research_orchestrator.py --ps5-ip 203.0.113.21 --campaign overnight
 
 Requirements: Python 3.7+ (stdlib only)
 """
@@ -549,7 +549,7 @@ def run_single_probe(ps5_ip, port, probe_path):
 
 def main():
     parser = argparse.ArgumentParser(description="PS5 Research Orchestrator")
-    parser.add_argument("--ps5-ip", default="203.0.113.15", help="PS5 IP")
+    parser.add_argument("--ps5-ip", default="203.0.113.21", help="PS5 IP")
     parser.add_argument("--port", type=int, default=9026, help="Loader port")
     parser.add_argument("--campaign", choices=["kernel_dump", "overnight", "single"],
                         default="kernel_dump", help="Which campaign to run")

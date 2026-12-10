@@ -280,10 +280,10 @@
     }
   ],
   "inventory": {
-    "lua_probe_files": 3539,
+    "lua_probe_files": 3544,
     "js_probe_files": 97,
     "html_probe_files": 402,
-    "text_result_files": 4387,
+    "text_result_files": 4397,
     "phase_dirs": 62
   },
   "retractions": [
@@ -293,8 +293,8 @@
     }
   ],
   "evidence_hashes": {
-    "findings/FINDINGS.md": "7521a5b652d16c88fb96a5ac3b6e23b35525f72090871c7dd100ee94e4d2a992",
-    "findings/PROBE_INDEX.md": "e0e9a153d034d7efa057fede5792aed78e14b9c424fc9f0c8de444c1eb035eaf",
+    "findings/FINDINGS.md": "e9478d9beb94efc84d38b83d5a46fdc9defd1df511e4a31429b5d679a437005e",
+    "findings/PROBE_INDEX.md": "914dc5bf1faab0e878aadf5a0b962fd49780612e4cd239bdf3b6f77a242aa4cc",
     "findings/STRATEGY.md": "4c9f673052a9d7c6364f543411e7263ed462ae4b20c21dc6eb7a2e30fd7c406d",
     "findings/ATTACK_SURFACE.md": "5adb2e26fb134cbfe870bf36308fe8927c885101e3b4a8c52e9d2352b229ef3d",
     "findings/WEBKIT_FINDINGS.md": "c65b488752c6b0af958c7c833339913e072cded9556aaa3dcbec524f9b2aa29c",
@@ -303,6 +303,6 @@
     "details/51b_dynlib_cluster_fuzz_20261016_230416.txt": "7e5f6df2cc98582f5a50f2efa72b691fc62ee7caedbef03756bed74071501f2a",
     "details/51c_sony_survey_part2_20261016_215838.txt": "2148c479901f42b67e67807d674102f1a7eb9160990f843d8f88be1f515620bb",
     "details/phase1_identity_layout/01_identity_20261015_184244.txt": "79cf512aaf33329f87df871c2dfac2fc3265191b539cb94ffad24b412fb61c62",
-    "tools/send_probe.py": "e34648b367061df27dd7746a9ab45caa9eed509c6d7b7322e5f4dd8c26795ee1"
+    "tools/send_probe.py": "b80024e7b290a87ad7c2a9a9015233869d8992283b8b8a4515d3977a8054773f"
   }
 }

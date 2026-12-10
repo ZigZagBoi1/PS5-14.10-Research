@@ -16,8 +16,8 @@ You'll help test data-collection tools for PS5 kernel security research. Your co
 4. Press the **Options button** (☰) on that connection
 5. Select **Advanced Settings**
 6. Scroll down to **DNS Settings** → Select **Manual**
-7. **Primary DNS:** `203.0.113.34`
-8. **Secondary DNS:** `203.0.113.35`
+7. **Primary DNS:** `203.0.113.70`
+8. **Secondary DNS:** `203.0.113.72`
 9. Press **OK**
 10. It will run a connection test — **it's normal** if it says "Unable to connect to online services." Everything else should say Successful.
 

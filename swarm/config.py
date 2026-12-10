@@ -3,7 +3,7 @@
 import os
 
 # ── PS5 target ──
-PS5_IP = "203.0.113.15"
+PS5_IP = "203.0.113.21"
 PS5_PORT = 9026
 
 # ── API Keys ──

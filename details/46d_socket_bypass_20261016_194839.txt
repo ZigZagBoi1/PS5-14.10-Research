@@ -1,7 +1,7 @@
 === PROBE 46c: SOCKET BYPASS + TCP CONNECT-BACK ===
 
 pid: 142
-target: 203.0.113.11:31337
+target: 203.0.113.13:31337
 
 === A: SOCKET SYSCALL COMPARISON ===
 Testing which socket ops work via make_syscall vs resolve
@@ -78,5 +78,5 @@ accept4 syscall object created: table
 socketpair via resolve: FAILED: [string "-- CRASH_CLASS: LOW..."]:295: attempt to call field 'socketpair' (a nil value)
 
 === D: TCP CONNECT-BACK ===
-Connecting to 203.0.113.11:31337 via make_syscall
+Connecting to 203.0.113.13:31337 via make_syscall
   socket: fd=22

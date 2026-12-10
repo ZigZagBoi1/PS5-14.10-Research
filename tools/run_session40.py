@@ -6,12 +6,12 @@ Windows TCP stack sees the SYN for a port it doesn't own and sends a RST,
 killing the connection before scapy's crafted SYN-ACK can matter.
 
 Fix (no admin needed): the PS5 connects to a FAKE IP on the LAN
-(default 203.0.113.17). This script answers ARP for that IP with our MAC,
+(default 203.0.113.16). This script answers ARP for that IP with our MAC,
 sniffs the PS5's TCP segments off the wire, and replies with crafted
 packets sourced FROM the fake IP. The Windows stack ignores traffic for
 an IP it doesn't own — no RST interference.
 
-Usage:  python tools/run_session40.py [--ps5-ip 203.0.113.15] [--fake-ip 203.0.113.17]
+Usage:  python tools/run_session40.py [--ps5-ip 203.0.113.21] [--fake-ip 203.0.113.16]
 """
 
 import os
@@ -173,8 +173,8 @@ def send_probe(path, ps5_ip, port, log):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--ps5-ip", default="203.0.113.15")
-    ap.add_argument("--fake-ip", default="203.0.113.17")
+    ap.add_argument("--ps5-ip", default="203.0.113.21")
+    ap.add_argument("--fake-ip", default="203.0.113.16")
     ap.add_argument("--port", type=int, default=31337)
     ap.add_argument("--loader-port", type=int, default=9026)
     args = ap.parse_args()

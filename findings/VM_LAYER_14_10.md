@@ -1,6 +1,6 @@
 # The VM layer on 14.10: what munmap actually removes, and the sys 673 contract
 
-Status: measured on 2026-11-09 against firmware 14.10 (console 203.0.113.26, loader pid 432).
+Status: measured on 2026-11-09 against firmware 14.10 (console 203.0.113.43, loader pid 432).
 Nothing here is a kernel read/write primitive. It records four measurements that change how
 probes must be built, plus one contract that closes a dead end properly instead of by a
 single -1.

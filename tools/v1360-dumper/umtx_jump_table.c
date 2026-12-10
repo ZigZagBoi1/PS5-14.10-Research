@@ -7,7 +7,7 @@
 #include <sys/socket.h>
 #include <unistd.h>
 
-#define RECEIVER_IP "203.0.113.16"
+#define RECEIVER_IP "203.0.113.12"
 #define RECEIVER_PORT 8889
 #define TABLE_RVA 0x14c0728ULL
 

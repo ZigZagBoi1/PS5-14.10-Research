@@ -1,6 +1,6 @@
 #!/bin/bash
 # Auto-send probes in sequence when port 9026 opens
-PS5_IP="203.0.113.15"
+PS5_IP="203.0.113.21"
 PORT=9026
 CD_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$CD_DIR"

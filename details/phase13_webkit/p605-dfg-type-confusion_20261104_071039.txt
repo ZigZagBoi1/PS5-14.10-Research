@@ -2,7 +2,7 @@ p605: DFG type confusion tests
 ===============================
 Date: 2026-11-04 07:10
 Probe: probes/phase13_webkit/p605-dfg-type-confusion.html
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 === SECTION A: Feature Detection ===
 

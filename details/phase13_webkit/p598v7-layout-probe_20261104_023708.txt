@@ -2,7 +2,7 @@ p598 v7: Full CSSFontFace layout probe — two-UAF with +0x60 markers
 =====================================================================
 Date: 2026-11-04 02:37:08
 Probe: probes/phase13_webkit/p598-write-primitive-test.html (v7)
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   Determine whether the engine writes to +0x60..+0x67 in the reclaimed buffer.

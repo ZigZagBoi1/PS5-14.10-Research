@@ -309,7 +309,7 @@ the cluster. Any follow-up sweep should use the index names, not the probe's.
 Run one number per connection. `tools/syscall_isolation_sweep.py` does that:
 
 ```bash
-python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.15 --range 661-670 --repeat 2 --save
+python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.21 --range 661-670 --repeat 2 --save
 ```
 
 Each number gets its own connection, its own sentinel line printed before the

@@ -1,0 +1,360 @@
+[19:17:01] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:17:01] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100708
+[19:17:01] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:17:01] LOG [+] trigger armed
+[19:17:03] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:17:03] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:17:03] LOG [+] trigger armed
+[19:17:03] LOAD_ENTER arm=trigger
+[19:17:03] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[19:17:03] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:17:03] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100dd0
+[19:17:03] RESOLVE faces=2
+[19:17:03] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:17:05] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:17:05] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100a9c
+[19:17:05] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:17:05] LOG [+] trigger armed
+[19:17:08] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:17:08] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x001001d8
+[19:17:08] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:17:08] LOG [+] trigger armed
+[19:17:11] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:17:12] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:17:12] LOG [+] trigger armed
+[19:17:12] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100ba6
+[19:18:08] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:18:08] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100930
+[19:18:08] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:18:09] LOG [+] trigger armed
+[19:18:11] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:18:11] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100cd4
+[19:18:11] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:18:11] LOAD_ENTER arm=trigger
+[19:18:11] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[19:18:11] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:18:11] RESOLVE faces=2
+[19:18:11] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:18:11] LOG [+] trigger armed
+[19:18:16] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:18:16] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x001005ae
+[19:18:16] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:18:16] LOG [+] trigger armed
+[19:18:30] LOG [-] SyntaxError: Can't create duplicate variable: 'AF_INET6' @:0:0
+[19:18:31] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100408
+[19:18:31] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:18:31] LOAD_ENTER arm=trigger
+[19:18:31] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[19:18:31] LOG [-] verdict: INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:18:31] RESOLVE faces=2
+[19:18:31] VERDICT INCONCLUSIVE_THENABLE_WINNER_MISS
+[19:18:31] LOG [+] trigger armed
+[19:19:29] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100416
+[19:19:29] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:19:29] LOG [+] trigger armed
+[19:19:30] LOAD_ENTER arm=trigger
+[19:19:30] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b0ba30|96:0000020000000001|104:0000001001bbb5b0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:19:30] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b0b430|dashBase=0x0000001001b0b340
+[19:19:30] RESOLVE faces=2
+[19:19:30] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:19:30] WINNER idx=32|table=0x0000001001b0ba30|wrapper=0x0000001001bbb5b0|tableOff=0x0000000000003a30|stringIdx=1521|dashIdx=1522
+[19:19:30] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:19:30] CAL_ADD_EXIT tableNow=0x0000001001b0c0d0|opBefore=0|opAfter=1|disarmed=1
+[19:19:30] PLAN_DRIFT_ACCEPT branch=string|idx=1507|planIdx=1521|oldBase=0x0000001001b0b430|newBase=0x0000001001b0bcf0
+[19:19:30] SPLIT_TARGET branch=string|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b0c370|packedSource=0x0000001001b0c410|allocBase=0x0000001001b0bcf0|graphBase=0x0000001001b0bcf0|postChecks=72
+[19:19:30] CAL_DRIFT_ACCEPT branch=string|got=1507|want=1521
+[19:19:30] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:19:30] MARKER_SKIP mi=0|want=0x0000001001b0bd28|idx=1507|proceeding=1
+[19:19:30] STRING_SCAN hits=1|idx=1507|off=28|val=0x0000001001cc8150
+[19:19:30] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[19:19:30] MARKER_DIAG ptr=0x0000001001b0bd28|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:19:30] TYPE_PROBE found=0x-1|disp=|
+[19:19:30] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:19:30] CAL_ADD_ENTER set=0|table=0x0000001001b0c0d0
+[19:19:30] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:19:30] TYPE_PROBE_START go=1
+[19:19:30] ARW_VER struct_probe_v2
+[19:19:30] PRE_GETTERS fam=20:p1242e_00000416_1507|disp=auto
+[19:19:30] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001b0bcf0|C1=0x0000001001b0bd40|A1=0x0000001001b0bd90|V2=0x0000001001b0bde0|C2=0x0000001001b0be30|A2=0x0000001001b0be80|emitBeacon=0x0000001001b0c40c
+[19:19:30] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:19:30] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:19:30] CARRIER_BASE base=0x0|table=0x0000001001cd8b50
+[19:19:30] CAL_TARGET page0=0x0000001001b0c000|slot=0|table=0x0000001001b0c0d0
+[19:19:30] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:19:30] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bbb5b0|carrierIdx=1507|calIdx=1507
+[19:19:30] POST_GETTERS disp=0q|pp=0x0000001001b0bd90
+[19:19:30] MARKER_SCAN found_off=-1|expected=20
+[19:19:30] MARKER_DIAG2 zptr=0x0000001001b0bd14|z0=false|z1=false
+[19:19:35] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x0010037a
+[19:19:35] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:19:35] LOG [+] trigger armed
+[19:19:36] LOAD_ENTER arm=trigger
+[19:19:36] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b0ba30|96:0000020000000001|104:0000001001bbf7c0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:19:36] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b0b430|dashBase=0x0000001001b0b340
+[19:19:36] RESOLVE faces=2
+[19:19:36] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:19:36] WINNER idx=32|table=0x0000001001b0ba30|wrapper=0x0000001001bbf7c0|tableOff=0x0000000000003a30|stringIdx=1521|dashIdx=1522
+[19:19:36] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:19:36] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:19:36] STRING_SCAN hits=1|idx=1507|off=28|val=0x0000001001cc4460
+[19:19:36] PLAN_DRIFT_ACCEPT branch=string|idx=1507|planIdx=1521|oldBase=0x0000001001b0b430|newBase=0x0000001001b0bcf0
+[19:19:36] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:19:36] CAL_DRIFT_ACCEPT branch=string|got=1507|want=1521
+[19:19:36] CAL_ADD_EXIT tableNow=0x0000001001b0c0d0|opBefore=0|opAfter=1|disarmed=1
+[19:19:36] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:19:36] MARKER_DIAG2 zptr=0x0000001001b0bd14|z0=false|z1=false
+[19:19:36] MARKER_SCAN found_off=-1|expected=20
+[19:19:36] TYPE_PROBE_START go=1
+[19:19:36] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:19:36] CAL_ADD_ENTER set=0|table=0x0000001001b0c0d0
+[19:19:36] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:19:36] CARRIER_BASE base=0x0|table=0x0000001001cd8b50
+[19:19:36] CAL_TARGET page0=0x0000001001b0c000|slot=0|table=0x0000001001b0c0d0
+[19:19:36] MARKER_SKIP mi=0|want=0x0000001001b0bd28|idx=1507|proceeding=1
+[19:19:36] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001b0bcf0|C1=0x0000001001b0bd40|A1=0x0000001001b0bd90|V2=0x0000001001b0bde0|C2=0x0000001001b0be30|A2=0x0000001001b0be80|emitBeacon=0x0000001001b0c40c
+[19:19:36] SPLIT_TARGET branch=string|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b0c370|packedSource=0x0000001001b0c410|allocBase=0x0000001001b0bcf0|graphBase=0x0000001001b0bcf0|postChecks=72
+[19:19:36] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[19:19:36] POST_GETTERS disp=0q|pp=0x0000001001b0bd90
+[19:19:36] ARW_VER struct_probe_v2
+[19:19:36] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bbf7c0|carrierIdx=1507|calIdx=1507
+[19:19:36] PRE_GETTERS fam=20:p1242e_0000037a_1507|disp=auto
+[19:19:36] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:19:36] TYPE_PROBE found=0x-1|disp=|
+[19:19:36] MARKER_DIAG ptr=0x0000001001b0bd28|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:21:22] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100c28
+[19:21:22] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:21:22] LOG [+] trigger armed
+[19:21:22] LOAD_ENTER arm=trigger
+[19:21:22] MARKER_DIAG ptr=0x0000001001b0bd28|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:21:22] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b0ba30|96:0000020000000001|104:0000001001bc38f0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:21:22] RESOLVE faces=2
+[19:21:22] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:21:22] SPLIT_TARGET branch=string|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b0c370|packedSource=0x0000001001b0c410|allocBase=0x0000001001b0bcf0|graphBase=0x0000001001b0bcf0|postChecks=72
+[19:21:22] CAL_ADD_EXIT tableNow=0x0000001001b0c0d0|opBefore=0|opAfter=1|disarmed=1
+[19:21:22] CAL_DRIFT_ACCEPT branch=string|got=1507|want=1521
+[19:21:22] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:21:23] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:21:23] CAL_TARGET page0=0x0000001001b0c000|slot=0|table=0x0000001001b0c0d0
+[19:21:23] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:21:23] PRE_GETTERS fam=20:p1242e_00000c28_1507|disp=auto
+[19:21:23] PLAN_DRIFT_ACCEPT branch=string|idx=1507|planIdx=1521|oldBase=0x0000001001b0b430|newBase=0x0000001001b0bcf0
+[19:21:23] MARKER_SKIP mi=0|want=0x0000001001b0bd28|idx=1507|proceeding=1
+[19:21:23] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bc38f0|carrierIdx=1507|calIdx=1507
+[19:21:23] MARKER_SCAN found_off=-1|expected=20
+[19:21:23] POST_GETTERS disp=0q|pp=0x0000001001b0bd90
+[19:21:23] CARRIER_BASE base=0x0|table=0x0000001001cd4b50
+[19:21:23] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:21:23] CAL_ADD_ENTER set=0|table=0x0000001001b0c0d0
+[19:21:23] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[19:21:23] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:21:23] TYPE_PROBE found=0x-1|disp=|
+[19:21:23] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:21:23] STRING_SCAN hits=1|idx=1507|off=28|val=0x0000001001cc4590
+[19:21:23] TYPE_PROBE_START go=1
+[19:21:23] WINNER idx=32|table=0x0000001001b0ba30|wrapper=0x0000001001bc38f0|tableOff=0x0000000000003a30|stringIdx=1521|dashIdx=1522
+[19:21:23] ARW_VER struct_probe_v2
+[19:21:23] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001b0bcf0|C1=0x0000001001b0bd40|A1=0x0000001001b0bd90|V2=0x0000001001b0bde0|C2=0x0000001001b0be30|A2=0x0000001001b0be80|emitBeacon=0x0000001001b0c40c
+[19:21:23] MARKER_DIAG2 zptr=0x0000001001b0bd14|z0=false|z1=false
+[19:21:23] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b0b430|dashBase=0x0000001001b0b340
+[19:21:23] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:21:48] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100986
+[19:21:49] LOG [+] trigger armed
+[19:21:49] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b0f570|dashBase=0x0000001001b0f480
+[19:21:49] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b0fb20|96:0000020000000001|104:0000001001bc79e0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:21:49] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:21:49] LOAD_ENTER arm=trigger
+[19:21:49] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:21:50] POST_GETTERS disp=auto|pp=0x0000001001b10060
+[19:21:50] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:21:50] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:21:50] SPLIT_TARGET branch=dash|calIndex=1505|chunk=0x0000001001b00000|packedProperties=0x0000001001b10320|packedSource=0x0000001001b103c0|allocBase=0x0000001001b0fde0|graphBase=0x0000001001b0ffc0|postChecks=72
+[19:21:50] MARKER_DIAG ptr=0x0000001001b0fe18|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:21:50] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:21:50] CAL_TARGET page0=0x0000001001b10000|slot=0|table=0x0000001001b100d0
+[19:21:50] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001b0ffc0|C1=0x0000001001b10010|A1=0x0000001001b10060|V2=0x0000001001b100b0|C2=0x0000001001b10100|A2=0x0000001001b10150|emitBeacon=0x0000001001b103bc
+[19:21:50] CARRIER_BASE base=0x0|table=0x0000001001cdcbf0
+[19:21:50] CTX_SCAN tag=CAL_POST|mode=second|hits=1505|baseline=1699|scanned=1700|unexpected=
+[19:21:50] RESOLVE faces=2
+[19:21:50] STRING_SCAN hits=0
+[19:21:51] PLAN_DRIFT_ACCEPT branch=dash|idx=1505|planIdx=1520|oldBase=0x0000001001b0f480|newBase=0x0000001001b0fde0
+[19:21:51] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:21:51] ARW_VER struct_probe_v2
+[19:21:51] WINNER idx=32|table=0x0000001001b0fb20|wrapper=0x0000001001bc79e0|tableOff=0x0000000000003b20|stringIdx=1519|dashIdx=1520
+[19:21:51] TYPE_PROBE_START go=1
+[19:21:51] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:21:51] PRE_GETTERS fam=20:p1242e_00000986_1505|disp=auto
+[19:21:51] CAL_DRIFT_ACCEPT branch=dash|got=1505|want=1520
+[19:21:51] CAL_ADD_EXIT tableNow=0x0000001001b100d0|opBefore=0|opAfter=1|disarmed=1
+[19:21:51] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:21:51] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bc79e0|carrierIdx=1505|calIdx=1505
+[19:21:51] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:21:51] MARKER_DIAG2 zptr=0x0000001001b0fe04|z0=false|z1=false
+[19:21:51] MARKER_SCAN found_off=-1|expected=20
+[19:21:51] TYPE_PROBE found=0x-1|disp=|
+[19:21:51] MARKER_SKIP mi=0|want=0x0000001001b0fe18|idx=1505|proceeding=1
+[19:21:52] CAL_ADD_ENTER set=0|table=0x0000001001b100d0
+[19:22:23] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x001008aa
+[19:22:23] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:22:23] LOG [+] trigger armed
+[19:22:23] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b13430|dashBase=0x0000001001b13340
+[19:22:23] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:22:23] CAL_DRIFT_ACCEPT branch=dash|got=1507|want=1522
+[19:22:23] STRING_SCAN hits=0
+[19:22:23] WINNER idx=32|table=0x0000001001b139e0|wrapper=0x0000001001bc76e0|tableOff=0x00000000000039e0|stringIdx=1521|dashIdx=1522
+[19:22:23] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b139e0|96:0000020000000001|104:0000001001bc76e0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:22:23] CAL_TARGET page0=0x0000001001b14000|slot=0|table=0x0000001001b140d0
+[19:22:23] CAL_ADD_ENTER set=0|table=0x0000001001b140d0
+[19:22:23] RESOLVE faces=2
+[19:22:23] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:22:23] SPLIT_TARGET branch=dash|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b14320|packedSource=0x0000001001b143c0|allocBase=0x0000001001b13ca0|graphBase=0x0000001001b13e80|postChecks=72
+[19:22:23] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:22:23] CTX_SCAN tag=CAL_POST|mode=second|hits=1507|baseline=1699|scanned=1700|unexpected=
+[19:22:23] CAL_ADD_EXIT tableNow=0x0000001001b140d0|opBefore=0|opAfter=1|disarmed=1
+[19:22:23] LOAD_ENTER arm=trigger
+[19:22:23] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:22:24] PLAN_DRIFT_ACCEPT branch=dash|idx=1507|planIdx=1522|oldBase=0x0000001001b13340|newBase=0x0000001001b13ca0
+[19:22:31] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x0010077e
+[19:22:31] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:22:31] LOAD_ENTER arm=trigger
+[19:22:31] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b232f0|dashBase=0x0000001001b23200
+[19:22:31] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:22:31] CAL_TARGET page0=0x0000001001b24000|slot=0|table=0x0000001001b240d0
+[19:22:31] SPLIT_TARGET branch=dash|calIndex=1509|chunk=0x0000001001b00000|packedProperties=0x0000001001b24320|packedSource=0x0000001001b243c0|allocBase=0x0000001001b23b60|graphBase=0x0000001001b23d40|postChecks=72
+[19:22:31] TYPE_PROBE found=0x-1|disp=|
+[19:22:31] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:22:32] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001b23d40|C1=0x0000001001b23d90|A1=0x0000001001b23de0|V2=0x0000001001b23e30|C2=0x0000001001b23e80|A2=0x0000001001b23ed0|emitBeacon=0x0000001001b243bc
+[19:22:32] CARRIER_BASE base=0x0|table=0x0000001001ce89c0
+[19:22:32] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:22:32] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bd7750|carrierIdx=1509|calIdx=1509
+[19:22:32] TYPE_PROBE_START go=1
+[19:22:32] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:22:32] PLAN_DRIFT_ACCEPT branch=dash|idx=1509|planIdx=1524|oldBase=0x0000001001b23200|newBase=0x0000001001b23b60
+[19:22:32] PRE_GETTERS fam=20:p1242e_0000077e_1509|disp=auto
+[19:22:32] MARKER_DIAG2 zptr=0x0000001001b23b84|z0=false|z1=false
+[19:22:32] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:22:32] CAL_ADD_ENTER set=0|table=0x0000001001b240d0
+[19:22:32] MARKER_DIAG ptr=0x0000001001b23b98|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:22:32] POST_GETTERS disp=0q|pp=0x0000001001b23de0
+[19:22:32] WINNER idx=32|table=0x0000001001b238a0|wrapper=0x0000001001bd7750|tableOff=0x00000000000038a0|stringIdx=1523|dashIdx=1524
+[19:22:32] MARKER_SKIP mi=0|want=0x0000001001b23b98|idx=1509|proceeding=1
+[19:22:32] CAL_DRIFT_ACCEPT branch=dash|got=1509|want=1524
+[19:22:32] RESOLVE faces=2
+[19:22:32] LOG [+] trigger armed
+[19:22:32] MARKER_SCAN found_off=-1|expected=20
+[19:22:32] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:22:32] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:22:32] CTX_SCAN tag=CAL_POST|mode=second|hits=1509|baseline=1699|scanned=1700|unexpected=
+[19:22:32] STRING_SCAN hits=0
+[19:22:33] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b238a0|96:0000020000000001|104:0000001001bd7750|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:22:33] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:22:33] ARW_VER struct_probe_v2
+[19:22:33] CAL_ADD_EXIT tableNow=0x0000001001b240d0|opBefore=0|opAfter=1|disarmed=1
+[19:22:35] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100b38
+[19:22:36] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:22:36] LOG [+] trigger armed
+[19:22:36] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b17b20|96:0000020000000001|104:0000001001bcb7e0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:22:36] LOAD_ENTER arm=trigger
+[19:22:36] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b17570|dashBase=0x0000001001b17480
+[19:22:36] RESOLVE faces=2
+[19:22:36] WINNER idx=32|table=0x0000001001b17b20|wrapper=0x0000001001bcb7e0|tableOff=0x0000000000003b20|stringIdx=1519|dashIdx=1520
+[19:22:36] ARW_VER struct_probe_v2
+[19:22:36] CAL_TARGET page0=0x0000001001b18000|slot=0|table=0x0000001001b180d0
+[19:22:36] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:22:36] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:22:37] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:22:37] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:22:37] MARKER_SCAN found_off=-1|expected=20
+[19:22:37] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:22:37] STRING_SCAN hits=0
+[19:22:37] SPLIT_TARGET branch=dash|calIndex=1505|chunk=0x0000001001b00000|packedProperties=0x0000001001b18320|packedSource=0x0000001001b183c0|allocBase=0x0000001001b17de0|graphBase=0x0000001001b17fc0|postChecks=72
+[19:22:37] CAL_DRIFT_ACCEPT branch=dash|got=1505|want=1520
+[19:22:37] TYPE_PROBE_START go=1
+[19:22:37] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001b17fc0|C1=0x0000001001b18010|A1=0x0000001001b18060|V2=0x0000001001b180b0|C2=0x0000001001b18100|A2=0x0000001001b18150|emitBeacon=0x0000001001b183bc
+[19:22:37] CTX_SCAN tag=CAL_POST|mode=second|hits=1505|baseline=1699|scanned=1700|unexpected=
+[19:22:37] MARKER_SKIP mi=0|want=0x0000001001b17e18|idx=1505|proceeding=1
+[19:22:37] PLAN_DRIFT_ACCEPT branch=dash|idx=1505|planIdx=1520|oldBase=0x0000001001b17480|newBase=0x0000001001b17de0
+[19:22:37] MARKER_DIAG2 zptr=0x0000001001b17e04|z0=false|z1=false
+[19:22:37] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:22:37] CAL_ADD_EXIT tableNow=0x0000001001b180d0|opBefore=0|opAfter=1|disarmed=1
+[19:22:37] CARRIER_BASE base=0x0|table=0x0000001001ce0bf0
+[19:22:37] CAL_ADD_ENTER set=0|table=0x0000001001b180d0
+[19:22:37] MARKER_DIAG ptr=0x0000001001b17e18|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:22:37] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bcb7e0|carrierIdx=1505|calIdx=1505
+[19:22:37] PRE_GETTERS fam=20:p1242e_00000b38_1505|disp=auto
+[19:22:38] TYPE_PROBE found=0x-1|disp=|
+[19:22:38] POST_GETTERS disp=auto|pp=0x0000001001b18060
+[19:22:38] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:22:38] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:24:35] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100558
+[19:24:35] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:24:35] LOG [+] trigger armed
+[19:24:35] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:24:35] CAL_ADD_EXIT tableNow=0x0000001001b0c0d0|opBefore=0|opAfter=1|disarmed=1
+[19:24:35] LOAD_ENTER arm=trigger
+[19:24:35] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[19:24:35] CAL_DRIFT_ACCEPT branch=string|got=1507|want=1521
+[19:24:35] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b0ba30|96:0000020000000001|104:0000001001bbb5b0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:24:35] CAL_ADD_ENTER set=0|table=0x0000001001b0c0d0
+[19:24:35] POST_GETTERS disp=0q|pp=0x0000001001b0bd90
+[19:24:35] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bbb5b0|carrierIdx=1507|calIdx=1507
+[19:24:35] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b0b430|dashBase=0x0000001001b0b340
+[19:24:35] MARKER_DIAG2 zptr=0x0000001001b0bd14|z0=false|z1=false
+[19:24:35] CARRIER_BASE base=0x0|table=0x0000001001cd8b50
+[19:24:35] RESOLVE faces=2
+[19:24:35] MARKER_SKIP mi=0|want=0x0000001001b0bd28|idx=1507|proceeding=1
+[19:24:35] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:24:35] TYPE_PROBE found=0x-1|disp=|
+[19:24:35] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:24:35] WINNER idx=32|table=0x0000001001b0ba30|wrapper=0x0000001001bbb5b0|tableOff=0x0000000000003a30|stringIdx=1521|dashIdx=1522
+[19:24:35] STRING_SCAN hits=1|idx=1507|off=28|val=0x0000001001cc4150
+[19:24:35] ARW_VER struct_probe_v2
+[19:24:35] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001b0bcf0|C1=0x0000001001b0bd40|A1=0x0000001001b0bd90|V2=0x0000001001b0bde0|C2=0x0000001001b0be30|A2=0x0000001001b0be80|emitBeacon=0x0000001001b0c40c
+[19:24:35] PRE_GETTERS fam=20:p1242e_00000558_1507|disp=auto
+[19:24:35] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:24:35] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:24:35] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:24:35] MARKER_SCAN found_off=-1|expected=20
+[19:24:35] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:24:35] TYPE_PROBE_START go=1
+[19:24:35] SPLIT_TARGET branch=string|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b0c370|packedSource=0x0000001001b0c410|allocBase=0x0000001001b0bcf0|graphBase=0x0000001001b0bcf0|postChecks=72
+[19:24:35] PLAN_DRIFT_ACCEPT branch=string|idx=1507|planIdx=1521|oldBase=0x0000001001b0b430|newBase=0x0000001001b0bcf0
+[19:24:35] MARKER_DIAG ptr=0x0000001001b0bd28|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:24:35] CAL_TARGET page0=0x0000001001b0c000|slot=0|table=0x0000001001b0c0d0
+[19:24:35] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:24:42] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1516|earlyDashIdx=1517|stageBiasCells=11|keyNonce=0x00100768
+[19:24:42] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[19:24:42] LOG [+] trigger armed
+[19:24:42] HDR_SCAN2 100:0x0|104:0x0|108:0x0|112:0x0|116:0x0|120:0x3c|124:0x10fff8|128:0x0|132:0x0|136:0x6f|140:0x0|144:0x10fff8|148:0x0|152:0x0|156:0x0|160:0x0|164:0x0|168:0x0|172:0x0|176:0xa21ff|180:0x0|184:0x0|188:0x0|192:0x0|196:0x0|200:0x3c
+[19:24:42] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001b07cf0|C1=0x0000001001b07d40|A1=0x0000001001b07d90|V2=0x0000001001b07de0|C2=0x0000001001b07e30|A2=0x0000001001b07e80|emitBeacon=0x0000001001b0840c
+[19:24:42] LOAD_ENTER arm=trigger
+[19:24:42] VERDICT PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:24:42] STRING_SCAN hits=1|idx=1507|off=28|val=0x0000001001ccc360
+[19:24:42] MARKER_DIAG2 zptr=0x0000001001b07d14|z0=false|z1=false
+[19:24:42] MARKER_SKIP mi=0|want=0x0000001001b07d28|idx=1507|proceeding=1
+[19:24:42] WEAKPTR_DIAG ref=0|face=0x0|wrapper=0x0000001001bbb6c0|carrierIdx=1507|calIdx=1507
+[19:24:42] CAL_DRIFT_ACCEPT branch=string|got=1507|want=1521
+[19:24:42] MARKER_DIAG ptr=0x0000001001b07d28|from=0x0|to=0x10ffff|marker=0xa1101|space=false|A=false
+[19:24:42] PRE_GETTERS fam=20:p1242e_00000768_1507|disp=auto
+[19:24:42] WINNER idx=32|table=0x0000001001b07a30|wrapper=0x0000001001bbb6c0|tableOff=0x0000000000003a30|stringIdx=1521|dashIdx=1522
+[19:24:42] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[19:24:42] PLAN_DRIFT_ACCEPT branch=string|idx=1507|planIdx=1521|oldBase=0x0000001001b07430|newBase=0x0000001001b07cf0
+[19:24:42] ARW_VER struct_probe_v2
+[19:24:42] CARRIER_BASE base=0x0|table=0x0000001001cd4b50
+[19:24:42] CAL_ADD_EXIT tableNow=0x0000001001b080d0|opBefore=0|opAfter=1|disarmed=1
+[19:24:42] CARRIER_DUMP 0:0000000000000001|8:0000000000000000|16:0000000000000000|24:0000000000000000|32:0000000000000000|40:0000000000000000|48:0000000000000000|56:0000000000000000|64:0000000000000000|72:0000000000000000|80:0000000000000000|88:0000001001b07a30|96:0000020000000001|104:0000001001bbb6c0|112:0000000000000000|120:0000000000000000|128:0000000000030000|136:0000000000000000|144:0000000000000000|152:0000000000000000|160:0000000000000000|168:0000000063000020|176:0000000000000000|184:0000000000000000
+[19:24:42] POST_GETTERS disp=0q|pp=0x0000001001b07d90
+[19:24:42] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[19:24:42] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[19:24:42] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[19:24:42] HDR_SCAN found=-1|mk=0xa1101|0:0x0|4:0x9|8:0x0|12:0x11|16:0x0|20:0x11|24:0x0|28:0x0|32:0x0|36:0x0|40:0x3c|44:0x10fff8|48:0x0|52:0x0|56:0xff|60:0x0|64:0x10fff8|68:0x0|72:0x0|76:0x0|80:0x0|84:0x0|88:0x0|92:0x0|96:0xa10ff
+[19:24:42] SPLIT_TARGET branch=string|calIndex=1507|chunk=0x0000001001b00000|packedProperties=0x0000001001b08370|packedSource=0x0000001001b08410|allocBase=0x0000001001b07cf0|graphBase=0x0000001001b07cf0|postChecks=72
+[19:24:42] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[19:24:42] RESOLVE faces=2
+[19:24:42] CAL_TARGET page0=0x0000001001b08000|slot=0|table=0x0000001001b080d0
+[19:24:42] CAL_ADD_ENTER set=0|table=0x0000001001b080d0
+[19:24:42] TYPE_PROBE_START go=1
+[19:24:42] TYPE_PROBE found=0x-1|disp=|
+[19:24:42] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=WEAKPTR_SHAPE_FIRST|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[19:24:42] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001b07430|dashBase=0x0000001001b07340
+[19:24:43] MARKER_SCAN found_off=-1|expected=20
+[19:24:56] TEST server_logging_test

@@ -1,3 +1,54 @@
+## 2026-12-03: anchoring a stripped kernel, ICMPv6 ND audit, syscall-id map
+
+## IPv4 input audit (14.22)
+
+- `docs/IPV4_INPUT_1422.md` — `ip_input`, `ip_dooptions` and `ip_reass` read end to
+  end from the 14.22 image: option-length edges, the source-route refusal branch,
+  header pointer re-reads after every pullup, the reassembly overlap policy
+  (first copy wins) and the single free path. Every tabulated in-place write is
+  bounded; no defect found.
+
+
+Source: offline analysis of `KIMUNAKI_PS5_kernel_1422.elf` plus browser-lane
+measurements. No exploit primitive claimed.
+
+- **TCP input and option parsing, 14.22, source-read.** `docs/TCP_INPUT_1422.md`
+  audits `tcp_input_internal`/`tcp_do_segment`/`tcp_dooptions`: the optlen walk,
+  SACK blocks, MSS and window-scale clamps, the segment-acceptance arithmetic, and
+  RST/FIN mbuf ownership. 30 rows, no defect. The audit records that its first draft
+  cited 16 quote groups off by 1-2 bytes and that every VA in the published version
+  was re-derived from an instruction-boundary check.
+- **IPv6 pre-dispatch chain, 14.22, source-read.** `docs/IP6_CHAIN_1422.md` audits
+  `ip6_input` at `0xffffffff80ad95a0` (anchored through the netisr record named "ip6"):
+  the 16-header walk bound, the jumbo-option rule (`plen == 0`, olen 4, plen > 0xffff),
+  the re-entry question for proto 41/43/60/50/51, and every `m_pullup` in the chain.
+  All rows CLEAN. Two premises were corrected en route: HOPOPTS is an inline special
+  case, not a protosw record, and nothing in the image re-enters `ip6_input`.
+- **frag6_input (IPv6 reassembly), 14.22, source-read.** `docs/FRAG6_INPUT_1422.md`
+  audits 18 areas of `0xffffffff80659ef0` against `docs/disasm/frag6_input_1422.txt`:
+  entry validation, the Sony-only `plen_new` guard, the overlap policy (FreeBSD's
+  drop-incoming branch; no extent-merge code exists), the per-queue fragment cap, and
+  the in-place completion blit. All 18 rows CLEAN, grade S. Honest scope: this closes
+  the reassembly path, not the header chain that runs before it.
+- **Anchoring method (new).** Handlers in this image are reached through 8-byte
+  `E9 <rel32>` linker thunks, so a scan for function-body addresses in .data
+  finds nothing and `inet6sw`/`ip6_protox` are zero on disk (BSS). Scanning for a
+  body's thunk instead resolves the registration records: proto 58 record
+  `0xffffffff82793bb0` holds the thunk for `icmp6_input` `0xffffffff80a61a30`,
+  which validates the method. `frag6_input` (`0xffffffff80659ef0`), UDP and TCP
+  input are resolved the same way. See `docs/ANCHORING_STRIPPED_KERNEL_14_22.md`.
+- **ICMPv6 neighbor discovery: no reachable defect.** `icmp6_input` enforces the
+  8-byte header minimum, `m_pullup` before header reads, and a checksum call
+  before dispatch; the shared `nd6_options` walker rejects zero lengths,
+  out-of-buffer length bytes, overrunning next pointers and types above 14.
+  Quoted instructions in `docs/ICMP6_ND_INPUT_1422.md`. The fragment path is
+  anchored but not yet audited.
+- **Syscall-id map (`docs/SYSCALL_ID_MAP_14_10.md`, `tools/resolve_syscall.py`).**
+  Three earlier probe verdicts were misreads of raw ids: `0x86` (`shutdown`)
+  recorded as `recvfrom`, `0x27` (`recvmsg`) recorded as `nanosleep`, `0x8e`
+  recorded as `getpeername`. The map and resolver make an id and its name
+  travel together.
+
 ## 2026-11-10 (second pass): cobrajet302gt correction sweep — LLInt-only, RVA regrade, page-frame erratum
 
 Source: cobrajet302gt comments on PR #243, PR #244, and issue #181 (2026-11-10, all

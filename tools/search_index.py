@@ -266,7 +266,7 @@ def main():
     sp = sub.add_parser("search", help="Search the index")
     sp.add_argument("query", help="Search query (FTS5 syntax)")
     sp.add_argument("--type", dest="file_type",
-                    choices=["probes", "results", "docs", "evidence"],
+                    choices=sorted(SCAN_DIRS),
                     help="Filter by file type")
     sp.add_argument("--limit", type=int, default=10, help="Max results")
 

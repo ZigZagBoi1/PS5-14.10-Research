@@ -237,7 +237,7 @@ class DocumentationTests(unittest.TestCase):
     def test_note_links_only_existing_files(self):
         import re
         text = read(NOTE)
-        for rel in re.findall(r"`(probes/[^`]+\.lua|results/[^`]+\.txt|docs/[^`]+\.csv)`", text):
+        for rel in re.findall(r"`(probes/[^`]+\.lua|details/[^`]+\.txt|findings/[^`]+\.csv)`", text):
             self.assertTrue((ROOT / rel).exists(), f"dangling citation: {rel}")
 
     def test_attack_surface_has_umtx_row(self):

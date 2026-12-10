@@ -1,0 +1,52 @@
+>> Parsed 1 rules from C:\Users\renat\Projects\galberik-userland\config\dns.conf
+>> FakeDNS is listening on 0.0.0.0:53
+[LOG] serving[203.0.113.31]:443
+[LOG] GET /document/en/ps5/index.html 200
+[LOG] GET /document/en/ps5/index.html 200
+>> Matched Request - manuals.playstation.net.
+[LOG] GET /document/en/ps5/ 200
+[LOG] GET /document/en/ps5/src/main.js?v=1796861967407 200
+[LOG] GET /document/en/ps5/src/core.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.10.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.10.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/native/boot.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/native/rop.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/native/call.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/native/arena.js?v=1796861967469 200
+[LOG] GET /document/en/ps5/src/userland.js?v=1796861967469 200
+>> Matched Request - manuals.playstation.net.
+[LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100aee
+[LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[LOG] beacon LOG [+] trigger armed
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b700
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[LOG] beacon WINNER idx=40|table=0x0000001001a1b490|wrapper=0x0000001001ad33e0|tableOff=0x0000000000003490|stringIdx=1516|dashIdx=1516
+[LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[LOG] beacon STRING_SCAN hits=1|idx=1516|off=28|val=0x0000001001ad3b80
+[LOG] GET /document/en/ps5/src/poc/payload.js?v=1796861968117 200
+[LOG] beacon SPLIT_TARGET branch=string|calIndex=1516|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c370|packedSource=0x0000001001a1c410|allocBase=0x0000001001a1b750|graphBase=0x0000001001a1b750|postChecks=72
+[LOG] beacon STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a1b764|C1=0x0000001001a1b7b4|A1=0x0000001001a1b804|V2=0x0000001001a1b854|C2=0x0000001001a1b8a4|A2=0x0000001001a1b8f4|emitBeacon=0x0000001001a1c40c
+[LOG] beacon PACKED_SELF_READ branch=string|idx=1516|weakTarget=0x0000001001ad33e0|backingTarget=0x00000010002dcdb0|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[LOG] beacon READER client=0x00000010002dcda0|backing=0x000000100027a640|module=0x00000008260a8000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon STAGE_LOCATED table=0x0000001001dcaae0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a64300|backing=0x0000001000399000|signature=1
+[LOG] beacon ROUNDTRIP_GATE ap=0x00000008291edab0|slot2=0x0000000826888b60|capture=0x0000000828b601fb|pivot=0x0000000828b6021e|exact=1
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x0000000828b601fb|stage=0x0000001000399000
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x0000000828b601fb|stage=0x0000001000399000
+[LOG] beacon PIVOT_POST pivot=0x00000007efad66b8|result=0x0000004f00000000|delta=0
+[LOG] beacon SETTER_RETURN pass=0|returned=1
+[LOG] beacon POC ret=0x0000000000000000
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000828b6021e|stage=0x0000001000399000
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon LOG [+] pid = 79
+[LOG] beacon VERDICT 79

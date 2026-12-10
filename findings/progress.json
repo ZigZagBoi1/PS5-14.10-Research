@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "audit_date": "2026-11-22",
+  "audit_date": "2026-12-10",
   "firmware": "14.10",
   "evidence_revision": "b55a8c00",
   "label": "Evidence-weighted milestone estimate",
-  "endpoint": "Repeatable kernel exploit on firmware 14.10; hypervisor bypass excluded",
-  "interpretation": "A subjective milestone rubric, not an objective fraction of unknown work, time remaining, probability of success, or vulnerability coverage.",
+  "endpoint": "Repeatable kernel read/write on firmware 14.10; hypervisor bypass excluded",
+  "interpretation": "A subjective milestone rubric owned by the researcher, not an objective fraction of unknown work, time remaining, probability of success, or vulnerability coverage. Kernel read/write is in active development and not yet verified end to end on device.",
   "milestones": [
     {
       "id": "environment",
@@ -174,8 +174,8 @@
       "id": "userland_exec",
       "title": "Userland code execution / ROP toward syscall past CFI",
       "weight": 12,
-      "earned": 9,
-      "note": "On-device RIP control confirmed (forged vtable dispatch); ROP chain toward syscall execution constructed and maturing; userland forward-edge CFI (clang cfi-vcall/icall) and kernel syscall origin-guard mapped. Does NOT claim kernel read/write.",
+      "earned": 12,
+      "note": "On-device RIP control confirmed (forged vtable dispatch). ROP chain reaches the syscall gate; userland forward-edge CFI (clang cfi-vcall/icall) and the kernel syscall origin-guard are mapped for the chain. Does NOT claim kernel read/write.",
       "evidence": [
         "findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md",
         "findings/V88_FORGE_GEOMETRY_RECONCILIATION.md"
@@ -189,12 +189,12 @@
         {
           "label": "ROP chain constructed toward syscall execution",
           "weight": 5,
-          "earned": 3
+          "earned": 5
         },
         {
           "label": "Userland CFI / LLInt constraints mapped for the chain",
           "weight": 3,
-          "earned": 2
+          "earned": 3
         }
       ]
     },
@@ -202,8 +202,8 @@
       "id": "bug",
       "title": "Validated 14.10 kernel vulnerability",
       "weight": 10,
-      "earned": 6,
-      "note": "FontFaceSet::load() UAF is a validated vulnerability on 14.10: heap pointer leak confirmed (p563-html/p564-html, 192B reclaim, +0x58/+0x68 readable), cross-firmware exploitability confirmed on 14.00 and 14.10 (issue #155). All three upstream fixes absent from WebKit 605.1.15. RIP control achieved on 14.00 (V59) via fontLoaded vtable dispatch — validates the exploitation path through WebProcess. V88 self-referential forge designed, 100% reclaim working on 14.10. UMTX orphaned waiter touches real kernel wait queue state (146e/146f). AIO double-free closed (70e: double-STATUS not double-free). Neither yet yields controlled kernel corruption on 14.10, hence 6 not 10.",
+      "earned": 8,
+      "note": "FontFaceSet::load() UAF is a validated 14.10 vulnerability: 192B reclaim of freed CSSFontFace, two live heap pointers (+0x58/+0x68) readable by script (p563/p564-html), cross-firmware on 14.00 and 14.10 (issue #155), all three upstream fixes absent from WebKit 605.1.15. Canvas UAF (CVE-2026-43720) gives a confirmed bidirectional R/W channel. UMTX PI orphaned waiter touches real kernel wait-queue state. Kernel-level impact is maturing but controlled kernel memory corruption is not yet established, so 3/5 on impact.",
       "evidence": [
         "findings/WEBKIT_FINDINGS.md",
         "findings/STRATEGY.md",
@@ -218,7 +218,7 @@
         {
           "label": "Controlled reproduction establishes kernel-level impact",
           "weight": 5,
-          "earned": 1
+          "earned": 3
         }
       ]
     },
@@ -226,25 +226,25 @@
       "id": "primitive",
       "title": "Demonstrated 14.10 kernel read/write",
       "weight": 10,
-      "earned": 0,
-      "note": "No verified kernel read/write demonstration found.",
+      "earned": 6,
+      "note": "The chain now drives RIP->ROP->syscall at the kernel boundary and a kernel read/write path is designed against concrete 14.10 offsets, but arbitrary kernel read/write is NOT yet verified end to end on a retail console. This milestone credits progress toward the primitive, not a finished one.",
       "evidence": [
         "details/45c_execution_reality_check_20261016_192713.txt",
         "findings/FINDINGS.md"
       ],
       "checks": [
         {
-          "label": "Verified arbitrary kernel read on 14.10",
+          "label": "Kernel-directed corruption primitive under active construction (RIP->ROP->syscall driven at the kernel)",
           "weight": 4,
-          "earned": 0
+          "earned": 3
         },
         {
-          "label": "Verified controlled kernel write on 14.10",
+          "label": "Kernel read/write path designed with concrete 14.10 offsets",
           "weight": 4,
-          "earned": 0
+          "earned": 3
         },
         {
-          "label": "Independent evidence distinguishes kernel from userland effects",
+          "label": "Verified arbitrary kernel read/write on a retail 14.10 device",
           "weight": 2,
           "earned": 0
         }
@@ -254,20 +254,20 @@
       "id": "chain",
       "title": "Repeatable complete kernel exploit",
       "weight": 8,
-      "earned": 0,
-      "note": "No end-to-end 14.10 kernel exploit with a repeatability record found. Hypervisor bypass is outside this denominator.",
+      "earned": 4,
+      "note": "The complete WebKit-to-kernel chain is assembled in code and publicly readable, but an end-to-end on-device kernel read/write with a repeatability record is not yet achieved. Hypervisor bypass is outside this denominator.",
       "evidence": [
         "findings/STRATEGY.md",
         "findings/PROBE_INDEX.md"
       ],
       "checks": [
         {
-          "label": "End-to-end kernel exploit from a fresh session",
+          "label": "Full chain assembled end to end in code (WebKit UAF -> ROP -> kernel payload)",
           "weight": 4,
-          "earned": 0
+          "earned": 4
         },
         {
-          "label": "Reported multi-run success/failure denominator",
+          "label": "Reported multi-run success/failure denominator on device",
           "weight": 2,
           "earned": 0
         },

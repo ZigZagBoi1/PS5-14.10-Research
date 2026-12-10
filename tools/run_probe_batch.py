@@ -107,7 +107,7 @@ def main():
         "records": records,
     }
     if args.save:
-        os.makedirs("results", exist_ok=True)
+        os.makedirs("details", exist_ok=True)
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         path = Path("details") / ("probe_batch_%s.json" % stamp)
         content = (json.dumps(manifest, indent=2, sort_keys=True) + "\n").encode("utf-8")
@@ -115,7 +115,7 @@ def main():
             _write_new_file(path, content)
         except FileExistsError:
             collision_dir = Path(tempfile.mkdtemp(
-                prefix="probe_batch_%s_" % stamp, dir="results"))
+                prefix="probe_batch_%s_" % stamp, dir="details"))
             path = collision_dir / path.name
             _write_new_file(path, content)
         print("[*] Batch manifest: %s" % path)

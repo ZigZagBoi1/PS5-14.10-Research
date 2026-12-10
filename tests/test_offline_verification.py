@@ -96,6 +96,7 @@ class OfflineVerificationCliTests(unittest.TestCase):
             "tools.test_fault_oracle_boundary",
             "tools.test_fontface_abi_contracts",
             "tools.test_fonts_oracle_polarity",
+            "tools.test_galberik_crosscheck",
             "tools.test_handler_claim_audit",
             "tools.test_handler_ptrfree",
             "tools.test_jailbreak_dns",
@@ -115,7 +116,9 @@ class OfflineVerificationCliTests(unittest.TestCase):
             "tools.test_tester_hub_stages",
             "tools.test_umtx454_correction",
             "tools.test_v88_forge_geometry",
+            "tools.test_validate_galberik_offsets",
             "tools.test_validate_p693_free",
+            "tools.test_validate_p973_got_transfer",
             "tools.test_vps_setup",
             "tools.test_webkit_false_positive",
         ))

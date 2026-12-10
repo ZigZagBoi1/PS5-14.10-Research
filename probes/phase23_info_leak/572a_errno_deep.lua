@@ -174,6 +174,10 @@ for _, sym in ipairs(test_syms) do
     if nonzero or rv2 == 0 then
         print(string.format("  591(h=%d,'%s'): ret=%d addr=%s *** HIT ***",
             h0, sym, rv2, fmt_qw(resolved)))
+    else
+        -- Print every negative too (CONTRIBUTING: print everything);
+        -- plain names are not Sony NIDs, so silence would hide a dead sweep.
+        print(string.format("  591(h=%d,'%s'): ret=%d (no resolve)", h0, sym, rv2))
     end
 end
 
@@ -194,6 +198,8 @@ for _, h in ipairs(handles) do
         local resolved = safe_rq(out_addr)
         print(string.format("  591(h=%d,'%s'): ret=%d addr=%s",
             h, "sceKernelGetProcessTime", rv3, fmt_qw(resolved)))
+    else
+        print(string.format("  591(h=%d,'%s'): ret=%d (no resolve)", h, "sceKernelGetProcessTime", rv3))
     end
 end
 print("")

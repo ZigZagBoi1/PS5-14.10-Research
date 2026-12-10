@@ -7,7 +7,7 @@ Builds on passes 1–10b from `sony_syscalls_review.md` and `agent_syscalls_pass
 
 The AIO subsystem itself is **well-locked** — passes 7 and 8 found no memory-corruption bugs
 in `aio_multi_delete`, `aio_multi_wait`, `aio_multi_poll`, or `aio_multi_cancel`. The one
-real AIO bug (P9-2) is exploitable but narrow. The **best kernel bug for exploitation is
+candidate AIO bug (P9-2) is a **static hypothesis, unverified on hardware** (see §1 note and issue #355) and, if real, narrow. The **best kernel bug for exploitation is
 IPMI H5** (disconnect vs connect race), which is in the same process's IPMI client, not AIO.
 
 Ranked by exploitability:
@@ -15,13 +15,15 @@ Ranked by exploitability:
 | Rank | Bug | Primitive | Needs threads | Exploitability | Reliability |
 |------|-----|-----------|---------------|----------------|-------------|
 | 1 | IPMI H5 (disconnect vs connect) | Double-free / UAF of ConnectRequest | Yes (2 threads) | **HIGH** | Medium |
-| 2 | P9-2 (aio_submit_cmd error path) | Teardown of wrong AIO group | Yes (2 threads) | **MEDIUM** | Low |
+| 2 | P9-2 (aio_submit_cmd error path) | Teardown of wrong AIO group *(static hypothesis — unverified; see §1 note)* | Yes (2 threads) | **MEDIUM** *(upper bound, only if slot-reuse holds)* | Low |
 | 3 | IPMI H4 (connect post-release write) | 1-bit clear in freed/reused object | Yes (2 threads) | LOW | Very low |
 | 4 | AIO cancel null-slot (hardening) | NULL deref → panic only | No | NONE (DoS only) | N/A |
 
 ---
 
 ## 1. P9-2: `aio_submit_cmd` (669) Error Path Race
+
+> **Clarification 2026-12-10 (re: issue #355).** This section is static analysis of the 14.22 ELF. The "teardown of the **wrong** group" reading below is a *hypothesis*, not a measured primitive, and it is contingent on a different **live** group occupying the freed ID slot before cleanup (the open question flagged in `rw_candidates_1422_2026-12-04.md`). The more conservative decomp window in `details/kernel_handlers/analysis/sys_669_deep.md` sec. 9 reads the same post-copyout failure tail (`+0x65e..+0x7e7`) as **same-object** cleanup — it removes the typed handle of the object *this* call created, releases its references, and frees its own arrays/headers — and notes that a successful identifier copyout happens *before* queue setup finishes, so a later error can leave a **dangling identifier** that no longer names a live object. That is a dangling ID, not a confirmed wrong-object teardown. On hardware, only the **error-path reachability** is confirmed (`findings/state/STATUS.md`, "P9-2": the `copyout` happens *before* `aio_queue`, so the sequential path produces **no** dangling I/O-worker reference and **no** UAF). **Net status: static-only, unverified as an exploitable primitive.** The "MEDIUM / real, narrow" grade is an upper bound that holds only if slot reuse by another live group is demonstrated; until then P9-2 should be labelled unverified, not "real, narrow."
 
 ### The Bug
 After `id_set` publishes the group and `id_unlock` releases it, the handler copies the

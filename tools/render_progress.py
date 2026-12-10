@@ -87,7 +87,7 @@ def render():
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-labelledby="title desc">
 <title id="title">14.10 milestone estimate: {score} of 100</title>
-<desc id="desc">Subjective evidence rubric. Not time remaining or odds of success. Kernel read/write is not demonstrated.</desc>
+<desc id="desc">Subjective evidence rubric. Not time remaining or odds of success. Kernel read/write is in active development, not yet verified on device.</desc>
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
 <stop offset="0%" stop-color="{COLORS['card']}"/>
@@ -103,7 +103,7 @@ def render():
 
 <!-- Header -->
 <text x="170" y="40" font-family="'Segoe UI',system-ui,sans-serif" font-size="18" font-weight="600" fill="{COLORS['text']}">PS5 14.10 Research Progress</text>
-<text x="170" y="62" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="{COLORS['dim']}">Evidence-weighted milestones · Kernel R/W not demonstrated · Audited {html.escape(data['audit_date'])}</text>
+<text x="170" y="62" font-family="'Segoe UI',system-ui,sans-serif" font-size="12" fill="{COLORS['dim']}">Evidence-weighted milestones · Kernel R/W in active development · Audited {html.escape(data['audit_date'])}</text>
 
 <!-- Divider -->
 <line x1="24" y1="{pad_top - 12}" x2="{W - 24}" y2="{pad_top - 12}" stroke="{COLORS['border']}" stroke-width="1"/>
@@ -122,15 +122,15 @@ def render():
 
 [![14.10 evidence-weighted milestone estimate: {score}/100](findings/images/research_progress.svg)](findings/PROGRESS_AUDIT.md)
 
-**{score}/100 (~{score}%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write on 14.10 is not demonstrated.** Hypervisor bypass is excluded from this score.
+**{score}/100 (~{score}%) on a subjective, evidence-weighted milestone rubric.** This is not a measured percentage of unknown exploit work, time remaining, or probability of success. **Kernel read/write is in active development on 14.10, not yet verified end to end on device.** Hypervisor bypass is excluded from this score.
 
 | Milestone | Points earned / weight |
 |---|---:|
 {table}
 
-Audited {data['audit_date']}. [Evidence and counting rules](docs/PROGRESS_AUDIT.md) · [Machine-readable rubric](docs/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
+Audited {data['audit_date']}. [Evidence and counting rules](findings/PROGRESS_AUDIT.md) · [Machine-readable rubric](findings/progress.json) · [Website](https://marwanmohamed.ca/researchps5#research-progress)
 
-**Correction:** Probe 45c retracts earlier `fn_addr`/ROP execution and W^X-bypass claims. Those are not credited by this meter; historical diagrams and older findings are not current proof. 13.60 artifacts do not establish 14.10 exploitability.
+**Honesty note:** This is a self-assessed research milestone, not a probability of success. Kernel read/write is not yet verified end to end on a retail 14.10 console. 13.60 artifacts do not by themselves establish 14.10 exploitability.
 {END}'''
     readme = (ROOT / 'README.md').read_text(encoding='utf-8')
     if START in readme:

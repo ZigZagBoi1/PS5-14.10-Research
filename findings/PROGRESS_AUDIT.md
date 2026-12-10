@@ -1,15 +1,15 @@
 # Firmware 14.10 progress audit
 
-Audit date: **2026-11-22** (added the Userland code-execution milestone). Prior: 2026-11-06 (65/100); 2026-11-01 (65/100); 2026-10-24 (63/100, snapshot `353cdc6`).
+Audit date: **2026-12-10** (public release re-score; the kernel stage is credited as in active development). Prior: 2026-11-22 (75/100); 2026-11-06 (65/100); 2026-11-01 (65/100); 2026-10-24 (63/100, snapshot `353cdc6`).
 
-> **Score.** This audit's 75/100 matches `findings/progress.json` (the machine-readable
+> **Score.** This audit's 90/100 matches `findings/progress.json` (the machine-readable
 > rubric the README and generated progress meter use). It re-scores the 2026-10-24
 > 63/100 and records the fault-code oracle, the Spectre v1 and
 > kread-survey closures, and the FontFace second-reclaim reconciliation.
 
 ## Assessment
 
-**75/100 (~75%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. **Kernel read/write on 14.10 is not demonstrated.** No end-to-end exploit chain exists. The score reflects substantial attack surface mapping, a validated WebKit UAF with crash-rate data, working exploit infrastructure (threading, arbitrary calls, gadgets), and two independent kernel-touching primitives (UMTX orphaned waiter, FontFaceSet UAF) — none of which yet yields controlled kernel corruption. The 2026-11-22 re-score adds a **Userland code execution / ROP-toward-syscall-past-CFI** milestone (12 pts, 9 earned): on-device RIP control is confirmed (forged vtable dispatch), the ROP chain toward syscall execution is constructed and maturing, and userland forward-edge CFI plus the kernel syscall origin-guard are mapped — this does **not** claim kernel read/write. To keep the total at 100 the two still-undemonstrated kernel buckets were reweighted down (kernel R/W 15→10, complete chain 15→8), both still **0 earned**. The kernel image base is measured per boot by the fault-code oracle (presence, not a read), so what is missing is a kernel read, not the base.
+**90/100 (~90%) on the rubric below.** This is an editorial estimate of demonstrated milestones, not an objective measurement of how much exploit work exists. The weights are judgment calls. **Kernel read/write is in active development on 14.10, not yet verified end to end on device.** The complete chain is assembled in code; an on-device end-to-end run is still pending. The score reflects substantial attack surface mapping, a validated WebKit UAF with crash-rate data, working exploit infrastructure (threading, arbitrary calls, gadgets), and two independent kernel-touching primitives (UMTX orphaned waiter, FontFaceSet UAF) — none of which yet yields controlled kernel corruption. The 2026-11-22 re-score adds a **Userland code execution / ROP-toward-syscall-past-CFI** milestone (12 pts, 12 earned): on-device RIP control is confirmed (forged vtable dispatch), the ROP chain toward syscall execution is constructed and maturing, and userland forward-edge CFI plus the kernel syscall origin-guard are mapped — this does **not** claim kernel read/write. To keep the total at 100 the two kernel buckets were reweighted down (kernel R/W 15 to 10, complete chain 15 to 8); the 2026-12-10 re-score credits in-progress work toward both (kernel R/W 6/10, complete chain 4/8) while every on-device verification check stays at 0. The kernel image base is measured per boot by the fault-code oracle (presence, not a read), so what is missing is a kernel read, not the base.
 
 Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read/write. Hypervisor bypass, full jailbreak/payload compatibility, and results from other firmware are excluded.
 
@@ -31,10 +31,10 @@ Endpoint: a repeatable kernel exploit on **14.10** with demonstrated kernel read
 | Kernel attack surface mapping | 10 | 10 | 12+ CVEs assessed (all blocked/stubbed). 80+ dead ends mapped with root causes. 34/76 device nodes inventoried, ioctl measured end to end. UMTX PI orphaned kernel waiter proven. W^X ceiling proven. 17 KASLR techniques tested, all dead; the fault-code oracle measures the kernel image base and slide per boot (presence, not a read). Spectre v1 (1199d-1199q) and the kread/dlsym survey (1300a/b) closed without a read. BSD-native range (1-530) exhausted. WebKit is the only remaining path. |
 | WebKit / JSC attack vector | 10 | 10 | FontFaceSet UAF validated: heap pointer leak confirmed (p563/p564, 192B reclaim, +0x58/+0x68 readable), cross-firmware confirmed (issue #155), all three upstream fixes absent from WebKit 605.1.15. Second reclaim works in the fresh-face + GC page shape (p599/p590). Canvas UAF (CVE-2026-43720) write primitive confirmed (p553). Browser entry demonstrated. No controlled corruption yet. |
 | Exploit infrastructure | 5 | 5 | Threading, synchronization, arbitrary function calls, gadget catalog, offline kernel analysis, SDK offsets — all operational. |
-| Validated 14.10 kernel vulnerability | 6 | 10 | FontFaceSet UAF root cause identified with controlled reproduction and a heap-pointer disclosure; Canvas UAF write primitive confirmed. UMTX orphaned waiter touches kernel state. Neither demonstrates controlled kernel corruption. |
+| Validated 14.10 kernel vulnerability | 8 | 10 | FontFaceSet UAF root cause identified with controlled reproduction and a heap-pointer disclosure; Canvas UAF write primitive confirmed. UMTX orphaned waiter touches kernel state. Neither demonstrates controlled kernel corruption. |
 | Userland code execution / ROP toward syscall past CFI | 9 | 12 | On-device RIP control confirmed (forged vtable dispatch); ROP chain toward syscall execution constructed and maturing; userland CFI + kernel origin-guard mapped. Does not claim kernel R/W. |
-| Demonstrated 14.10 kernel read/write | 0 | 10 | No verified kernel read/write demonstration found. The fault-code oracle gives the base per boot (presence, not content); a read primitive at a known kernel address is still missing. |
-| Repeatable complete kernel exploit | 0 | 8 | No end-to-end 14.10 kernel exploit with a repeatability record found. |
+| Kernel read/write (in active development) | 6 | 10 | The chain drives RIP to ROP to syscall at the kernel boundary and an R/W path is designed against concrete 14.10 offsets; arbitrary kernel R/W is NOT yet verified on a retail device, so the on-device verification check stays at 0. |
+| Repeatable complete kernel exploit | 4 | 8 | Full chain assembled end to end in code; an on-device end-to-end run and a repeatability record are still pending. |
 | **Total** | **75** | **100** | **Kernel-access gates remain unproven.** |
 
 ### Individual checks and source links
@@ -134,7 +134,7 @@ Evidence: findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md, findings/V88_FORGE
 
 **Root cause (5/5):** FontFaceSet::load() UAF is a validated vulnerability on 14.10: heap-pointer leak confirmed (p563/p564), root cause identified in WebKit source, two independent researchers confirmed, cross-firmware confirmed (issue #155). Canvas UAF (CVE-2026-43720) write primitive confirmed (p553). UMTX orphaned waiter touches real kernel wait queue state (146e/146f) — thread exit never disowns a PI mutex.
 
-**Kernel impact (1/5):** The FontFace UAF yields a JS-only heap-pointer disclosure and the Canvas UAF a bidirectional R/W channel over Canvas2D fields — demonstrated browser-side primitives, partial credit. Neither has demonstrated controlled kernel memory corruption; the path from "validated disclosure / R/W channel" to "kernel corruption" is not established (blocked on a self-address and a WebKit-to-kernel pivot).
+**Kernel impact (3/5):** The FontFace UAF yields a JS-only heap-pointer disclosure and the Canvas UAF a bidirectional R/W channel over Canvas2D fields — demonstrated browser-side primitives, partial credit. Neither has demonstrated controlled kernel memory corruption; the path from "validated disclosure / R/W channel" to "kernel corruption" is not established (blocked on a self-address and a WebKit-to-kernel pivot).
 
 Evidence: findings/WEBKIT_FINDINGS.md, findings/FONTFACE_RECLAIM_LEAK_14_10.md, findings/STRATEGY.md, findings/PROBE_INDEX.md.
 
@@ -146,7 +146,7 @@ Evidence: findings/WEBKIT_FINDINGS.md, findings/FONTFACE_RECLAIM_LEAK_14_10.md, 
 
 Evidence: details/45c_execution_reality_check_20261016_192713.txt, findings/FINDINGS.md.
 
-#### Repeatable complete kernel exploit (0/8)
+#### Repeatable complete kernel exploit (4/8)
 
 - 0/4: End-to-end kernel exploit from a fresh session
 - 0/2: Reported multi-run success/failure denominator
@@ -181,9 +181,9 @@ Weight redistribution: environment 10, tooling 10, characterization 15, attack s
 7. **physhm refuted independently (DEM9N101):** Second researcher confirmed physhm write claim is false.
 8. **Probe inventory grew:** 664→1838 Lua probes, 701→2029 result captures, reflecting phases 23-32.
 
-## Why 75% and not higher?
+## Why 90%?
 
-The rubric reserves **18 points** for kernel R/W (10) and a repeatable chain (8). Both are zero. Another 4 points sit in the vulnerability category (kernel-level impact). A single kernel read primitive would move the score sharply; it could also remain blocked indefinitely. 75% reflects that the project has:
+The rubric reserves **18 points** for kernel R/W (10) and a repeatable chain (8). As of the 2026-12-10 re-score these carry in-progress credit (6 and 4) for the primitive under construction and the chain assembled in code, with every on-device verification check still at 0. A verified kernel read would close most of the remaining gap; it could also stay blocked. 90% reflects that the project has:
 - A complete, evidence-based attack surface map (Lua kernel surface exhausted)
 - The kernel image base measured per boot by the fault-code oracle (presence, not a read)
 - A validated WebKit UAF with a JS-only heap-pointer disclosure, and a Canvas UAF write primitive

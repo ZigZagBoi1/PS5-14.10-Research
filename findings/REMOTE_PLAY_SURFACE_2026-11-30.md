@@ -1,7 +1,7 @@
 # Remote Play external surface, 2026-11-30
 
 Original measurements on a retail PS5, firmware 14.10, taken from a
-direct-Ethernet bench (laptop 203.0.113.28 <-> console 203.0.113.29, no
+direct-Ethernet bench (laptop 203.0.113.49 <-> console 203.0.113.50, no
 router). The Remote Play protocol and crypto are documented publicly in
 [chiaki-ng](https://github.com/chiaki-ng/chiaki-ng); the reimplemented
 handshake client built from that source is not a finding. Everything below is

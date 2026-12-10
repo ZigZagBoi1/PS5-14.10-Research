@@ -218,8 +218,8 @@ WK-1400 source drop. Four rows corrected; no campaign verdict changes direction.
   (ClipboardItem.idl:37). Temporal ungraded. The 26.3-in/26.4-out cutoff now rests on the
   presence rows plus the p659 patched-YARR device row alone.
 - **p682** — index said "WRITTEN — NOT RUN" but `beacons_20261105_195903.log` shows p682v3
-  ran ≥3 loads from host 203.0.113.15 (a second bench — the p647-p682 corpus has two
-  contributing hosts, 203.0.113.15 and 203.0.113.23): `A3-CLEAN` ms=80/200/400 →
+  ran ≥3 loads from host 203.0.113.21 (a second bench — the p647-p682 corpus has two
+  contributing hosts, 203.0.113.21 and 203.0.113.46): `A3-CLEAN` ms=80/200/400 →
   `B0: no-fontface` → `DONE: fontface-failed`. Restated as RUN — CLEAN/`fontface-failed`
   @n≥2; the FontFace stage never landed, so the arb-read stage was never exercised.
 - **p653** — mechanism precision: the pin is the `FontFaceSet::load` pending-promise faces
@@ -2001,7 +2001,7 @@ TCP_INFO seq number leak + raw IP socket + loopback checksum bypass = precise TC
 ### Key Findings
 - **48b: SCTP chunk parser robust** — 39 malformed SCTP variants via loopback raw socket, all delivered, zero crashes. INIT/SACK/COOKIE/ABORT/FWD_TSN/multi-chunk/unknown types all handled.
 - **48c: IPv6 extension header parser robust** — 83 malformed IPv6 packets, zero crashes. HBH overrun, Routing Type 0 CVE, fragment overlaps/bombs, 16-deep header nesting, ICMPv6 option len=0, payload length mismatches all survived.
-- Both loopback (127.0.0.1/::1) and LAN IP (203.0.113.15) delivery confirmed working via raw sockets.
+- Both loopback (127.0.0.1/::1) and LAN IP (203.0.113.21) delivery confirmed working via raw sockets.
 
 ### Analysis
 The cited packet tests reached their completion markers; parser coverage and general hardening remain unestablished. Historical follow-up proposals:
@@ -2154,7 +2154,7 @@ Sent all 16 Phase 10 probes. Several direct KASLR paths remain unresolved becaus
 **Blocker: KASLR defeat.** We have the function call primitive (43i) but no kernel address to call. All direct info leak paths are dead. Remaining vectors: Sony syscall 557/620 investigation, mtypeprotect exec test, network-side attacks (TCP/IP options from real network).
 # 2026-10-20: kldsym session stopped at loader health gate
 
-- Port `203.0.113.15:9026` accepted the two-second TCP connection check at approximately 08:43 EDT.
+- Port `203.0.113.21:9026` accepted the two-second TCP connection check at approximately 08:43 EDT.
 - The required `probes/phase19_umtx_454/151f_hello.lua` check connected and sent 73 bytes, then returned `CONNECTION_RESET` after 0.048 seconds with **0 response bytes**. No `HELLO`, PID, or `DONE` was received. The sender's `--save` mode preserves only nonempty responses unless `--metadata` is also passed, so there is no result file for this attempt.
 - Per the session's explicit stop condition, `57e_kldsym_hardened.lua`, `139a_sysent_677_734.lua`, and `152a_shm_heap_race.lua` were **not sent**. This attempt provides no new evidence about kldsym or those two follow-up probes. Relaunch the game/loader and repeat the health gate before any probe.
 

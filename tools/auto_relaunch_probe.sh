@@ -1,7 +1,7 @@
 #!/bin/bash
 # Auto relaunch game and send probes
 # Combines Chiaki CGEvent key injection with probe sending
-PS5_IP="203.0.113.15"
+PS5_IP="203.0.113.21"
 PORT=9026
 SK="/private/tmp/claude-501/-Users-marwanmohamed-Documents-GitHub-PS5-14-10-Research/8b07f461-a00f-4727-a87d-5841d5de249b/scratchpad/send_key"
 CD_DIR="$(cd "$(dirname "$0")/.." && pwd)"

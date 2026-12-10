@@ -2,7 +2,7 @@ p600: Butterfly/Gigacage discrimination test — GIGACAGE ACTIVE, path dead
 =====================================================================
 Date: 2026-11-04 06:23
 Probe: probes/phase13_webkit/p600-butterfly-gigacage.html
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   Determine whether JSArray butterfly allocations share bmalloc pages with

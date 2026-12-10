@@ -39,7 +39,7 @@ Edit `ps5-remote/config.json`:
 
 ```json
 {
-  "ps5_ip": "203.0.113.15",
+  "ps5_ip": "203.0.113.21",
   "ps5_mac": "AA:BB:CC:DD:EE:FF",
   "probe_port": 9026,
   "screenshot_interval": 2.0,
@@ -65,7 +65,7 @@ Set `ps5_mac` to your PS5's MAC address (for Wake-on-LAN). Find it in PS5 Settin
 Start the game that has the Lua loader (port 9026). Verify the loader is ready:
 
 ```powershell
-python -c "import socket; s=socket.socket(); s.settimeout(2); print('OPEN' if s.connect_ex(('203.0.113.15',9026))==0 else 'CLOSED'); s.close()"
+python -c "import socket; s=socket.socket(); s.settimeout(2); print('OPEN' if s.connect_ex(('203.0.113.21',9026))==0 else 'CLOSED'); s.close()"
 ```
 
 ## Running

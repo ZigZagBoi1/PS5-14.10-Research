@@ -26,8 +26,8 @@ range.
 
 Usage::
 
-    python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.15 --range 661-670
-    python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.15 --numbers 661,662
+    python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.21 --range 661-670
+    python tools/syscall_isolation_sweep.py --ps5-ip 203.0.113.21 --numbers 661,662
     python tools/syscall_isolation_sweep.py --range 661-670 --dry-run
 
 Every number is called with six zero `uint64` arguments, matching the argument
@@ -46,7 +46,7 @@ import time
 from datetime import datetime
 from pathlib import Path
 
-DEFAULT_IP = "203.0.113.15"
+DEFAULT_IP = "203.0.113.21"
 DEFAULT_PORT = 9026
 DEFAULT_TIMEOUT = 15.0
 DEFAULT_DELAY = 1.0

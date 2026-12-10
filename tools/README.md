@@ -255,7 +255,7 @@ python tools/check_lua_syntax.py
 PC-side raw-packet server for the TCP connect-back fuzz (probe 40). Impersonates a fake LAN host so the Windows stack doesn't RST the connection.
 
 ```bash
-python tools/run_session40.py --ps5-ip 203.0.113.15 --fake-ip 203.0.113.17
+python tools/run_session40.py --ps5-ip 203.0.113.21 --fake-ip 203.0.113.16
 ```
 
 Runs an ARP responder + raw packet sender from an unowned IP address. The PS5 connects back to the fake IP, then the script delivers malformed TCP segments through the established connection.
@@ -328,7 +328,7 @@ without re-running the probe. Layouts put the buffer and the size in different
 argument positions (`--layouts`), and `--a1` sets the first argument.
 
 ```bash
-python tools/bounds_fuzz.py --ps5-ip 203.0.113.26 --range 574-660 \
+python tools/bounds_fuzz.py --ps5-ip 203.0.113.43 --range 574-660 \
     --layouts a1_buf_size --sizes 0,0x100 --save
 ```
 
@@ -361,7 +361,7 @@ becomes a readout of console state that does not need the game; a counter that
 resets means the accumulation is only visible in the clock.
 
 ```bash
-python tools/restart_pressure.py --ps5-ip 203.0.113.26 --rounds 6 --save
+python tools/restart_pressure.py --ps5-ip 203.0.113.43 --rounds 6 --save
 ```
 
 Each round is one kill, so `--rounds` stays small on purpose, and the run stops

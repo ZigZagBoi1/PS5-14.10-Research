@@ -55,7 +55,7 @@ or game event.
 
 1. **Watchdog runs during every packet campaign.** Start it in a second
    terminal before sending anything:
-   `PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py --ps5-ip 203.0.113.15 --ping`
+   `PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py --ps5-ip 203.0.113.21 --ping`
    (`--ping` is required — without it a reboot reads as UNKNOWN.)
 2. **Send in bounded batches.** Note the exact packet/probe (name + content)
    sent immediately before each `STATE ...->REBOOTING` line in
@@ -83,7 +83,7 @@ background monitor alongside any sender (`send_probe.py`,
 PYTHONIOENCODING=utf-8 python tools/send_probe.py probes/<phase>/<probe>.lua --save
 
 # Terminal 2: watchdog (this doc's tool)
-PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py --ps5-ip 203.0.113.15 --ping --interval 5
+PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py --ps5-ip 203.0.113.21 --ping --interval 5
 ```
 
 Watchdog log lines are timestamped to the second, so a REBOOTING entry can

@@ -1,0 +1,1031 @@
+[22:49:46] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100b4a
+[22:49:46] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:49:46] LOG [+] trigger armed
+[22:49:46] LOAD_ENTER arm=trigger
+[22:49:46] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a2bb10|dashBase=0x0000001001a2bac0
+[22:49:46] RESOLVE faces=2
+[22:49:46] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:49:46] WINNER idx=40|table=0x0000001001a2b800|wrapper=0x0000001001ae3560|tableOff=0x0000000000003800|stringIdx=1510|dashIdx=1510
+[22:49:46] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:49:46] CAL_TARGET page0=0x0000001001a2c000|slot=0|table=0x0000001001a2c0d0
+[22:49:46] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:49:46] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:49:46] CTX_SCAN tag=CAL_POST|mode=second|hits=1510|baseline=1699|scanned=1700|unexpected=
+[22:49:46] CAL_ADD_EXIT tableNow=0x0000001001a2c0d0|opBefore=0|opAfter=1|disarmed=1
+[22:49:46] CAL_ADD_ENTER set=0|table=0x0000001001a2c0d0
+[22:49:46] STRING_SCAN hits=0
+[22:49:46] SPLIT_TARGET branch=dash|calIndex=1510|chunk=0x0000001001a00000|packedProperties=0x0000001001a2c320|packedSource=0x0000001001a2c3c0|allocBase=0x0000001001a2bac0|graphBase=0x0000001001a2bca0|postChecks=72
+[22:49:46] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a2bcb4|C1=0x0000001001a2bd04|A1=0x0000001001a2bd54|V2=0x0000001001a2bda4|C2=0x0000001001a2bdf4|A2=0x0000001001a2be44|emitBeacon=0x0000001001a2c3bc
+[22:49:46] PACKED_SELF_READ branch=dash|idx=1510|weakTarget=0x0000001001ae3560|backingTarget=0x000000100015c390|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:49:46] STAGE_LOCATED table=0x0000001001bfee50|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a743c0|backing=0x000000100027b000|signature=1
+[22:49:46] PC_PRE pass=0|mode=capture|target=0x0000000824a101fb|stage=0x000000100027b000
+[22:49:46] PC_PRE pass=1|mode=capture|target=0x0000000824a101fb|stage=0x000000100027b000
+[22:49:46] PIVOT_POST pivot=0x00000007efa026a8|result=0x0000005700000000|delta=0
+[22:49:46] PC_PRE pass=2|mode=pivot|target=0x0000000824a1021e|stage=0x000000100027b000
+[22:49:46] LOG [+] --- kernel probes ---
+[22:49:46] SETTER_RETURN pass=2|returned=1
+[22:49:46] VERDICT 87
+[22:49:46] POC r2=0x0000000000000001
+[22:49:46] SETTER_RETURN pass=0|returned=1
+[22:49:46] ROUNDTRIP_GATE ap=0x000000082509dab0|slot2=0x0000000822738b60|capture=0x0000000824a101fb|pivot=0x0000000824a1021e|exact=1
+[22:49:46] LOG [+] r1 = 0x0000000000000000
+[22:49:46] LOG [-] [CTL] channel UP (sync)
+[22:49:46] READER client=0x000000100015c380|backing=0x0000001000382640|module=0x0000000821f58000|targets=1|restored=1|xomSkipped=1
+[22:49:46] SETTER_RETURN pass=1|returned=1
+[22:49:46] POC r1=0x0000000000000000
+[22:49:46] LOG [+] notify = 0x0000000000000001
+[22:50:21] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x001001ca
+[22:50:21] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:50:21] LOG [+] trigger armed
+[22:50:21] LOAD_ENTER arm=trigger
+[22:50:22] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a27c50|dashBase=0x0000001001a27c00
+[22:50:22] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:50:22] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:50:22] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[22:50:22] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:50:22] LOG [-] verdict: PACKED_CLEANUP_UNSAFE|err=STAGE_ADDRESS_VALIDATION|mi=11|want=0x0000001001a27ffc|idx=1508|match=none|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[22:50:22] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[22:50:22] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[22:50:22] STRING_SCAN hits=1|idx=1508|off=28|val=0x0000001001be4290
+[22:50:22] SPLIT_TARGET branch=string|calIndex=1508|chunk=0x0000001001a00000|packedProperties=0x0000001001a28370|packedSource=0x0000001001a28410|allocBase=0x0000001001a27c50|graphBase=0x0000001001a27c50|postChecks=72
+[22:50:22] WINNER idx=40|table=0x0000001001a27990|wrapper=0x0000001001adf570|tableOff=0x0000000000003990|stringIdx=1508|dashIdx=1508
+[22:50:22] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[22:50:22] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:50:22] VERDICT PACKED_CLEANUP_UNSAFE|err=STAGE_ADDRESS_VALIDATION|mi=11|want=0x0000001001a27ffc|idx=1508|match=none|cerr=none|add=1|reg=1|det=1|car=1|b4=1|b5=1|src=1|mk=0
+[22:50:22] RESOLVE faces=2
+[22:50:35] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:50:35] LOG [+] trigger armed
+[22:50:35] LOAD_ENTER arm=trigger
+[22:50:35] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[22:50:35] LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+[22:50:35] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100d1c
+[22:50:35] RESOLVE faces=2
+[22:50:35] VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+[22:50:38] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010027a
+[22:50:38] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:50:38] LOG [+] trigger armed
+[22:50:38] LOAD_ENTER arm=trigger
+[22:50:38] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a27b10|dashBase=0x0000001001a27ac0
+[22:50:38] RESOLVE faces=2
+[22:50:38] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:50:38] WINNER idx=40|table=0x0000001001a27800|wrapper=0x0000001001adf470|tableOff=0x0000000000003800|stringIdx=1510|dashIdx=1510
+[22:50:38] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:50:38] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[22:50:38] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:50:38] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:50:38] SPLIT_TARGET branch=dash|calIndex=1510|chunk=0x0000001001a00000|packedProperties=0x0000001001a28320|packedSource=0x0000001001a283c0|allocBase=0x0000001001a27ac0|graphBase=0x0000001001a27ca0|postChecks=72
+[22:50:38] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[22:50:38] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[22:50:38] CTX_SCAN tag=CAL_POST|mode=second|hits=1510|baseline=1699|scanned=1700|unexpected=
+[22:50:38] STRING_SCAN hits=0
+[22:50:38] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a27cb4|C1=0x0000001001a27d04|A1=0x0000001001a27d54|V2=0x0000001001a27da4|C2=0x0000001001a27df4|A2=0x0000001001a27e44|emitBeacon=0x0000001001a283bc
+[22:50:39] PACKED_SELF_READ branch=dash|idx=1510|weakTarget=0x0000001001adf470|backingTarget=0x000000100015c390|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:50:39] STAGE_LOCATED table=0x0000001001bfaea0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a703c0|backing=0x00000010002b6000|signature=1
+[22:50:39] PC_PRE pass=0|mode=capture|target=0x00000008243141fb|stage=0x00000010002b6000
+[22:50:39] PC_PRE pass=1|mode=capture|target=0x00000008243141fb|stage=0x00000010002b6000
+[22:50:39] POC r2=0x0000000000000001
+[22:50:39] PC_PRE pass=2|mode=pivot|target=0x000000082431421e|stage=0x00000010002b6000
+[22:50:39] VERDICT 93
+[22:50:39] POC r1=0x0000000000000000
+[22:50:39] LOG [+] --- kernel probes ---
+[22:50:39] LOG [-] [CTL] channel UP (sync)
+[22:50:39] PIVOT_POST pivot=0x00000007efd6a6a8|result=0x0000005d00000000|delta=0
+[22:50:39] ROUNDTRIP_GATE ap=0x00000008249a1ab0|slot2=0x000000082203cb60|capture=0x00000008243141fb|pivot=0x000000082431421e|exact=1
+[22:50:39] LOG [+] notify = 0x0000000000000001
+[22:50:39] READER client=0x000000100015c380|backing=0x0000001000382640|module=0x000000082185c000|targets=1|restored=1|xomSkipped=1
+[22:50:39] SETTER_RETURN pass=2|returned=1
+[22:50:39] SETTER_RETURN pass=0|returned=1
+[22:50:39] LOG [+] r1 = 0x0000000000000000
+[22:50:39] SETTER_RETURN pass=1|returned=1
+[22:51:36] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100608
+[22:51:36] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:51:36] LOG [+] trigger armed
+[22:51:36] LOAD_ENTER arm=trigger
+[22:51:36] RESOLVE faces=2
+[22:51:36] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a179d0|dashBase=0x0000001001a17980
+[22:51:36] CAL_ADD_ENTER set=0|table=0x0000001001a180d0
+[22:51:36] WINNER idx=40|table=0x0000001001a176c0|wrapper=0x0000001001ad36d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[22:51:37] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:51:37] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[22:51:37] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a18320|packedSource=0x0000001001a183c0|allocBase=0x0000001001a17980|graphBase=0x0000001001a17b60|postChecks=72
+[22:51:37] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:51:37] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:51:37] STRING_SCAN hits=0
+[22:51:37] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:51:38] CAL_TARGET page0=0x0000001001a18000|slot=0|table=0x0000001001a180d0
+[22:51:38] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad36d0|backingTarget=0x000000100015c270|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:51:38] SETTER_RETURN pass=1|returned=1
+[22:51:38] POC r2=0x0000000000000001
+[22:51:38] POC r1=0x0000000000000000
+[22:51:38] PC_PRE pass=0|mode=capture|target=0x000000084064c1fb|stage=0x00000010003b6000
+[22:51:38] PC_PRE pass=1|mode=capture|target=0x000000084064c1fb|stage=0x00000010003b6000
+[22:51:38] LOG [-] [CTL] channel UP (sync)
+[22:51:38] READER client=0x000000100015c260|backing=0x000000100027a640|module=0x000000083db94000|targets=1|restored=1|xomSkipped=1
+[22:51:38] SETTER_RETURN pass=2|returned=1
+[22:51:38] LOG [+] r1 = 0x0000000000000000
+[22:51:38] LOG [+] notify = 0x0000000000000001
+[22:51:38] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a17b74|C1=0x0000001001a17bc4|A1=0x0000001001a17c14|V2=0x0000001001a17c64|C2=0x0000001001a17cb4|A2=0x0000001001a17d04|emitBeacon=0x0000001001a183bc
+[22:51:38] CAL_ADD_EXIT tableNow=0x0000001001a180d0|opBefore=0|opAfter=1|disarmed=1
+[22:51:38] ROUNDTRIP_GATE ap=0x0000000840cd9ab0|slot2=0x000000083e374b60|capture=0x000000084064c1fb|pivot=0x000000084064c21e|exact=1
+[22:51:38] VERDICT 94
+[22:51:38] PIVOT_POST pivot=0x00000007ef2226e8|result=0x0000005e00000000|delta=0
+[22:51:38] SETTER_RETURN pass=0|returned=1
+[22:51:38] STAGE_LOCATED table=0x0000001001beed60|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a603c0|backing=0x00000010003b6000|signature=1
+[22:51:38] LOG [+] --- kernel probes ---
+[22:51:38] PC_PRE pass=2|mode=pivot|target=0x000000084064c21e|stage=0x00000010003b6000
+[22:53:11] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100fdc
+[22:53:11] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:53:11] LOG [+] trigger armed
+[22:53:11] LOAD_ENTER arm=trigger
+[22:53:11] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a2bb10|dashBase=0x0000001001a2bac0
+[22:53:11] RESOLVE faces=2
+[22:53:11] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:53:11] WINNER idx=40|table=0x0000001001a2b800|wrapper=0x0000001001ae3550|tableOff=0x0000000000003800|stringIdx=1510|dashIdx=1510
+[22:53:11] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:53:11] CAL_TARGET page0=0x0000001001a2c000|slot=0|table=0x0000001001a2c0d0
+[22:53:11] CTX_SCAN tag=CAL_POST|mode=second|hits=1510|baseline=1699|scanned=1700|unexpected=
+[22:53:11] CAL_ADD_ENTER set=0|table=0x0000001001a2c0d0
+[22:53:11] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:53:11] STRING_SCAN hits=0
+[22:53:11] CAL_ADD_EXIT tableNow=0x0000001001a2c0d0|opBefore=0|opAfter=1|disarmed=1
+[22:53:11] SPLIT_TARGET branch=dash|calIndex=1510|chunk=0x0000001001a00000|packedProperties=0x0000001001a2c320|packedSource=0x0000001001a2c3c0|allocBase=0x0000001001a2bac0|graphBase=0x0000001001a2bca0|postChecks=72
+[22:53:11] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:53:12] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a2bcb4|C1=0x0000001001a2bd04|A1=0x0000001001a2bd54|V2=0x0000001001a2bda4|C2=0x0000001001a2bdf4|A2=0x0000001001a2be44|emitBeacon=0x0000001001a2c3bc
+[22:53:12] PACKED_SELF_READ branch=dash|idx=1510|weakTarget=0x0000001001ae3550|backingTarget=0x000000100015c390|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:53:12] STAGE_LOCATED table=0x0000001001bfeea0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a783c0|backing=0x00000010002b6000|signature=1
+[22:53:12] PC_PRE pass=0|mode=capture|target=0x000000080932c1fb|stage=0x00000010002b6000
+[22:53:12] PC_PRE pass=1|mode=capture|target=0x000000080932c1fb|stage=0x00000010002b6000
+[22:53:12] PIVOT_POST pivot=0x00000007ef7866a8|result=0x0000006100000000|delta=0
+[22:53:12] SETTER_RETURN pass=2|returned=1
+[22:53:12] PC_PRE pass=2|mode=pivot|target=0x000000080932c21e|stage=0x00000010002b6000
+[22:53:12] POC r2=0x0000000000000001
+[22:53:12] VERDICT 97
+[22:53:12] POC r1=0x0000000000000000
+[22:53:12] SETTER_RETURN pass=1|returned=1
+[22:53:12] LOG [+] --- kernel probes ---
+[22:53:12] LOG [-] [CTL] channel UP (sync)
+[22:53:12] SETTER_RETURN pass=0|returned=1
+[22:53:12] LOG [+] r1 = 0x0000000000000000
+[22:53:12] LOG [+] notify = 0x0000000000000001
+[22:53:12] ROUNDTRIP_GATE ap=0x00000008099b9ab0|slot2=0x0000000807054b60|capture=0x000000080932c1fb|pivot=0x000000080932c21e|exact=1
+[22:53:12] READER client=0x000000100015c380|backing=0x0000001000382640|module=0x0000000806874000|targets=1|restored=1|xomSkipped=1
+[22:54:34] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100a74
+[22:54:34] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:54:34] LOG [+] trigger armed
+[22:54:35] LOAD_ENTER arm=trigger
+[22:54:35] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b9d0|dashBase=0x0000001001a1b980
+[22:54:35] RESOLVE faces=2
+[22:54:35] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:54:35] WINNER idx=40|table=0x0000001001a1b6c0|wrapper=0x0000001001ad35d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[22:54:35] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:54:35] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[22:54:35] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[22:54:35] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:54:35] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:54:35] STRING_SCAN hits=0
+[22:54:35] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[22:54:35] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[22:54:35] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b980|graphBase=0x0000001001a1bb60|postChecks=72
+[22:54:35] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1bb74|C1=0x0000001001a1bbc4|A1=0x0000001001a1bc14|V2=0x0000001001a1bc64|C2=0x0000001001a1bcb4|A2=0x0000001001a1bd04|emitBeacon=0x0000001001a1c3bc
+[22:54:35] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad35d0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:54:35] STAGE_LOCATED table=0x0000001001beed60|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a683c0|backing=0x00000010003b6000|signature=1
+[22:54:35] PC_PRE pass=0|mode=capture|target=0x00000008365141fb|stage=0x00000010003b6000
+[22:54:35] PC_PRE pass=1|mode=capture|target=0x00000008365141fb|stage=0x00000010003b6000
+[22:54:35] PIVOT_POST pivot=0x00000007ef3be6a8|result=0x0000006500000000|delta=0
+[22:54:35] POC r2=0x0000000000000001
+[22:54:35] PC_PRE pass=2|mode=pivot|target=0x000000083651421e|stage=0x00000010003b6000
+[22:54:35] POC r1=0x0000000000000000
+[22:54:35] LOG [+] --- kernel probes ---
+[22:54:35] VERDICT 101
+[22:54:35] SETTER_RETURN pass=2|returned=1
+[22:54:35] LOG [+] r1 = 0x0000000000000000
+[22:54:35] SETTER_RETURN pass=0|returned=1
+[22:54:35] ROUNDTRIP_GATE ap=0x0000000836ba1ab0|slot2=0x000000083423cb60|capture=0x00000008365141fb|pivot=0x000000083651421e|exact=1
+[22:54:35] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000833a5c000|targets=1|restored=1|xomSkipped=1
+[22:54:35] SETTER_RETURN pass=1|returned=1
+[22:54:35] LOG [-] [CTL] channel UP (sync)
+[22:54:35] LOG [+] notify = 0x0000000000000001
+[22:56:24] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010037c
+[22:56:24] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:56:24] LOG [+] trigger armed
+[22:56:24] LOAD_ENTER arm=trigger
+[22:56:24] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a239d0|dashBase=0x0000001001a23980
+[22:56:24] RESOLVE faces=2
+[22:56:24] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:56:24] WINNER idx=40|table=0x0000001001a236c0|wrapper=0x0000001001adb5e0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[22:56:24] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:56:24] CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
+[22:56:24] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[22:56:24] CAL_ADD_ENTER set=0|table=0x0000001001a240d0
+[22:56:24] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a24320|packedSource=0x0000001001a243c0|allocBase=0x0000001001a23980|graphBase=0x0000001001a23b60|postChecks=72
+[22:56:24] CAL_ADD_EXIT tableNow=0x0000001001a240d0|opBefore=0|opAfter=1|disarmed=1
+[22:56:24] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:56:24] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:56:24] STRING_SCAN hits=0
+[22:56:25] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a23b74|C1=0x0000001001a23bc4|A1=0x0000001001a23c14|V2=0x0000001001a23c64|C2=0x0000001001a23cb4|A2=0x0000001001a23d04|emitBeacon=0x0000001001a243bc
+[22:56:25] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001adb5e0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:56:25] STAGE_LOCATED table=0x0000001001bf6d60|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a6c3c0|backing=0x00000010003b6000|signature=1
+[22:56:25] PC_PRE pass=0|mode=capture|target=0x00000008301581fb|stage=0x00000010003b6000
+[22:56:25] PC_PRE pass=1|mode=capture|target=0x00000008301581fb|stage=0x00000010003b6000
+[22:56:25] PIVOT_POST pivot=0x00000007ef9a26a8|result=0x0000006600000000|delta=0
+[22:56:25] PC_PRE pass=2|mode=pivot|target=0x000000083015821e|stage=0x00000010003b6000
+[22:56:25] POC r1=0x0000000000000000
+[22:56:25] SETTER_RETURN pass=2|returned=1
+[22:56:25] LOG [+] r1 = 0x0000000000000000
+[22:56:25] POC r2=0x0000000000000001
+[22:56:25] SETTER_RETURN pass=0|returned=1
+[22:56:25] ROUNDTRIP_GATE ap=0x00000008307e5ab0|slot2=0x000000082de80b60|capture=0x00000008301581fb|pivot=0x000000083015821e|exact=1
+[22:56:25] VERDICT 102
+[22:56:25] LOG [+] --- kernel probes ---
+[22:56:25] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x000000082d6a0000|targets=1|restored=1|xomSkipped=1
+[22:56:25] LOG [-] [CTL] channel UP (sync)
+[22:56:25] SETTER_RETURN pass=1|returned=1
+[22:56:25] LOG [+] notify = 0x0000000000000001
+[22:57:56] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010009e
+[22:57:56] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:57:56] LOG [+] trigger armed
+[22:57:56] LOAD_ENTER arm=trigger
+[22:57:56] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b9d0|dashBase=0x0000001001a1b980
+[22:57:56] RESOLVE faces=2
+[22:57:56] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:57:56] WINNER idx=40|table=0x0000001001a1b6c0|wrapper=0x0000001001ad35e0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[22:57:56] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:57:56] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[22:57:56] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[22:57:56] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[22:57:56] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b980|graphBase=0x0000001001a1bb60|postChecks=72
+[22:57:56] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[22:57:56] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:57:56] STRING_SCAN hits=0
+[22:57:56] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:57:56] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1bb74|C1=0x0000001001a1bbc4|A1=0x0000001001a1bc14|V2=0x0000001001a1bc64|C2=0x0000001001a1bcb4|A2=0x0000001001a1bd04|emitBeacon=0x0000001001a1c3bc
+[22:57:57] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad35e0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[22:57:57] STAGE_LOCATED table=0x0000001001beed60|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a643c0|backing=0x00000010003b6000|signature=1
+[22:57:57] PC_PRE pass=0|mode=capture|target=0x00000008167f81fb|stage=0x00000010003b6000
+[22:57:57] PC_PRE pass=1|mode=capture|target=0x00000008167f81fb|stage=0x00000010003b6000
+[22:57:57] PIVOT_POST pivot=0x00000007ef74e6a8|result=0x0000006700000000|delta=0
+[22:57:57] VERDICT 103
+[22:57:57] SETTER_RETURN pass=2|returned=1
+[22:57:57] LOG [+] --- kernel probes ---
+[22:57:57] POC r2=0x0000000000000001
+[22:57:57] POC r1=0x0000000000000000
+[22:57:57] SETTER_RETURN pass=1|returned=1
+[22:57:57] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000813d40000|targets=1|restored=1|xomSkipped=1
+[22:57:57] ROUNDTRIP_GATE ap=0x0000000816e85ab0|slot2=0x0000000814520b60|capture=0x00000008167f81fb|pivot=0x00000008167f821e|exact=1
+[22:57:57] LOG [-] [CTL] channel UP (sync)
+[22:57:57] PC_PRE pass=2|mode=pivot|target=0x00000008167f821e|stage=0x00000010003b6000
+[22:57:57] SETTER_RETURN pass=0|returned=1
+[22:57:57] LOG [+] r1 = 0x0000000000000000
+[22:57:57] LOG [+] notify = 0x0000000000000001
+[22:59:31] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010091a
+[22:59:31] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[22:59:31] LOG [+] trigger armed
+[22:59:32] LOAD_ENTER arm=trigger
+[22:59:32] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1bb10|dashBase=0x0000001001a1bac0
+[22:59:32] RESOLVE faces=2
+[22:59:32] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[22:59:32] WINNER idx=40|table=0x0000001001a1b7b0|wrapper=0x0000001001adb960|tableOff=0x00000000000037b0|stringIdx=1510|dashIdx=1510
+[22:59:32] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[22:59:32] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[22:59:32] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[22:59:32] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[22:59:32] VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1511|want=1510
+[22:59:32] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[22:59:32] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[22:59:32] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[22:59:32] LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1511|want=1510
+[22:59:32] STRING_SCAN hits=1|idx=1511|off=28|val=0x0000001001bf0600
+[23:00:12] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x001008ae
+[23:00:12] LOG [+] trigger armed
+[23:00:12] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:00:13] LOAD_ENTER arm=trigger
+[23:00:13] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a239d0|dashBase=0x0000001001a23980
+[23:00:13] WINNER idx=40|table=0x0000001001a23670|wrapper=0x0000001001adb490|tableOff=0x0000000000003670|stringIdx=1512|dashIdx=1512
+[23:00:13] RESOLVE faces=2
+[23:00:13] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:00:13] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:00:13] CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
+[23:00:13] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:00:13] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:00:13] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:00:13] CAL_ADD_EXIT tableNow=0x0000001001a240d0|opBefore=0|opAfter=1|disarmed=1
+[23:00:13] CAL_ADD_ENTER set=0|table=0x0000001001a240d0
+[23:00:13] VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:00:13] LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:00:13] STRING_SCAN hits=1|idx=1513|off=28|val=0x0000001001dd4030
+[23:00:15] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x001000ba
+[23:00:15] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:00:15] LOG [+] trigger armed
+[23:00:16] LOAD_ENTER arm=trigger
+[23:00:16] RESOLVE faces=2
+[23:00:16] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:00:16] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:00:16] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:00:16] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:00:16] STRING_SCAN hits=0
+[23:00:16] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:00:16] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:00:16] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:00:16] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:00:16] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75e0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:00:16] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:00:16] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:00:16] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:00:16] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75e0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:00:16] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x00000008237e0000|targets=1|restored=1|xomSkipped=1
+[23:00:16] STAGE_LOCATED table=0x0000001001bf2c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x00000010003b5000|signature=1
+[23:00:16] ROUNDTRIP_GATE ap=0x0000000826925ab0|slot2=0x0000000823fc0b60|capture=0x00000008262981fb|pivot=0x000000082629821e|exact=1
+[23:00:16] PC_PRE pass=0|mode=capture|target=0x00000008262981fb|stage=0x00000010003b5000
+[23:00:16] PC_PRE pass=1|mode=capture|target=0x00000008262981fb|stage=0x00000010003b5000
+[23:00:16] PIVOT_POST pivot=0x00000007efaea6a8|result=0x0000005100000000|delta=0
+[23:00:16] LOG [+] notify = 0x0000000000000001
+[23:00:16] SETTER_RETURN pass=1|returned=1
+[23:00:16] PC_PRE pass=2|mode=pivot|target=0x000000082629821e|stage=0x00000010003b5000
+[23:00:16] VERDICT 81
+[23:00:16] POC r1=0x0000000000000000
+[23:00:16] LOG [+] r1 = 0x0000000000000000
+[23:00:16] LOG [+] pid = 81
+[23:00:16] POC r2=0x0000000000000001
+[23:00:16] SETTER_RETURN pass=2|returned=1
+[23:00:16] SETTER_RETURN pass=0|returned=1
+[23:00:16] LOG [+] --- kernel probes ---
+[23:00:33] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100a50
+[23:00:33] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:00:33] LOG [+] trigger armed
+[23:00:33] LOAD_ENTER arm=trigger
+[23:00:33] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:00:33] RESOLVE faces=2
+[23:00:33] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:00:33] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:00:33] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75c0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:00:33] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:00:33] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:00:33] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:00:33] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:00:33] STRING_SCAN hits=0
+[23:00:33] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:00:33] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:00:33] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:00:34] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:00:34] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75c0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:00:34] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000827b68000|targets=1|restored=1|xomSkipped=1
+[23:00:34] STAGE_LOCATED table=0x0000001001bf2cc0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x00000010003b5000|signature=1
+[23:00:34] ROUNDTRIP_GATE ap=0x000000082acadab0|slot2=0x0000000828348b60|capture=0x000000082a6201fb|pivot=0x000000082a62021e|exact=1
+[23:00:34] PC_PRE pass=0|mode=capture|target=0x000000082a6201fb|stage=0x00000010003b5000
+[23:00:34] PC_PRE pass=1|mode=capture|target=0x000000082a6201fb|stage=0x00000010003b5000
+[23:00:34] LOG [+] --- kernel probes ---
+[23:00:34] POC r2=0x0000000000000000
+[23:00:34] POC r4=0xffffffffffffffff
+[23:00:34] LOG [+] 714_notify_evt = 0xffffffffffffffff
+[23:00:34] KP_BUF 615_count=000012ba 00000000
+[23:00:34] KP_BUF 626_out=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:00:34] SETTER_RETURN pass=1|returned=1
+[23:00:34] PIVOT_POST pivot=0x00000007effce6a8|result=0x0000005200000000|delta=0
+[23:00:34] LOG [+] 615_fmem_count = 0x0000000000000000
+[23:00:34] POC r6=0xffffffffffffffff
+[23:00:34] LOG [+] 615_count = 000012ba 00000000  "........"
+[23:00:34] LOG [+] pid = 82
+[23:00:34] SETTER_RETURN pass=2|returned=1
+[23:00:34] LOG [+] 626_opmc_get = 0xffffffffffffffff
+[23:00:34] KP_BUF 601_out=00000100 00000000
+[23:00:34] VERDICT 82
+[23:00:34] POC r1=0x0000000000000000
+[23:00:34] POC r5=0x0000000000000000
+[23:00:34] LOG [+] 626_out = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:00:34] LOG [+] r1 = 0x0000000000000000
+[23:00:34] LOG [+] 601_out = 00000100 00000000  "........"
+[23:00:34] LOG [+] 601_mdbg_cmd0 = 0x0000000000000000
+[23:00:34] LOG [+] 615_info = 000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  ".D......................"
+[23:00:34] POC r3=0x0000000000000000
+[23:00:34] LOG [+] 643_chicken_0 = 0x0000000000000000
+[23:00:34] PC_PRE pass=2|mode=pivot|target=0x000000082a62021e|stage=0x00000010003b5000
+[23:00:34] KP_BUF 615_info=000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:00:34] SETTER_RETURN pass=0|returned=1
+[23:01:38] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100a26
+[23:01:38] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:01:38] LOG [+] trigger armed
+[23:01:39] LOAD_ENTER arm=trigger
+[23:01:39] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a279d0|dashBase=0x0000001001a27980
+[23:01:39] RESOLVE faces=2
+[23:01:39] WINNER idx=40|table=0x0000001001a27710|wrapper=0x0000001001adf5d0|tableOff=0x0000000000003710|stringIdx=1512|dashIdx=1512
+[23:01:39] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:01:39] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:01:39] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[23:01:39] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:01:39] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[23:01:39] SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a28370|packedSource=0x0000001001a28410|allocBase=0x0000001001a279d0|graphBase=0x0000001001a279d0|postChecks=72
+[23:01:39] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[23:01:39] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:01:39] STRING_SCAN hits=1|idx=1512|off=28|val=0x0000001001dc8070
+[23:01:39] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:01:40] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a279e4|C1=0x0000001001a27a34|A1=0x0000001001a27a84|V2=0x0000001001a27ad4|C2=0x0000001001a27b24|A2=0x0000001001a27b74|emitBeacon=0x0000001001a2840c
+[23:01:40] PACKED_SELF_READ branch=string|idx=1512|weakTarget=0x0000001001adf5d0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:01:40] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000814f8c000|targets=1|restored=1|xomSkipped=1
+[23:01:40] STAGE_LOCATED table=0x0000001001be6d10|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a70480|backing=0x00000010003b5000|signature=1
+[23:01:40] ROUNDTRIP_GATE ap=0x00000008180d1ab0|slot2=0x000000081576cb60|capture=0x0000000817a441fb|pivot=0x0000000817a4421e|exact=1
+[23:01:40] PC_PRE pass=0|mode=capture|target=0x0000000817a441fb|stage=0x00000010003b5000
+[23:01:40] PC_PRE pass=1|mode=capture|target=0x0000000817a441fb|stage=0x00000010003b5000
+[23:01:40] LOG [+] --- kernel probes ---
+[23:01:40] POC r2=0x0000000000000000
+[23:01:40] POC r4=0xffffffffffffffff
+[23:01:40] LOG [+] 714_notify_evt = 0xffffffffffffffff
+[23:01:40] KP_BUF 615_count=000012b9 00000000
+[23:01:40] LOG [+] 626_out = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:01:40] SETTER_RETURN pass=1|returned=1
+[23:01:40] POC r1=0x0000000000000000
+[23:01:40] POC r3=0x0000000000000000
+[23:01:40] POC r6=0xffffffffffffffff
+[23:01:40] LOG [+] 615_count = 000012b9 00000000  "........"
+[23:01:40] VERDICT 83
+[23:01:40] SETTER_RETURN pass=2|returned=1
+[23:01:40] LOG [+] 626_opmc_get = 0xffffffffffffffff
+[23:01:40] KP_BUF 601_out=00000100 00000000
+[23:01:40] KP_BUF 626_out=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:01:40] PIVOT_POST pivot=0x00000007efb566a8|result=0x0000005300000000|delta=0
+[23:01:40] LOG [+] 643_chicken_0 = 0x0000000000000000
+[23:01:40] LOG [+] 615_info = 000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  ".D......................"
+[23:01:40] LOG [+] r1 = 0x0000000000000000
+[23:01:40] LOG [+] 601_out = 00000100 00000000  "........"
+[23:01:40] LOG [+] 601_mdbg_cmd0 = 0x0000000000000000
+[23:01:40] KP_BUF 615_info=000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:01:40] LOG [+] 615_fmem_count = 0x0000000000000000
+[23:01:40] PC_PRE pass=2|mode=pivot|target=0x0000000817a4421e|stage=0x00000010003b5000
+[23:01:40] POC r5=0x0000000000000000
+[23:01:40] SETTER_RETURN pass=0|returned=1
+[23:01:40] LOG [+] pid = 83
+[23:01:50] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010096a
+[23:01:51] LOG [+] trigger armed
+[23:01:51] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:01:51] LOAD_ENTER arm=trigger
+[23:01:51] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:01:51] RESOLVE faces=2
+[23:01:51] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:01:51] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:01:51] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:01:51] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:01:51] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:01:51] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:01:51] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:01:51] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x000000081f4e4000|targets=1|restored=1|xomSkipped=1
+[23:01:51] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:01:51] SETTER_RETURN pass=2|returned=1
+[23:01:51] STRING_SCAN hits=0
+[23:01:51] LOG [+] 615_count = 000012b8 00000000  "........"
+[23:01:51] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:01:51] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:01:51] SETTER_RETURN pass=0|returned=1
+[23:01:51] PIVOT_POST pivot=0x00000007ef5166a8|result=0x0000005400000000|delta=0
+[23:01:51] SETTER_RETURN pass=1|returned=1
+[23:01:51] POC r6=0xffffffffffffffff
+[23:01:51] LOG [+] pid = 84
+[23:01:51] LOG [+] --- kernel probes ---
+[23:01:51] PC_PRE pass=2|mode=pivot|target=0x0000000821f9c21e|stage=0x000000100037a000
+[23:01:51] LOG [+] 626_opmc_get = 0xffffffffffffffff
+[23:01:51] KP_BUF 626_out=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:01:51] PC_PRE pass=1|mode=capture|target=0x0000000821f9c1fb|stage=0x000000100037a000
+[23:01:51] POC r3=0x0000000000000000
+[23:01:51] LOG [+] 615_fmem_count = 0x0000000000000000
+[23:01:51] KP_BUF 601_out=00000100 00000000
+[23:01:51] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:01:51] LOG [+] 601_mdbg_cmd0 = 0x0000000000000000
+[23:01:51] LOG [+] r1 = 0x0000000000000000
+[23:01:51] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75d0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:01:51] VERDICT 84
+[23:01:51] ROUNDTRIP_GATE ap=0x0000000822629ab0|slot2=0x000000081fcc4b60|capture=0x0000000821f9c1fb|pivot=0x0000000821f9c21e|exact=1
+[23:01:51] POC r2=0x0000000000000000
+[23:01:51] POC r1=0x0000000000000000
+[23:01:51] LOG [+] 714_notify_evt = 0xffffffffffffffff
+[23:01:51] LOG [+] 615_info = 000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  ".D......................"
+[23:01:51] POC r4=0xffffffffffffffff
+[23:01:51] LOG [+] 626_out = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:01:51] LOG [+] 601_out = 00000100 00000000  "........"
+[23:01:51] KP_BUF 615_count=000012b8 00000000
+[23:01:51] KP_BUF 615_info=000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:01:51] POC r5=0x0000000000000000
+[23:01:51] LOG [+] 643_chicken_0 = 0x0000000000000000
+[23:01:51] PC_PRE pass=0|mode=capture|target=0x0000000821f9c1fb|stage=0x000000100037a000
+[23:01:51] STAGE_LOCATED table=0x0000001001bf2c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x000000100037a000|signature=1
+[23:02:09] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x001008aa
+[23:02:09] LOG [+] trigger armed
+[23:02:09] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:02:09] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a279d0|dashBase=0x0000001001a27980
+[23:02:09] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:02:09] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:02:09] WINNER idx=40|table=0x0000001001a27710|wrapper=0x0000001001adf4e0|tableOff=0x0000000000003710|stringIdx=1512|dashIdx=1512
+[23:02:09] RESOLVE faces=2
+[23:02:09] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:02:09] LOAD_ENTER arm=trigger
+[23:02:09] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:02:09] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[23:02:09] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[23:02:09] SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a28370|packedSource=0x0000001001a28410|allocBase=0x0000001001a279d0|graphBase=0x0000001001a279d0|postChecks=72
+[23:02:09] STRING_SCAN hits=1|idx=1512|off=28|val=0x0000001000160280
+[23:02:09] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:02:09] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[23:02:09] STAGE_LOCATED table=0x0000001001be6d10|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a70480|backing=0x00000010003b5000|signature=1
+[23:02:09] PACKED_SELF_READ branch=string|idx=1512|weakTarget=0x0000001001adf4e0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:02:09] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a279e4|C1=0x0000001001a27a34|A1=0x0000001001a27a84|V2=0x0000001001a27ad4|C2=0x0000001001a27b24|A2=0x0000001001a27b74|emitBeacon=0x0000001001a2840c
+[23:02:09] LOG [+] 643_chicken_0 = 0x0000000000000000
+[23:02:10] LOG [+] 714_notify_evt = 0xffffffffffffffff
+[23:02:10] POC r3=0x0000000000000000
+[23:02:10] LOG [+] 601_out = 00000100 00000000  "........"
+[23:02:10] ROUNDTRIP_GATE ap=0x000000081a141ab0|slot2=0x00000008177dcb60|capture=0x0000000819ab41fb|pivot=0x0000000819ab421e|exact=1
+[23:02:10] SETTER_RETURN pass=1|returned=1
+[23:02:10] PC_PRE pass=2|mode=pivot|target=0x0000000819ab421e|stage=0x00000010003b5000
+[23:02:10] POC r4=0xffffffffffffffff
+[23:02:10] LOG [+] 615_count = 000012ba 00000000  "........"
+[23:02:10] LOG [+] 601_mdbg_cmd0 = 0x0000000000000000
+[23:02:10] SETTER_RETURN pass=0|returned=1
+[23:02:10] POC r5=0x0000000000000000
+[23:02:10] KP_BUF 615_count=000012ba 00000000
+[23:02:10] KP_BUF 615_info=000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:02:10] LOG [+] --- kernel probes ---
+[23:02:10] SETTER_RETURN pass=2|returned=1
+[23:02:10] KP_BUF 626_out=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:02:10] LOG [+] 626_opmc_get = 0xffffffffffffffff
+[23:02:10] LOG [+] 615_info = 000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  ".D......................"
+[23:02:10] LOG [+] r1 = 0x0000000000000000
+[23:02:10] PC_PRE pass=1|mode=capture|target=0x0000000819ab41fb|stage=0x00000010003b5000
+[23:02:10] LOG [+] 626_out = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:02:10] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000816ffc000|targets=1|restored=1|xomSkipped=1
+[23:02:10] LOG [+] pid = 85
+[23:02:10] PC_PRE pass=0|mode=capture|target=0x0000000819ab41fb|stage=0x00000010003b5000
+[23:02:10] POC r2=0x0000000000000000
+[23:02:10] PIVOT_POST pivot=0x00000007efd4e6a8|result=0x0000005500000000|delta=0
+[23:02:10] VERDICT 85
+[23:02:10] POC r6=0xffffffffffffffff
+[23:02:10] KP_BUF 601_out=00000100 00000000
+[23:02:10] LOG [+] 615_fmem_count = 0x0000000000000000
+[23:02:10] POC r1=0x0000000000000000
+[23:04:57] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x001007ac
+[23:04:57] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:04:57] LOG [+] trigger armed
+[23:04:57] LOAD_ENTER arm=trigger
+[23:04:57] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:04:57] RESOLVE faces=2
+[23:04:57] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:04:57] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad73b0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:04:57] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:04:57] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:04:57] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:04:57] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:04:57] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:04:57] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:04:57] STRING_SCAN hits=0
+[23:04:57] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:04:57] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:04:58] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:04:58] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad73b0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:04:58] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000825874000|targets=1|restored=1|xomSkipped=1
+[23:04:58] STAGE_LOCATED table=0x0000001001bf2cc0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x00000010003b5000|signature=1
+[23:04:58] ROUNDTRIP_GATE ap=0x00000008289b9ab0|slot2=0x0000000826054b60|capture=0x000000082832c1fb|pivot=0x000000082832c21e|exact=1
+[23:04:58] PC_PRE pass=0|mode=capture|target=0x000000082832c1fb|stage=0x00000010003b5000
+[23:04:58] PC_PRE pass=1|mode=capture|target=0x000000082832c1fb|stage=0x00000010003b5000
+[23:04:58] PIVOT_POST pivot=0x00000007efee66a8|result=0x0000005600000000|delta=0
+[23:04:58] LOG [+] 601_mdbg_cmd0 = 0x0000000000000000
+[23:04:58] POC r4=0xffffffffffffffff
+[23:04:58] LOG [+] 714_notify_evt = 0xffffffffffffffff
+[23:04:58] KP_BUF 615_count=000012bb 00000000
+[23:04:58] KP_BUF 626_out=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:04:58] SETTER_RETURN pass=0|returned=1
+[23:04:58] LOG [+] --- kernel probes ---
+[23:04:58] POC r3=0x0000000000000000
+[23:04:58] POC r6=0xffffffffffffffff
+[23:04:58] LOG [+] 615_count = 000012bb 00000000  "........"
+[23:04:58] LOG [+] pid = 86
+[23:04:58] SETTER_RETURN pass=2|returned=1
+[23:04:58] LOG [+] 615_fmem_count = 0x0000000000000000
+[23:04:58] LOG [+] 601_out = 00000100 00000000  "........"
+[23:04:58] VERDICT 86
+[23:04:58] LOG [+] r1 = 0x0000000000000000
+[23:04:58] POC r5=0x0000000000000000
+[23:04:58] LOG [+] 615_info = 000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  ".D......................"
+[23:04:58] POC r2=0x0000000000000000
+[23:04:58] KP_BUF 615_info=000044ea 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:04:58] POC r1=0x0000000000000000
+[23:04:58] LOG [+] 626_opmc_get = 0xffffffffffffffff
+[23:04:58] LOG [+] 626_out = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:04:58] PC_PRE pass=2|mode=pivot|target=0x000000082832c21e|stage=0x00000010003b5000
+[23:04:58] KP_BUF 601_out=00000100 00000000
+[23:04:58] SETTER_RETURN pass=1|returned=1
+[23:04:58] LOG [+] 643_chicken_0 = 0x0000000000000000
+[23:07:17] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x0010031e
+[23:07:17] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:07:17] LOG [+] trigger armed
+[23:07:18] LOAD_ENTER arm=trigger
+[23:07:18] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:07:18] RESOLVE faces=2
+[23:07:18] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:07:18] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75c0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:07:18] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:07:18] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:07:18] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:07:18] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:07:18] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:07:18] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:07:18] STRING_SCAN hits=0
+[23:07:18] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:07:18] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:07:18] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:07:18] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x000000083422c000|targets=1|restored=1|xomSkipped=1
+[23:07:18] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75c0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:07:18] STAGE_LOCATED table=0x0000001001bf2cc0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x00000010003b5000|signature=1
+[23:07:18] ROUNDTRIP_GATE ap=0x0000000837371ab0|slot2=0x0000000834a0cb60|capture=0x0000000836ce41fb|pivot=0x0000000836ce421e|exact=1
+[23:07:18] PC_PRE pass=0|mode=capture|target=0x0000000836ce41fb|stage=0x00000010003b5000
+[23:07:18] PC_PRE pass=1|mode=capture|target=0x0000000836ce41fb|stage=0x00000010003b5000
+[23:07:18] PIVOT_POST pivot=0x00000007efd3a6a8|result=0x0000005700000000|delta=0
+[23:07:18] LOG [+] route_socket_fd = 0x0000000000000010
+[23:07:18] POC r4=0xffffffffffffffff
+[23:07:18] LOG [+] recv_fd17 = 0xffffffffffffffff
+[23:07:18] POC r8=0xffffffffffffffff
+[23:07:18] VERDICT 87
+[23:07:18] SETTER_RETURN pass=2|returned=1
+[23:07:18] LOG [+] r1 = 0x0000000000000000
+[23:07:18] POC r5=0xffffffffffffffff
+[23:07:18] POC r7=0xffffffffffffffff
+[23:07:18] LOG [+] pid = 87
+[23:07:18] PC_PRE pass=2|mode=pivot|target=0x0000000836ce421e|stage=0x00000010003b5000
+[23:07:18] POC r3=0xffffffffffffffff
+[23:07:18] POC r6=0xffffffffffffffff
+[23:07:18] LOG [+] route_reply = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:07:18] POC r1=0x0000000000000000
+[23:07:18] LOG [+] write_fd17 = 0xffffffffffffffff
+[23:07:18] SETTER_RETURN pass=1|returned=1
+[23:07:19] LOG [+] write_fd16 = 0xffffffffffffffff
+[23:07:19] KP_BUF route_reply=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:07:19] LOG [+] write_fd18 = 0xffffffffffffffff
+[23:07:19] LOG [+] --- kernel probes ---
+[23:07:19] POC r2=0x0000000000000010
+[23:07:19] SETTER_RETURN pass=0|returned=1
+[23:07:19] LOG [+] recv_fd16 = 0xffffffffffffffff
+[23:07:19] LOG [+] recv_fd18 = 0xffffffffffffffff
+[23:07:33] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100e18
+[23:07:33] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:07:33] LOG [+] trigger armed
+[23:07:33] LOAD_ENTER arm=trigger
+[23:07:33] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b9d0|dashBase=0x0000001001a1b980
+[23:07:33] RESOLVE faces=2
+[23:07:33] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:07:33] WINNER idx=40|table=0x0000001001a1b6c0|wrapper=0x0000001001ad76d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:07:33] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:07:33] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[23:07:33] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:07:33] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:07:34] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:07:34] STRING_SCAN hits=0
+[23:07:34] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[23:07:34] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[23:07:34] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b980|graphBase=0x0000001001a1bb60|postChecks=72
+[23:07:34] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1bb74|C1=0x0000001001a1bbc4|A1=0x0000001001a1bc14|V2=0x0000001001a1bc64|C2=0x0000001001a1bcb4|A2=0x0000001001a1bd04|emitBeacon=0x0000001001a1c3bc
+[23:07:34] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad76d0|backingTarget=0x000000100015c270|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:07:34] READER client=0x000000100015c260|backing=0x000000100027a640|module=0x0000000830568000|targets=1|restored=1|xomSkipped=1
+[23:07:34] PC_PRE pass=0|mode=capture|target=0x00000008330201fb|stage=0x00000010003b5000
+[23:07:34] STAGE_LOCATED table=0x0000001001bf2c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a64480|backing=0x00000010003b5000|signature=1
+[23:07:34] ROUNDTRIP_GATE ap=0x00000008336adab0|slot2=0x0000000830d48b60|capture=0x00000008330201fb|pivot=0x000000083302021e|exact=1
+[23:07:34] PC_PRE pass=1|mode=capture|target=0x00000008330201fb|stage=0x00000010003b5000
+[23:07:34] LOG [+] --- kernel probes ---
+[23:07:34] LOG [+] route_socket_fd = 0x0000000000000010
+[23:07:34] LOG [+] recv_fd16 = 0xffffffffffffffff
+[23:07:34] LOG [+] recv_fd17 = 0xffffffffffffffff
+[23:07:34] LOG [+] recv_fd18 = 0xffffffffffffffff
+[23:07:34] LOG [+] pid = 88
+[23:07:34] PC_PRE pass=2|mode=pivot|target=0x000000083302021e|stage=0x00000010003b5000
+[23:07:34] POC r2=0x0000000000000010
+[23:07:34] POC r4=0xffffffffffffffff
+[23:07:34] LOG [+] write_fd18 = 0xffffffffffffffff
+[23:07:34] LOG [+] route_reply = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:07:34] PIVOT_POST pivot=0x00000007ef2566a8|result=0x0000005800000000|delta=0
+[23:07:34] POC r3=0xffffffffffffffff
+[23:07:34] POC r6=0xffffffffffffffff
+[23:07:34] VERDICT 88
+[23:07:34] LOG [+] r1 = 0x0000000000000000
+[23:07:34] POC r7=0xffffffffffffffff
+[23:07:34] SETTER_RETURN pass=1|returned=1
+[23:07:34] POC r5=0xffffffffffffffff
+[23:07:34] KP_BUF route_reply=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:07:34] LOG [+] write_fd16 = 0xffffffffffffffff
+[23:07:34] SETTER_RETURN pass=2|returned=1
+[23:07:34] SETTER_RETURN pass=0|returned=1
+[23:07:34] POC r1=0x0000000000000000
+[23:07:34] POC r8=0xffffffffffffffff
+[23:07:35] LOG [+] write_fd17 = 0xffffffffffffffff
+[23:08:43] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100308
+[23:08:43] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:08:43] LOG [+] trigger armed
+[23:08:44] LOAD_ENTER arm=trigger
+[23:08:44] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:08:44] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:08:44] RESOLVE faces=2
+[23:08:44] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75c0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:08:44] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:08:44] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:08:44] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:08:44] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:08:44] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:08:44] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:08:44] STRING_SCAN hits=0
+[23:08:44] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:08:44] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:08:44] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:08:44] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75c0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:08:44] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000817b20000|targets=1|restored=1|xomSkipped=1
+[23:08:44] STAGE_LOCATED table=0x0000001001bf2cc0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a68480|backing=0x00000010003b5000|signature=1
+[23:08:44] ROUNDTRIP_GATE ap=0x000000081ac65ab0|slot2=0x0000000818300b60|capture=0x000000081a5d81fb|pivot=0x000000081a5d821e|exact=1
+[23:08:44] PC_PRE pass=0|mode=capture|target=0x000000081a5d81fb|stage=0x00000010003b5000
+[23:08:44] PC_PRE pass=1|mode=capture|target=0x000000081a5d81fb|stage=0x00000010003b5000
+[23:08:44] PIVOT_POST pivot=0x00000007efa666a8|result=0x0000005900000000|delta=0
+[23:08:44] POC r2=0x0000000000000010
+[23:08:44] POC r4=0xffffffffffffffff
+[23:08:44] LOG [+] recv_fd17 = 0xffffffffffffffff
+[23:08:44] POC r8=0xffffffffffffffff
+[23:08:44] LOG [+] pid = 89
+[23:08:44] PC_PRE pass=2|mode=pivot|target=0x000000081a5d821e|stage=0x00000010003b5000
+[23:08:44] LOG [+] r1 = 0x0000000000000000
+[23:08:44] LOG [+] recv_fd16 = 0xffffffffffffffff
+[23:08:44] POC r7=0xffffffffffffffff
+[23:08:45] VERDICT 89
+[23:08:45] SETTER_RETURN pass=2|returned=1
+[23:08:45] LOG [+] write_fd16 = 0x00000000000001f0
+[23:08:45] LOG [+] write_fd18 = 0xffffffffffffffff
+[23:08:45] SETTER_RETURN pass=0|returned=1
+[23:08:45] POC r1=0x0000000000000000
+[23:08:45] POC r6=0xffffffffffffffff
+[23:08:45] LOG [+] route_reply = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:08:45] POC r5=0xffffffffffffffff
+[23:08:45] KP_BUF route_reply=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:08:45] LOG [+] write_fd17 = 0xffffffffffffffff
+[23:08:45] LOG [+] --- kernel probes ---
+[23:08:45] SETTER_RETURN pass=1|returned=1
+[23:08:45] LOG [+] route_socket_fd = 0x0000000000000010
+[23:08:45] LOG [+] recv_fd18 = 0xffffffffffffffff
+[23:08:45] POC r3=0x00000000000001f0
+[23:08:56] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100768
+[23:08:56] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:08:56] LOG [+] trigger armed
+[23:08:57] LOAD_ENTER arm=trigger
+[23:08:57] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:08:57] RESOLVE faces=2
+[23:08:57] WINNER idx=40|table=0x0000001001a1f6c0|wrapper=0x0000001001ad75c0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:08:57] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:08:57] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:08:57] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:08:57] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:08:57] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:08:57] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:08:57] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:08:57] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:08:57] STRING_SCAN hits=0
+[23:08:57] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a20320|packedSource=0x0000001001a203c0|allocBase=0x0000001001a1f980|graphBase=0x0000001001a1fb60|postChecks=72
+[23:08:57] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1fb74|C1=0x0000001001a1fbc4|A1=0x0000001001a1fc14|V2=0x0000001001a1fc64|C2=0x0000001001a1fcb4|A2=0x0000001001a1fd04|emitBeacon=0x0000001001a203bc
+[23:08:57] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad75c0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:08:57] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000834f78000|targets=1|restored=1|xomSkipped=1
+[23:08:57] STAGE_LOCATED table=0x0000001001bf2cc0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a6c480|backing=0x00000010003b5000|signature=1
+[23:08:57] PC_PRE pass=0|mode=capture|target=0x0000000837a301fb|stage=0x00000010003b5000
+[23:08:57] ROUNDTRIP_GATE ap=0x00000008380bdab0|slot2=0x0000000835758b60|capture=0x0000000837a301fb|pivot=0x0000000837a3021e|exact=1
+[23:08:57] PC_PRE pass=1|mode=capture|target=0x0000000837a301fb|stage=0x00000010003b5000
+[23:08:57] LOG [+] --- kernel probes ---
+[23:08:57] LOG [+] route_socket_fd = 0x0000000000000010
+[23:08:57] LOG [+] recv_fd16 = 0xffffffffffffffff
+[23:08:57] LOG [+] recv_fd17 = 0xffffffffffffffff
+[23:08:57] LOG [+] recv_fd18 = 0xffffffffffffffff
+[23:08:57] VERDICT 90
+[23:08:57] SETTER_RETURN pass=2|returned=1
+[23:08:57] LOG [+] r1 = 0x0000000000000000
+[23:08:57] POC r4=0xffffffffffffffff
+[23:08:57] LOG [+] write_fd18 = 0xffffffffffffffff
+[23:08:57] LOG [+] route_reply = 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000  "........................"
+[23:08:57] PC_PRE pass=2|mode=pivot|target=0x0000000837a3021e|stage=0x00000010003b5000
+[23:08:57] POC r3=0x00000000000001f0
+[23:08:57] POC r6=0xffffffffffffffff
+[23:08:57] LOG [+] pid = 90
+[23:08:57] POC r1=0x0000000000000000
+[23:08:57] LOG [+] write_fd17 = 0xffffffffffffffff
+[23:08:57] SETTER_RETURN pass=0|returned=1
+[23:08:57] LOG [+] write_fd16 = 0x00000000000001f0
+[23:08:57] KP_BUF route_reply=00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
+[23:08:57] POC r7=0xffffffffffffffff
+[23:08:57] PIVOT_POST pivot=0x00000007ef9da6a8|result=0x0000005a00000000|delta=0
+[23:08:57] SETTER_RETURN pass=1|returned=1
+[23:08:57] POC r2=0x0000000000000010
+[23:08:57] POC r5=0xffffffffffffffff
+[23:08:57] POC r8=0xffffffffffffffff
+[23:11:03] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100736
+[23:11:03] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:11:03] LOG [+] trigger armed
+[23:11:04] LOAD_ENTER arm=trigger
+[23:11:04] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a279d0|dashBase=0x0000001001a27980
+[23:11:04] RESOLVE faces=2
+[23:11:04] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:11:04] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:11:04] WINNER idx=40|table=0x0000001001a27670|wrapper=0x0000001001adf590|tableOff=0x0000000000003670|stringIdx=1512|dashIdx=1512
+[23:11:04] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[23:11:04] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:04] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:04] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:11:04] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[23:11:04] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[23:11:04] VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:11:04] STRING_SCAN hits=1|idx=1513|off=28|val=0x0000001001bdc130
+[23:11:04] LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:11:07] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100468
+[23:11:07] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:11:07] LOG [+] trigger armed
+[23:11:07] LOAD_ENTER arm=trigger
+[23:11:07] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a279d0|dashBase=0x0000001001a27980
+[23:11:07] RESOLVE faces=2
+[23:11:07] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:11:07] WINNER idx=40|table=0x0000001001a27710|wrapper=0x0000001001adf5d0|tableOff=0x0000000000003710|stringIdx=1512|dashIdx=1512
+[23:11:07] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:11:07] CAL_TARGET page0=0x0000001001a28000|slot=0|table=0x0000001001a280d0
+[23:11:07] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:11:07] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:07] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:08] CAL_ADD_EXIT tableNow=0x0000001001a280d0|opBefore=0|opAfter=1|disarmed=1
+[23:11:08] CAL_ADD_ENTER set=0|table=0x0000001001a280d0
+[23:11:08] STRING_SCAN hits=1|idx=1512|off=28|val=0x0000001001dc8070
+[23:11:08] SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a28370|packedSource=0x0000001001a28410|allocBase=0x0000001001a279d0|graphBase=0x0000001001a279d0|postChecks=72
+[23:11:09] STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a279e4|C1=0x0000001001a27a34|A1=0x0000001001a27a84|V2=0x0000001001a27ad4|C2=0x0000001001a27b24|A2=0x0000001001a27b74|emitBeacon=0x0000001001a2840c
+[23:11:09] PACKED_SELF_READ branch=string|idx=1512|weakTarget=0x0000001001adf5d0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:11:09] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x000000081bddc000|targets=1|restored=1|xomSkipped=1
+[23:11:09] STAGE_LOCATED table=0x0000001001be6d10|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a70480|backing=0x00000010003b5000|signature=1
+[23:11:09] ROUNDTRIP_GATE ap=0x000000081ef21ab0|slot2=0x000000081c5bcb60|capture=0x000000081e8941fb|pivot=0x000000081e89421e|exact=1
+[23:11:09] PC_PRE pass=0|mode=capture|target=0x000000081e8941fb|stage=0x00000010003b5000
+[23:11:09] PC_PRE pass=1|mode=capture|target=0x000000081e8941fb|stage=0x00000010003b5000
+[23:11:09] LOG [+] --- kernel probes ---
+[23:11:09] POC r2=0x0000000000000010
+[23:11:09] POC r4=0x00000000000001f0
+[23:11:09] LOG [+] recv2 = 0xffffffffffffffff
+[23:11:09] VERDICT 92
+[23:11:09] SETTER_RETURN pass=2|returned=1
+[23:11:09] LOG [+] route_socket_fd = 0x0000000000000010
+[23:11:09] POC r5=0x00000000000000c8
+[23:11:09] LOG [+] route_reply = 040500c8 00000003 00000843 00000007 0000005c 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000  "........C.......\......."
+[23:11:09] SETTER_RETURN pass=1|returned=1
+[23:11:10] POC r3=0x0000000000000000
+[23:11:10] LOG [+] recv1 = 0x00000000000000c8
+[23:11:10] SETTER_RETURN pass=0|returned=1
+[23:11:10] LOG [+] r1 = 0x0000000000000000
+[23:11:10] KP_BUF route_reply=040500c8 00000003 00000843 00000007 0000005c 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000
+[23:11:10] POC r1=0x0000000000000000
+[23:11:10] LOG [+] pid = 92
+[23:11:10] POC r6=0xffffffffffffffff
+[23:11:10] LOG [+] setsockopt_rcvtimeo = 0x0000000000000000
+[23:11:10] PC_PRE pass=2|mode=pivot|target=0x000000081e89421e|stage=0x00000010003b5000
+[23:11:10] PIVOT_POST pivot=0x00000007efe8e6a8|result=0x0000005c00000000|delta=0
+[23:11:10] LOG [+] write_route = 0x00000000000001f0
+[23:11:39] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100f5e
+[23:11:39] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:11:39] LOG [+] trigger armed
+[23:11:39] LOAD_ENTER arm=trigger
+[23:11:39] RESOLVE faces=2
+[23:11:39] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b9d0|dashBase=0x0000001001a1b980
+[23:11:39] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:11:39] WINNER idx=40|table=0x0000001001a1b6c0|wrapper=0x0000001001ad76d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:11:39] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:11:39] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[23:11:39] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:11:39] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:39] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b980|graphBase=0x0000001001a1bb60|postChecks=72
+[23:11:39] STRING_SCAN hits=0
+[23:11:39] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[23:11:39] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[23:11:39] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:11:41] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1bb74|C1=0x0000001001a1bbc4|A1=0x0000001001a1bc14|V2=0x0000001001a1bc64|C2=0x0000001001a1bcb4|A2=0x0000001001a1bd04|emitBeacon=0x0000001001a1c3bc
+[23:11:41] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad76d0|backingTarget=0x000000100015c270|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:11:41] READER client=0x000000100015c260|backing=0x000000100027a640|module=0x0000000823574000|targets=1|restored=1|xomSkipped=1
+[23:11:41] STAGE_LOCATED table=0x0000001001bf2c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a64480|backing=0x00000010003b5000|signature=1
+[23:11:41] ROUNDTRIP_GATE ap=0x00000008266b9ab0|slot2=0x0000000823d54b60|capture=0x000000082602c1fb|pivot=0x000000082602c21e|exact=1
+[23:11:41] PC_PRE pass=0|mode=capture|target=0x000000082602c1fb|stage=0x00000010003b5000
+[23:11:41] PC_PRE pass=1|mode=capture|target=0x000000082602c1fb|stage=0x00000010003b5000
+[23:11:41] PIVOT_POST pivot=0x00000007ef1c26a8|result=0x0000005d00000000|delta=0
+[23:11:41] POC r2=0x0000000000000010
+[23:11:41] LOG [+] write_route = 0x00000000000001f0
+[23:11:41] POC r6=0xffffffffffffffff
+[23:11:41] LOG [+] pid = 93
+[23:11:41] SETTER_RETURN pass=2|returned=1
+[23:11:41] LOG [+] r1 = 0x0000000000000000
+[23:11:41] POC r5=0x00000000000000c8
+[23:11:41] LOG [+] route_reply = 040500c8 00000003 00000843 00000007 0000005d 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000  "........C.......]......."
+[23:11:41] SETTER_RETURN pass=1|returned=1
+[23:11:41] POC r3=0x0000000000000000
+[23:11:41] LOG [+] recv1 = 0x00000000000000c8
+[23:11:41] PC_PRE pass=2|mode=pivot|target=0x000000082602c21e|stage=0x00000010003b5000
+[23:11:41] LOG [+] route_socket_fd = 0x0000000000000010
+[23:11:41] KP_BUF route_reply=040500c8 00000003 00000843 00000007 0000005d 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000
+[23:11:41] LOG [+] setsockopt_rcvtimeo = 0x0000000000000000
+[23:11:41] SETTER_RETURN pass=0|returned=1
+[23:11:41] LOG [+] recv2 = 0xffffffffffffffff
+[23:11:41] POC r1=0x0000000000000000
+[23:11:41] POC r4=0x00000000000001f0
+[23:11:41] LOG [+] --- kernel probes ---
+[23:11:41] VERDICT 93
+[23:11:54] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100426
+[23:11:54] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:11:54] LOG [+] trigger armed
+[23:11:54] LOAD_ENTER arm=trigger
+[23:11:54] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a239d0|dashBase=0x0000001001a23980
+[23:11:54] RESOLVE faces=2
+[23:11:54] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:11:54] WINNER idx=40|table=0x0000001001a236c0|wrapper=0x0000001001adb4d0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:11:54] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:11:54] CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
+[23:11:54] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:11:54] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:11:54] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:11:54] CAL_ADD_EXIT tableNow=0x0000001001a240d0|opBefore=0|opAfter=1|disarmed=1
+[23:11:54] STRING_SCAN hits=0
+[23:11:54] CAL_ADD_ENTER set=0|table=0x0000001001a240d0
+[23:11:54] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a24320|packedSource=0x0000001001a243c0|allocBase=0x0000001001a23980|graphBase=0x0000001001a23b60|postChecks=72
+[23:11:56] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a23b74|C1=0x0000001001a23bc4|A1=0x0000001001a23c14|V2=0x0000001001a23c64|C2=0x0000001001a23cb4|A2=0x0000001001a23d04|emitBeacon=0x0000001001a243bc
+[23:11:56] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001adb4d0|backingTarget=0x000000100015c348|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:11:56] READER client=0x000000100015c338|backing=0x000000100027a640|module=0x0000000832148000|targets=1|restored=1|xomSkipped=1
+[23:11:56] STAGE_LOCATED table=0x0000001001bf6c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a6c480|backing=0x000000100037a000|signature=1
+[23:11:56] ROUNDTRIP_GATE ap=0x000000083528dab0|slot2=0x0000000832928b60|capture=0x0000000834c001fb|pivot=0x0000000834c0021e|exact=1
+[23:11:56] PC_PRE pass=0|mode=capture|target=0x0000000834c001fb|stage=0x000000100037a000
+[23:11:56] PC_PRE pass=1|mode=capture|target=0x0000000834c001fb|stage=0x000000100037a000
+[23:11:56] PIVOT_POST pivot=0x00000007ef7926a8|result=0x0000005e00000000|delta=0
+[23:11:56] LOG [+] route_socket_fd = 0x0000000000000010
+[23:11:56] POC r4=0x00000000000001f0
+[23:11:56] POC r6=0xffffffffffffffff
+[23:11:56] LOG [+] pid = 94
+[23:11:56] SETTER_RETURN pass=0|returned=1
+[23:11:56] POC r2=0x0000000000000010
+[23:11:56] LOG [+] write_route = 0x00000000000001f0
+[23:11:56] KP_BUF route_reply=040500c8 00000003 00000843 00000007 0000005e 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000
+[23:11:56] PC_PRE pass=2|mode=pivot|target=0x0000000834c0021e|stage=0x000000100037a000
+[23:11:56] POC r3=0x0000000000000000
+[23:11:56] LOG [+] recv1 = 0x00000000000000c8
+[23:11:56] SETTER_RETURN pass=1|returned=1
+[23:11:56] LOG [+] r1 = 0x0000000000000000
+[23:11:56] LOG [+] route_reply = 040500c8 00000003 00000843 00000007 0000005e 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000  "........C.......^......."
+[23:11:56] LOG [+] setsockopt_rcvtimeo = 0x0000000000000000
+[23:11:56] VERDICT 94
+[23:11:56] POC r5=0x00000000000000c8
+[23:11:56] POC r1=0x0000000000000000
+[23:11:56] SETTER_RETURN pass=2|returned=1
+[23:11:56] LOG [+] --- kernel probes ---
+[23:11:56] LOG [+] recv2 = 0xffffffffffffffff
+[23:13:17] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100f0a
+[23:13:17] LOG [+] trigger armed
+[23:13:17] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:13:18] LOAD_ENTER arm=trigger
+[23:13:18] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f980
+[23:13:18] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:13:18] RESOLVE faces=2
+[23:13:18] WINNER idx=40|table=0x0000001001a1f670|wrapper=0x0000001001adf790|tableOff=0x0000000000003670|stringIdx=1512|dashIdx=1512
+[23:13:18] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:13:18] CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
+[23:13:18] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:13:18] CAL_ADD_ENTER set=0|table=0x0000001001a200d0
+[23:13:18] CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[23:13:18] STRING_SCAN hits=1|idx=1513|off=28|val=0x0000001001bf0430
+[23:13:18] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:13:18] VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:13:18] LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512
+[23:13:18] CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+[23:13:21] BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1509|stageBiasCells=11|keyNonce=0x00100cc8
+[23:13:21] SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[23:13:21] LOG [+] trigger armed
+[23:13:21] LOAD_ENTER arm=trigger
+[23:13:21] MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b9d0|dashBase=0x0000001001a1b980
+[23:13:21] RESOLVE faces=2
+[23:13:21] SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[23:13:21] WINNER idx=40|table=0x0000001001a1b6c0|wrapper=0x0000001001ad76e0|tableOff=0x00000000000036c0|stringIdx=1512|dashIdx=1512
+[23:13:21] STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[23:13:21] CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[23:13:21] CTX_SCAN tag=CAL_POST|mode=second|hits=1512|baseline=1699|scanned=1700|unexpected=
+[23:13:21] CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[23:13:21] CAL_DROP had=1|removed=1|still=0|disarmed=1
+[23:13:21] STRING_SCAN hits=0
+[23:13:21] CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[23:13:21] SPLIT_TARGET branch=dash|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b980|graphBase=0x0000001001a1bb60|postChecks=72
+[23:13:21] CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[23:13:23] STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1bb74|C1=0x0000001001a1bbc4|A1=0x0000001001a1bc14|V2=0x0000001001a1bc64|C2=0x0000001001a1bcb4|A2=0x0000001001a1bd04|emitBeacon=0x0000001001a1c3bc
+[23:13:23] PACKED_SELF_READ branch=dash|idx=1512|weakTarget=0x0000001001ad76e0|backingTarget=0x000000100015c270|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[23:13:23] READER client=0x000000100015c260|backing=0x000000100027a640|module=0x0000000823d20000|targets=1|restored=1|xomSkipped=1
+[23:13:23] STAGE_LOCATED table=0x0000001001bf2c70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a64480|backing=0x00000010003b5000|signature=1
+[23:13:23] ROUNDTRIP_GATE ap=0x0000000826e65ab0|slot2=0x0000000824500b60|capture=0x00000008267d81fb|pivot=0x00000008267d821e|exact=1
+[23:13:23] PC_PRE pass=0|mode=capture|target=0x00000008267d81fb|stage=0x00000010003b5000
+[23:13:23] PC_PRE pass=1|mode=capture|target=0x00000008267d81fb|stage=0x00000010003b5000
+[23:13:23] LOG [+] --- kernel probes ---
+[23:13:23] POC r2=0x0000000000000010
+[23:13:23] LOG [+] write_route = 0x00000000000001f0
+[23:13:23] LOG [+] recv2 = 0xffffffffffffffff
+[23:13:23] VERDICT 96
+[23:13:23] PC_PRE pass=2|mode=pivot|target=0x00000008267d821e|stage=0x00000010003b5000
+[23:13:23] LOG [+] r1 = 0x0000000000000000
+[23:13:23] POC r5=0x00000000000000c8
+[23:13:23] KP_BUF route_reply=040500c8 00000003 00000843 00000007 00000060 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000
+[23:13:23] SETTER_RETURN pass=2|returned=1
+[23:13:23] LOG [+] route_socket_fd = 0x0000000000000010
+[23:13:23] SETTER_RETURN pass=0|returned=1
+[23:13:23] POC r6=0xffffffffffffffff
+[23:13:23] POC r3=0x0000000000000000
+[23:13:23] LOG [+] pid = 96
+[23:13:23] POC r1=0x0000000000000000
+[23:13:23] LOG [+] route_reply = 040500c8 00000003 00000843 00000007 00000060 00000001 00000000 00000000 00000000 00000000 00000000 00000000 000005dc 00000000  "........C.......`......."
+[23:13:23] POC r4=0x00000000000001f0
+[23:13:23] LOG [+] setsockopt_rcvtimeo = 0x0000000000000000
+[23:13:23] SETTER_RETURN pass=1|returned=1
+[23:13:23] PIVOT_POST pivot=0x00000007ef8466a8|result=0x0000006000000000|delta=0
+[23:13:23] LOG [+] recv1 = 0x00000000000000c8

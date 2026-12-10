@@ -2,7 +2,7 @@
 """PS5 reboot watchdog — detects kernel panics during fuzzing campaigns.
 
 Usage:
-    PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py [--ps5-ip 203.0.113.15] [--port 9026]
+    PYTHONIOENCODING=utf-8 python tools/ps5_watchdog.py [--ps5-ip 203.0.113.21] [--port 9026]
         [--interval 5] [--duration 0] [--log details/watchdog_log.txt] [--ping]
 
 Polls the PS5's Lua loader port every --interval seconds and classifies the
@@ -98,7 +98,7 @@ def emit(log_path, message):
 
 def main():
     parser = argparse.ArgumentParser(description="PS5 reboot watchdog (kernel panic detector)")
-    parser.add_argument("--ps5-ip", default="203.0.113.15", help="PS5 IP (default: 203.0.113.15)")
+    parser.add_argument("--ps5-ip", default="203.0.113.21", help="PS5 IP (default: 203.0.113.21)")
     parser.add_argument("--port", type=int, default=9026, help="Lua loader port (default: 9026)")
     parser.add_argument("--interval", type=float, default=5.0, help="Seconds between checks (default: 5)")
     parser.add_argument("--duration", type=float, default=0, help="Run for N seconds, 0 = infinite (default: 0)")

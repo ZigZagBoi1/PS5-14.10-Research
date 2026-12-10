@@ -33,11 +33,11 @@ chmod +x ps5-remote/setup.sh
 
 ### One-Time Chiaki Pairing
 
-1. **Temporarily** change PS5 DNS from `203.0.113.14` to automatic
+1. **Temporarily** change PS5 DNS from `203.0.113.20` to automatic
 2. On PS5: Settings > System > Remote Play > Enable Remote Play
 3. On PS5: Settings > System > Remote Play > Link Device (note the 8-digit code)
 4. Open Chiaki-ng on your computer, click your PS5, enter the code
-5. **Switch DNS back** to `203.0.113.14` — Chiaki connects over LAN directly after pairing
+5. **Switch DNS back** to `203.0.113.20` — Chiaki connects over LAN directly after pairing
 
 ### Run
 
@@ -99,7 +99,7 @@ elif state == "home_screen":
 
 ## How It Works with DNS Blocker
 
-Your DNS at `203.0.113.14` blocks PSN URLs to keep the PS5 on exploitable firmware. This system is fully compatible:
+Your DNS at `203.0.113.20` blocks PSN URLs to keep the PS5 on exploitable firmware. This system is fully compatible:
 
 - **Chiaki connects directly over LAN** (IP-to-IP, no DNS resolution needed after initial pairing)
 - **Wake-on-LAN** is a raw ethernet packet, no DNS involved

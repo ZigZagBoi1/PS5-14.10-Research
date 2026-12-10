@@ -7,7 +7,7 @@ ip_dooptions() processes them in kernel context, outside the syscall sandbox.
 
 Usage:
     pip install scapy
-    sudo python ip_options_inject.py --ps5-ip 203.0.113.15
+    sudo python ip_options_inject.py --ps5-ip 203.0.113.21
 
 No PS5-side probe needed — a crash kills the console regardless. But running
 probe 46b_tcp_enhanced_listener or a simple UDP listener helps verify that

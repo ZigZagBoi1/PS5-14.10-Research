@@ -223,7 +223,7 @@ Your PS5 is now listening for Lua scripts on TCP 9026. From your PC on the same 
 # Python (recommended)
 PYTHONIOENCODING=utf-8 python tools/send_probe.py --save probes/phase10_untested_theories/43o_afroute_kaslr.lua
 
-# Custom IP/port (if different from default 203.0.113.15:9026)
+# Custom IP/port (if different from default 203.0.113.21:9026)
 python tools/send_probe.py --ip <ps5-ip> --port 9026 --save probes/phase10_untested_theories/43o_afroute_kaslr.lua
 
 # PowerShell (no Python required)

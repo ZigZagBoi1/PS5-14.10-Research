@@ -12,7 +12,7 @@ and the last logged variant is the suspect.
 
 Usage:
     pip install scapy
-    sudo python ip_fragment_inject.py --ps5-ip 203.0.113.15
+    sudo python ip_fragment_inject.py --ps5-ip 203.0.113.21
 
 Each variant is sent with a configurable delay. Monitor the PS5 for
 reboots — a crash during reassembly means we found a kernel bug.

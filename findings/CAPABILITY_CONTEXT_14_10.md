@@ -3,7 +3,7 @@
 Date: 2026-11-04 (eighteenth boot, cont.)
 Image: `findings/dumps_13.60/kernel_text.bin`, base `0xffffffff8a9c0000`, file offset == RVA.
 Every RVA below is a 13.60 RVA. Measurements were taken live on 14.10 through the Lua loader
-(TCP 9026, 203.0.113.26). Nothing here is a 14.10 static claim.
+(TCP 9026, 203.0.113.43). Nothing here is a 14.10 static claim.
 
 ---
 

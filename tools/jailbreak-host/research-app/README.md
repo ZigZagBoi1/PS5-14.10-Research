@@ -7,7 +7,7 @@ and command execution for kernel security research.
 ## Architecture
 
 ```
-PS5 (203.0.113.15)                    Server (203.0.113.14)
+PS5 (203.0.113.21)                    Server (203.0.113.20)
 +------------------+               +------------------+
 | research-app.elf |  <-- TCP -->  | server.py        |
 | - syscall proxy  |   port 9100  | - command sender  |

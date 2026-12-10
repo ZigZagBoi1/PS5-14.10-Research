@@ -169,7 +169,7 @@ needs: it can be verified without already being able to read.
 ## 8. Reproduce
 
     python .local/asm_spectre2.py
-    python tools/send_probe.py probes/phase17_new_vectors/1246a_speculation_read.lua --ip 203.0.113.26 --save
+    python tools/send_probe.py probes/phase17_new_vectors/1246a_speculation_read.lua --ip 203.0.113.43 --save
 
 .local/run1246a.py waits for the loader port and then sends the probe, so a console
 relaunch does not have to be timed by hand.

@@ -8,7 +8,7 @@ Raw kernel data documented as firmware **13.60** via [Relapse](https://github.co
 
 ```mermaid
 graph LR
-    A["PS5 13.60<br/>203.0.113.12"] -->|browser exploit| B["Relapse<br/>Kernel R/W"]
+    A["PS5 13.60<br/>203.0.113.17"] -->|browser exploit| B["Relapse<br/>Kernel R/W"]
     B -->|HV bypass| C["Byepervisor"]
     C -->|elfldr :9021| D["Native ELF<br/>kernel_copyout()"]
     D -->|TCP| E["Dump Files<br/>sysent + handlers"]
@@ -112,7 +112,7 @@ These offsets were historically reported as obtained via `kernel_copyout()` with
 
 ## Direct-address capture (2026-10-17)
 
-The native dumper uses `kernel_copyout()` with 16 KiB chunks and a 100 ms pause between reads. It sends each labeled chunk to the LAN receiver at `203.0.113.16:8888/dump`. A failed kernel read becomes a zero-filled chunk; each binary has a `.failmap` sidecar where byte `1` means that chunk was zero-filled and `0` means the read succeeded. `dump_progress.json` is refreshed every 256 chunks and after each region.
+The native dumper uses `kernel_copyout()` with 16 KiB chunks and a 100 ms pause between reads. It sends each labeled chunk to the LAN receiver at `203.0.113.15:8888/dump`. A failed kernel read becomes a zero-filled chunk; each binary has a `.failmap` sidecar where byte `1` means that chunk was zero-filled and `0` means the read succeeded. `dump_progress.json` is refreshed every 256 chunks and after each region.
 
 The three requested ranges are:
 

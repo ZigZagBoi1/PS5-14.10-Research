@@ -2,7 +2,7 @@ p607: CVE-2024-23222 fine-grained DFG race + JIT diagnostic
 ============================================================
 Date: 2026-11-04 07:38
 Probe: probes/phase13_webkit/p607-dfg-race-fine.html
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 === SECTION A: JIT Compilation Test ===
 

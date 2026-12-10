@@ -1,6 +1,6 @@
 # aio on 14.10: the submit path is real, and delete refuses in-flight entries
 
-Measured on firmware 14.10 (console 203.0.113.26, Lua loader on TCP 9026) with the
+Measured on firmware 14.10 (console 203.0.113.43, Lua loader on TCP 9026) with the
 probes listed at the end. This note corrects the earlier reading that the aio family
 is bookkeeping only: submission works, reads are queued on real descriptors, and the
 kernel reports their progress through the same call that would free them.

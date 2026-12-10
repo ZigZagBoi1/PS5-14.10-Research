@@ -2,7 +2,7 @@ p598 v8: Zero-seed third data point for +0x64 hypothesis
 =========================================================
 Date: 2026-11-04 03:39:47
 Probe: probes/phase13_webkit/p598-write-primitive-test.html (v8)
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   Test whether the engine writes to +0x64 independently of our spray.

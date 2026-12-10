@@ -26,7 +26,7 @@ from ctypes import wintypes
 from PIL import Image, ImageGrab, ImageStat
 import numpy as np
 
-PS5_IP = "203.0.113.15"
+PS5_IP = "203.0.113.21"
 PS5_PORT = 9026
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))

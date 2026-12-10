@@ -61,7 +61,7 @@ However, the PR as it stands **cannot be merged** and parts of its headline are 
 ## What was verified (closes arithmetic)
 
 p691 run UHOGII — `details/phase13_webkit/p691_walk_forge_fixed_20261109_235425.log` (947 lines,
-host 203.0.113.23, the second contributing bench) carries the complete beacon chain in order:
+host 203.0.113.46, the second contributing bench) carries the complete beacon chain in order:
 
   P691-L1-0x10008a5ff0 → P691-L2-0x1000164140 → FORGED-1 → FAMILY-OK → ADD-OK →
   SELF-0x1000384480 → IHT-ok-160 → VTAB-0x1000384100-j0 → W3-MID →

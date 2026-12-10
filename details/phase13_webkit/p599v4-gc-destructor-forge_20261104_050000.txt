@@ -2,7 +2,7 @@ p599 v4a-v4d: GC destructor forge tests — B ≠ T - 0x60 for 192B spray
 ======================================================================
 Date: 2026-11-04 04:35-04:58
 Probe: probes/phase13_webkit/p599-gc-destructor-test.html (v4a through v4d)
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   After v1/v2 proved the GC destructor path dereferences +0x58, these tests

@@ -34,8 +34,8 @@ pip3 install -r "$(dirname "$0")/requirements.txt"
 CONFIG="$(dirname "$0")/config.json"
 if [ ! -f "$CONFIG" ]; then
     echo ""
-    read -p "PS5 IP address [203.0.113.13]: " PS5_IP
-    PS5_IP=${PS5_IP:-203.0.113.13}
+    read -p "PS5 IP address [203.0.113.18]: " PS5_IP
+    PS5_IP=${PS5_IP:-203.0.113.18}
     read -p "PS5 MAC address (for Wake-on-LAN) [00:00:00:00:00:00]: " PS5_MAC
     PS5_MAC=${PS5_MAC:-00:00:00:00:00:00}
 
@@ -51,7 +51,7 @@ if [ ! -f "$CONFIG" ]; then
   "crash_timeout": 30,
   "freeze_timeout": 15,
   "probe_port": 9026,
-  "dns_server": "203.0.113.14",
+  "dns_server": "203.0.113.20",
   "dualsense_usb": true,
   "screenshot_dir": "screenshots",
   "log_file": "ps5_remote.log"
@@ -73,7 +73,7 @@ echo "  6. In Chiaki, click your PS5 and enter the code"
 echo "  7. Once paired, Chiaki connects directly over LAN (no PSN needed)"
 echo ""
 echo "  NOTE: Initial pairing needs PSN access. Temporarily change DNS"
-echo "  from 203.0.113.14 to automatic, pair, then switch DNS back."
+echo "  from 203.0.113.20 to automatic, pair, then switch DNS back."
 echo "  After pairing, Chiaki works on LAN without PSN servers."
 echo ""
 echo "To start the 24/7 loop:"

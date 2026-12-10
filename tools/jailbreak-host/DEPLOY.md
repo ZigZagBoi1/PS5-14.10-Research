@@ -1,10 +1,10 @@
 # Deploying the 1-Click Jailbreak Host
 
-## Quick Start (Windows server at 203.0.113.14)
+## Quick Start (Windows server at 203.0.113.20)
 
 ### Step 1: Copy files to your server
 
-Copy the entire `tools/jailbreak-host/` folder to your server at 203.0.113.14.
+Copy the entire `tools/jailbreak-host/` folder to your server at 203.0.113.20.
 
 ### Step 2: Run setup
 
@@ -37,7 +37,7 @@ If port 80 or 53 is blocked, use `--port 8080 --no-dns`.
 1. PS5 > Settings > Network > Settings > Set Up Internet Connection
 2. Select your connection > Advanced Settings
 3. DNS Settings: Manual
-4. Primary DNS: `203.0.113.14`
+4. Primary DNS: `203.0.113.20`
 5. Secondary DNS: `8.8.8.8`
 6. Save
 
@@ -46,7 +46,7 @@ the jailbreak page automatically.
 
 **Option B: Direct URL**
 1. Open the PS5 web browser (via a game's web link or a redirect)
-2. Navigate to `http://203.0.113.14/`
+2. Navigate to `http://203.0.113.20/`
 3. Press the Jailbreak button
 
 ### Step 5: Jailbreak
@@ -85,8 +85,8 @@ Options:
   --port N          HTTP port (default: 80)
   --dns-port N      DNS port (default: 53)
   --no-dns          Disable DNS redirect
-  --ps5-ip IP       PS5 IP (default: 203.0.113.15)
-  --server-ip IP    Server IP (default: 203.0.113.14)
+  --ps5-ip IP       PS5 IP (default: 203.0.113.21)
+  --server-ip IP    Server IP (default: 203.0.113.20)
   --research-port N Research app port (default: 9100)
 ```
 
@@ -103,4 +103,4 @@ boot gets one jailbreak attempt. If it fails, power off fully and
 try again.
 
 **Port 80 in use**: Use `--port 8080` and navigate to
-`http://203.0.113.14:8080/` on the PS5 browser.
+`http://203.0.113.20:8080/` on the PS5 browser.

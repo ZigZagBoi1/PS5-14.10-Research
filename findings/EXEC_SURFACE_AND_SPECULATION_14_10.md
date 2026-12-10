@@ -1,6 +1,6 @@
 # The executable surface of a 14.10 process, and why the current CPU route is the wrong CPU bug
 
-Measured 2026-11-05 17:07 on 203.0.113.26:9026, fw 14.10, loader pid fresh per
+Measured 2026-11-05 17:07 on 203.0.113.43:9026, fw 14.10, loader pid fresh per
 connection. Probes `1251a_674_calibration.lua`, `1252a_exec_surface_map.lua`.
 Logs `details/phase17_new_vectors/1251a_674_calibration_20261105_170708.txt`,
 `1252a_exec_surface_map_20261105_170742.txt`.

@@ -5,7 +5,7 @@ Sends the 400e fingerprint probe twice — once before and once after a game
 relaunch — and compares kernel-derived values to determine if KASLR exists.
 
 Usage:
-    python3 tools/kaslr_cross_process.py --ip 203.0.113.22
+    python3 tools/kaslr_cross_process.py --ip 203.0.113.45
 
 The script:
   1. Sends 400e, parses fingerprint values
@@ -226,7 +226,7 @@ def compare(fp1: dict, fp2: dict):
 
 def main():
     parser = argparse.ArgumentParser(description="KASLR cross-process test")
-    parser.add_argument("--ip", default="203.0.113.22", help="PS5 IP")
+    parser.add_argument("--ip", default="203.0.113.45", help="PS5 IP")
     parser.add_argument("--port", type=int, default=9026)
     parser.add_argument("--skip-wait", action="store_true",
                         help="Don't wait for kill/relaunch — just run twice with a pause")

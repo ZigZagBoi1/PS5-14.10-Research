@@ -7,7 +7,7 @@ tcp_input()/tcp_dooptions() — outside its syscall sandbox.
 
 Usage:
     pip install scapy
-    python tcp_fuzz_server.py --ps5-ip 203.0.113.15 [--port 31337] [--variant N]
+    python tcp_fuzz_server.py --ps5-ip 203.0.113.21 [--port 31337] [--variant N]
 
 Requires Npcap (Windows) or root (Linux) for raw packet send/sniff.
 Run the PS5 side with:  python send_probe.py probes/40_tcp_connectback.lua

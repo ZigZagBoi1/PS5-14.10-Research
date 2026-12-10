@@ -1,4 +1,4 @@
-# tools/kernel_read_sweep_chunks.py --ip 203.0.113.26 --chunk 60 --timeout 60
+# tools/kernel_read_sweep_chunks.py --ip 203.0.113.17 --chunk 60 --timeout 60
 # probe: probes/phase17_new_vectors/1058a_image_4k_read_sweep.lua
 # base 0xFFFFFFFF95000000  span 0x6200000  step 0x4000  pages 6272  connections 105
 # every chunk printed readable=0; no [HIT] line was emitted

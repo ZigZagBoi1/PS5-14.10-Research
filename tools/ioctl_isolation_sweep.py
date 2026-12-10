@@ -16,9 +16,9 @@ last thing the console ever ran.
 
 Usage::
 
-    python tools/ioctl_isolation_sweep.py --ip 203.0.113.26 \\
+    python tools/ioctl_isolation_sweep.py --ip 203.0.113.43 \\
         --device /dev/dmem1 --base 0x80108000 --range 0-0xff
-    python tools/ioctl_isolation_sweep.py --ip 203.0.113.26 \\
+    python tools/ioctl_isolation_sweep.py --ip 203.0.113.43 \\
         --device /dev/dmem1 --commands 0x10,0x17 --dry-run
 
 The command number in `--range`/`--commands` is added to `--base`, so the
@@ -167,7 +167,7 @@ def sweep(ip, port, device, commands, base, arg_size, flags, dry_run=False,
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    parser.add_argument("--ip", default="203.0.113.15", help="PS5 address")
+    parser.add_argument("--ip", default="203.0.113.21", help="PS5 address")
     parser.add_argument("--port", type=int, default=9026)
     parser.add_argument("--device", default="/dev/dmem1")
     parser.add_argument("--base", type=lambda s: int(s, 0), default=0x80108000)

@@ -95,7 +95,7 @@ class StateToolTests(unittest.TestCase):
         self.assertTrue(self._ledger()[-1].rstrip().endswith("| - |"))
 
     def test_state_round_trips_values_with_colons_and_spaces(self):
-        value = "203.0.113.26:9026 (a probe death kills the game; only the user can relaunch)"
+        value = "203.0.113.43:9026 (a probe death kills the game; only the user can relaunch)"
         self._run(["set", "console=" + value, "last_probe=1340f"])
 
         code, out = self._run(["show"])

@@ -17,7 +17,7 @@
 #include <netinet/in.h>
 #include <arpa/inet.h>
 
-#define RECEIVER_IP   "203.0.113.16"
+#define RECEIVER_IP   "203.0.113.12"
 #define RECEIVER_PORT 8888
 
 #define CHUNK_SIZE    0x4000   /* 16 KB */

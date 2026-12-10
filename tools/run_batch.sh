@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Batch probe runner for PS5 14.10 research
-# Usage: ./tools/run_batch.sh [--ip 203.0.113.22]
+# Usage: ./tools/run_batch.sh [--ip 203.0.113.45]
 #        PS5_SCRATCHPAD=/path/to/scratchpad ./tools/run_batch.sh
 #
 # Waits for the PS5 loader to be available, then runs all queued probes
@@ -12,7 +12,7 @@ cd "$(dirname "$0")/.."
 
 IP="${1:---ip}"
 if [ "$IP" = "--ip" ]; then
-    IP="${2:-203.0.113.22}"
+    IP="${2:-203.0.113.45}"
 fi
 
 PORT=9026

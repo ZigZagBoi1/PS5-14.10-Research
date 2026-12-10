@@ -1,10 +1,10 @@
 # Console Test Capture Report — 2026-11-12
 
 ## Environment
-- **Console:** PS5 firmware 14.10, IP 203.0.113.15
+- **Console:** PS5 firmware 14.10, IP 203.0.113.21
 - **Browser UA:** `Mozilla/5.0 (PlayStation; PlayStation 5/14.10) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15`
-- **Server:** 203.0.113.14, nginx + telemetry on port 8081
-- **DNS interception:** manuals.playstation.net → 203.0.113.14 via dnsmasq
+- **Server:** 203.0.113.20, nginx + telemetry on port 8081
+- **DNS interception:** manuals.playstation.net → 203.0.113.20 via dnsmasq
 - **Entry point:** PS5 User Guide → index.html → auto-redirect to probe
 - **Automation:** PostMessage to chiaki-ng (PID 2912, HWND 459980), key "2" = page refresh
 

@@ -16,7 +16,7 @@
 -- Usage from host:
 --   for i in $(seq 1 5); do
 --     python3 tools/send_probe.py probes/phase17_new_vectors/95a_pmu_cross_connection_stability.lua \
---       --ip 203.0.113.22 --save --metadata --timeout 60
+--       --ip 203.0.113.45 --save --metadata --timeout 60
 --     sleep 0.5
 --   done
 --

@@ -102,7 +102,7 @@ class VpsConfigTests(unittest.TestCase):
 
     @unittest.skipUnless(HAS_SANE_BASH, "bash unavailable or -c positionals broken (e.g. WindowsApps WSL launcher)")
     def test_ipv4_validator_rejects_out_of_range_octets(self):
-        for value in ("0.0.0.0", "255.255.255.255", "203.0.113.21", "8.8.8.8"):
+        for value in ("0.0.0.0", "255.255.255.255", "203.0.113.41", "8.8.8.8"):
             with self.subTest(value=value):
                 self.assertTrue(ipv4_accepted(value))
         for value in ("", "256.1.1.1", "999.999.999.999", "1.2.3",
@@ -119,7 +119,7 @@ class VpsConfigTests(unittest.TestCase):
             with self.subTest(value=value):
                 self.assertTrue(public_ipv4_accepted(value))
         for value in ("0.0.0.0", "203.0.113.10", "100.64.0.1", "127.0.0.1",
-                      "169.254.1.1", "172.16.0.1", "203.0.113.21",
+                      "169.254.1.1", "172.16.0.1", "203.0.113.41",
                       "198.18.0.1", "224.0.0.1", "255.255.255.255"):
             with self.subTest(value=value):
                 self.assertFalse(public_ipv4_accepted(value))

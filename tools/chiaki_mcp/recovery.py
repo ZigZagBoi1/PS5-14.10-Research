@@ -25,7 +25,7 @@ def match(frame: Frame, name: str) -> float:
     return float(cv2.matchTemplate(image, reference, cv2.TM_CCOEFF_NORMED).max())
 
 
-def framed_ping(host: str = "203.0.113.15", port: int = 9026) -> bool:
+def framed_ping(host: str = "203.0.113.21", port: int = 9026) -> bool:
     payload = b'print("=== PONG ===")\n'
     try:
         with socket.create_connection((host, port), timeout=1.0) as sock:
@@ -36,7 +36,7 @@ def framed_ping(host: str = "203.0.113.15", port: int = 9026) -> bool:
         return False
 
 
-def restart_hamidashi(bridge: ChiakiBridge, host: str = "203.0.113.15") -> tuple[dict, Frame]:
+def restart_hamidashi(bridge: ChiakiBridge, host: str = "203.0.113.21") -> tuple[dict, Frame]:
     """Close/relaunch only after verifying the expected tile and Close Game row.
 
     A failed screen check aborts before the next PS5 button. The loader is

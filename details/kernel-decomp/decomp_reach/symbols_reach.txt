@@ -1,0 +1,12 @@
+F ffffffff805f8460 amd64_syscall
+F ffffffff805f8320 cpu_fetch_syscall_args
+F ffffffff80b0c860 syscall_thread_enter
+F ffffffff80d2f990 hook_d2f990
+F ffffffff80d2f940 hook_d2f940
+F ffffffff802b79b0 hook_2b79b0
+F ffffffff8023e4c0 hook_23e4c0
+F ffffffff80d4f3c0 proc_sdkver_d4f3c0
+F ffffffff80812030 chk_812030
+F ffffffff80eccfe0 mdbg_eccfe0
+F ffffffff80dbbf50 thread_cred_update
+F ffffffff80d0f0a0 regget_d0f0a0

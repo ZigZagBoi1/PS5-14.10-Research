@@ -2,7 +2,7 @@
 
 Date: 2026-11-12 00:37 UTC
 Probe: p809v25e37.html (Canvas2D UAF + FontFace forge + rodata verify + vtable backwalk)
-Source IP: 203.0.113.23
+Source IP: 203.0.113.46
 Log: beacon_logs/beacons_4e841472-cb97-4c0b-88cb-fb9126621586.log
 
 ## Phase 1-2: UAF Reclaim + Self-Scan

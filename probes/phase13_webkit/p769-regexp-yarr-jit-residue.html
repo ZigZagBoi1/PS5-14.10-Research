@@ -64,7 +64,7 @@ try{
     /(?:(?:\r\n|\r|\n)(?:[ \t]+))+/g,
     /^(?:(?:25[0-5]|2[0-4]\d|[01]?\d\d?)\.){3}(?:25[0-5]|2[0-4]\d|[01]?\d\d?)$/
   ];
-  var testStr='Hello World 203.0.113.21 Test123 foo.bar.com\r\n  continued Password1!';
+  var testStr='Hello World 203.0.113.41 Test123 foo.bar.com\r\n  continued Password1!';
 
   var aHits=0;
   var SIZES=[48,64,96,128,192,256,384,512];
@@ -120,7 +120,7 @@ try{
     {name:'complex', src:'(?:(?:[a-z][\\w-]*(?:\\.[a-z][\\w-]*)*@(?:[a-z][\\w-]*\\.)+[a-z]{2,})|(?:\\d{1,3}(?:\\.\\d{1,3}){3}))'}
   ];
 
-  var input='Hello World 203.0.113.21 user@example.com Test Test Password1Abc repeated repeated';
+  var input='Hello World 203.0.113.41 user@example.com Test Test Password1Abc repeated repeated';
 
   for(var ci=0;ci<complexPatterns.length;ci++){
     var cp=complexPatterns[ci];

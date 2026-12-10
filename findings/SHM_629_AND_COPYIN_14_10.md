@@ -1,6 +1,6 @@
 # 629 shm is a mapping-level stub; copyin does fault pages in (14.10, 2026-11-05)
 
-Scope: three measurements taken on the live console (203.0.113.26:9026, fw 14.10,
+Scope: three measurements taken on the live console (203.0.113.43:9026, fw 14.10,
 loader pid 124) while repairing probes 1248a / 1249a / 1250a. Every number below is a
 recorded call result, not an inference. Probe logs:
 `details/phase17_new_vectors/1249a_sys607_path_oracle_20261105_165652.txt`,

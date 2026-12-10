@@ -378,26 +378,26 @@ end
 print("")
 print("--- STEP E: to real IP ---")
 
--- We know 203.0.113.15 is the PS5. Try sending to self via real IP.
+-- We know 203.0.113.21 is the PS5. Try sending to self via real IP.
 local udp2_fd = -1
 local ok_u2, rv_u2 = pcall(function() return syscall.sc_socket(2, 2, 17) end)
 udp2_fd = ok_u2 and rv_u2:tonumber() or -1
 if udp2_fd >= 0 then
     local sa2 = make_sa(10, 0, 0, 96, 55556)
     local ok_b2, rv_b2 = pcall(function() return syscall.sc_bind(udp2_fd, sa2, 16) end)
-    print("bind(203.0.113.15:55556): rv=" .. (ok_b2 and rv_b2:tonumber() or -999))
+    print("bind(203.0.113.21:55556): rv=" .. (ok_b2 and rv_b2:tonumber() or -999))
 
     -- Unfragmented first
     memory.write_byte(pkt + 3, 32)
     memory.write_byte(pkt + 5, 0x90)
     memory.write_byte(pkt + 6, 0x40)    -- DF
     memory.write_byte(pkt + 7, 0x00)
-    -- src=203.0.113.15
+    -- src=203.0.113.21
     memory.write_byte(pkt + 12, 10)
     memory.write_byte(pkt + 13, 0)
     memory.write_byte(pkt + 14, 0)
     memory.write_byte(pkt + 15, 96)
-    -- dst=203.0.113.15
+    -- dst=203.0.113.21
     memory.write_byte(pkt + 16, 10)
     memory.write_byte(pkt + 17, 0)
     memory.write_byte(pkt + 18, 0)
@@ -412,7 +412,7 @@ if udp2_fd >= 0 then
 
     local dst2 = make_sa(10, 0, 0, 96, 0)
     send_raw(raw_fd, pkt, 32, dst2)
-    print("sent unfrag to 203.0.113.15")
+    print("sent unfrag to 203.0.113.21")
 
     prv, prev = poll_fd(udp2_fd, 200)
     print("poll: rv=" .. prv .. " rev=0x" .. string.format("%04x", prev))

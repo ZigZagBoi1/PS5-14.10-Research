@@ -22,7 +22,7 @@ sleep 15
 for i in 1 2 3 4 5 6 7 8 9 10; do
     $SK $PID 36
     sleep 5
-    if nc -z -w 2 203.0.113.15 9026 2>/dev/null; then
+    if nc -z -w 2 203.0.113.21 9026 2>/dev/null; then
         echo "[relaunch] PORT OPEN at attempt $i"
         # Dismiss loader OK dialog
         sleep 1

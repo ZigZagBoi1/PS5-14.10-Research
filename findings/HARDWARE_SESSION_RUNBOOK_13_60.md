@@ -7,7 +7,7 @@
 ## Prerequisites
 
 - PS5 on firmware 13.60 with kernel R/W (etaHEN/Relapse + Byepervisor Reborn)
-- LAN connection: PS5 at known IP, host at 203.0.113.14
+- LAN connection: PS5 at known IP, host at 203.0.113.20
 - etaHEN payload loader accepting ELF or Lua payloads on TCP
 - USB drive formatted exFAT (for large dumps)
 

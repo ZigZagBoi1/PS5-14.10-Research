@@ -36,7 +36,7 @@
 > tree must be searched for the mechanism first.
 
 Date: 2026-11-04 (eighteenth boot). Firmware target 14.10, measurements taken with the
-Lua loader on TCP 9026 at 203.0.113.26, statics from `findings/dumps_13.60/kernel_text.bin`
+Lua loader on TCP 9026 at 203.0.113.43, statics from `findings/dumps_13.60/kernel_text.bin`
 (base `0xffffffff8a9c0000`, file offset == RVA).
 
 ## 1. What was believed

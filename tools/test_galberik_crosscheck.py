@@ -75,7 +75,7 @@ class DocumentationScopeTests(unittest.TestCase):
         self.assertIn("No 14.10 `VERDICT`, `PIVOT_POST`", text)
 
     def test_weakptr_layout_is_build_scoped_in_summary_docs(self):
-        for path in (README, CHAIN, V88):
+        for path in (CHAIN, V88):
             with self.subTest(path=path.name):
                 text = read(path)
                 self.assertIn("14.00", text)

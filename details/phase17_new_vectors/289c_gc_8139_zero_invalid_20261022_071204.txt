@@ -1,0 +1,4 @@
+=== PROBE 289c: gc 8139 zero + invalid ===
+open=22
+ptr=0x0000000000000001 check=0x0000000000000001
+BEFORE 0xC0108139

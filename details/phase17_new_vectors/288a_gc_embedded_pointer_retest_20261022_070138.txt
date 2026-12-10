@@ -1,0 +1,16 @@
+=== PROBE 288a: gc embedded pointer retest ===
+open=25
+target=0x31153af60
+cmd=0x40088137 call=true rv=0 target_changed=0
+cmd=0xC0088101 call=true rv=0 target_changed=0
+cmd=0xC0088111 call=true rv=0 target_changed=0
+cmd=0xC008811B call=true rv=0 target_changed=0
+cmd=0xC0088133 call=true rv=0 target_changed=0
+cmd=0xC010810B call=true rv=0 target_changed=0
+cmd=0xC0108120 call=true rv=0 target_changed=0
+cmd=0xC0108139 call=true rv=0 target_changed=0
+cmd=0xC0188132 call=true rv=0 target_changed=0
+cmd=0xC0288130 call=true rv=0 target_changed=0
+cmd=0xC030811E call=true rv=0 target_changed=0
+cmd=0xC0488131 call=true rv=0 target_changed=0
+=== PROBE 288a COMPLETE ===

@@ -9,7 +9,7 @@ What “full kernel exploit” means in concrete deliverables:
 3. Hypervisor bypass — disable or circumvent the hypervisor’s memory protections
 4. End result: Debug Settings menu, ability to run unsigned/custom code, package installation — the full jailbreak experience
 You are not writing a paper. You are writing working exploit code.
-- Target: PS5 at 203.0.113.15:9026, firmware 14.10
+- Target: PS5 at 203.0.113.21:9026, firmware 14.10
 - Kernel: FreeBSD r230171 (Sep 28 2026), 16KB pages
 - Game: Hamidashi Creative (ハミダシクリエイティブ体験版) — Artemis/Lua engine, modified save loads TCP Lua loader
 - Entry point: Lua 5.1 scripts sent over TCP (8-byte little-endian length prefix + raw source)
@@ -32,7 +32,7 @@ CRITICAL RULES:
 - Port OPEN but CONNECTION_RESET = loader process died inside the game. Close and relaunch the game.
 You run on a 60-second tick. Every 60 seconds, you wake up and do useful work. Do NOT change this interval. Stick to 60 seconds.
 Each tick, follow this priority order:
-- Verify port 9026 is reachable: python -c "import socket; s=socket.socket(); s.settimeout(2); print('OPEN' if s.connect_ex(('203.0.113.15',9026))==0 else 'CLOSED'); s.close()"
+- Verify port 9026 is reachable: python -c "import socket; s=socket.socket(); s.settimeout(2); print('OPEN' if s.connect_ex(('203.0.113.21',9026))==0 else 'CLOSED'); s.close()"
 - If CLOSED: recover the PS5 using the Chiaki Remote Control procedure above
 - If OPEN: proceed to research work
 - git pull origin main — stay current

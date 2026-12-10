@@ -7,7 +7,7 @@
 
 ## Method (reproducible, free)
 
-1. Home LAN box (203.0.113.32) running dnsmasq + a catch-all HTTPS server with a self-signed cert.
+1. Home LAN box (203.0.113.51) running dnsmasq + a catch-all HTTPS server with a self-signed cert.
 2. PS5 wired, **manual DNS → our box** (note: PS5 keeps *separate* DNS per wired/Wi-Fi profile; also disable Automatic IPv6 or the router's IPv6 DNS wins).
 3. **Key finding: on 14.10 the User's Guide app loads `ps5.np.playstation.net` (app shell) and `manuals.playstation.net` (content). NOT `guides.playstation.com`** — community instructions naming the old domain are stale for 14.10.
 4. Guide app is a WebKit web app: it shows a **Yes/No certificate warning** (Yes = proceed), then executes arbitrary unsigned JS from our server.

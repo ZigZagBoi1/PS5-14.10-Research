@@ -15,7 +15,7 @@ Remote Play pairing requires being at the console exactly once. After that, ever
 3. **Enable wake-from-network:** Settings → System → Power Saving → Features Available in Rest Mode → "Enable Turning On PS5 from Network" = ON, and "Keep Connected to the Internet" = ON.
 4. **Get the pairing PIN:** Settings → System → Remote Play → Link Device → 8-digit code.
 5. On the PC: launch chiaki-ng → log in to your PSN account when prompted (your credentials, entered by you) → Register this PS5 → enter the PIN from step 4.
-6. chiaki-ng Settings → Controller/Key mapping → enable keyboard bindings (defaults work; adjust to taste). Optionally set the console for direct connection to 203.0.113.15.
+6. chiaki-ng Settings → Controller/Key mapping → enable keyboard bindings (defaults work; adjust to taste). Optionally set the console for direct connection to 203.0.113.21.
 
 ## After setup — the AFK loop
 - **Loader dies during a probe** - usually nothing needs doing: a kill takes the process and the game restarts it about nine seconds later (pid 292 -> 299 after an absent-slot call, nothing touched on the console). The relaunch below is only for the case where the port stays refused for more than a minute:

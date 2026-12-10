@@ -154,7 +154,7 @@ print("[E] Attempting browser launch via native.fcall_with_rax...")
 
 if native and native.fcall_with_rax then
     -- Prepare URL string
-    local url_str = "http://203.0.113.16/"
+    local url_str = "http://203.0.113.15/"
     local url_buf = memory.alloc(256)
     for i = 1, #url_str do
         safe_wd(url_buf + i - 1, string.byte(url_str, i))
@@ -199,7 +199,7 @@ local sc_622 = make_syscall(622)
 local cmd_buf = memory.alloc(0x100)
 
 -- Command 0x220 (arbitrary) with URL
-local url_str2 = "http://203.0.113.16/\0"
+local url_str2 = "http://203.0.113.15/\0"
 local url_buf2 = memory.alloc(256)
 for i = 1, #url_str2 do
     safe_wd(url_buf2 + i - 1, string.byte(url_str2, i))

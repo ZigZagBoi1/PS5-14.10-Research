@@ -2,7 +2,7 @@ p602: JIT detection + CVE-2023-42917 flattenDictionaryStructure race
 ====================================================================
 Date: 2026-11-04 06:42
 Probe: probes/phase13_webkit/p602-jit-detect-flattendict.html
-Device: PS5 14.10 (203.0.113.23)
+Device: PS5 14.10 (203.0.113.46)
 
 PURPOSE:
   1. Detect if JSC JIT (DFG/FTL) is active on PS5 14.10

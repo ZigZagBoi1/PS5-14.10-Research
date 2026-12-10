@@ -1,0 +1,6 @@
+=== PROBE 289b: gc 8139 zero + mapped ===
+open=22
+ptr=0x0000000310E6C3C0 check=0x0000000310E6C3C0
+BEFORE 0xC0108139
+AFTER 0xC0108139 ok=true rv=0
+=== PROBE 289b COMPLETE ===

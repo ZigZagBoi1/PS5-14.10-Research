@@ -2,7 +2,7 @@
 
 Date: 2026-11-12 01:47 UTC
 Probe: p811-addrof-read.html (Canvas2D UAF + FontFace forge + layout verify + pointer chases)
-Source IP: 203.0.113.23
+Source IP: 203.0.113.46
 Log: beacon_logs/beacons_c6d0ed2b-f702-439a-a453-24e0018d8c44.log
 
 ## Pipeline

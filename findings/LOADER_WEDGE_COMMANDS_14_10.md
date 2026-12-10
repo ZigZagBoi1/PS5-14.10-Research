@@ -24,8 +24,8 @@ panics: the kernel stays alive and keeps completing TCP handshakes.
 ## Detecting one without guessing
 
 ```
-python tools/send_probe.py --ip 203.0.113.26 --save probes/<phase>/<name>.lua
-python tools/port_witness.py --ip 203.0.113.26
+python tools/send_probe.py --ip 203.0.113.43 --save probes/<phase>/<name>.lua
+python tools/port_witness.py --ip 203.0.113.43
 ```
 
 The pair is:

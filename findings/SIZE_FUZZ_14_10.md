@@ -5,7 +5,7 @@ buffer its arguments describe? The earlier sweeps only measured whether a handle
 this one hands each handler a canary-filled page and a declared size, then counts what changed
 inside that size and outside it.
 
-Run: `python tools/bounds_fuzz.py --ps5-ip 203.0.113.26 --range 574-660 --layouts a1_buf_size
+Run: `python tools/bounds_fuzz.py --ps5-ip 203.0.113.43 --range 574-660 --layouts a1_buf_size
 --sizes 0,0x100 --save`. 174 probes (87 numbers, two sizes, one layout: buffer in the second
 argument, size in the third), 625 s. Capture `details/phase17_new_vectors/bounds_fuzz_20261020_223442.txt`,
 journal `details/phase17_new_vectors/bounds_fuzz_coarse.jsonl`.

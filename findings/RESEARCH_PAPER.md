@@ -430,7 +430,7 @@ Probes are sent via `tools/send_probe.py`:
 PYTHONIOENCODING=utf-8 python tools/send_probe.py --save probes/<phase>/<name>.lua
 ```
 
-The tool connects to 203.0.113.15:9026, sends the Lua source with an 8-byte LE length prefix, and captures the response. Results are saved to `details/<phase>/<name>_<timestamp>.txt`.
+The tool connects to 203.0.113.21:9026, sends the Lua source with an 8-byte LE length prefix, and captures the response. Results are saved to `details/<phase>/<name>_<timestamp>.txt`.
 
 ### 9.3 Research Phases
 

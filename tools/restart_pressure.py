@@ -15,7 +15,7 @@ means the accumulation is invisible from userland and only the clock sees it.
 
 Usage::
 
-    python tools/restart_pressure.py --ps5-ip 203.0.113.26 --rounds 6 --save
+    python tools/restart_pressure.py --ps5-ip 203.0.113.43 --rounds 6 --save
 
 Each round costs one kill, so the default is small on purpose.
 """
@@ -150,7 +150,7 @@ def verdict(rows):
 def main():
     parser = argparse.ArgumentParser(
         description="Measure what a killed loader leaves behind")
-    parser.add_argument("--ps5-ip", default="203.0.113.26")
+    parser.add_argument("--ps5-ip", default="203.0.113.43")
     parser.add_argument("--port", type=int, default=9026)
     parser.add_argument("--rounds", type=int, default=6,
                         help="kills to spend (default 6; each one kills the loader)")

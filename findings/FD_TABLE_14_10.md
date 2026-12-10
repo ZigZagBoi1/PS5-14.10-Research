@@ -24,7 +24,7 @@ fd 10       fl=0x2   ioctl -> EINVAL (22) for every request
 fd 14       fl=0x0   ioctl -> 0x803B0004 (Sony error) for every request
 fd 15..17   fl=0x2   non-socket, no ioctl
 fd 18,19    fl=0x0/0x1  FIONBIO/FIOASYNC -> 0   (pipes or socketpairs)
-fd 20,21    AF_INET  local 203.0.113.26:9026, peer 203.0.113.27:52970
+fd 20,21    AF_INET  local 203.0.113.43:9026, peer 203.0.113.44:52970
                      (the loader's listener and the accepted TCP connection)
 fd 22..33   AF_UNIX  sa_len=16, sa_family=1, sun_path empty (unnamed socketpairs)
 ```

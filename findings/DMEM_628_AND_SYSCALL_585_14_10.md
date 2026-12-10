@@ -172,5 +172,5 @@ bogus root via idx = -1.
     python .local/dis_628b.py     # 628 body and the worker
     python .local/dis_628c.py     # 3c33e0, ab8320, 3c3ff0
     python .local/dis_585.py      # 585 thunk -> body 0x8FC610
-    python tools/send_probe.py probes/phase17_new_vectors/1247a_mmap_dmem_wildcard.lua --ip 203.0.113.26 --save
-    python tools/send_probe.py probes/phase17_new_vectors/1248a_exec_page_hunt.lua --ip 203.0.113.26 --save
+    python tools/send_probe.py probes/phase17_new_vectors/1247a_mmap_dmem_wildcard.lua --ip 203.0.113.43 --save
+    python tools/send_probe.py probes/phase17_new_vectors/1248a_exec_page_hunt.lua --ip 203.0.113.43 --save

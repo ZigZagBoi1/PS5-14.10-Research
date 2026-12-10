@@ -18,7 +18,7 @@ def main() -> None:
     ap.add_argument("--bridge", type=Path, required=True)
     ap.add_argument("--source", type=Path, required=True)
     ap.add_argument("--out-parent", type=Path, required=True)
-    ap.add_argument("--bind", default="203.0.113.14")
+    ap.add_argument("--bind", default="203.0.113.20")
     ap.add_argument("--port", type=int, default=19028)
     args = ap.parse_args()
     out = args.out_parent / ("offline-smoke-" + str(uuid.uuid4()))

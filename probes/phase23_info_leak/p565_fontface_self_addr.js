@@ -69,8 +69,11 @@
   // Hook FontFace.prototype.then
   let reclaimBuffers = [];
   let reclaimViews = [];
+  let firedHere = false;
 
   Object.defineProperty(FontFace.prototype, 'then', { configurable: true, get() {
+    if (firedHere) return undefined; // once-guard: match p682/phase13 pattern; re-fire would re-free/re-spray
+    firedHere = true;
     // Free the CSSFontFace
     styleEl.remove();
     document.fonts.delete(this);

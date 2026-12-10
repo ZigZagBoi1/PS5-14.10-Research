@@ -2,7 +2,7 @@
 -- are this probe's point - one connection at risk)
 -- PROBE 277a: mmap2(725) real-args survey (alternate mapping entry point)
 --
--- Context: 13.60 handler at rva 0xab8430 (docs/SYSENT_PRESENCE_14_10.md):
+-- Context: 13.60 handler at rva 0xab8430 (findings/SYSENT_PRESENCE_14_10.md):
 --   arg0 addr, arg1 len, arg2 prot u32, arg3 flags u32 (r12d), arg4 qword
 --   (mapping type / object), arg5 offset.
 --   Reads the proc+0xc81 gate byte first; flags have an extended form

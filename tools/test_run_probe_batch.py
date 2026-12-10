@@ -34,9 +34,9 @@ class ManifestCollisionTests(unittest.TestCase):
             previous = Path.cwd()
             os.chdir(tmp)
             try:
-                Path("results").mkdir()
+                Path("details").mkdir()
                 Path("probe.lua").write_text("return 1\n", encoding="utf-8")
-                existing = Path("results/probe_batch_20261104_120000.json")
+                existing = Path("details/probe_batch_20261104_120000.json")
                 existing.write_text("keep\n", encoding="utf-8")
 
                 with mock.patch.object(run_probe_batch, "datetime", FixedDateTime), \
@@ -47,7 +47,7 @@ class ManifestCollisionTests(unittest.TestCase):
                     self.assertEqual(run_probe_batch.main(), 0)
 
                 self.assertEqual(existing.read_text(encoding="utf-8"), "keep\n")
-                new = list(Path("results").glob(
+                new = list(Path("details").glob(
                     "probe_batch_20261104_120000_*/*.json"))
                 self.assertEqual(len(new), 1)
                 manifest = json.loads(new[0].read_text(encoding="utf-8"))

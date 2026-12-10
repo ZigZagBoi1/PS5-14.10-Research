@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH (the whole point is to call a command that kills)
 -- PROBE 1350b: 622 kill containment, second attempt
 --
--- Context: 1350a (results/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt)
+-- Context: 1350a (details/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt)
 -- spawned its thread code but that code read a global `G`, and the new Lua
 -- thread does not share the caller's globals: it failed with
 --   [string "..."]:6: attempt to index global 'G' (a nil value)
@@ -15,9 +15,9 @@
 -- connection; a process kill keeps the cost at one relaunch per command.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt
---   results/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt
---   results/phase35_dead_end_reruns/1351a_sys622_kill_signal_20261109_105100.txt
+--   details/phase35_dead_end_reruns/1350a_sys622_kill_containment_20261109_110035.txt
+--   details/phase17_new_vectors/1175a_loader_thread_api_20261104_160547.txt
+--   details/phase35_dead_end_reruns/1351a_sys622_kill_signal_20261109_105100.txt
 
 print("=== PROBE 1350b: 622 KILL CONTAINMENT ===")
 

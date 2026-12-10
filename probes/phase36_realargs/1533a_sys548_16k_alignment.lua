@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1533a: sys 548 op 2 (protect) on ANON pages, with a device control
 --
--- Context: the 13.60 sys_548 body (results/kernel_handlers/asm/sys_548.asm PART B,
+-- Context: the 13.60 sys_548 body (details/kernel_handlers/asm/sys_548.asm PART B,
 -- RVA 0xabbe60) validates the range BEFORE dispatching on the opcode:
 --
 --   0x8b47c0b7  test esi, 0x3fff      ; start % 0x4000
@@ -41,18 +41,18 @@
 -- its own phase, so a death costs at most one rung.
 --
 -- -- prior art:
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt
 --       device window: prot 0/1/3/0x10/0x20/0x33 TAKEN, 0x2 -> 3, bit 0x8 refused;
 --       anon rungs never ran (mmap FAILED); len 0x1000 -> rv=-1 22 Invalid argument
---   results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt
+--   details/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt
 --       count=1 op=2 all-zero entry -> rv=0 processed=1; ops 0/1/3/4/5 -> EINVAL(22)
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt
 --       single-byte sweep; +0x13=0xFF killed; entry layout derived
---   results/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt
---   results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
+--   details/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt
+--   details/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
 --       both VOID for real ranges: len=0x1000 fails the alignment gate
---   docs/VM_LAYER_14_10.md section 6; docs/DEVICE_WINDOW_14_10.md section 12
---   docs/sysent-names-13.60.csv: 548 = batch VM operation, 5 opcodes
+--   findings/VM_LAYER_14_10.md section 6; findings/DEVICE_WINDOW_14_10.md section 12
+--   findings/sysent-names-13.60.csv: 548 = batch VM operation, 5 opcodes
 
 print("=== PROBE 1533a: SYS 548 OP 2 ON ANON PAGES ===")
 print("")

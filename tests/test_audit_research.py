@@ -17,11 +17,11 @@ class AuditTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
-        self.write("docs/PROBE_INDEX.md", "| # | Name | Status | Key Finding |\n"
+        self.write("findings/PROBE_INDEX.md", "| # | Name | Status | Key Finding |\n"
                    "|---|---|---|---|\n| 43i | `fn_redirect` | OK | Write persists |\n")
         self.write("probes/phase10/43i_fn_redirect.lua",
                    '-- PROBE 43i: REDIRECT\nerror("must never run")\n')
-        self.write("results/43i_fn_redirect_20261016_180730.txt",
+        self.write("details/43i_fn_redirect_20261016_180730.txt",
                    "pid: 100\nwrite persists\n=== PROBE 43i COMPLETE ===\n")
         self.ledger = {"version": 1, "findings": []}
 
@@ -35,7 +35,7 @@ class AuditTests(unittest.TestCase):
         return self.run_audit_text(json.dumps(self.ledger), *args)
 
     def run_audit_text(self, ledger_text, *args):
-        self.write("docs/RESEARCH_EVIDENCE.json", ledger_text)
+        self.write("findings/RESEARCH_EVIDENCE.json", ledger_text)
         return subprocess.run(
             [sys.executable, str(SCRIPT), "--root", str(self.root), *args],
             capture_output=True, text=True, encoding="utf-8", timeout=15,
@@ -53,7 +53,7 @@ class AuditTests(unittest.TestCase):
             raise
 
     def finding(self, **overrides):
-        path = "results/43i_fn_redirect_20261016_180730.txt"
+        path = "details/43i_fn_redirect_20261016_180730.txt"
         item = {
             "id": "redirect", "experiment": "43i_fn_redirect",
             "status": "superseded", "summary": "Persistence is not execution.",
@@ -61,7 +61,7 @@ class AuditTests(unittest.TestCase):
             "evidence": [{"path": path,
                           "sha256": hashlib.sha256((self.root / path).read_bytes()).hexdigest(),
                           "anchors": ["write persists"]}],
-            "references": [{"path": "docs/PROBE_INDEX.md", "anchor": "| 43i |"}],
+            "references": [{"path": "findings/PROBE_INDEX.md", "anchor": "| 43i |"}],
             "notes": ["No hardware reproduction."],
         }
         item.update(overrides)
@@ -79,7 +79,7 @@ class AuditTests(unittest.TestCase):
             self.assertEqual((self.root / name).read_bytes(), content)
 
     def test_no_log_is_missing_support_not_a_failed_experiment(self):
-        (self.root / "results/43i_fn_redirect_20261016_180730.txt").unlink()
+        (self.root / "details/43i_fn_redirect_20261016_180730.txt").unlink()
         result = self.run_audit()
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertIn("NO_LOG", result.stdout)
@@ -99,7 +99,7 @@ class AuditTests(unittest.TestCase):
         self.assertIn("INDEX_AMBIGUOUS", result.stdout)
 
     def test_index_missing_source_and_header_mismatch(self):
-        self.write("docs/PROBE_INDEX.md", "| 44a | `missing` | OK | Claim |\n")
+        self.write("findings/PROBE_INDEX.md", "| 44a | `missing` | OK | Claim |\n")
         self.write("probes/phase10/43i_fn_redirect.lua", "-- PROBE 43h: WRONG\n")
         result = self.run_audit()
         self.assertIn("INDEX_NO_SOURCE", result.stdout)
@@ -107,7 +107,7 @@ class AuditTests(unittest.TestCase):
         self.assertIn("UNINDEXED", result.stdout)
 
     def test_grouped_rows_do_not_create_spurious_missing_files(self):
-        self.write("docs/PROBE_INDEX.md", "| 43h–i | `group_*` | VARIOUS | Historical group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43h–i | `group_*` | VARIOUS | Historical group |\n")
         (self.root / "probes/phase10/43i_fn_redirect.lua").unlink()
         self.write("probes/phase10/43h_group_one.lua", "-- PROBE 43h: GROUP\n")
         self.write("probes/phase10/43i_group_two.lua", "-- PROBE 43i: GROUP\n")
@@ -117,7 +117,7 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("UNINDEXED", result.stdout)
 
     def test_grouped_range_reports_each_missing_id(self):
-        self.write("docs/PROBE_INDEX.md", "| 43g–i | `group_*` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43g–i | `group_*` | OK | Group |\n")
         self.write("probes/phase10/43i_group_one.lua", "-- PROBE 43i: GROUP\n")
         result = self.run_audit()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -127,7 +127,7 @@ class AuditTests(unittest.TestCase):
         self.assertIn("43h", missing[1])
 
     def test_grouped_range_does_not_cover_unrelated_same_id(self):
-        self.write("docs/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
         self.write("probes/phase10/43h_group_one.lua", "-- PROBE 43h: GROUP\n")
         self.write("probes/phase10/43i_group_two.lua", "-- PROBE 43i: GROUP\n")
         result = self.run_audit()
@@ -138,7 +138,7 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("INDEX_NO_SOURCE", result.stdout)
 
     def test_grouped_name_mismatch_reports_missing_member(self):
-        self.write("docs/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
         self.write("probes/phase10/43h_group_one.lua", "-- PROBE 43h: GROUP\n")
         result = self.run_audit()
         missing = [s for s in result.stdout.splitlines() if "**INDEX_NO_SOURCE**" in s]
@@ -147,7 +147,7 @@ class AuditTests(unittest.TestCase):
         self.assertIn("**UNINDEXED**", result.stdout)
 
     def test_grouped_multiple_matches_are_ambiguous_and_uncovered(self):
-        self.write("docs/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43h–i | `group_*` | OK | Group |\n")
         self.write("probes/phase10/43h_group_one.lua", "-- PROBE 43h: GROUP\n")
         self.write("probes/phase10/43i_group_one.lua", "-- PROBE 43i: GROUP\n")
         self.write("probes/other/43i_group_one.lua", "-- PROBE 43i: GROUP\n")
@@ -160,13 +160,13 @@ class AuditTests(unittest.TestCase):
     def test_unsupported_group_name_does_not_cover_by_id(self):
         for name in ("`*`", "descriptive group", "`group_*` and others", "`group_?`"):
             with self.subTest(name=name):
-                self.write("docs/PROBE_INDEX.md", f"| 43h–i | {name} | OK | Group |\n")
+                self.write("findings/PROBE_INDEX.md", f"| 43h–i | {name} | OK | Group |\n")
                 result = self.run_audit()
                 self.assertIn("**INDEX_AMBIGUOUS**", result.stdout)
                 self.assertIn("**UNINDEXED**", result.stdout)
 
     def test_grouped_exact_alternatives_match_per_id(self):
-        self.write("docs/PROBE_INDEX.md", "| 43h–43i | `group_one`/`fn_redirect` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43h–43i | `group_one`/`fn_redirect` | OK | Group |\n")
         self.write("probes/phase10/43h_group_one.lua", "-- PROBE 43h: GROUP\n")
         result = self.run_audit()
         self.assertNotIn("INDEX_NO_SOURCE", result.stdout)
@@ -174,7 +174,7 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("INDEX_AMBIGUOUS", result.stdout)
 
     def test_single_id_prefix_does_not_cover_unrelated_source(self):
-        self.write("docs/PROBE_INDEX.md", "| 43i | `group_*` | OK | Group |\n")
+        self.write("findings/PROBE_INDEX.md", "| 43i | `group_*` | OK | Group |\n")
         self.write("probes/phase10/43i_group_one.lua", "-- PROBE 43i: GROUP\n")
         result = self.run_audit()
         unindexed = [s for s in result.stdout.splitlines() if "**UNINDEXED**" in s]
@@ -182,7 +182,7 @@ class AuditTests(unittest.TestCase):
         self.assertIn("43i_fn_redirect.lua", unindexed[0])
 
     def test_binary_partial_log_is_not_treated_as_success(self):
-        target = self.root / "results/43i_fn_redirect_20261016_180730.txt"
+        target = self.root / "details/43i_fn_redirect_20261016_180730.txt"
         target.write_bytes(b"=== PROBE 43i: TEST ===\n\xff\x00crash record")
         result = self.run_audit()
         self.assertEqual(result.returncode, 0, result.stderr)
@@ -190,7 +190,7 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("completion marker present", result.stdout)
 
     def test_embedded_truncated_dump_does_not_hide_completion(self):
-        self.write("results/43i_fn_redirect_20261016_180730.txt",
+        self.write("details/43i_fn_redirect_20261016_180730.txt",
                    "[truncated]\n=== PROBE 43i COMPLETE ===\n")
         self.assertIn("completion marker present", self.run_audit().stdout)
 
@@ -214,7 +214,7 @@ class AuditTests(unittest.TestCase):
 
     def test_finding_requires_evidence_for_its_named_experiment(self):
         unrelated = self.write(
-            "results/45b_shellcode_write_diag_20261016_191357.txt",
+            "details/45b_shellcode_write_diag_20261016_191357.txt",
             "unrelated but hash-pinned observation\n",
         )
         item = self.finding(status="observed", superseded_by=[])
@@ -230,10 +230,10 @@ class AuditTests(unittest.TestCase):
         self.assertNotIn("Traceback", result.stderr)
 
     def test_dotdot_alias_to_docs_is_not_direct_experiment_evidence(self):
-        document = self.write("docs/43i_fn_redirect.lua", "document, not a probe\n")
+        document = self.write("findings/43i_fn_redirect.lua", "document, not a probe\n")
         item = self.finding(status="observed", superseded_by=[])
         item["evidence"] = [{
-            "path": "probes/../docs/43i_fn_redirect.lua",
+            "path": "probes/../findings/43i_fn_redirect.lua",
             "sha256": hashlib.sha256(document.read_bytes()).hexdigest(),
             "anchors": ["document, not a probe"],
         }]
@@ -243,9 +243,9 @@ class AuditTests(unittest.TestCase):
         self.assertIn("must include evidence for experiment 43i_fn_redirect", result.stderr)
 
     def test_probes_symlink_to_docs_is_not_direct_experiment_evidence(self):
-        document = self.write("docs/43i_fn_redirect.lua", "document, not a probe\n")
+        document = self.write("findings/43i_fn_redirect.lua", "document, not a probe\n")
         self.symlink(self.root / "probes/43i_fn_redirect.lua",
-                     Path("../docs/43i_fn_redirect.lua"))
+                     Path("../findings/43i_fn_redirect.lua"))
         item = self.finding(status="observed", superseded_by=[])
         item["evidence"] = [{
             "path": "probes/43i_fn_redirect.lua",
@@ -372,9 +372,9 @@ class AuditTests(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue((self.root / "report.md").read_text(encoding="utf-8").startswith(
             "# Offline research audit"))
-        for path in ("docs/PROBE_INDEX.md", "probes/phase10/43i_fn_redirect.lua",
-                     "results/43i_fn_redirect_20261016_180730.txt",
-                     "docs/RESEARCH_EVIDENCE.json"):
+        for path in ("findings/PROBE_INDEX.md", "probes/phase10/43i_fn_redirect.lua",
+                     "details/43i_fn_redirect_20261016_180730.txt",
+                     "findings/RESEARCH_EVIDENCE.json"):
             with self.subTest(path=path):
                 result = self.run_audit("--output", str(self.root / path))
                 self.assertEqual(result.returncode, 2, result.stderr)

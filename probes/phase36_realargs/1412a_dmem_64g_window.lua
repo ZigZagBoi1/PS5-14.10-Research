@@ -2,16 +2,16 @@
 -- PROBE 1412a: the read-only 64 GiB window - contents, extent, and whether prot 2 is accepted.
 --
 -- prior art:
---   results/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
+--   details/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
 --     low window ends between 0x110000000 and 0x120000000; offset 0x1000000000 maps with
 --     prot=1 but the SAME offset with prot=3 answers EACCES(13) - the 64 GiB window is
 --     granted read-only. A mapping that starts inside the low window and runs past its end
 --     answers EACCES, so the driver checks offset+length, not just offset.
---   results/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
+--   details/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
 --     the only 1 GiB rung above 4 GiB that maps is exactly 0x1000000000 (64 GiB).
---   results/phase36_realargs/1376e / 1397f: every mapped page outside offset 0 and the
+--   details/phase36_realargs/1376e / 1397f: every mapped page outside offset 0 and the
 --     0xF000 block reads zero.
---   docs/DMEM_WINDOW_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 --
 -- Why 64 GiB matters: the aperture we own is [0, ~4.5 GiB) and it reads as our own
 -- (zeroed) memory. A second window at exactly 2^36 that the ACL grants READ-ONLY is a

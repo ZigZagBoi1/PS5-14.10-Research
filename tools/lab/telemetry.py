@@ -22,7 +22,7 @@ def probe_hash(path: str) -> str:
 
 class RunLog:
     def __init__(self, base_dir: str | None = None):
-        self.base = Path(base_dir or str(ROOT / "results" / "lab_runs"))
+        self.base = Path(base_dir or str(ROOT / "details" / "lab_runs"))
         self.base.mkdir(parents=True, exist_ok=True)
         self._path = self.base / f"lab_{datetime.now(timezone.utc).strftime('%Y%m%d')}.jsonl"
 

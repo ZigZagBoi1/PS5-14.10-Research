@@ -7,7 +7,7 @@ Usage::
 
 The sender performs one connection per invocation and never retries a probe.
 When saving a probe below this checkout's ``probes/`` directory, its phase
-subdirectories are mirrored below ``results/``. ``--metadata`` adds a JSON
+subdirectories are mirrored below ``details/``. ``--metadata`` adds a JSON
 sidecar with the transport status and probe hash.
 """
 
@@ -54,8 +54,8 @@ def _iso_timestamp():
 
 
 def _results_dir(lua_file):
-    """Return results/ with the probe's in-tree phase path mirrored."""
-    out_dir = Path("results")
+    """Return details/ with the probe's in-tree phase path mirrored."""
+    out_dir = Path("details")
     probes_root = Path(__file__).resolve().parent.parent / "probes"
     try:
         rel_dir = Path(lua_file).resolve().relative_to(probes_root).parent
@@ -516,7 +516,7 @@ if __name__ == "__main__":
     parser.add_argument("--ip", default="203.0.113.15", help="PS5 IP (default: 203.0.113.15)")
     parser.add_argument("--port", type=int, default=9026, help="Lua loader port (default: 9026)")
     parser.add_argument("--save", action="store_true",
-                        help="Save non-empty output under results/")
+                        help="Save non-empty output under details/")
     parser.add_argument("--metadata", action="store_true",
                         help="With --save, write a JSON run record and save empty captures")
     parser.add_argument("--timeout", type=float, default=30.0,

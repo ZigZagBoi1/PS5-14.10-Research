@@ -10,7 +10,7 @@ This is a coverage heuristic, not a proof: calls that fill the buffer (memset,
 memcpy, structure copies) are not counted, so a low ratio means "read this
 one", not "this leaks".
 
-Usage: python tools/stack_leak_scan.py [--dump docs/dumps_13.60] [--min 0x20]
+Usage: python tools/stack_leak_scan.py [--dump findings/dumps_13.60] [--min 0x20]
 """
 import argparse
 import os
@@ -71,7 +71,7 @@ def scan(kt, md, narg, body, min_size):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--dump", default="docs/dumps_13.60")
+    ap.add_argument("--dump", default="findings/dumps_13.60")
     ap.add_argument("--min", type=lambda s: int(s, 0), default=0x20)
     args = ap.parse_args()
     kt = open(os.path.join(args.dump, "kernel_text.bin"), "rb").read()

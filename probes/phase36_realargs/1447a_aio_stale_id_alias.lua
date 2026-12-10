@@ -1,13 +1,13 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1447a: AIO stale-id aliasing and class confusion
 --
--- Context: 1445a (results/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt) measured the
+-- Context: 1445a (details/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt) measured the
 --   identifier format on 14.10: id = 13-bit slot + 3-bit generation, the generation is per slot and
 --   increments on every reuse (slot 0x20C came back as gen 0 the first time and 0x220C = gen 1 after
 --   its delete), and eight concurrent submits receive sequential slots (0x205..0x20C).  A second 662
 --   over the same eight ids answered 0x80020003 on all eight, so the obvious double-delete is refused.
 --
---   13.60 disassembly of aio_multi_delete (results/kernel_handlers/asm, thunk 0xffffffff8ac25718 ->
+--   13.60 disassembly of aio_multi_delete (details/kernel_handlers/asm, thunk 0xffffffff8ac25718 ->
 --   body 0xffffffff8ad6f900) shows the gate that this probe attacks:
 --       r14d = id >> 16          (generation, must be < 0x80)
 --       r15d = id & 0xffff       (slot, must be != 0)
@@ -30,8 +30,8 @@
 --   probes/phase16_kwrite/70e_race_refcount_impact.lua (double-status, not double-free),
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (the submit/poll/delete shape),
 --   probes/phase17_new_vectors/71a_aio_id_reuse_3thread.lua (the 3-bit generation claim),
---   docs/AIO_BATCH_14_10.md ("the identifier generation is three bits"),
---   docs/AIO_GATE_14_10.md:46-51 (its lock-polarity transcription is corrected by 1445a's capture).
+--   findings/AIO_BATCH_14_10.md ("the identifier generation is three bits"),
+--   findings/AIO_GATE_14_10.md:46-51 (its lock-polarity transcription is corrected by 1445a's capture).
 --   No probe in the tree has ever submitted class 2 or class 3.
 --
 -- Discriminator: [B] re-uses an id that has already been deleted.  A correct implementation answers

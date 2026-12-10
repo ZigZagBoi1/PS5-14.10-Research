@@ -17,12 +17,12 @@
 --   granularity inside a type-11 object.  Every rejection path returns EINVAL(22).
 --
 --   The repo's /dev/dmem0 window is 4 GiB of GPU physical memory behind the device pager
---   (docs/DMEM_WINDOW_14_10.md), which is exactly the kind of custom object a type-11 gate
+--   (findings/DMEM_WINDOW_14_10.md), which is exactly the kind of custom object a type-11 gate
 --   would name.  55e only ever tried 673 on the 0x1002 GPU mmap backing object.
 --
 -- -- prior art: probes/phase17_new_vectors/55e_page_remap_673.lua (single shape, GPU object,
---   ret -1), docs/DEAD_ENDS.md "sys 673 page remap", probes/phase36_realargs/1397d (dmem
---   aperture limits), docs/sysent-names-13.60.csv row `673,blockpool_move,0x265f88`.
+--   ret -1), findings/DEAD_ENDS.md "sys 673 page remap", probes/phase36_realargs/1397d (dmem
+--   aperture limits), findings/sysent-names-13.60.csv row `673,blockpool_move,0x265f88`.
 --
 -- Discriminator: every failure returns 22, so the probe looks for a single 0.  The six
 --   flavours separate "needs a device object" (dm/gc succeed) from "needs any mapping"

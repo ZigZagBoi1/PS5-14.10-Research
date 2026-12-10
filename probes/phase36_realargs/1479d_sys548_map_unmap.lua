@@ -16,11 +16,11 @@
 -- is fd-first), so the descriptor class is swept alongside the ranges.
 --
 -- -- prior art:
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout)
---   results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract, ops 0/1/3/4
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout)
+--   details/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (contract, ops 0/1/3/4
 --       EINVAL on an all-zero entry)
---   results/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
---   docs/VM_LAYER_14_10.md (munmap is entry-scoped, mmap validation, 673 gate chain)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
+--   findings/VM_LAYER_14_10.md (munmap is entry-scoped, mmap validation, 673 gate chain)
 
 print("=== PROBE 1479d: SYS 548 MAP/UNMAP OPS ===")
 

@@ -4,8 +4,8 @@
 -- PROBE 1390a: read(), fstat() and a zero-length write() on every /dev node that opens - the
 -- ioctl surface was swept to exhaustion (273a-287a), but the read path never was.
 --
--- The device work so far has been ioctl-only: docs/DEVICE_IOCTL_14_10.md records ~32 million calls
--- over 31 nodes with no exploitable command, and docs/DEAD_ENDS.md closes the ioctl line. The
+-- The device work so far has been ioctl-only: findings/DEVICE_IOCTL_14_10.md records ~32 million calls
+-- over 31 nodes with no exploitable command, and findings/DEAD_ENDS.md closes the ioctl line. The
 -- mmap path is closed too (dmem0/1 read all zero, dmem2 refuses). What has never been measured is
 -- the plain read() path: a driver whose read handler copies a kernel structure into the caller's
 -- buffer is a far more common leak shape than an ioctl, and 25 of the 34 nodes open for read.
@@ -18,8 +18,8 @@
 -- precision above 2^53.
 --
 -- -- prior art:
---   docs/DEVICE_IOCTL_14_10.md (the ioctl sweep and its null result)
---   results/phase35_dead_end_reruns/1379a_dev_open_modes_20261026_*.txt (open modes per node)
+--   findings/DEVICE_IOCTL_14_10.md (the ioctl sweep and its null result)
+--   details/phase35_dead_end_reruns/1379a_dev_open_modes_20261026_*.txt (open modes per node)
 --   probes/phase35_dead_end_reruns/1379a_dev_open_modes.lua (node list, the 0x4000 O_NONBLOCK flag)
 
 print("=== PROBE 1390a: /dev READ PATH ===")

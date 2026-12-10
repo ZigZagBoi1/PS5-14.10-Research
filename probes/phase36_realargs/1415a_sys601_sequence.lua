@@ -2,24 +2,24 @@
 -- PROBE 1415a: does any 601 command create the state that 0x12 reports ENOENT about?
 --
 -- prior art:
---   results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
+--   details/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
 --     0x12(0, NULL) = EFAULT, 0x12(mapped, *) = EINVAL, so arg1 must be null.
---   results/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
+--   details/phase36_realargs/1404a_sys601_cmd12_index_20261109_152525.txt
 --     with arg1 = 0 the answer is EFAULT on an all-zero destination page and ENOENT on a
 --     page holding any other pattern; a repeat interleaved with 0x0A (EPERM) is stable, so
 --     errno is fresh.
---   results/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt
+--   details/phase36_realargs/1405a_sys601_cmd12_field_20261109_152556.txt
 --     the field that flips the answer is the qword at arg2+0x08; +0x00 has no effect.
---   results/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
+--   details/phase36_realargs/1406a_sys601_cmd12_qword8_20261109_152629.txt
 --     arg2+0x08 is a scalar key, never dereferenced: every kernel VA, every user page and
 --     every small integer gives the same ENOENT.
---   results/phase36_realargs/1408a_sys601_producer_map_20261109_152747.txt
+--   details/phase36_realargs/1408a_sys601_producer_map_20261109_152747.txt
 --     no reachable command writes to arg2; only 0x00, 0x0E and 0x1A write anything.
---   13.60 body: results/kernel_handlers/asm/sys_601_deep.asm - 0x12 does
+--   13.60 body: details/kernel_handlers/asm/sys_601_deep.asm - 0x12 does
 --     copyin(arg1, &stack, 0x20), then gates on bit 0x400 of [proc+0x528], then stores
 --     qword0 -> proc+0x578 and qword1 -> proc+0x580. The 14.10 body copies from arg1 too
 --     but never reaches the store.
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 --
 -- Reading: EFAULT when the key is zero and ENOENT when it is not is the signature of a
 -- lookup - the syscall refuses to read a null key, and then fails to find the object. If that

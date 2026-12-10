@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH (cmd 0x1B kills; it runs last)
 -- PROBE 1356a: sys 601 - close the command table with errno
 --
--- Context: 1355a (results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt)
+-- Context: 1355a (details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt)
 -- called 601 cmd 0x12 with arg2 pointing at a mapped zeroed 0x20-byte block and
 -- got -1 twice, then died at 0x1B. The dossier price for 0x12 is large
 -- (copyin 0x20 from arg2, then [proc+0x578]/[proc+0x580] = our two qwords; the
@@ -26,9 +26,9 @@
 --     runs LAST because it kills the process.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
---   results/kernel_handlers/asm/sys_601_deep.asm:300-350 (0x0C), :478-520 (0x12), :900-960 (consumer)
---   results/kernel_handlers/analysis/sys_601_deep.md:10-31
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:300-350 (0x0C), :478-520 (0x12), :900-960 (consumer)
+--   details/kernel_handlers/analysis/sys_601_deep.md:10-31
 --   probes/phase17_new_vectors/1192a_601_dispatcher_command.lua:33 (the old skip list)
 
 print("=== PROBE 1356a: SYS 601 TABLE, WITH ERRNO ===")

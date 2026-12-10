@@ -20,11 +20,11 @@
 -- printed tag names the shape that killed it.
 --
 -- Prior art:
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
 --   1428a .../1428a_msfilter_readback_count_20261109_162635.txt
 --   1429a .../1429a_msfilter_overread_20261109_162726.txt
 --   1432a .../1432a_msfilter_tail_reuse_20261109_163702.txt
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
 
 print("=== PROBE 1433a: MSFILTER IFINDEX + FAMILY CONFUSION ===")
 print("")

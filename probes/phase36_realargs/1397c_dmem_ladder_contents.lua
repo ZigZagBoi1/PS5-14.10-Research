@@ -18,9 +18,9 @@
 -- offset is the primitive.
 --
 -- -- prior art:
---   results/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt (all 20 rungs map with prot=1)
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (0x1000 writable, shared backing)
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (prot=3 refused above 0x1000)
+--   details/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt (all 20 rungs map with prot=1)
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (0x1000 writable, shared backing)
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (prot=3 refused above 0x1000)
 
 print("=== PROBE 1397c: dmem0 LADDER CONTENTS ===")
 

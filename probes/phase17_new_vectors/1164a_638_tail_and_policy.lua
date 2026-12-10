@@ -2,7 +2,7 @@
 -- PROBE 1164a: after 1163a - the table continues past 2100, and the policy slot
 --              only matters when lo >= 2, which 1163a's sweep accidentally skipped
 --
--- 1163a measured (results/phase17_new_vectors/1163a_639_five_slots_20261104_145220.txt):
+-- 1163a measured (details/phase17_new_vectors/1163a_639_five_slots_20261104_145220.txt):
 --   * 639's uap is five slots and value = input - offset - correction (delta 0 in
 --     three mid-table cases, so the _DAT_8e4305b0 < 0 branch is NOT taken on 14.10);
 --   * the lo < 2 guard is present: input 0xFFFFFFFFFF000000 returned record 0 with

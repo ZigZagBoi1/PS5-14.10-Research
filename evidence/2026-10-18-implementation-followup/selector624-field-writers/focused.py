@@ -1,7 +1,7 @@
 from pathlib import Path
 import json,hashlib,struct
 from capstone import Cs,CS_ARCH_X86,CS_MODE_64
-b=Path('F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin').read_bytes();out=Path(__file__).parent;m=Cs(CS_ARCH_X86,CS_MODE_64)
+b=Path('F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin').read_bytes();out=Path(__file__).parent;m=Cs(CS_ARCH_X86,CS_MODE_64)
 windows=[('write_enter',0x2c6480,0x2c64e1),('read_enter',0x2c6820,0x2c6863),('upgrade',0x2c6980,0x2c6a97),('map_initializer',0x2c6f80,0x2c70a0),('metric_reader',0xabd4f0,0xabd532)]
 r=[]
 for name,a,z in windows:

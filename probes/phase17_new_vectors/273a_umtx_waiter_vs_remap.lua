@@ -2,7 +2,7 @@
 -- PROBE 273a: umtx waiter vs mapping replacement / munmap
 --
 -- Context: syscall 454 (_umtx_op) is real on 14.10 (op 5 wrote an owner TID,
--- op 21 returned 0 in 56i2). The 13.60 capture (docs/dumps_13.60) shows the
+-- op 21 returned 0 in 56i2). The 13.60 capture (findings/dumps_13.60) shows the
 -- 27-op jump table; ops 0/1 are stubs (ret 0x2d), op 4 tails into a try-lock,
 -- op 5 (rva 0x37fc90) is the full lock handler, op 6 tails into unlock, op 26
 -- is stubbed (ret 0x4e), op 25 (SHM) is real.

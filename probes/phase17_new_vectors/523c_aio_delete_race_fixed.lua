@@ -9,7 +9,7 @@
 -- and died inside the first thr_new: a thr_new child starts at
 -- stack_base + size and runs its chain UPWARD from there, so the chain must
 -- live above the stack region, inside the same allocation
--- (docs/THREADING_ALIVE_14_10.md).
+-- (findings/THREADING_ALIVE_14_10.md).
 --
 -- This probe first proves the layout with ONE child deleting 20 ids, then
 -- launches TWO children that each delete the same 100 ids. If the delete's

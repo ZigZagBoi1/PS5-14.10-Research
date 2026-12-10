@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 893a: sys 616 with a real out pointer
 --
--- 13.60 body (results/kernel_handlers/decompiled/sys_616.c:18, :53-66):
+-- 13.60 body (details/kernel_handlers/decompiled/sys_616.c:18, :53-66):
 --   struct args616 { int32 id_00; void *user_out_08; }
 --   target = lookup(id, caller scope); if (!target) { if (!cap_bit62) return 3;
 --            target = lookup(id, ANY); }

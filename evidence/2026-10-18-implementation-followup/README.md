@@ -1,6 +1,6 @@
 # Preserved implementation follow-up package
 
-See [the concise findings index](../../docs/research/IMPLEMENTATION_FOLLOWUP_2026-10-18.md).
+See [the concise findings index](../../findings/research/IMPLEMENTATION_FOLLOWUP_2026-10-18.md).
 
 Reports and selected supporting artifacts are byte-preserved copies of the
 already-completed local analysis. `PUBLICATION_MANIFEST.json` records each copied

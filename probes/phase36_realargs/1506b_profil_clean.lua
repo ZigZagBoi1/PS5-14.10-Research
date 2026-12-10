@@ -15,9 +15,9 @@
 -- [E] print every nonzero index with its value in both arms
 --
 -- -- prior art:
---   results/phase36_realargs/1506a_profil_consumer_live_20261109_222347.txt (2 nonzero bytes
+--   details/phase36_realargs/1506a_profil_consumer_live_20261109_222347.txt (2 nonzero bytes
 --     survived re-zero: stale)
---   results/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with a
+--   details/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with a
 --     kernel base returned 0, process survived)
 
 print("=== PROBE 1506b: CLEAN profil TICK TEST ===")

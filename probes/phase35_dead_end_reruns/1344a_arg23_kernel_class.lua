@@ -5,16 +5,16 @@
 --
 -- prior art:
 --   probes/phase35_dead_end_reruns/1343a_arg23_classes.lua
---   results/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
+--   details/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
 --       20 numbers read arg2, 10 read arg3, measured against mapped and absent
 --   probes/phase35_dead_end_reruns/1343b_outpage_scorer.lua
---   results/phase35_dead_end_reruns/1343b_outpage_scorer_20261109_101855.txt
+--   details/phase35_dead_end_reruns/1343b_outpage_scorer_20261109_101855.txt
 --       seven of them write into the destination, and every one refuses an
 --       absent destination with EFAULT -- which is what a copyout check looks like
 --   probes/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus.lua
 --       the same trick for arg1: all 11 handlers tested reject a supervisor
 --       pointer with EFAULT / EINVAL / ESRCH
---   docs/ARG23_CLASSES_14_10.md   the arg2 / arg3 table in doc form
+--   findings/ARG23_CLASSES_14_10.md   the arg2 / arg3 table in doc form
 --
 -- 1343a compared arg2/arg3 mapped against absent, so a difference proves the
 -- handler dereferences that pointer. It cannot tell "the pointer is checked"

@@ -8,7 +8,7 @@ The ordinary per-element ownership model can be narrowed by branch: two branches
 
 ## Evidence basis
 
-Only already-decoded records were used: ../implementation-research/aio663_body.asm.txt, AIO663_CFG.json (/instructions keyed by offset), and ../aio-ownership/aio_helpers.asm.txt and aio_following_bodies.asm.txt. Original code is F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin. Source-file offsets below are not authenticated VAs. Original acquisition/hash limits are inherited from the ownership report; no binary decoding, table comparison or original-hash comparison was repeated. Current repository pin is 7e25a1174b5a3086b7e90d860d85f8ab7bad7a70.
+Only already-decoded records were used: ../implementation-research/aio663_body.asm.txt, AIO663_CFG.json (/instructions keyed by offset), and ../aio-ownership/aio_helpers.asm.txt and aio_following_bodies.asm.txt. Original code is F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin. Source-file offsets below are not authenticated VAs. Original acquisition/hash limits are inherited from the ownership report; no binary decoding, table comparison or original-hash comparison was repeated. Current repository pin is 7e25a1174b5a3086b7e90d860d85f8ab7bad7a70.
 
 Notation: F = current frame base, B = allocated waiter-array base saved at F+0x40, W = current record held in r14, Q = aggregate object, P = primary frame counter at +0x104, S = secondary at +0x10c, L = local mutex word at +0xf8/header +0xe0. These are provisional aliases, not source structures or public ABI names. Branches A/B/C below are analytical labels; no documented wait-mode names are assigned.
 

@@ -24,10 +24,10 @@
 -- Order: mapped image, mapped stub, absent page, null page, 0xA5 page last (the expected kill).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt
---   results/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
---   results/1331a_20261109_141053.txt (this boot's present/absent kernel map)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt
+--   details/phase35_dead_end_reruns/1393a_sys601_cmd11_kernel_arg2_20261109_141450.txt
+--   details/1331a_20261109_141053.txt (this boot's present/absent kernel map)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 
 print("=== PROBE 1394a: 601 0x11 STRUCT-FIELD DEREFERENCE ===")
 

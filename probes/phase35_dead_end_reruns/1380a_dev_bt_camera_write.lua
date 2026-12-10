@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE -- write() into the bluetooth and camera drivers.
 -- PROBE 1380a: /dev/bt and /dev/camera accept write() on an O_WRONLY fd
 --
--- 1379a (results/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt) found that
+-- 1379a (details/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt) found that
 -- every openable /dev node accepts O_WRONLY - the "rdonly" lines in the corpus were EBADF on
 -- read-only fds, never a driver refusal - and that two nodes answer a write() with something
 -- other than ENOTTY:
@@ -22,10 +22,10 @@
 -- Nothing reads /dev/notification0. Every length is bounded at 0x100.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt (the O_WRONLY gate)
---   results/phase17_new_vectors/1038a_device_read_write_20261103_182309.txt (read-only fds)
---   results/phase17_new_vectors/288a_node_ioctl_groups_20261022_104212.txt (usb command tables)
---   docs/DEVFS_GAP_ANALYSIS_14_10.md (gap 5)
+--   details/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt (the O_WRONLY gate)
+--   details/phase17_new_vectors/1038a_device_read_write_20261103_182309.txt (read-only fds)
+--   details/phase17_new_vectors/288a_node_ioctl_groups_20261022_104212.txt (usb command tables)
+--   findings/DEVFS_GAP_ANALYSIS_14_10.md (gap 5)
 
 print("=== PROBE 1380a: write() INTO /dev/bt AND /dev/camera ===")
 

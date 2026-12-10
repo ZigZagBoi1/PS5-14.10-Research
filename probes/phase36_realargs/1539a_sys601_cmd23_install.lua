@@ -39,7 +39,7 @@
 -- 0x23 is an install: it creates the per-process mdbg context (0x8b65afc0, the same creator the
 -- attach body calls at ca12e3) and records the calling TID in it.
 --
--- Why that matters. `docs/SYS601_SECOND_STAGE_14_10.md` closed the write family with "the
+-- Why that matters. `findings/SYS601_SECOND_STAGE_14_10.md` closed the write family with "the
 -- context is installed only by attach, and attach needs a blob we cannot supply". If 0x23
 -- installs it instead, that premise is gone: `[proc+0x568]` becomes non-NULL for a game process,
 -- and every command that dereferences it - 0x0A, 0x0F, 0x18 answered EPERM(1) in 1538b, the
@@ -56,11 +56,11 @@
 -- only call here that can die.
 --
 -- -- prior art:
---   results/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (0x23 len3=0 vs len0=EINVAL; [D] EPERM on the repeat)
---   results/phase17_new_vectors/1193a_601_errno_map.lua (the pre-install EPERM(1) set: 0x0A, 0x0F, 0x18)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the attach body at 0x8b6612d5 and the ctx creator 0x8b65afc0)
---   docs/SYS601_SECOND_STAGE_14_10.md (the write family at 0x8b662013 and its ctx[0xf0] gate)
---   results/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000; the case is ca11ce)
+--   details/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (0x23 len3=0 vs len0=EINVAL; [D] EPERM on the repeat)
+--   details/phase17_new_vectors/1193a_601_errno_map.lua (the pre-install EPERM(1) set: 0x0A, 0x0F, 0x18)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the attach body at 0x8b6612d5 and the ctx creator 0x8b65afc0)
+--   findings/SYS601_SECOND_STAGE_14_10.md (the write family at 0x8b662013 and its ctx[0xf0] gate)
+--   details/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000; the case is ca11ce)
 
 print("=== PROBE 1539a: DOES 0x23 INSTALL THE MDBG CONTEXT ===")
 print("")

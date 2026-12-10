@@ -21,11 +21,11 @@
 -- with a copyout that the corpus did not flag is exactly what a real-argument pass would find.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1376a..1376e (arg1 = page, arg2 = 0: returns only)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (532-676)
---   results/phase35_dead_end_reruns/1343b_arg23_writers_20261109_101855.txt (7 writers, no kptr)
---   docs/KERNEL_POINTER_LEAK_CENSUS_14_10.md (4 static candidates, all gated or unreferenced)
---   docs/ARG1_CLASSES_BSD_14_10.md (the 531-row table this probe complements)
+--   details/phase35_dead_end_reruns/1376a..1376e (arg1 = page, arg2 = 0: returns only)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (532-676)
+--   details/phase35_dead_end_reruns/1343b_arg23_writers_20261109_101855.txt (7 writers, no kptr)
+--   findings/KERNEL_POINTER_LEAK_CENSUS_14_10.md (4 static candidates, all gated or unreferenced)
+--   findings/ARG1_CLASSES_BSD_14_10.md (the 531-row table this probe complements)
 
 print("=== PROBE 1387a: BSD REAL-ARGUMENT LEAK SWEEP ===")
 

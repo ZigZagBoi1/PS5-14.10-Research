@@ -116,8 +116,8 @@ COMMIT_INTERVAL = 600            # seconds between auto-commits
 # ── Paths ──
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROBES_DIR = os.path.join(PROJECT_ROOT, "probes")
-RESULTS_DIR = os.path.join(PROJECT_ROOT, "results")
-DOCS_DIR = os.path.join(PROJECT_ROOT, "docs")
+RESULTS_DIR = os.path.join(PROJECT_ROOT, "details")
+DOCS_DIR = os.path.join(PROJECT_ROOT, "findings")
 SWARM_DIR = os.path.join(PROJECT_ROOT, "swarm")
 SWARM_STATE_DIR = os.path.join(SWARM_DIR, "state")
 SWARM_LOGS_DIR = os.path.join(SWARM_DIR, "logs")

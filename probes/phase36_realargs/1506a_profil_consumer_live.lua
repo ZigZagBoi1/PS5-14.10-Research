@@ -25,9 +25,9 @@
 -- [E] control: arm with scale 0, busy loop, confirm it produces nothing
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with a
+--   details/phase35_dead_end_reruns/1377a_arg1_kernel_class_bsd_20261109_132333.txt (44 with a
 --     kernel base returned 0, process survived)
---   results/389d_* / results/392f_* (profil rv=0 with no samples; wrong shape per above)
+--   details/389d_* / details/392f_* (profil rv=0 with no samples; wrong shape per above)
 
 print("=== PROBE 1506a: IS profil LIVE ON 14.10? ===")
 

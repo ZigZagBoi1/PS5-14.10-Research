@@ -2,7 +2,7 @@
 
 The 13.60 SDK collector completed both entries of the official 14.10 recovery PUP in `manual-sdk-updaterid-20261020`. The PS5 log ended with `Privilege restore: 0` and `RESEARCH EXTRACTION SUCCESS`. The server preserved both decrypted PUPs and the original PUP; no updater/install call was made.
 
-The offline unpacker extracted 40 files, then crashed with SIGSEGV while processing the nested `ssd0.system_b` image. The run's `status.json` therefore says `unpack_failed`; this refers to nested unpacking, not the console's PUP decryption. See [PUP14 extraction analysis](../../docs/PUP14_EXTRACTION_ANALYSIS_2026-10-21.md) for byte-level verification of the kernel candidate and encrypted inner images.
+The offline unpacker extracted 40 files, then crashed with SIGSEGV while processing the nested `ssd0.system_b` image. The run's `status.json` therefore says `unpack_failed`; this refers to nested unpacking, not the console's PUP decryption. See [PUP14 extraction analysis](../../findings/PUP14_EXTRACTION_ANALYSIS_2026-10-21.md) for byte-level verification of the kernel candidate and encrypted inner images.
 
 The startup fix uses the SDK runtime's `dlsym` for imported functions. The decrypt device `/dev/pup_update0` is a root-owned character device. Its open initially returned `EPERM`. The collector saves its own credentials, temporarily applies the running `SceUpdatePupUtil` process's auth ID/caps/attrs plus UID 0, and restores the saved values on normal return. The receiver log confirmed `Temporary privilege setup: 0 updater_identity=1`.
 

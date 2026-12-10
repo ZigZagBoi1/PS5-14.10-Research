@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 936a: capability-bit-62 gate oracle
 --
--- Context: static read of docs/dumps_13.60 (kernel_text.bin, base
+-- Context: static read of findings/dumps_13.60 (kernel_text.bin, base
 -- 0xffffffff8a9c0000) found one shared privilege helper at 0x8afc8f90:
 --
 --     mov rax, [rdi + 0x60]     ; rdi = td->td_ucred (loaded as [td+0x140])

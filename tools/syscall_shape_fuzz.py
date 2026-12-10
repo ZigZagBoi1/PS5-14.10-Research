@@ -13,7 +13,7 @@ One connection per case: a fault leaves the loader's signal handler looping, so 
 connection would lose every case after the first crash. The runner stops at the first
 CONNECT_FAILED so the report names the exact case that took the process down.
 
-    python tools/syscall_shape_fuzz.py --save results/fuzz/shape_run1.json
+    python tools/syscall_shape_fuzz.py --save details/fuzz/shape_run1.json
     python tools/syscall_shape_fuzz.py --limit 50 --dry-run
 """
 

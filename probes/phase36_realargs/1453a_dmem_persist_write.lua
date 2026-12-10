@@ -19,11 +19,11 @@
 --                           and the window is not a kernel write path
 --
 -- -- prior art:
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the ONION block and 0x11000 records)
---   results/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (23 pages stable over 1.5 s)
---   results/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt (page 0 and page 0x16 stores land)
---   results/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt (records do not steer the map)
---   docs/DMEM_WINDOW_14_10.md
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the ONION block and 0x11000 records)
+--   details/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (23 pages stable over 1.5 s)
+--   details/phase36_realargs/1397j_dmem_page0_write_20261109_143351.txt (page 0 and page 0x16 stores land)
+--   details/phase36_realargs/1397k_dmem_record_steer_20261109_143442.txt (records do not steer the map)
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1453a: DMEM BLOCK PERSISTENCE (WRITE) ===")
 print("")

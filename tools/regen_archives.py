@@ -1,4 +1,4 @@
-"""Regenerate docs/ALL_PROBES.md and docs/ALL_RESULTS.md.
+"""Regenerate findings/ALL_PROBES.md and findings/ALL_RESULTS.md.
 
 Concatenates the full probe corpus and result captures into the two
 large-context-ingestion archives, with a per-file index. Deterministic:
@@ -15,7 +15,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-DOCS = ROOT / "docs"
+DOCS = ROOT / "findings"
 
 PROBE_GLOBS = ("*.lua", "*.js", "*.html")
 RESULT_GLOB = "*.txt"
@@ -82,7 +82,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     probe_files = gather(ROOT / "probes", PROBE_GLOBS)
-    result_files = gather(ROOT / "results", (RESULT_GLOB,))
+    result_files = gather(ROOT / "details", (RESULT_GLOB,))
 
     all_probes = DOCS / "ALL_PROBES.md"
     all_results = DOCS / "ALL_RESULTS.md"
@@ -96,7 +96,7 @@ def main(argv: list[str] | None = None) -> int:
         "All Probe Results — PS5 14.10 Research",
         "Archive of all probe result captures, concatenated for large-context "
         "ingestion.",
-        ROOT / "results", result_files, "results")
+        ROOT / "details", result_files, "details")
 
     if args.check:
         stale = False

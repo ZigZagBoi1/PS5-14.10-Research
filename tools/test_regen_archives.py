@@ -16,15 +16,15 @@ class RegenArchivesCheckTests(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.root = Path(self._tmp.name)
         (self.root / "probes").mkdir()
-        (self.root / "results").mkdir()
-        (self.root / "docs").mkdir()
+        (self.root / "details").mkdir()
+        (self.root / "findings").mkdir()
         (self.root / "probes" / "probe.lua").write_text("print('hi')\n",
                                                         encoding="utf-8")
-        (self.root / "results" / "run.txt").write_text("result\n",
+        (self.root / "details" / "run.txt").write_text("result\n",
                                                        encoding="utf-8")
         self._patches = [
             mock.patch.object(regen_archives, "ROOT", self.root),
-            mock.patch.object(regen_archives, "DOCS", self.root / "docs"),
+            mock.patch.object(regen_archives, "DOCS", self.root / "findings"),
         ]
         for patch in self._patches:
             patch.start()
@@ -58,12 +58,12 @@ class RegenArchivesCheckTests(unittest.TestCase):
         with contextlib.redirect_stdout(io.StringIO()):
             self.assertEqual(regen_archives.main([]), 0)
         for name in ("ALL_PROBES.md", "ALL_RESULTS.md"):
-            self.assertNotIn(b"\r\n", (self.root / "docs" / name).read_bytes())
+            self.assertNotIn(b"\r\n", (self.root / "findings" / name).read_bytes())
 
     def test_a_crlf_copy_of_a_current_archive_is_stale(self):
         with contextlib.redirect_stdout(io.StringIO()):
             regen_archives.main([])
-        path = self.root / "docs" / "ALL_PROBES.md"
+        path = self.root / "findings" / "ALL_PROBES.md"
         path.write_bytes(path.read_bytes().replace(b"\n", b"\r\n"))
         code, out = self._check()
         self.assertEqual(code, 1)

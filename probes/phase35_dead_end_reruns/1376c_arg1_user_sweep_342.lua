@@ -3,25 +3,25 @@
 -- the culprit. 1376c: arg1 = mapped user page over 1-531 (plain loop, no threads).
 --
 -- 1374a's two attempts hung at sys 95 and then at sys 93; the three NO_OUTPUT rows in
--- docs/SYSENT_PRESENCE_14_10.md (95 fsync, 432 thr_self, 530) are skipped from the start.
+-- findings/SYSENT_PRESENCE_14_10.md (95 fsync, 432 thr_self, 530) are skipped from the start.
 -- 1375a tried to make the sweep hang-tolerant with ten numbers per loader thread and every
 -- child call came back EXC -- a fresh luaL_newstate has `syscall.pipe` without the metatable
--- that makes it callable (results/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt,
+-- that makes it callable (details/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt,
 -- plus a child fault at slice 71-80 matching the loader's own warning about an unfixed native
 -- race in .local/loader_payload/thread.lua:113). So: one thread, explicit skip list.
 --
 -- Method: the arg1 pointer-class sweep that found 538/557/563-566/572/653 inside 532-676,
 -- applied to 1-531. The zero-argument baseline is not re-measured -- every number already has
--- a measured row in docs/SYSENT_PRESENCE_14_10.md -- and rv is printed for every number so
+-- a measured row in findings/SYSENT_PRESENCE_14_10.md -- and rv is printed for every number so
 -- the two tables can be compared offline. SIG_IGN is installed for the ten ignorable signals
 -- first, so a nosys slot answers -1 instead of raising SIGSYS (353a/353b).
 --
 -- -- prior art:
---   docs/SYSENT_PRESENCE_14_10.md (per-number zero-arg rows, 161 kill marks, 3 NO_OUTPUT)
---   results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt (hung at 95)
---   results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt (hung at 93)
---   results/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt (all EXC)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   findings/SYSENT_PRESENCE_14_10.md (per-number zero-arg rows, 161 kill marks, 3 NO_OUTPUT)
+--   details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt (hung at 95)
+--   details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt (hung at 93)
+--   details/phase35_dead_end_reruns/1375a_arg1_sweep_threaded_20261109_130102.txt (all EXC)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 
 print("=== PROBE 1376c: ARG1 = USER PAGE, 342-531 ===")
 

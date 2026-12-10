@@ -1,19 +1,19 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1446e: select(93)/pselect(522) — is nfds clamped to FD_SETSIZE before the fd_set copy?
 --
--- Context: docs/MEMCPY_PROVENANCE.md:291 ranks 0x70322d first among syscall-reachable unchecked
+-- Context: findings/MEMCPY_PROVENANCE.md:291 ranks 0x70322d first among syscall-reachable unchecked
 --   copies — `memcpy(arg2+0x20, arg3, arg4)`, twelve straight-line instructions, no capacity
 --   compare, no branch, the length then stored into a single byte.  Its shallowest route is
---   syscalls 93 (select) and 522 (pselect) per docs/sysent-names-13.60.csv.
+--   syscalls 93 (select) and 522 (pselect) per findings/sysent-names-13.60.csv.
 --
 --   Instrument history, so this file is not read in isolation:
---     * 1446a (results/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) left the
+--     * 1446a (details/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) left the
 --       bitmaps pattern-filled, so every call answered EBADF before writing them back; it did
 --       establish that select(8) and pselect(8) return 3 and that select(0xFFFFFFFFFFFFFFFF,...)
 --       returns 0 rather than EINVAL.
 --     * 1446b and 1446c both placed the bitmap flush against a munmapped guard page and both died
 --       in their own setup.  1446d
---       (results/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt) proved why:
+--       (details/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt) proved why:
 --       after `munmap(base+0x3000, 0x1000)` returns 0, a read at `base` faults.  1446d's steps 1-11
 --       all succeeded (writes and readbacks at base, +0x2FFC and +0x3FFC), so mmap and the write
 --       helper are sound.
@@ -32,7 +32,7 @@
 --
 -- -- prior art: 1446a/1446b/1446c/1446d above are the only select-length attempts in the tree;
 --   probes/phase23_cve_2026/502a_select_close_heavy.lua and probes/phase34_shm_race/93e2_poll_close_race.lua
---   use select as a timing device with nfds = fd + 1.  docs/DEAD_ENDS.md has no select bullet.
+--   use select as a timing device with nfds = fd + 1.  findings/DEAD_ENDS.md has no select bullet.
 --
 -- Discriminator: [A] runs inside a 64 KiB region and sweeps nfds up to 4194304 (512 KiB implied).
 --   EFAULT only appears when nfds/8 exceeds 65536, i.e. at nfds > 524288.  [B] repeats the two

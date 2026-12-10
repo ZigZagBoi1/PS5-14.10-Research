@@ -18,11 +18,11 @@
 --   the node; /dev/notification0 is never opened (reading it blocks the loader thread forever).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
---   results/phase36_realargs/1455a_dmem_persist_after_restart_20261109_174425.txt
---   docs/DMEM_WINDOW_14_10.md
---   docs/DEVICE_IOCTL_14_10.md (the /dev node census: 34 of 76 nodes open)
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
+--   details/phase36_realargs/1455a_dmem_persist_after_restart_20261109_174425.txt
+--   findings/DMEM_WINDOW_14_10.md
+--   findings/DEVICE_IOCTL_14_10.md (the /dev node census: 34 of 76 nodes open)
 
 print("=== PROBE 1463a: MMAP EVERY OPENABLE /dev NODE ===")
 print("")

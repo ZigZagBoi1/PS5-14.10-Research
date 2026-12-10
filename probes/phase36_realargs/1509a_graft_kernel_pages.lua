@@ -18,10 +18,10 @@
 -- One 16 KiB page is grafted per target, deep inside the region where possible,
 -- so a single-page graft does not take out a region base the loader may need.
 --
--- prior art: docs/DEVICE_WINDOW_14_10.md (548 op map, op3 = anonymous map)
---            results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
---            results/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt
---            results/phase36_realargs/1492a_sys548_map_ceiling_20261109_220558.txt
+-- prior art: findings/DEVICE_WINDOW_14_10.md (548 op map, op3 = anonymous map)
+--            details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
+--            details/phase36_realargs/1481c_gpu_region_content_20261109_201653.txt
+--            details/phase36_realargs/1492a_sys548_map_ceiling_20261109_220558.txt
 
 print("=== PROBE 1509a: GRAFT ANON PAGES OVER KERNEL REGIONS ===")
 print("")
@@ -97,7 +97,7 @@ local function name_at(rec)
 end
 
 -- 674 names are printed verbatim: SceKernelInternalMemory has no leading
--- slash, /AOSharedState does (results/phase36_realargs/1481f_...txt lines 69,
+-- slash, /AOSharedState does (details/phase36_realargs/1481f_...txt lines 69,
 -- 310, 312), so match both spellings.
 local want = {["SceKernelInternalMemory"] = 0x800000, ["SceNpGlobalHeap"] = 0x40000,
               ["AOSharedState"] = 0, ["/AOSharedState"] = 0, ["SceGnmTrapData"] = 0}

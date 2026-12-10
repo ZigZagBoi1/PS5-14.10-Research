@@ -52,19 +52,19 @@
 -- protection that op 2 refuses.
 --
 -- -- prior art:
---   results/phase36_realargs/1534c_sys548_op0_on_live_range_20261110_142452.txt
+--   details/phase36_realargs/1534c_sys548_op0_on_live_range_20261110_142452.txt
 --       op 1 on an op-3 range: rv=0 processed=1, next read faulted
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
 --       ops 0/3/4 on a 477 range all rv=0 with the range unchanged; the
 --       'op=1' line in it actually re-ran op 2 on A (see the header above)
---   results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
+--   details/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt
 --       ops 0-4 all EINVAL: every rung used len=0x1000, i.e. died at the
 --       16 KiB alignment gate before dispatch. No op-1 information.
---   results/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
+--   details/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
 --       op 2 contract, the 16 KiB gate, 547 protection at +0x10
---   results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
+--   details/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt
 --       547 record fields {start, end, prot, flags}
---   docs/VM_LAYER_14_10.md sections 8-13
+--   findings/VM_LAYER_14_10.md sections 8-13
 
 print("=== PROBE 1537a: 548 OP 1 / OP 4 - REMOVAL, SHAPE, OR GATE ===")
 print("")

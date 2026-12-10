@@ -17,8 +17,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-FINDINGS = ROOT / "docs" / "WEBKIT_FINDINGS.md"
-AUDIT = ROOT / "docs" / "WEBKIT_LENGTH_WINDOW_AUDIT.md"
+FINDINGS = ROOT / "findings" / "WEBKIT_FINDINGS.md"
+AUDIT = ROOT / "findings" / "WEBKIT_LENGTH_WINDOW_AUDIT.md"
 PROBES = [
     ROOT / "probes" / "phase13_webkit" / "p146-string-primary.js",
     ROOT / "probes" / "phase13_webkit" / "p156-bait-switch.js",

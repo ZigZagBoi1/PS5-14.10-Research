@@ -3,7 +3,7 @@ import capstone, collections, sys
 
 BASE = 0xffffffff8a9c0000
 MALLOC = {0xffffffff8b5c8b50}
-d = open("docs/dumps_13.60/kernel_text.bin", "rb").read()
+d = open("findings/dumps_13.60/kernel_text.bin", "rb").read()
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 md.skipdata = True
 

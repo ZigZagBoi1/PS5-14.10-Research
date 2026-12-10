@@ -2,14 +2,14 @@
 -- PROBE 1423a: address-family space - which sockets can a game process create?
 --
 -- prior art:
---   results/48a_sctp_ipv6_icmp_20261016_201145.txt lines 29-36:
+--   details/48a_sctp_ipv6_icmp_20261016_201145.txt lines 29-36:
 --     "AF_NETGRAPH dgram   FAILED (-1)" and "AF_NETGRAPH stream   FAILED (-1)"
 --     were made with family 32 and type 2/1. On FreeBSD 11 family 32 is AF_SYSTEM,
 --     not netgraph - AF_NETGRAPH is 30 - so netgraph itself has never been tried.
 --     "AF_BLUETOOTH raw/seqpacket FAILED" likewise used family 32.
 --   probes/phase4_ipc_network/27_thread_and_fd.lua:328 labels {34,2,0} "AF_NETGRAPH",
 --     again the wrong number.
---   results/kernel_handlers/asm/sys_97.asm / sys_97 socket: no family filter was
+--   details/kernel_handlers/asm/sys_97.asm / sys_97 socket: no family filter was
 --     ever measured from userland; the repo's socket work covered INET, INET6,
 --     ROUTE, SCTP and exotic IP protocols only.
 --
@@ -40,7 +40,7 @@ local function es()
     if ok and type(s) == "string" then return s end
     return "errno?"
 end
--- socket() is BSD 97 (see docs/sysent-names-13.60.csv); the resolve() path is
+-- socket() is BSD 97 (see findings/sysent-names-13.60.csv); the resolve() path is
 -- filtered, so it is called through a make_syscall clone.
 local sc_sock = make_syscall(97)
 

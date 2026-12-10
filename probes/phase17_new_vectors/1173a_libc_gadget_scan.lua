@@ -4,7 +4,7 @@
 --   * a bare `syscall; ret` would let thr_create(430) run a raw syscall on a throwaway thread, so a
 --     command that parks inside the kernel (601 0x08, 0x0C) no longer wedges the loader;
 --   * a VEX `vmovdqu [rdi], ymm0` store would let us read the kernel's YMM residue after a syscall
---     (docs/MICROARCH_FEASIBILITY_14_10.md H1), which is the only candidate that needs no gate at all.
+--     (findings/MICROARCH_FEASIBILITY_14_10.md H1), which is the only candidate that needs no gate at all.
 -- This probe only reads bytes: libc_base is set by the loader (main.lua:13) and the scan stays inside
 -- the first 0x180000 bytes, which is mapped text (libc_addrofs offsets reach 0x11c010).
 print("=== PROBE 1173a: LIBC GADGET SCAN ===")

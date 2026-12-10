@@ -32,7 +32,7 @@
 -- prior art: probes/phase36_realargs/1512a_sys548_op3_split.lua (op 3 splits the entry)
 -- prior art: probes/phase36_realargs/1517a_sys548_op3_race_bisect.lua (Lua thread cannot race)
 -- prior art: probes/phase36_realargs/1518a_child_thread_stability.lua (Lua thread dies alone)
--- prior art: docs/DEVICE_WINDOW_14_10.md section 9-11
+-- prior art: findings/DEVICE_WINDOW_14_10.md section 9-11
 
 print("=== PROBE 1528a: native child munmap vs 548 op 3 ===")
 print("")

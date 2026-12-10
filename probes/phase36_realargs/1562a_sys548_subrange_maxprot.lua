@@ -11,22 +11,22 @@
 --
 -- What has never been tried is a PARTIAL range. vm_map_protect splits an entry
 -- when the range covers only part of it, and the batch applier re-looks-up per
--- entry after dropping the lock (docs/VM_LAYER_14_10.md sections 12 and 19). If
+-- entry after dropping the lock (findings/VM_LAYER_14_10.md sections 12 and 19). If
 -- a split entry inherits its max_prot from the wrong neighbour, or if the
 -- applier validates only the first entry of a multi-entry range, a 16 KiB
 -- request could come back rv=0 with EXEC where the whole-window request said
 -- EACCES. That would reopen W^X from userland, so it is worth one run.
 --
 -- prior art:
---   results/phase36_realargs/1535a_gpu_window_exec_via_548_20261110_143418.txt
+--   details/phase36_realargs/1535a_gpu_window_exec_via_548_20261110_143418.txt
 --     -- whole-window op 2 on SceGnmTrapData: 0x37/0x7/0x5 -> EACCES(13),
 --        0x33 -> rv=0 processed=1, 547 unchanged.
---   results/phase36_realargs/1548a_map_fixed_over_device_entry_20261110_173458.txt
+--   details/phase36_realargs/1548a_map_fixed_over_device_entry_20261110_173458.txt
 --     -- op 3 MAP_FIXED carves a device entry correctly: 8/8 accepted, boundary
 --        intact, carved page reads 0 while the neighbour still reads C0012800.
---   results/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
+--   details/phase36_realargs/1533a_sys548_16k_alignment_20261110_134214.txt
 --     -- op 2 requires 16 KiB alignment on start and length.
---   docs/VM_LAYER_14_10.md section 15 -- op 2 is vm_map_protect, refuses EXEC.
+--   findings/VM_LAYER_14_10.md section 15 -- op 2 is vm_map_protect, refuses EXEC.
 --
 -- Method: find the window by name through 674 (fallback 0xF00004000), then:
 --   [A] baseline 547 of the whole window.

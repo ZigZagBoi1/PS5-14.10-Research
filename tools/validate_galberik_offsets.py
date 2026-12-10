@@ -68,7 +68,7 @@ def check_four_boot_rows(rows=FOUR_BOOT_ROWS) -> list[str]:
 
 def check_p818_slides(path: Path | None = None) -> list[str]:
     if path is None:
-        path = ROOT / "results" / "p818_fw1400_rva_20261118.md"
+        path = ROOT / "details" / "p818_fw1400_rva_20261118.md"
     text = path.read_text(encoding="utf-8")
     rows = re.findall(r"^\| \d+ \| `(0x[0-9a-f]+)` \| `(0x[0-9a-f]+)` \|", text, re.MULTILINE)
     errors: list[str] = []

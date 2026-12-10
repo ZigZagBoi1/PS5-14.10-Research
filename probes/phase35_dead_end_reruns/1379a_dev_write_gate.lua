@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW -- open with write modes, write() ladders, and the cheap unrun calls.
 -- PROBE 1379a: the O_WRONLY gate on /dev nodes, and write() on anything that opens
 --
--- docs/DEVFS_GAP_ANALYSIS_14_10.md section 3, gap 5: "No probe has ever tried O_WRONLY on any
+-- findings/DEVFS_GAP_ANALYSIS_14_10.md section 3, gap 5: "No probe has ever tried O_WRONLY on any
 -- node." Every ioctl sweep in this repository opened O_RDONLY (or O_RDONLY|O_NONBLOCK), and a
 -- driver that checks FWRITE returns EBADF before its d_ioctl runs, so a whole direction of
 -- every driver table may have been invisible. 1038a's "rdonly" lines are exactly that: EBADF
@@ -18,11 +18,11 @@
 -- good - it is the one node a probe must never read). Every length is bounded at 0x1000.
 --
 -- -- prior art:
---   docs/DEVFS_GAP_ANALYSIS_14_10.md (gap 5, gap 6, section 8 traps)
---   results/phase17_new_vectors/1038a_device_read_write_20261103_181643.txt (read-only fds)
---   results/phase17_new_vectors/1067a_notification_write_len_20261104_093517.txt (the ladder)
---   results/phase17_new_vectors/1151a_devfs_open_modes_20261104_120816.txt (modes on refusing nodes)
---   docs/DEVICE_IOCTL_14_10.md (the gc/dce tables)
+--   findings/DEVFS_GAP_ANALYSIS_14_10.md (gap 5, gap 6, section 8 traps)
+--   details/phase17_new_vectors/1038a_device_read_write_20261103_181643.txt (read-only fds)
+--   details/phase17_new_vectors/1067a_notification_write_len_20261104_093517.txt (the ladder)
+--   details/phase17_new_vectors/1151a_devfs_open_modes_20261104_120816.txt (modes on refusing nodes)
+--   findings/DEVICE_IOCTL_14_10.md (the gc/dce tables)
 
 print("=== PROBE 1379a: O_WRONLY GATE AND write() ON /dev ===")
 

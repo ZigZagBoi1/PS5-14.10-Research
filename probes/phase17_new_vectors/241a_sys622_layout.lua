@@ -4,7 +4,7 @@
 -- Context: 55b/55c swept 400+ command codes through 622 and every call came
 -- back 0 with the same dword in the buffer, which was read as "no device
 -- context" and closed the family. The 13.60 analysis of the same handler
--- (results/kernel_handlers/analysis/sys_622_deep.md) recovers a different
+-- (details/kernel_handlers/analysis/sys_622_deep.md) recovers a different
 -- shape: six slots, read as
 --
 --   arg0 cmd (r14d)      arg1 sub-command or device index (r15d)

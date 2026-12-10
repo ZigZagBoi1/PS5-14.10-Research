@@ -1,7 +1,7 @@
 // CRASH_CLASS: LOW
 // PROBE 162: JSC engine fingerprint
 //
-// Context: docs/WEBKIT_FINDINGS.md:27 targets UnlinkedMetadataTable::finalize(),
+// Context: findings/WEBKIT_FINDINGS.md:27 targets UnlinkedMetadataTable::finalize(),
 // whose 32-bit offsets upstream hardened on 2026-08-24 (commits.webkit.org/319678@main,
 // bug 317632). Firmware 14.10 shipped 2026-10-02, five weeks later, so whether this
 // console carries a fixed engine decides whether the whole 4 GB metadata vector is

@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 53d: Recheck CClosure qword offsets, especially the untested +0 field.
--- Reopens: results/47b_cclosure_hijack_20261016_200459.txt; its write loop
+-- Reopens: details/47b_cclosure_hijack_20261016_200459.txt; its write loop
 -- tested {16,24,32,40,48}, while its +0 interpretation conflicts internally.
 -- Each sentinel is restored immediately. This probe does not redirect or call a changed pointer.
 

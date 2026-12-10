@@ -3,14 +3,14 @@
 --              breaking COW? (a page-cache write-through test)
 --
 -- prior art:
---   docs/VM_LAYER_14_10.md §8  — 548 op 2 IS a real vm_map_protect gated on
+--   findings/VM_LAYER_14_10.md §8  — 548 op 2 IS a real vm_map_protect gated on
 --     16 KiB alignment; 1533a measured anon 3->1, 1->2 (WRITE implies READ),
 --     3->0, and prot 7 refused with EACCES (max_prot excludes X).
---   docs/VM_LAYER_14_10.md §17 — the op 0 / op 3 helper masks the OBJECT's
+--   findings/VM_LAYER_14_10.md §17 — the op 0 / op 3 helper masks the OBJECT's
 --     declared max-protection word with `and r9d,0x3f3` (strips EXEC and 0x8).
 --     That mask is NOT applied to an op-2 request: op 2 is limited only by the
 --     entry's own max_protection inside vm_map_protect, which no capture in
---     results/ has measured for a vnode entry. [E] measures it.
+--     details/ has measured for a vnode entry. [E] measures it.
 --   Every op-2 measurement to date used an anonymous mapping, the
 --     `SceGnmTrapData` window, or a carve produced by op 3. A MAP_PRIVATE vnode
 --     mapping — the one entry carrying MAP_ENTRY_NEEDS_COPY — has never been in

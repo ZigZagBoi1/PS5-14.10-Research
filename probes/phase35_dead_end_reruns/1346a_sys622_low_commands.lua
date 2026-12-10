@@ -2,7 +2,7 @@
 -- PROBE 1346a: the 622 commands below 0x100, and the two direct-call commands
 --
 -- Context: sys 622's dispatch was read out of the 13.60 handler body
--- (results/kernel_handlers/asm/sys_622_deep.asm:79-90). The order is:
+-- (details/kernel_handlers/asm/sys_622_deep.asm:79-90). The order is:
 --
 --   7dcdf5  cmp  r14d,0x270          ; command <= 0x270 ?
 --   7dce02  lea  eax,[r14-0x100]     ; 0x100..0x133 ?
@@ -26,12 +26,12 @@
 -- 0xc02050 at 7dd077. Neither has been called with a non-zero arg1.
 --
 -- -- prior art:
---   results/kernel_handlers/analysis/sys_622_deep.md (dispatch, tables, sub-handlers)
---   results/kernel_handlers/asm/sys_622_deep.asm:79-200 (the four jump tables)
+--   details/kernel_handlers/analysis/sys_622_deep.md (dispatch, tables, sub-handlers)
+--   details/kernel_handlers/asm/sys_622_deep.asm:79-200 (the four jump tables)
 --   probes/phase17_new_vectors/241a_sys622_layout.lua (size gate, one cmd per table)
 --   probes/phase17_new_vectors/305a_sys622_unauth.lua (the 15 unauthenticated cmds)
 --   probes/phase17_new_vectors/306a (the same cmds, index 0..15)
---   docs/ATTACK_SURFACE.md:98 and :325 (0x400 group kills after a successful copyin)
+--   findings/ATTACK_SURFACE.md:98 and :325 (0x400 group kills after a successful copyin)
 --
 -- What it asks, safest first:
 --   [A] cmd 0x00..0xFF with arg3 null, so a handler that needs a copyin fails

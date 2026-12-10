@@ -4,7 +4,7 @@
 -- CVE-2026-49418 is a page-list use-after-free in the device pager, and this
 -- project closed it because msync(MS_INVALIDATE) is refused before reaching
 -- vm_object_page_remove on every mapping a game process can create
--- (docs/MSYNC_CVE_2026_49418.md, 58a/58b).  msync is not the only syscall that
+-- (findings/MSYNC_CVE_2026_49418.md, 58a/58b).  msync is not the only syscall that
 -- removes pages from a vm_object.  mmap(477) of /dev/dmem0 is a device-pager
 -- mapping (the driver answers d_mmap and the kernel backs it with a dev pager
 -- object), and madvise is accepted on mappings where msync is refused.
@@ -20,12 +20,12 @@
 --                               pointed at it, which is the UAF this is looking for
 --
 -- Prior art:
---   58a/58b   results/ phase-of-msync (msync MS_INVALIDATE refused everywhere)
---   1396b     results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
---   1397b     results/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt
---   1414a     results/phase36_realargs/1414a_dmem_read_write_20261109_153451.txt
---   docs/DMEM_WINDOW_14_10.md
---   docs/MSYNC_CVE_2026_49418.md
+--   58a/58b   details/ phase-of-msync (msync MS_INVALIDATE refused everywhere)
+--   1396b     details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
+--   1397b     details/phase36_realargs/1397b_dmem_offset_ladder_20261109_142645.txt
+--   1414a     details/phase36_realargs/1414a_dmem_read_write_20261109_153451.txt
+--   findings/DMEM_WINDOW_14_10.md
+--   findings/MSYNC_CVE_2026_49418.md
 
 print("=== PROBE 1440a: MADVISE ON A DEVICE MAPPING ===")
 print("")

@@ -1,6 +1,6 @@
 # Generated offline Ghidra reference exports
 
-See ../../docs/GHIDRA_REFERENCE_VALIDATION_2026-10-18.md and ../../tools/ghidra/README.md.
+See ../../findings/GHIDRA_REFERENCE_VALIDATION_2026-10-18.md and ../../tools/ghidra/README.md.
 
 All material is 13.60-labeled; acquisition authenticity unresolved. C files are
 Ghidra pseudocode with original warnings, not source code or exploit payloads.

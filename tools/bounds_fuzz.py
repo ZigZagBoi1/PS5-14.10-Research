@@ -303,8 +303,8 @@ def format_report(records):
 
 
 def save_report(report, records, stamp=None):
-    """Write the table and a JSON record under results/phase17_new_vectors/."""
-    out_dir = Path("results") / "phase17_new_vectors"
+    """Write the table and a JSON record under details/phase17_new_vectors/."""
+    out_dir = Path("details") / "phase17_new_vectors"
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = stamp or datetime.now().strftime("%Y%m%d_%H%M%S")
     txt_path = out_dir / ("bounds_fuzz_%s.txt" % stamp)
@@ -354,12 +354,12 @@ def main(argv=None):
 
     stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
     if args.save and not args.journal:
-        (Path("results") / "phase17_new_vectors").mkdir(parents=True, exist_ok=True)
-        args.journal = str(Path("results") / "phase17_new_vectors"
+        (Path("details") / "phase17_new_vectors").mkdir(parents=True, exist_ok=True)
+        args.journal = str(Path("details") / "phase17_new_vectors"
                            / ("bounds_fuzz_%s.jsonl" % stamp))
 
     if args.resume and not args.journal:
-        candidates = sorted((Path("results") / "phase17_new_vectors").glob("bounds_fuzz_*.jsonl"))
+        candidates = sorted((Path("details") / "phase17_new_vectors").glob("bounds_fuzz_*.jsonl"))
         if candidates:
             args.journal = str(candidates[-1])
 

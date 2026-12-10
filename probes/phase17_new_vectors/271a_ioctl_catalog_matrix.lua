@@ -4,7 +4,7 @@
 -- Context: PR #74 opened 34 /dev nodes from the game process and ioctl(fd, 0)
 -- returned -1 on all of them without killing: the drivers refuse command 0 but
 -- the ioctl path reaches them. No real command codes were ever tried.
--- The 13.60 kernel text capture (docs/dumps_13.60/kernel_text.bin, KASLR base
+-- The 13.60 kernel text capture (findings/dumps_13.60/kernel_text.bin, KASLR base
 -- 0xffffffff8a9c0000) contains real driver ioctl dispatchers as binary-search
 -- compare chains on the command register. tools/extract_ioctl_catalog.py
 -- extracted 88 direction-bit command codes from 13 dispatchers (groups

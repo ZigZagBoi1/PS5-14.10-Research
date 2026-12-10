@@ -4,12 +4,12 @@
 --
 -- prior art:
 --   probes/phase35_dead_end_reruns/1343a_arg23_classes.lua
---   results/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
+--   details/phase35_dead_end_reruns/1343a_arg23_classes_20261109_101720.txt
 --       (U1,U2,U3) returns 0 for 547, 588, 592, 598, 638, 639, 640 -- seven calls
 --       that accepted three garbage pointers; 20 numbers read arg2, 10 read arg3
---   docs/ARG1_CLASSES_14_10.md   no handler copies anything back from a
+--   findings/ARG1_CLASSES_14_10.md   no handler copies anything back from a
 --       supervisor pointer, but that only tested arg1 and only compared returns
---   docs/SYS_611_613_615_STATS_FAMILY_13_60.md  615's out-pointer on the self path
+--   findings/SYS_611_613_615_STATS_FAMILY_13_60.md  615's out-pointer on the self path
 --   probes/phase17_new_vectors/1194b_601_arg2_write_leak.lua   601 arg2 as a write target
 --
 -- 1343a compared return values. A handler that copies a struct into arg2 and

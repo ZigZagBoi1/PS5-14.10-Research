@@ -1,15 +1,15 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1446b: select(93)/pselect(522) fd_set copy length — guard-page discriminator
 --
--- Context: docs/MEMCPY_PROVENANCE.md section 6 ranks 0x70322d first of seven syscall-reachable
+-- Context: findings/MEMCPY_PROVENANCE.md section 6 ranks 0x70322d first of seven syscall-reachable
 --   `memcpy` sites with a user-flavoured destination and a caller-chosen length:
 --       memcpy(arg2+0x20, arg3, arg4)   -- twelve straight-line instructions, no capacity compare,
 --                                          no branch, payload length then stored as a single BYTE
 --   Its shallowest syscall-reachable route is through syscalls 93 (select) and 522 (pselect)
---   (docs/sysent-names-13.60.csv: `93,select,0x265928`, `522,pselect,0x265ce0`), and the second
+--   (findings/sysent-names-13.60.csv: `93,select,0x265928`, `522,pselect,0x265ce0`), and the second
 --   candidate 0x4ef6e6 `memcpy(*(arg2+0x10), src, len)` sits at depth 2 from the same pair.
 --
---   1446a (results/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) tried to measure
+--   1446a (details/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) tried to measure
 --   the write-back length, but the bitmaps were left pattern-filled (all bits SET), so every call
 --   died with EBADF before touching them and only the timeval changed (changed=4 at offset 0x8000).
 --   That run did record two useful floors: select(8) and pselect(8) both return 3, and
@@ -21,11 +21,11 @@
 --   clamps to FD_SETSIZE reads exactly 128 bytes and never notices the hole.  No set bits are used,
 --   so EBADF cannot mask the result.
 --
--- -- prior art: results/INDEX.md has no select/pselect row with an nfds sweep; 1446a is the only
+-- -- prior art: details/INDEX.md has no select/pselect row with an nfds sweep; 1446a is the only
 --   attempt (its capture is cited above).  probes/phase23_cve_2026/502a_select_close_heavy.lua and
 --   probes/phase34_shm_race/93e2_poll_close_race.lua use select purely as a timing device with
---   nfds = fd + 1.  docs/MEMCPY_PROVENANCE.md:291 (C1) and :346 (C2) are the static leads;
---   docs/DEAD_ENDS.md has no select bullet.
+--   nfds = fd + 1.  findings/MEMCPY_PROVENANCE.md:291 (C1) and :346 (C2) are the static leads;
+--   findings/DEAD_ENDS.md has no select bullet.
 --
 -- Discriminator: for nfds <= 1024 the call must never answer EFAULT; for nfds > 1024 an EFAULT can
 --   only come from reading past the bitmap, i.e. the clamp is missing.

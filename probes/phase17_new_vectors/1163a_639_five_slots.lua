@@ -1,7 +1,7 @@
 -- CRASH_CLASS: SAFE
 -- PROBE 1163a: 639 is localtime_to_utc - its FIVE-slot ABI, its arithmetic, and its lower guard
 --
--- 13.60 body (results/kernel_handlers/decompiled/sys_638.c, the 639 half):
+-- 13.60 body (details/kernel_handlers/decompiled/sys_638.c, the 639 half):
 --   struct { int64_t input; int32_t policy; int32_t pad;
 --            uintptr_t value_out; uintptr_t record_out; uintptr_t correction_out; };
 -- five 8-byte uap slots at +0x00/+0x08/+0x10/+0x18/+0x20, i.e. one more slot than 638.

@@ -21,12 +21,12 @@
 -- reuse test cannot pass merely because the freed block happened to be ours.
 --
 -- Prior art:
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
 --   1428a .../1428a_msfilter_readback_count_20261109_162635.txt
 --       claim 0 -> 0 dwords, 1 -> 32 dwords, 128 -> 4096 dwords written
 --   1429a .../1429a_msfilter_overread_20261109_162726.txt
 --       tail is zero; a 64-group 1-source groom showed no sibling entries
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
 
 print("=== PROBE 1432a: MSFILTER TAIL REUSE TEST ===")
 print("")

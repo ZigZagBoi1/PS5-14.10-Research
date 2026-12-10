@@ -26,7 +26,7 @@
 --     ca12b6         call 0x8ac19900            ; string copy through it
 --
 -- copyin at 0x8ac19280 is (rdi = user source, rsi = kernel destination, rdx = length), per
--- docs/ARG1_CLASSES_14_10.md:308 and its own prologue at 0x8ac192c6 `mov rax,rdi / add rax,rdx`.
+-- findings/ARG1_CLASSES_14_10.md:308 and its own prologue at 0x8ac192c6 `mov rax,rdi / add rax,rdx`.
 -- [2,15] is exactly 0x78/8, so arg3 is the entry count and the struct begins {1, <3|4>, <ptr>}.
 -- Every earlier 601 probe passed a FLAGS WORD in arg3 (1384a's trial() is
 -- `mk(601)(cmd, sptr, flags, 0,0,0)`), so 0 and 1 fell below the bound and 0x20 and 0xC0 above
@@ -53,14 +53,14 @@
 --
 -- -- prior art:
 --   probes/phase35_dead_end_reruns/1384a_sys601_cmd01_payload.lua (trial() puts a flags word in arg3; every shape EINVAL)
---   results/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140012.txt (0x01/0x24 measured against that wrong slot)
---   results/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt (0x11 a1a2 kills; capture ends there)
---   results/phase17_new_vectors/1193a_601_errno_map.lua (the twelve-command errno-0 set)
---   results/phase17_new_vectors/1193c_601_cmd00_write.lua (cmd 00 writes 0x100 at offset 0)
---   results/phase17_new_vectors/1170a_601_cmd00_shape.lua ([00] rv=0 changed=8 first=0)
---   results/phase17_new_vectors/1192a_601_dispatcher_command.lua (skip list 0x03/0x04/0x08/0x0C/0x1B/0x27)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (arg3 is a length; 0x01/0x24 own 0x8b66067f; copy geometry audit)
---   results/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000; the case is ca11ce)
+--   details/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140012.txt (0x01/0x24 measured against that wrong slot)
+--   details/phase35_dead_end_reruns/1383b_sys601_shape_matrix2_20261109_135948.txt (0x11 a1a2 kills; capture ends there)
+--   details/phase17_new_vectors/1193a_601_errno_map.lua (the twelve-command errno-0 set)
+--   details/phase17_new_vectors/1193c_601_cmd00_write.lua (cmd 00 writes 0x100 at offset 0)
+--   details/phase17_new_vectors/1170a_601_cmd00_shape.lua ([00] rv=0 changed=8 first=0)
+--   details/phase17_new_vectors/1192a_601_dispatcher_command.lua (skip list 0x03/0x04/0x08/0x0C/0x1B/0x27)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (arg3 is a length; 0x01/0x24 own 0x8b66067f; copy geometry audit)
+--   details/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000; the case is ca11ce)
 
 print("=== PROBE 1538b: WHICH 601 COMMAND TAKES arg3 AS A LENGTH ===")
 print("")

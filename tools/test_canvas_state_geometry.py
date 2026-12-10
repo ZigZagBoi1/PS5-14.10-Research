@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 class CanvasStateGeometryTests(unittest.TestCase):
     PROBE = ROOT / "probes" / "phase13_webkit" / "p655-canvas-state-boundary-verify.html"
-    DOC = ROOT / "docs" / "CANVAS_STATE_GEOMETRY_14_XX.md"
+    DOC = ROOT / "findings" / "CANVAS_STATE_GEOMETRY_14_XX.md"
 
     def test_probe_exists_and_is_well_formed(self):
         self.assertTrue(self.PROBE.is_file(), "p655 probe file missing")

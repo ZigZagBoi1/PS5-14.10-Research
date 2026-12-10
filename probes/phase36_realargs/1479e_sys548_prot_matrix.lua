@@ -24,11 +24,11 @@
 -- the mask is not the gate and the refusal is deeper.
 --
 -- -- prior art:
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout, +0x13 kill)
---   results/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt (prot 0/1/3/7 EINVAL)
---   results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt (five ops EINVAL)
---   results/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
---   docs/VM_LAYER_14_10.md section 6
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout, +0x13 kill)
+--   details/phase36_realargs/1479c_sys548_protect_foreign_20261109_195337.txt (prot 0/1/3/7 EINVAL)
+--   details/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt (five ops EINVAL)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
+--   findings/VM_LAYER_14_10.md section 6
 
 print("=== PROBE 1479e: SYS 548 PROTECTION MATRIX ===")
 

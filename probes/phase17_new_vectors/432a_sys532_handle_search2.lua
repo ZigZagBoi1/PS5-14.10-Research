@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 432a: the same walk with the argument slots 308a actually used
 --
--- results/kernel_handlers/analysis/sys_532_deep.md recovers the check in full: the checksum
+-- details/kernel_handlers/analysis/sys_532_deep.md recovers the check in full: the checksum
 -- is byte[3] + byte[0] + byte[1] + bits[8:15] + byte[5]*byte[4], compared against bytes
 -- [6:7]; the type index is byte[4] xor 0x6b and must be <= 0xC; the type then selects one
 -- of two key tables, and four bytes XOR-decoded through it give a registration entry ID that

@@ -5,14 +5,14 @@
 --   probes/phase23_cve_2026/524a_vm_ops_deep.lua - the probe the dead end cites;
 --       no capture of it exists (the only file named 524a is a different AIO
 --       probe that ends "=== PROBE 524a INCOMPLETE ===")
---   docs/DEAD_ENDS.md  "sys 653/654/655/660/667/645/648/658/647 all return -1.
+--   findings/DEAD_ENDS.md  "sys 653/654/655/660/667/645/648/658/647 all return -1.
 --       No new VM primitives."
 --   13.60 contracts: 653 (narg=1) page-table attribute modifier, 654 (narg=5)
 --       validated 64 KiB VM range op, 655 (narg=3) range reset companion,
 --       660 dynlib info v2 (module_handle, slot_padding, info_inout),
 --       667 process/thread enumeration, 645 (narg=0), 648 (narg=1 user ptr),
 --       658 descriptor-backed synchronisation, 647 ORBI metadata
---   docs/sysent-names-13.60.csv (all nine names resolve, none is nosys)
+--   findings/sysent-names-13.60.csv (all nine names resolve, none is nosys)
 --
 -- The nine calls are ordered least to most dangerous so that a death is
 -- attributable: every call prints a "CALL" line first, and only 653 (the

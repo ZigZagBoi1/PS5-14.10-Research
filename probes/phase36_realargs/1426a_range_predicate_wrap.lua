@@ -16,11 +16,11 @@
 --   0xFFFFFFFFC0000000 + 0x40000000 = 2^64   (stub page, sum 0)
 --
 -- Measured prior art (all negatives, so this shape has never been run):
---   1342a results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   1342a details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 --         K class: all 11 candidates reject a supervisor pointer (EFAULT/EINVAL/ESRCH)
---   1392a results/phase36_realargs/1392a_sys601_smuggle_20261109_141254.txt
+--   1392a details/phase36_realargs/1392a_sys601_smuggle_20261109_141254.txt
 --         user struct full of kernel addresses: no handler dereferences them
---   docs/ARG1_CLASSES_14_10.md, docs/ARG23_CLASSES_14_10.md
+--   findings/ARG1_CLASSES_14_10.md, findings/ARG23_CLASSES_14_10.md
 --
 -- DISCRIMINATOR. write() is a copyin whose length we choose. If the predicate
 -- wraps, the kernel copies kernel bytes into the socket buffer and the call

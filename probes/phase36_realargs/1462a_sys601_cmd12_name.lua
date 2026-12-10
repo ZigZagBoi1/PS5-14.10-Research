@@ -16,15 +16,15 @@
 --   handle, which would open a device-object path inside a handler that otherwise looks closed.
 --
 --   The 13.60 body has a magic-gated branch that copies a caller struct into proc+0x578..0x590
---   (docs/dumps_13.60/kernel_text.bin VA 0xffffffff8b6614c0) but 1460a showed the magic does not
+--   (findings/dumps_13.60/kernel_text.bin VA 0xffffffff8b6614c0) but 1460a showed the magic does not
 --   open it, so this probe does not rely on that branch.
 --
 -- -- prior art:
---   results/phase36_realargs/1461a_sys601_matrix_tail_20261109_175346.txt (the rows above)
---   results/phase36_realargs/1460a_sys601_magic_tag_20261109_175209.txt (magic does not open 0x12)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (EINVAL shape)
---   results/phase36_realargs/1383a_601_command_matrix_*.txt
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/phase36_realargs/1461a_sys601_matrix_tail_20261109_175346.txt (the rows above)
+--   details/phase36_realargs/1460a_sys601_magic_tag_20261109_175209.txt (magic does not open 0x12)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (EINVAL shape)
+--   details/phase36_realargs/1383a_601_command_matrix_*.txt
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 
 print("=== PROBE 1462a: SYS 601 COMMAND 0x12 AND NAMES ===")
 print("")

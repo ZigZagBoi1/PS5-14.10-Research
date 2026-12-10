@@ -12,7 +12,7 @@ three lines that can be checked against each other without a PS5:
 This tool pairs those lines per log, decodes the eight slots, and checks:
 
   * the VP-relative slot deltas published in
-    ``docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`` (issue #295's slot-0
+    ``findings/DATA_GATHER_FAIL_CLOSED_2026-11-25.md`` (issue #295's slot-0
     question can therefore be answered from captured evidence, offline);
   * the deleting-destructor pair (S1 == S0 + 0x30) and the ICF fold
     (S2 == S4 == S5);
@@ -47,7 +47,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_LOG_DIR = ROOT / "tools" / "browser_runner" / "beacon_logs"
 
-# Source-derived fingerprint (docs/DATA_GATHER_FAIL_CLOSED_2026-11-25.md).
+# Source-derived fingerprint (findings/DATA_GATHER_FAIL_CLOSED_2026-11-25.md).
 # These are VP-relative deltas: slide-invariant, but NOT an absolute RVA.
 REF_DELTAS = (
     0x1710B78,  # S0 / fontLoaded

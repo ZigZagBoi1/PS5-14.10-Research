@@ -1,12 +1,12 @@
 -- CRASH_CLASS: MODERATE -- 601 cmd 0x1B is recorded in the corpus as a loader-killer at
--- docs/MDBG_601_COMMAND_MAP_14_10.md:54, but the 13.60 body is fully decoded below and every
+-- findings/MDBG_601_COMMAND_MAP_14_10.md:54, but the 13.60 body is fully decoded below and every
 -- path in it is either a copyin, a store into a 0xd8-byte kernel object, or a return code.
 -- A kill is possible and costs one relaunch; the run is one probe on an otherwise idle console.
 -- PROBE 1541a: 601 cmd 0x1B is a name-gated, caller-controlled qword write. Measure it.
 --
--- Context. 601 cmd 0x1B was closed twice: docs/SYS601_SECOND_STAGE_14_10.md called the
+-- Context. 601 cmd 0x1B was closed twice: findings/SYS601_SECOND_STAGE_14_10.md called the
 -- ctx+0xf0 write family unreachable because ctx+0xf0 is a 0/1 flag (it is not - see the
--- correction section of docs/MDBG_601_COMMAND_MAP_14_10.md), and the command map lists 0x1B
+-- correction section of findings/MDBG_601_COMMAND_MAP_14_10.md), and the command map lists 0x1B
 -- itself as LOADER-DEAD from 1355a. The 13.60 body at VA 0x8b6610db (dumps print with base
 -- 0x8a9c0000, so it appears as ca10db) says something much more specific:
 --
@@ -29,7 +29,7 @@
 -- +0x70/+0x78/+0x80/+0x88, +0x90/+0x98/+0xa0/+0xa8 and a dword at +0xd0 - every one inside
 -- 0xd8, and every source is a qword of the struct the caller supplied at arg2.
 --
--- The nine channel names, read out of docs/dumps_13.60/kernel_data.bin (base 0xffffffff8b9c0000):
+-- The nine channel names, read out of findings/dumps_13.60/kernel_data.bin (base 0xffffffff8b9c0000):
 --   0x8bd1965f "Sce.PSM:AppName"        len 0x10 -> code 1
 --   0x8bd42c26 "Sce.PSM:SdbInfo"        len 0x10 -> code 2
 --   0x8bce51a9 "Sce.PSM:LogArea"        len 0x10 -> code 3
@@ -55,12 +55,12 @@
 -- sentinel cannot be dereferenced; using a kernel address here would risk nothing gained.
 --
 -- -- prior art:
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B LOADER-DEAD row, and the get-or-create correction)
---   docs/SYS601_SECOND_STAGE_14_10.md (the ctx+0xf0 family this supersedes)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (the capture that ends at "calling 0x1B")
---   results/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (the arg3 delta sweep)
---   results/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000)
---   docs/dumps_13.60/kernel_dump_manifest.json (data base 0xffffffff8b9c0000)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B LOADER-DEAD row, and the get-or-create correction)
+--   findings/SYS601_SECOND_STAGE_14_10.md (the ctx+0xf0 family this supersedes)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (the capture that ends at "calling 0x1B")
+--   details/phase36_realargs/1538b_sys601_length_owner_sweep_20261110_154233.txt (the arg3 delta sweep)
+--   details/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000)
+--   findings/dumps_13.60/kernel_dump_manifest.json (data base 0xffffffff8b9c0000)
 
 print("=== PROBE 1541a: 601 cmd 0x1B, NAME-GATED CALLER-QWORD WRITE ===")
 print("")

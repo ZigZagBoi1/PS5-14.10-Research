@@ -2,7 +2,7 @@
 -- PROBE 1442a: is the GPU MMIO register aperture mappable through /dev/dmem0?
 --
 -- The dmem offset is used as a GPU physical address with no translation
--- (scout DmemDriver, docs/DMEM_WINDOW_14_10.md), and the throughput of the whole
+-- (scout DmemDriver, findings/DMEM_WINDOW_14_10.md), and the throughput of the whole
 -- window is 0..0x110000000 plus a small read-only window at 64 GiB.  Page 0 of
 -- the window holds GPU *addresses*, not register values: the first dwords are
 -- 80000000C0012800 and 80000000C0001200, i.e. pointers into the GPU's 0x8000_0000
@@ -19,10 +19,10 @@
 -- a register that blocks, so each page prints its offset before the read.
 --
 -- Prior art:
---   1410a  results/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
+--   1410a  details/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt
 --   116a   probes/phase22_threaded_races/116a_gpu_register_map.lua
---   1397g  results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt
---   docs/DMEM_WINDOW_14_10.md
+--   1397g  details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1442a: DMEM MMIO APERTURE SWEEP ===")
 print("")

@@ -2,18 +2,18 @@
 -- PROBE 1362a: what does sys 547 actually fill in the region record?
 --
 -- 1361a asked 547 for every 64 KB block of the eboot text and got prot=0 for all
--- of them (results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt),
+-- of them (details/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt),
 -- so the record layout this probe assumed is wrong or the call needs a shape it
 -- did not use. 1343b measured `0=U1 4=3 8=U2 c=3` on a page we had just mmapped
--- (docs/ARG23_CLASSES_14_10.md:74). Here we ask about addresses whose protection
+-- (findings/ARG23_CLASSES_14_10.md:74). Here we ask about addresses whose protection
 -- is known independently - a fresh memory.alloc buffer (prot 3), the GPU mmap
 -- (prot 3), the eboot text base from 593 (prot 5 per CLAUDE.md: only p=0x3 and
 -- p=0x5 are readable) - and print the whole 0x40-byte record for each, plus one
 -- 3-argument variant to see whether a size slot changes the answer.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt
---   docs/ARG23_CLASSES_14_10.md:65-84 (the seven writers, 547 record)
+--   details/phase35_dead_end_reruns/1361a_eboot_gadgets_dword_20261109_113907.txt
+--   findings/ARG23_CLASSES_14_10.md:65-84 (the seven writers, 547 record)
 --   probes/phase17_new_vectors/114a_secC.lua:264-272
 
 print("=== PROBE 1362a: SYS 547 RECORD SHAPE ===")

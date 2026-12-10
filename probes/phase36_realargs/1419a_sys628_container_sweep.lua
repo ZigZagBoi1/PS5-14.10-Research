@@ -2,12 +2,12 @@
 -- PROBE 1419a: 628 mmap_dmem across every container index and a physical-address ladder
 --
 -- prior art:
---   results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
+--   details/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
 --     628(phys,0x4000) for phys 0x100000000 / 0x200000000 / 0x1000000000 -> -1 EBUSY(16).
---   results/phase35_dead_end_reruns/1330a_mmap_dmem_flags_20261022_*.txt and 331a
+--   details/phase35_dead_end_reruns/1330a_mmap_dmem_flags_20261022_*.txt and 331a
 --     628 refused every shape (descriptor -1, dmem0 fd, zero fd, 0, three protections,
 --     flag 0x40, a nonzero address hint and two offsets); those probes varied arg1.
---   docs/DMEM_628_AND_SYSCALL_585_14_10.md
+--   findings/DMEM_628_AND_SYSCALL_585_14_10.md
 --     628 takes (phys, len, container_idx, flags, extra_bits, extra_addr); len >= 0x4000 and
 --     16 KiB aligned; container index < 0x15; idx = 0xFFFFFFFF skips the lookup and makes the
 --     worker store curthread at container_table-0xE8.
@@ -21,7 +21,7 @@
 --     uap[5] = extra, must be < 0x4000
 --     then 0x8ad833e0, and the range is checked against the container record
 --     (record +0x20 base, +0x28 end, +0x69 state byte, +0x48/+0x50 descriptor range)
---   docs/SYSENT... 586 dmem_container: 586(n) for n != -1 does priv_check(td,0x2ad) and then
+--   findings/SYSENT... 586 dmem_container: 586(n) for n != -1 does priv_check(td,0x2ad) and then
 --     writes proc+0x5c4 = n for n <= 4 and record+0x38 != 0; 586(-1) returns 0 without the
 --     check.  proc+0x5c4 in {1,2,3} sets td+0x408 = 1.
 --

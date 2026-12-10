@@ -1,20 +1,20 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1446c: select(93)/pselect(522) fd_set copy length — corrected instrument
 --
--- Context: docs/MEMCPY_PROVENANCE.md:291 lists 0x70322d as the highest-ranked unchecked memcpy —
+-- Context: findings/MEMCPY_PROVENANCE.md:291 lists 0x70322d as the highest-ranked unchecked memcpy —
 --   `memcpy(arg2+0x20, arg3, arg4)` in twelve straight-line instructions with no capacity compare
 --   and no branch, the payload length then stored into a single BYTE.  Its shallowest
 --   syscall-reachable route is syscalls 93 (select) and 522 (pselect) per
---   docs/sysent-names-13.60.csv (`93,select,0x265928`, `522,pselect,0x265ce0`); candidate 0x4ef6e6
+--   findings/sysent-names-13.60.csv (`93,select,0x265928`, `522,pselect,0x265ce0`); candidate 0x4ef6e6
 --   `memcpy(*(arg2+0x10), src, len)` is at depth two from the same pair.  If 14.10 hands the caller's
 --   nfds straight to an fd_set copy, nfds is an attacker-chosen copy length with no race.
 --
 --   Two earlier attempts are recorded and both were instrumentation failures, not measurements:
---     * 1446a (results/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) left the
+--     * 1446a (details/phase36_realargs/1446a_select_fdset_bound_20261109_170718.txt) left the
 --       bitmaps pattern-filled, so every call answered EBADF before touching them and only the
 --       timeval changed (changed=4 at offset 0x8000).  It did establish two floors: select(8) and
 --       pselect(8) both return 3, and select(0xFFFFFFFFFFFFFFFF,...) returns 0, not EINVAL.
---     * 1446b (results/phase36_realargs/1446b_select_fdset_guard_20261109_170934.txt) put the bitmap
+--     * 1446b (details/phase36_realargs/1446b_select_fdset_guard_20261109_170934.txt) put the bitmap
 --       flush against a munmapped page and answered EFAULT at EVERY nfds including 1, so the hole
 --       was reached even for an 8-byte copy — i.e. the EFAULT was not produced by the fd_set length
 --       and the instrument was invalid.  It also faulted in userland (a raw mcontext dump appears in
@@ -27,7 +27,7 @@
 --
 -- -- prior art: 1446a and 1446b above are the only select/pselect length attempts in the tree;
 --   probes/phase23_cve_2026/502a_select_close_heavy.lua and probes/phase34_shm_race/93e2_poll_close_race.lua
---   use select only as a timing device with nfds = fd + 1.  docs/DEAD_ENDS.md has no select bullet.
+--   use select only as a timing device with nfds = fd + 1.  findings/DEAD_ENDS.md has no select bullet.
 --
 -- Discriminator: EFAULT at nfds <= 1024 is impossible for a correct kernel (8 bytes copied into a
 --   mapped page), so any EFAULT there means the copy length is not nd/8.  EFAULT only above 1024,

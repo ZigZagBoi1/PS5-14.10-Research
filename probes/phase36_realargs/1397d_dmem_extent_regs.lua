@@ -15,9 +15,9 @@
 --      store into an unknown GC register costs a console power cycle.
 --
 -- -- prior art:
---   results/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs map, all writable)
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (0x1000 page is real RAM)
---   docs/DEAD_ENDS.md (/dev/dmem0 bullet: "phys 0 = GPU HW reg 0x80000000_C0012800")
+--   details/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs map, all writable)
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (0x1000 page is real RAM)
+--   findings/DEAD_ENDS.md (/dev/dmem0 bullet: "phys 0 = GPU HW reg 0x80000000_C0012800")
 
 print("=== PROBE 1397d: dmem EXTENT + REGISTER PAGE ===")
 

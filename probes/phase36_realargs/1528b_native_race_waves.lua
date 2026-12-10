@@ -39,7 +39,7 @@
 -- prior art: probes/phase36_realargs/1517a_sys548_op3_race_bisect.lua (Lua thread cannot race)
 -- prior art: probes/phase36_realargs/1518a_child_thread_stability.lua (Lua thread dies alone)
 -- prior art: probes/phase36_realargs/1528a_native_race_op3_munmap.lua (single-wave version, 1 collision)
--- prior art: docs/DEVICE_WINDOW_14_10.md section 9-11
+-- prior art: findings/DEVICE_WINDOW_14_10.md section 9-11
 
 print("=== PROBE 1528b: sustained munmap vs 548 op 3 ===")
 print("")

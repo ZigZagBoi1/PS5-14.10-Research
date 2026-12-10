@@ -23,7 +23,7 @@
 -- (Sys 624, the VM-operation counter, is also sampled: it moves +5 per mmap
 -- and proves the counter is live, but gettimeofday does not touch it.)
 --
--- Layout: docs/THR_CREATE_430_CONTEXT.md §5 — gates +0x108=0x480,
+-- Layout: findings/THR_CREATE_430_CONTEXT.md §5 — gates +0x108=0x480,
 -- +0x110=0x10000, +0x0d0=0; CS +0x0c0, RIP +0x0e0, RSP +0x0f8, SS +0x100;
 -- rdi..r15 at +0x048..+0x0B8.
 

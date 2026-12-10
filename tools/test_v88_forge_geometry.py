@@ -17,7 +17,7 @@ class V88ForgeGeometryTests(unittest.TestCase):
     P578 = ROOT / "probes" / "phase13_webkit" / "p578-vtable-slot-discrimination.html"
     P579 = ROOT / "probes" / "phase13_webkit" / "p579-wrapper-slot-sweep.html"
     P582 = ROOT / "probes" / "phase13_webkit" / "p582-table-geometry-discrim.html"
-    DOC = ROOT / "docs" / "V88_FORGE_GEOMETRY_RECONCILIATION.md"
+    DOC = ROOT / "findings" / "V88_FORGE_GEOMETRY_RECONCILIATION.md"
 
     def test_probes_exist(self):
         self.assertTrue(self.P578.is_file(), "p578 probe file missing")

@@ -20,7 +20,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DUMPS = os.path.join(ROOT, "docs", "dumps_13.60")
+DUMPS = os.path.join(ROOT, "findings", "dumps_13.60")
 TEXT = open(os.path.join(DUMPS, "kernel_text.bin"), "rb").read()
 TEXT_SIZE = len(TEXT)
 SYSCALL_RANGE = range(532, 677)

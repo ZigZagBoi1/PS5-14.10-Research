@@ -22,10 +22,10 @@
 -- container_table-0xE8 and panics).  len is always 0x4000 and 0x4000-aligned.
 --
 -- Prior art:
---   1436a results/phase36_realargs/1436a_mmap_dmem_phys_sweep_20261109_164617.txt
---   1409a results/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
---   docs/DMEM_628_AND_SYSCALL_585_14_10.md
---   docs/DMEM_WINDOW_14_10.md
+--   1436a details/phase36_realargs/1436a_mmap_dmem_phys_sweep_20261109_164617.txt
+--   1409a details/phase36_realargs/1409a_637_dmem_ceiling_20261109_152941.txt
+--   findings/DMEM_628_AND_SYSCALL_585_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1437a: 628 WITH A LIVE DMEM DESCRIPTOR ===")
 print("")

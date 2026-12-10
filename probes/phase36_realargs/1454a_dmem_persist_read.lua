@@ -14,9 +14,9 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1453a_dmem_persist_write.lua   (this probe's write half)
---   results/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the original header bytes)
---   results/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (page 0/0xF/0x11 heads)
---   docs/DMEM_WINDOW_14_10.md
+--   details/phase36_realargs/1397g_dmem_f000_dump_20261109_143115.txt (the original header bytes)
+--   details/phase36_realargs/1397i_dmem_block_checksum_20261109_143254.txt (page 0/0xF/0x11 heads)
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1454a: DMEM BLOCK PERSISTENCE (READ) ===")
 print("")

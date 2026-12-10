@@ -14,7 +14,7 @@
 --   The natural guard is "len must equal sizeof(xsave)" or a clamp; a port that lost it hands out
 --   whatever follows the fp save area.
 --
--- -- prior art: sysarch 129/130 in docs/ATTACK_SURFACE.md and CLAUDE.md ("129 is SET_FSBASE,
+-- -- prior art: sysarch 129/130 in findings/ATTACK_SURFACE.md and CLAUDE.md ("129 is SET_FSBASE,
 --   calling with 0 crashes userland; real GET_GSBASE is 130"); no probe file in the tree calls 166
 --   with any other command (grep for make_syscall(166) finds only the 129/130 shape).
 --

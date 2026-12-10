@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pins for the umtx(454) evidence correction and probe 110a/82a.
 
-docs/UMTX_454_EVIDENCE.md claims that (a) the phase-1/2 "umtx" probes called
+findings/UMTX_454_EVIDENCE.md claims that (a) the phase-1/2 "umtx" probes called
 syscall 557, (b) the 13.60 capture labels 454 as _umtx_op and 557 as
 namedobj_create, (c) 56i2's section [F] is the only saved 454 execution, and
 (d) probe 110a issues the never-exercised SHM/ROBUST_LISTS calls with FreeBSD
@@ -16,12 +16,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NOTE = ROOT / "docs" / "UMTX_454_EVIDENCE.md"
-CAPTURE = ROOT / "docs" / "sysent-names-13.60.csv"
-ATTACK = ROOT / "docs" / "ATTACK_SURFACE.md"
-INDEX = ROOT / "docs" / "PROBE_INDEX.md"
+NOTE = ROOT / "findings" / "UMTX_454_EVIDENCE.md"
+CAPTURE = ROOT / "findings" / "sysent-names-13.60.csv"
+ATTACK = ROOT / "findings" / "ATTACK_SURFACE.md"
+INDEX = ROOT / "findings" / "PROBE_INDEX.md"
 CHANGELOG = ROOT / "CHANGELOG.md"
-CORRECTIONS = ROOT / "docs" / "DEAD_ENDS_REFERENCE.md"
+CORRECTIONS = ROOT / "findings" / "DEAD_ENDS_REFERENCE.md"
 GUIDE = ROOT / "CLAUDE.md"
 
 PROBE_04 = ROOT / "probes" / "phase1_identity_layout" / "04_kernel_surface.lua"
@@ -33,8 +33,8 @@ PROBE_82A = ROOT / "probes" / "phase17_new_vectors" / "82a_umtx_exploit_vectors.
 PROBE_110A = ROOT / "probes" / "phase19_umtx_454" / "110a_umtx_shm_reachability.lua"
 PROBE_56I = ROOT / "probes" / "phase14_final_push" / "56i_unconventional_kaslr.lua"
 PROBE_56I2 = ROOT / "probes" / "phase14_final_push" / "56i2_kaslr_auxv_stack.lua"
-RESULT_56I = ROOT / "results" / "phase14_final_push" / "56i_unconventional_kaslr_20261018_115126.txt"
-RESULT_56I2 = ROOT / "results" / "phase14_final_push" / "56i2_kaslr_auxv_stack_20261018_115541.txt"
+RESULT_56I = ROOT / "details" / "phase14_final_push" / "56i_unconventional_kaslr_20261018_115126.txt"
+RESULT_56I2 = ROOT / "details" / "phase14_final_push" / "56i2_kaslr_auxv_stack_20261018_115541.txt"
 
 
 def read(path):
@@ -68,7 +68,7 @@ class Phase2MislabelTests(unittest.TestCase):
         self.assertIn("if ok4 then shm_results.destroy_ok", source)
 
     def test_probe_10_analysis_block_is_in_the_capture(self):
-        result = ROOT / "results" / "phase2_kernel_objects" / "10_umtx_stress_20261015_190047.txt"
+        result = ROOT / "details" / "phase2_kernel_objects" / "10_umtx_stress_20261015_190047.txt"
         text = read(result)
         self.assertIn("SHM double-destroy + lookup after = OK", text)
         self.assertIn("oversized robust: ACCEPTED(!)", text)
@@ -216,7 +216,7 @@ class Probe82aRepairTests(unittest.TestCase):
             self.source)
 
     def test_header_documents_the_correction(self):
-        self.assertIn("docs/UMTX_454_EVIDENCE.md", self.source)
+        self.assertIn("findings/UMTX_454_EVIDENCE.md", self.source)
 
 
 class DocumentationTests(unittest.TestCase):
@@ -258,10 +258,10 @@ class DocumentationTests(unittest.TestCase):
 
     def test_claude_guide_correction_exists(self):
         # CLAUDE.md was removed upstream; the umtx-557 correction now lives in
-        # docs/DEAD_ENDS_REFERENCE.md (checked below). Read the guide only when
+        # findings/DEAD_ENDS_REFERENCE.md (checked below). Read the guide only when
         # present so its absence does not short-circuit the canonical check.
         guide_text = read(GUIDE) if GUIDE.exists() else ""
-        dead_ends = ROOT / "docs" / "DEAD_ENDS_REFERENCE.md"
+        dead_ends = ROOT / "findings" / "DEAD_ENDS_REFERENCE.md"
         combined = guide_text + (read(dead_ends) if dead_ends.exists() else "")
         self.assertIn('The "umtx" probes called syscall 557', combined)
 

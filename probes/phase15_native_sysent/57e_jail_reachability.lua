@@ -12,7 +12,7 @@
 -- What this probe measures on 14.10: whether any of those four numbers has a
 -- real handler. A nosys slot returns -1 (ENOSYS) for every argument shape; a
 -- real handler returns something structured or crashes. This does NOT attempt
--- the double-release from CVE-2026-49419; see docs/CVE-2026-49419-PS5-14.10.md.
+-- the double-release from CVE-2026-49419; see findings/CVE-2026-49419-PS5-14.10.md.
 --
 -- Numbers are stable across FreeBSD 9-era numbering; 13.60 evidence is context
 -- for 14.10, not proof about it.

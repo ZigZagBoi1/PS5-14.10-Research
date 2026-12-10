@@ -4,14 +4,14 @@
 Usage::
 
     python tools/gen_presence_map.py            # print the table
-    python tools/gen_presence_map.py --write    # update docs/SYSENT_PRESENCE_14_10.md
+    python tools/gen_presence_map.py --write    # update findings/SYSENT_PRESENCE_14_10.md
 
 Every sweep writes one JSON record per run (`--save`), so the map is a derived
 artifact and this keeps it in step with the captures instead of with memory of
 them. For each syscall the newest record wins: `RETURNED` means the call completed
 and reports the return value, `KILLED_IN_CALL` means it took the process down, which
 is *not* proof of an absent slot - a handler that faults or refuses the arguments
-does the same (docs/SYSCALL_ABSENT_VS_LETHAL.md). Names come from the 13.60 sysent capture and
+does the same (findings/SYSCALL_ABSENT_VS_LETHAL.md). Names come from the 13.60 sysent capture and
 label the slot, not the handler body.
 """
 
@@ -22,8 +22,8 @@ import json
 import os
 import re
 
-DOC = os.path.join("docs", "SYSENT_PRESENCE_14_10.md")
-NAMES = os.path.join("docs", "sysent-names-13.60.csv")
+DOC = os.path.join("findings", "SYSENT_PRESENCE_14_10.md")
+NAMES = os.path.join("findings", "sysent-names-13.60.csv")
 START = "<!-- presence-table:start -->"
 END = "<!-- presence-table:end -->"
 
@@ -41,7 +41,7 @@ def load_names(path=NAMES):
     return names
 
 
-def load_measurements(pattern="results/**/syscall_isolation_sweep_*.json"):
+def load_measurements(pattern="details/**/syscall_isolation_sweep_*.json"):
     """Return {number: (started_at, status, ret)} keeping the newest per number."""
     best = {}
     for path in glob.glob(pattern, recursive=True):
@@ -111,7 +111,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--write", action="store_true",
                         help="replace the table inside %s" % DOC)
-    parser.add_argument("--pattern", default="results/**/syscall_isolation_sweep_*.json")
+    parser.add_argument("--pattern", default="details/**/syscall_isolation_sweep_*.json")
     args = parser.parse_args(argv)
 
     names = load_names()

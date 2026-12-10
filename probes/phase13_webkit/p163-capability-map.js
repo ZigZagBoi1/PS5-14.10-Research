@@ -1,7 +1,7 @@
 // CRASH_CLASS: LOW
 // PROBE 163: browser capability map
 //
-// Context: docs/WEBKIT_FINDINGS.md lists WebAssembly, SharedArrayBuffer, WebGL,
+// Context: findings/WEBKIT_FINDINGS.md lists WebAssembly, SharedArrayBuffer, WebGL,
 // WebAudio, IndexedDB and ServiceWorker as unavailable, and says the JIT is disabled
 // with only LLInt running. That list is inherited prose with no artifact behind it,
 // and it decides which bug classes are worth hunting at all: a JIT bug is only

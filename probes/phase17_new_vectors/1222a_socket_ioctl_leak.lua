@@ -2,7 +2,7 @@
 -- PROBE 1222a: socket-level ioctl and the Sony socket extensions, scanned for kernel pointers.
 --
 -- Upstream's open row O10 says the ioctl sweep tested /dev nodes but never socket descriptors
--- (docs/2026-10-25/README.md:73). This corpus separately recorded that syscall 54 "never resolves
+-- (findings/2026-10-25/README.md:73). This corpus separately recorded that syscall 54 "never resolves
 -- the descriptor - ENOTTY even for fd 9999", which would make the socket ioctl space unreachable.
 -- Both cannot be right. FIONBIO is the cheapest discriminator: it either sets O_NONBLOCK on a real
 -- socket or returns ENOTTY.

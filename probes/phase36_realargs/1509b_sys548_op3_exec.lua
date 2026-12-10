@@ -17,12 +17,12 @@
 -- belongs in a follow-up once the protection readback is known.
 --
 -- 0x10 / 0x20 / 0x33 are skipped on purpose: 1481g measured prot 0x10 on an
--- anonymous page killing or wedging the process (results/.../1481g_*_202102.txt).
+-- anonymous page killing or wedging the process (details/.../1481g_*_202102.txt).
 --
--- prior art: results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
---            results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt
---            results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt
---            results/phase36_realargs/1496a_sys548_prot6_exec_20261109_220652.txt
+-- prior art: details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
+--            details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt
+--            details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt
+--            details/phase36_realargs/1496a_sys548_prot6_exec_20261109_220652.txt
 
 print("=== PROBE 1509b: 548 op3 PROTECTION MATRIX (anonymous) ===")
 print("")

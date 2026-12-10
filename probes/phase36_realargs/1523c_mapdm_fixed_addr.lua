@@ -3,11 +3,11 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1522b_mapdm_fcall_offsets.lua
---     results/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
+--     details/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
 --   probes/phase36_realargs/1523a_mapdm_prot_matrix.lua
---     results/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
+--     details/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
 --   probes/phase36_realargs/1523b_mapdm_fault_attribution.lua
---     results/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235053.txt
+--     details/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235053.txt
 --     -> libkernel+0x15020 is sceKernelMapDirectMemory by behaviour: a zero-length request
 --        returns Sony status 0x80020016 and the process survives. ANY request with a real
 --        length takes SIGSEGV 0x0b -- with the payload's own prot 0x33 / flags 0x400000 pair,

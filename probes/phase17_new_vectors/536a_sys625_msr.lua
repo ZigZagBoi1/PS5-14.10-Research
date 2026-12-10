@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 536a: sys 625 has never been called
 --
--- Context: results/kernel_handlers/analysis says sys 625 is narg=4
+-- Context: details/kernel_handlers/analysis says sys 625 is narg=4
 -- (command, domain, index, value), writes the caller's 64-bit value to
 -- 0xc0010231 / 0xc0010240 / 0xc0010188 + 2*index, accepts (command-1) <= 22,
 -- and reads no credential in its root. Probes 54a2 and 54k called 626 and 567

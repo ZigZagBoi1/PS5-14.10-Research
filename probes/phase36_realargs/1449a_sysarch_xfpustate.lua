@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1449a: sysarch(165) command 132 with a caller-governed length
 --
--- Context: the sysarch family is syscall 165 (docs/sysent-names-13.60.csv row 165, "sysarch",
+-- Context: the sysarch family is syscall 165 (findings/sysent-names-13.60.csv row 165, "sysarch",
 --   handler_rva 0x265a18).  NOTE: 166 is rtprio, and probe 1448a called 166 by mistake -- it died on
 --   its first call because rtprio was handed a struct pointer as its pid argument.  Nothing in 1448a
 --   is a measurement of sysarch.
@@ -21,7 +21,7 @@
 -- -- prior art: probes/phase10_untested_theories/43c_sysarch_gsbase.lua (calls 165 with 128/130/132;
 --   132 gets a zeroed buffer and no length field), probes/phase9_kaslr_defeat/42c_kaslr_deep.lua
 --   (GET_FSBASE returned 0x881068080), probes/phase17_new_vectors/87e_fsbase_safe.lua (165 with 130),
---   probes/phase17_new_vectors/80f_get_current_cs.lua (165 with 128/130), docs/ATTACK_SURFACE.md.
+--   probes/phase17_new_vectors/80f_get_current_cs.lua (165 with 128/130), findings/ATTACK_SURFACE.md.
 --   No probe has ever passed a length argument to 132 or called 131.
 --
 -- Discriminator: [B] asks for 0x40, 0x200, 0x240, 0x280, 0x400, 0x800, 0x1000 and 0x2000 bytes in

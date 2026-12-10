@@ -5,7 +5,7 @@
 -- every sub-command and size, so a packed handle in the input buffer is
 -- rejected before the object lookup.
 --
--- results/kernel_handlers/analysis/sys_532_deep.md section 5:
+-- details/kernel_handlers/analysis/sys_532_deep.md section 5:
 --   checksum = byte[3] + byte[0] + byte[1] + byte[2] + byte[5]*byte[4]
 --   low 16 bits of that must equal bytes [6:7]
 --   byte[4] xor 0x6b must be <= 0xC (the type index)

@@ -41,13 +41,13 @@
 -- either way, because the first bad delete already breaks.
 --
 -- Prior art:
---   results/phase36_realargs/1547a_dmem_frame_straddle_20261110_165645.txt (dmem 547 flags = 0x10020)
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 MAP_FIXED splits an anon entry)
---   results/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (anon/carved flags = 0x610020)
---   results/phase36_realargs/1544a_munmap_pte_scope_20261110_162901.txt (precise split, page size 0x4000)
---   results/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt (op 3 with MAP_FIXED works)
---   results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (device frames are per-frame)
---   docs/VM_LAYER_14_10.md sections 14-15, docs/DMEM_WINDOW_14_10.md section 6
+--   details/phase36_realargs/1547a_dmem_frame_straddle_20261110_165645.txt (dmem 547 flags = 0x10020)
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 MAP_FIXED splits an anon entry)
+--   details/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (anon/carved flags = 0x610020)
+--   details/phase36_realargs/1544a_munmap_pte_scope_20261110_162901.txt (precise split, page size 0x4000)
+--   details/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt (op 3 with MAP_FIXED works)
+--   details/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (device frames are per-frame)
+--   findings/VM_LAYER_14_10.md sections 14-15, findings/DMEM_WINDOW_14_10.md section 6
 --
 -- WHAT THIS CANNOT SHOW. 547 reports an entry's address range, protection and flags, not the object
 -- behind it, so a replace that produced an identical record would be invisible -- flags is the field
@@ -91,7 +91,7 @@ local function str_addr(s)
 end
 
 -- 547's record is {start_lo, start_hi, end_lo, end_hi, prot, flags} at 0x18 bytes (1362a; corrected
--- in docs/ARG23_CLASSES_14_10.md:74 -- the old +0x04 "prot" was the high dword of the start).
+-- in findings/ARG23_CLASSES_14_10.md:74 -- the old +0x04 "prot" was the high dword of the start).
 local REC = memory.alloc(0x40)
 local function rec(addr)
     for i = 0, 0x3C, 4 do pcall(function() memory.write_dword(REC + i, 0xDEADBEEF) end) end

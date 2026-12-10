@@ -210,7 +210,7 @@ def main():
     t_arp.join(timeout=5)
 
     ts = time.strftime("%Y%m%d_%H%M%S")
-    res = os.path.join(ROOT, "results", f"40_tcp_connectback_{ts}.txt")
+    res = os.path.join(ROOT, "details", f"40_tcp_connectback_{ts}.txt")
     with open(res, "wb") as f:
         f.write(out)
     print(f"[*] saved: {res}")

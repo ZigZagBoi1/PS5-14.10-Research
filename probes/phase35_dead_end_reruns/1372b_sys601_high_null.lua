@@ -2,7 +2,7 @@
 -- retry pass runs last so a kill there costs no earlier row
 -- PROBE 1372b: finish the 601 command map, and look for the 0x1000 copyout block
 --
--- 1372a (results/phase35_dead_end_reruns/1372a_sys601_high_commands_20261109_124039.txt)
+-- 1372a (details/phase35_dead_end_reruns/1372a_sys601_high_commands_20261109_124039.txt)
 -- measured: 0x10 arg2=0 -> -1 (no write), 0x1C arg2=0 -> -1 (no write), 0x1C arg2=valid
 -- pointer -> process death with no further output. 1371a had already died at 0x1C with a
 -- pointer in arg2, so 0x1C reads its second argument as a pointer and faults after the
@@ -19,10 +19,10 @@
 -- arg1, the buffer never written between the uma allocation and the copyout.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (the block)
---   results/kernel_handlers/analysis/sys_601_deep.md:24
---   results/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
---   results/phase35_dead_end_reruns/1372a_sys601_high_commands_20261109_124039.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm:ca0d6c-ca0dd9 (the block)
+--   details/kernel_handlers/analysis/sys_601_deep.md:24
+--   details/phase35_dead_end_reruns/1371a_sys601_writer_sweep_20261109_123328.txt
+--   details/phase35_dead_end_reruns/1372a_sys601_high_commands_20261109_124039.txt
 
 print("=== PROBE 1372b: SYS 601 0x1D-0x26 ===")
 

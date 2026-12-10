@@ -14,7 +14,7 @@
   "chiaki_recovery_enabled": true,
   "chiaki_recovery_timeout_seconds": 120,
   "reboot_detection_enabled": true,
-  "telemetry_dir": "results/lab_runs",
-  "hypothesis_file": "results/hypotheses.json",
+  "telemetry_dir": "details/lab_runs",
+  "hypothesis_file": "details/hypotheses.json",
   "experiment_queue": []
 }

@@ -3,18 +3,18 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1489a_ao_shared_prot.lua
---     results/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt
+--     details/phase36_realargs/1489a_ao_shared_prot_20261109_215505.txt
 --     -> exactly one shared-flag entry was found by name (`./AOSharedState`, 0x310D80000, len
 --        0x8000, prot 1, flags 0xC) and 548 op 2 raised it to prot 3 and restored it to 1.
 --   probes/phase36_realargs/1489b_ao_shared_write.lua
---     results/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt
+--     details/phase36_realargs/1489b_ao_shared_write_20261109_215541.txt
 --     -> after op 2 a store of DEAD1234 CAFEBABE 55667788 99AABBCC at +0x100 read back, and it
 --        was still there after the protection was restored to 1. So the write really lands.
 --   probes/phase36_realargs/1489c_ao_state_persist.lua
 --     -> after a relaunch AOSharedState is regenerated per process, so it is not a
 --        cross-process channel.
 --   probes/phase36_realargs/1481f_full_map_dump.lua
---     results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt
+--     details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt
 --     -> the /AO* family is far larger than AOSharedState: `/AOP_0000000087_C000..C006_P00`
 --        (0x10000 each), `/AOCtx_0000000087_*` (0x4000 each) and `/AOCtx_0000000087_ko675L`
 --        at 0x200F6C000, all with entry flags 0xC.

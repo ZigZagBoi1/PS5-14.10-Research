@@ -26,7 +26,7 @@ JSON_KERNEL_BASE = 0xffffffff8a9c0000
 NOSYS_RVA = 0x265760
 
 # FreeBSD syscall number-to-name mapping, generated from the committed 13.60
-# sysent capture (docs/sysent-names-13.60.csv). Do not hand-edit: regenerate
+# sysent capture (findings/sysent-names-13.60.csv). Do not hand-edit: regenerate
 # with `python tools/gen_syscall_labels.py`, verify with `--check`.
 # The previous hand list was a compacted FreeBSD-9 sequence that dropped
 # unimplemented slots without renumbering, so its entries drifted by up to
@@ -429,8 +429,8 @@ def run():
         script_dir = os.path.dirname(os.path.abspath(sourceFile.getAbsolutePath()))
         json_path = os.path.join(script_dir, "sysent_index.json")
         if not os.path.exists(json_path):
-            # Try docs/dumps_13.60/ relative to project
-            json_path = os.path.join(script_dir, "..", "docs", "dumps_13.60", "sysent_index.json")
+            # Try findings/dumps_13.60/ relative to project
+            json_path = os.path.join(script_dir, "..", "findings", "dumps_13.60", "sysent_index.json")
 
     if not os.path.exists(json_path):
         printerr("Cannot find sysent_index.json. Set SYSENT_JSON path in script.")

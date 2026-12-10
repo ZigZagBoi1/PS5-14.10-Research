@@ -2,19 +2,19 @@
 -- PROBE 1341a: the loader's named syscall table versus make_syscall(N)
 --
 -- prior art:
---   docs/DEAD_ENDS.md  "Threading via resolve() - fork/rfork/thr_new all -1"
+--   findings/DEAD_ENDS.md  "Threading via resolve() - fork/rfork/thr_new all -1"
 --                      and the void-capture table at the bottom of that file
 --   .local/loader_syscall.lua: syscall.resolve(list) installs
 --       syscall[name] = fcall(syscall.syscall_address, num); this copy carries
 --       no per-number filter at all, so the filter can only be the name list
 --   probes/phase10_untested_theories/43e_blocked_syscall_bypass.lua (raw path)
 --   probes/phase11_network_attacks/46d_socket_bypass.lua
---       (results/46d_socket_bypass_20261016_194839.txt: named syscall.socket()
+--       (details/46d_socket_bypass_20261016_194839.txt: named syscall.socket()
 --       returned fds 33-43, so a named entry reaches the same libkernel stub)
 --   probes/phase17_new_vectors/156c_thr_create_correct_offsets.lua,
 --       156d_thr_create_child_executes.lua (verified context + field offsets)
 --   probes/phase21_next_vectors/396f_pop_r8_verify.lua (verified gadget chain)
---   docs/THREADING_ALIVE_14_10.md, docs/CHAIN_14_10.md
+--   findings/THREADING_ALIVE_14_10.md, findings/CHAIN_14_10.md
 --
 -- Question: for the same syscall number and the same argument setup, does the
 -- named entry behave differently from make_syscall(N)? A named -1 against a raw

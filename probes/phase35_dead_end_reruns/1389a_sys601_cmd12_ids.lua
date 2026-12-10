@@ -2,7 +2,7 @@
 -- values below are identifiers, not pointers, so the worst expected outcome is another ENOENT.
 -- PROBE 1389a: 601 cmd 0x12 - the copyin succeeds and then a LOOKUP fails, so feed it identifiers.
 --
--- 1388a (results/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt) walked
+-- 1388a (details/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt) walked
 -- the arg1 x arg2 x arg3 = {0,page} cube for 0x10/0x12/0x13/0x14/0x15 and produced a clean map:
 --
 --   0x12 arg2=0                       -> EFAULT(14)   the copyin source must be a pointer
@@ -19,12 +19,12 @@
 -- zeros, 1, small integers, and the same values in the second qword and in the dword slots, plus
 -- two shapes where a qword is a mapped user pointer. Any rv=0 is followed by the consumer sweep:
 -- every non-lethal 601 command with arg1 = a 0x800 output page, looking for the 0x480-byte
--- copyout of [proc+0x578] (results/kernel_handlers/asm/sys_601_deep.asm, ca1b8b).
+-- copyout of [proc+0x578] (details/kernel_handlers/asm/sys_601_deep.asm, ca1b8b).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
---   results/kernel_handlers/asm/sys_601_deep.asm (ca0de6 store block, ca1b8b copyout + kfree)
+--   details/phase35_dead_end_reruns/1388a_sys601_cmd12_consumer_20261109_140806.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm (ca0de6 store block, ca1b8b copyout + kfree)
 
 print("=== PROBE 1389a: 601 cmd 0x12 IDENTIFIER FEED ===")
 

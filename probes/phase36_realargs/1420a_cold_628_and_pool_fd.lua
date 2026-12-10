@@ -2,7 +2,7 @@
 -- PROBE 1420a: cold-process 628 (is EBUSY a device-busy precondition?) and 653 descriptor use
 --
 -- prior art:
---   results/phase36_realargs/1419a_sys628_container_sweep_20261109_155132.txt
+--   details/phase36_realargs/1419a_sys628_container_sweep_20261109_155132.txt
 --     628(0x100000000,0x4000,idx,0,0,0) for idx 0..0x14 ALL returned -1 EBUSY(16);
 --     with flags 0x40 / prot 0x40 every idx returned EINVAL.  That run was late in a
 --     process that had mapped dmem many times and had exhausted its descriptor table.
@@ -12,7 +12,7 @@
 --     uap[5] < 0x4000.  flags bit 6 requires byte [proc+0xc81] != 0, which is 0 for a game
 --     process.  The EBUSY site is 0x8b47eeef (mov r13d,0x10) right after
 --     call 0x8ae86580 with a per-container lock table at rip+0x3137f24.
---   results/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
+--   details/phase36_realargs/1416a_blockpool_open_20261109_154348.txt
 --     653(0) -> fd 26, 653(0x100000) -> fd 27 on a process whose table later filled.
 --   13.60 586 dmem_container: 586(n), n != -1, does priv_check(td,0x2ad) then
 --     proc+0x5c4 = n for n <= 4 and record+0x38 != 0; 586(-1) returns 0 with no check.

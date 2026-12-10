@@ -10,7 +10,7 @@
 -- asked 547 about four addresses 0x1000 apart, which are all inside that single page, so its
 -- conclusion that "munmap removes the whole entry" was never measured. Its record offset was also
 -- wrong: the protection lives at record+0x10, not +0x18 (see the correction in
--- docs/VM_LAYER_14_10.md section 1, and 1537b's working helper).
+-- findings/VM_LAYER_14_10.md section 1, and 1537b's working helper).
 --
 -- What is actually known: 548 op 1 SPLITS a 0x40000 entry precisely, leaving BIG..BIG+0x20000 and
 -- BIG+0x24000..BIG+0x40000 after removing the page at BIG+0x20000 (1537b). Whether syscall 73 does
@@ -31,11 +31,11 @@
 -- +0x10 page-15 outcome, +0x18 value read from the munmapped page, +0x20 its outcome.
 --
 -- -- prior art:
---   results/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt (548 op 1 splits)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (the 4 KiB artifact, corrected)
---   results/1331a_20261110_101848.txt (child-thread fault containment, 512 spawns)
+--   details/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt (548 op 1 splits)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (the 4 KiB artifact, corrected)
+--   details/1331a_20261110_101848.txt (child-thread fault containment, 512 spawns)
 --   probes/phase36_realargs/1537b_sys548_op4_and_op0_semantics.lua:144-163 (the 547 record helper)
---   docs/VM_LAYER_14_10.md sections 1 and 15.1 (both corrections)
+--   findings/VM_LAYER_14_10.md sections 1 and 15.1 (both corrections)
 
 print("=== PROBE 1544a: munmap entry scope vs page-table scope ===")
 print("")

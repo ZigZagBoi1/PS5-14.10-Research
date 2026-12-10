@@ -24,11 +24,11 @@
 --     -- the canonical shape: 674(buf, 72, CAP, cnt, 0x40000000, 0), buf sized
 --        CAP*72, cnt read back after the call.  No probe in the corpus has ever
 --        declared a record limit larger than the buffer.
---   docs/HANDLER_CLAIM_CORRECTIONS.md:554 -- the copyout per record is
+--   findings/HANDLER_CLAIM_CORRECTIONS.md:554 -- the copyout per record is
 --     min(0x48, uap[8]); that bounds the STRIDE, not the number of records.
---   results/phase17_new_vectors/55e_vm_map_kernel_ptr_20261018_*.txt
+--   details/phase17_new_vectors/55e_vm_map_kernel_ptr_20261018_*.txt
 --     -- 317 records enumerated with full 72-byte records, all user VAs.
---   results/phase36_realargs/1481a_gpu_windows_scan_20261110_*.txt
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261110_*.txt
 --     -- the same shape used to find SceGnm* windows by name at rec+0x21.
 --
 -- Method, on one 0x10000 (four page) 477 region:

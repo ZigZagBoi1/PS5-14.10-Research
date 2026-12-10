@@ -2,7 +2,7 @@
 -- PROBE 156a: thr_create(430) with CS=0x43 and a child that cannot fault
 --
 -- Context: 80a section 1 set CS=0x43/SS=0x3B with RIP=0 and the console did
--- NOT panic (results/phase17_new_vectors/80a_thr_create_cs43_threading_
+-- NOT panic (details/phase17_new_vectors/80a_thr_create_cs43_threading_
 -- 20261020_163406.txt). That is ambiguous: thr_create returns -1 for a null
 -- context, a zeroed context and a rejected context alike (58e sections A-C),
 -- so the survival only proves "no child faulted in kernel mode". It does not

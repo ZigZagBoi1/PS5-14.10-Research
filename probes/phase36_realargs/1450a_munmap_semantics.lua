@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1450a: what munmap(73) actually removes
 --
--- Context: probe 1446d (results/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt)
+-- Context: probe 1446d (details/phase36_realargs/1446d_instrument_selftest_20261109_171122.txt)
 --   mapped 0x4000, wrote canaries at every page, called munmap(base+0x3000, 0x1000) which returned 0,
 --   and then faulted on a read at base -- i.e. the pages BELOW the requested range had gone too.
 --   That is not POSIX behaviour and it invalidated the guard-page instrument used by 1446b/1446c.

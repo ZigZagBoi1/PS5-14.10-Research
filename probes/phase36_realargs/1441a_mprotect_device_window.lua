@@ -21,10 +21,10 @@
 --   [E] survivor check
 --
 -- Prior art:
---   1410a/1411a/1412a  results/phase36_realargs/  (window extent, prot refusals)
+--   1410a/1411a/1412a  details/phase36_realargs/  (window extent, prot refusals)
 --   423a   probes/phase17_new_vectors/423a_mprotect_prot_sweep.lua (prot values)
---   1396b/1397j        results/phase36_realargs/ (low window stores land)
---   docs/DMEM_WINDOW_14_10.md
+--   1396b/1397j        details/phase36_realargs/ (low window stores land)
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1441a: MPROTECT ESCALATION ON THE 64 GiB WINDOW ===")
 print("")

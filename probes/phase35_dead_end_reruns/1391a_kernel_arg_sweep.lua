@@ -2,13 +2,13 @@
 -- 1342a stays on the skip list, and the probe stops at the first call that does not return.
 -- PROBE 1391a: the K-class argument sweep - a MAPPED kernel address in every pointer slot.
 --
--- 1342a (docs/ARG1_CLASSES_14_10.md) swept arg1 over 131 of the 145 numbers in 532..676 with two
+-- 1342a (findings/ARG1_CLASSES_14_10.md) swept arg1 over 131 of the 145 numbers in 532..676 with two
 -- classes: N (null) and U (a mapped user page). The K class - a mapped supervisor page - was only
 -- ever tried on eleven numbers, all of which refused it with EFAULT/EINVAL/ESRCH. That is the
 -- weakest coverage in the argument-class matrix, and it is the one that matters: a handler that
 -- copies OUT of a kernel address instead of out of a kernel buffer is an instant kernel read.
 --
--- The presence oracle (results/1331a_20261109_141053.txt) puts this boot's image at
+-- The presence oracle (details/1331a_20261109_141053.txt) puts this boot's image at
 -- 0xFFFFFFFFC1000000, present samples through 0xFFFFFFFFC6C00000, and the stub page at
 -- 0xFFFFFFFFC0000000; 0xFFFFFFFFD0000000 is absent. Three mapped pages and one absent page go into
 -- every pointer slot, and any number whose answer differs between a mapped and an absent kernel
@@ -23,10 +23,10 @@
 --   601(cmd, arg1, arg2, arg3, 0, 0)           with arg1 / arg2 = kernel pages
 --
 -- -- prior art:
---   docs/ARG1_CLASSES_14_10.md (the N/U matrix and the eleven-number K pass)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (skip list)
---   results/1331a_20261109_141053.txt (this boot's present/absent map)
---   docs/FAULT_CODE_ORACLE_14_10.md (the oracle itself)
+--   findings/ARG1_CLASSES_14_10.md (the N/U matrix and the eleven-number K pass)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (skip list)
+--   details/1331a_20261109_141053.txt (this boot's present/absent map)
+--   findings/FAULT_CODE_ORACLE_14_10.md (the oracle itself)
 
 print("=== PROBE 1391a: KERNEL-ADDRESS ARGUMENT SWEEP ===")
 

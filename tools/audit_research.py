@@ -43,7 +43,7 @@ def matches_experiment_artifact(root, experiment, reference):
         return False
     if path.parts[0] == "probes" and path.suffix == ".lua":
         return path.stem == experiment
-    if path.parts[0] == "results" and path.suffix == ".txt":
+    if path.parts[0] == "details" and path.suffix == ".txt":
         match = LOG_NAME.fullmatch(path.stem)
         return match is not None and match[1] == experiment
     return False
@@ -110,7 +110,7 @@ def load_ledger(root, path):
         if not any(matches_experiment_artifact(root, item["experiment"], ref) for ref in evidence):
             raise ValueError(
                 f"finding {item['id']} must include evidence for experiment "
-                f"{item['experiment']} from probes/ or results/")
+                f"{item['experiment']} from probes/ or details/")
         for ref in references:
             if not isinstance(ref.get("anchor"), str) or not ref["anchor"].strip():
                 raise ValueError("document references need a nonempty anchor")
@@ -201,7 +201,7 @@ class Audit:
             header = PROBE_HEADER.search("\n".join(content.splitlines()[:40]))
             if header and header[1].lower() != match[1].lower():
                 self.notice("HEADER_MISMATCH", f"{self.link(path)}: filename ID {match[1]}, header ID {header[1]} (review manually).")
-        for path in sorted((self.root / "results").rglob("*.txt")):
+        for path in sorted((self.root / "details").rglob("*.txt")):
             match = LOG_NAME.fullmatch(path.stem)
             if match and EXPERIMENT.fullmatch(match[1]):
                 logs[match[1]].append(path)
@@ -211,7 +211,7 @@ class Audit:
                             + ". May be legitimate; do not merge by ID alone.")
 
         covered = set()
-        index = self.root / "docs/PROBE_INDEX.md"
+        index = self.root / "findings/PROBE_INDEX.md"
         for line_no, line in enumerate(self.read(index).decode("utf-8").splitlines(), 1):
             cells = [cell.strip() for cell in line.split("|")]
             if len(cells) < 5:
@@ -343,13 +343,13 @@ def safe(text):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
-    parser.add_argument("--ledger", default="docs/RESEARCH_EVIDENCE.json")
+    parser.add_argument("--ledger", default="findings/RESEARCH_EVIDENCE.json")
     parser.add_argument("--output", type=Path, help="Markdown destination (default: stdout)")
     args = parser.parse_args(argv)
     try:
         root = args.root.resolve()
-        if not (root / "probes").is_dir() or not (root / "results").is_dir():
-            raise ValueError("root must contain probes/ and results/")
+        if not (root / "probes").is_dir() or not (root / "details").is_dir():
+            raise ValueError("root must contain probes/ and details/")
         ledger = confined(root, args.ledger)
         findings = load_ledger(root, ledger)
         output = args.output.resolve() if args.output else None
@@ -358,7 +358,7 @@ def main(argv=None):
         report = audit.render()
         if output:
             # Protect all research paths, even files not parsed by this version.
-            protected = {root / name for name in (".git", "probes", "results", "docs", "swarm", "tools", "tests")}
+            protected = {root / name for name in (".git", "probes", "details", "findings", "swarm", "tools", "tests")}
             if output in audit.inputs or any(output.is_relative_to(p) for p in protected):
                 raise ValueError("output would overwrite a research input; choose a separate report directory")
             if output.exists() and not output.read_bytes().startswith(b"# Offline research audit\n"):

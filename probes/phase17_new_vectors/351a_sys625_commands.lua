@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 351a: the 23-command MSR interface, called for the first time
 --
--- results/kernel_handlers/analysis/sys_625.md: four slots (command32, domain32,
+-- details/kernel_handlers/analysis/sys_625.md: four slots (command32, domain32,
 -- index32, value64), a range test (command-1) <= 22, a jump table whose
 -- selectors are unmapped, and several blocks that write a caller-controlled
 -- 64-bit value to a fixed indexed MSR. There is no credential read in the root.

@@ -2,15 +2,15 @@
 -- PROBE 1402a: 601 cmd 0x12 - find the field gate that answers EINVAL after the copyin
 --
 -- prior art:
---   results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
+--   details/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
 --     12(0, NULL) = -1/EFAULT(14); 12(0, struct) = -1/EFAULT(14);
 --     12(struct, NULL) = -1/EINVAL(22); 12(struct, struct) = -1/EINVAL(22).
 --     So the 0x20-byte copyin source is arg1 (not arg2 as in the 13.60 body), the
 --     copyin's own bounds are exact (struct+0x10000-0x08 is still EFAULT), and the
 --     refusal happens after a successful copy.
---   results/kernel_handlers/asm/sys_601_deep.asm (13.60 case 0x12 at 0xffffffff8b660de6
+--   details/kernel_handlers/asm/sys_601_deep.asm (13.60 case 0x12 at 0xffffffff8b660de6
 --     copies from arg2; 14.10 differs, which is why this is measured, not assumed)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 --
 -- Hypothesis: 14.10 validates one or more fields of the copied 0x20-byte struct and
 -- answers EINVAL when they are all zero. This sweeps one field at a time.

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Audit tier-1 claims 4-8 of docs/VERIFIED_HANDLER_ANALYSIS.md.
+"""Audit tier-1 claims 4-8 of findings/VERIFIED_HANDLER_ANALYSIS.md.
 
 Read-only and offline. Every input is a committed repository file:
 
-  docs/dumps_13.60/sysent_index.json      syscall -> thunk slot RVA
-  docs/dumps_13.60/kernel_text.bin        handler bodies (15,132,096 bytes)
-  docs/sysent-names-13.60.csv             name cross-reference
-  results/kernel_handlers/asm/sys_626.asm committed disassembly (RDMSR count)
+  findings/dumps_13.60/sysent_index.json      syscall -> thunk slot RVA
+  findings/dumps_13.60/kernel_text.bin        handler bodies (15,132,096 bytes)
+  findings/sysent-names-13.60.csv             name cross-reference
+  details/kernel_handlers/asm/sys_626.asm committed disassembly (RDMSR count)
 
 Handler bodies are resolved by following the slot's ``E9 rel32`` with
 base 0. Function extents are not recorded in the dump, so a body is bounded
@@ -31,11 +31,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
-ASM = ROOT / "results" / "kernel_handlers" / "asm"
-NAMES = ROOT / "docs" / "sysent-names-13.60.csv"
+DUMPS = ROOT / "findings" / "dumps_13.60"
+ASM = ROOT / "details" / "kernel_handlers" / "asm"
+NAMES = ROOT / "findings" / "sysent-names-13.60.csv"
 
-PRIV_CHECK = 0xB2BB00          # call 0xb2bb00, per docs/HANDLER_CLAIM_CORRECTIONS.md
+PRIV_CHECK = 0xB2BB00          # call 0xb2bb00, per findings/HANDLER_CLAIM_CORRECTIONS.md
 AUTH_HELPERS = (0x609110, 0x609040, 0x6090D0, 0x609150, 0x6092D0)
 PROLOGUE = bytes.fromhex("554889e5")
 

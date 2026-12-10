@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH (kldnext 307 and kldstat 308 kill the process on 14.10)
 -- PROBE 171a: kldsym (337) with KLDSYM_LOOKUP
 --
--- Theory 11 in docs/UNTESTED_THEORIES.md is the highest-ranked one still open:
+-- Theory 11 in findings/UNTESTED_THEORIES.md is the highest-ranked one still open:
 -- kldsym resolves a kernel symbol by name, which on success hands over the
 -- kernel's own addresses and defeats KASLR in one call. It was never tested -
 -- probe 02 covered kldload/kldunload/kldfind/kldnext/kldstat but not kldsym,

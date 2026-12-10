@@ -4,7 +4,7 @@
 -- PROBE 1396a: does blockpool_open (sys 653) still mint a file descriptor on 14.10?
 --
 -- The blockpool family is the one Sony object family this project never opened. Its 13.60 body
--- (results/kernel_handlers/asm/sys_653_deep.asm, entry 0x9a7d10) is small and unusually permissive:
+-- (details/kernel_handlers/asm/sys_653_deep.asm, entry 0x9a7d10) is small and unusually permissive:
 --
 --   r15d = uap[0]; test r15d, 0xffafffff; jne EINVAL        <- only bits 0x100000 / 0x400000 pass
 --   kmalloc(0x410b0, type 0x255fdd0, 0x8102)                 <- the pool object
@@ -19,7 +19,7 @@
 -- and the rest of the family becomes reachable: 654 blockpool_map (a 64 KiB vm_object range
 -- operation whose only stated precondition is that the map entry's vm_object type byte at +0x9d
 -- equals 0xb), 655 blockpool_unmap, 657 blockpool_batch (which already answers 0 to everyone) and
--- 672/673 blockpool_move. docs/DEAD_ENDS.md:85 records 673 returning -1 for every shape tried,
+-- 672/673 blockpool_move. findings/DEAD_ENDS.md:85 records 673 returning -1 for every shape tried,
 -- with the reason "the GPU mmap backing object is not type 11" - i.e. the type gate, not a
 -- privilege gate, is what stopped it. A descriptor we allocate ourselves would supply the type.
 --
@@ -29,11 +29,11 @@
 -- word in uap[0] and six explicit zeros, and prints rv plus errno for each.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_653_deep.asm (the open path above)
---   results/kernel_handlers/asm/sys_654.asm:11469 (blockpool_map body, vm_object type 0xb gate)
---   results/kernel_handlers/asm/sys_673.asm:13154 (blockpool_move, same gate)
---   docs/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
---   results/phase35_dead_end_reruns/1341b_vm_ops_ordered_20261109_095307.txt (`653(a=0)` -> 22)
+--   details/kernel_handlers/asm/sys_653_deep.asm (the open path above)
+--   details/kernel_handlers/asm/sys_654.asm:11469 (blockpool_map body, vm_object type 0xb gate)
+--   details/kernel_handlers/asm/sys_673.asm:13154 (blockpool_move, same gate)
+--   findings/DEAD_ENDS.md:85 (673 refused for the GPU backing object)
+--   details/phase35_dead_end_reruns/1341b_vm_ops_ordered_20261109_095307.txt (`653(a=0)` -> 22)
 
 print("=== PROBE 1396a: BLOCKPOOL OPEN (SYS 653) ===")
 

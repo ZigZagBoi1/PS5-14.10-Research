@@ -1,6 +1,6 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1068a: sys 587 takes a pid -- does it hand back another process's credential?
--- results/kernel_handlers/decompiled/sys_587.c:135-160 (analyst reconstruction):
+-- details/kernel_handlers/decompiled/sys_587.c:135-160 (analyst reconstruction):
 --   if (uap->pid == 0) { p = td->proc; }
 --   else { p = process_lookup_locked(uap->pid); if (!p) return 3;
 --          error = process_visibility(td, p); if (error) { unlock; return error; } }

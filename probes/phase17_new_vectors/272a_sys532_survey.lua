@@ -2,7 +2,7 @@
 -- PROBE 272a: syscall 532 survey (13.60 handler-derived argument shapes)
 --
 -- Context: PR #72 left syscalls 530-532/537 unmeasured. Offline analysis of the
--- 13.60 capture (docs/dumps_13.60) shows 528-531 and 537 are nosys slots
+-- 13.60 capture (findings/dumps_13.60) shows 528-531 and 537 are nosys slots
 -- (same handler as sysent[0]), but 532 is real (narg 5). Handler at rva
 -- 0xaf0040: args (u32 type, u32 id, ptr, ptr, ptr); a permission gate with id
 -- 0x2aa (682) plus a credential check; type must be in {1..7, 0x18..0x1E,

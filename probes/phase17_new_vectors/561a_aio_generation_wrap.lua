@@ -3,7 +3,7 @@
 -- then resolve to the new live object?
 --
 -- The id is slot | generation << 13 and the generation is three bits
--- (docs/AIO_RANGE_14_10_EVIDENCE.md, lookup 0x8ad5a2a0). If the same slot is
+-- (findings/AIO_RANGE_14_10_EVIDENCE.md, lookup 0x8ad5a2a0). If the same slot is
 -- reused immediately then the ninth create in that slot returns the first id
 -- again. If it does, a delete carrying the stale id passes the generation
 -- check and acts on the live object that now owns that id.

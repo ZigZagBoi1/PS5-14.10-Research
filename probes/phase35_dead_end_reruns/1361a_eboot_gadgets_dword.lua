@@ -2,12 +2,12 @@
 -- PROBE 1361a: eboot gadget inventory via dword reads (1360a's bulk read faulted)
 --
 -- 1360a called memory.read_buffer(addr, 0x10000) in a loop and the process died
--- inside the loader's own native handler (results/phase35_dead_end_reruns/
+-- inside the loader's own native handler (details/phase35_dead_end_reruns/
 -- 1360a_eboot_ring0_gadgets_20261109_113530.txt: SIGSEGV, fault address 0x800,
 -- 0x118-byte dump). That handler is lua_pushlstring(L, addr, size)
 -- (`.local/loader_payload/native.lua:65-79`), so the bulk size is not a proven
 -- path; memory.read_dword is - 1403h scanned 1.1 MB that way and completed twice
--- (results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062427.txt and
+-- (details/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062427.txt and
 -- ..._062908.txt).
 --
 -- This probe rebuilds the bulk scan out of read_dword: 1024 reads per 4 KB page
@@ -27,8 +27,8 @@
 -- then this inventory is the whole remaining requirement for arbitrary kernel R/W.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt
---   results/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt
+--   details/phase35_dead_end_reruns/1360a_eboot_ring0_gadgets_20261109_113530.txt
+--   details/phase14_kernel_read/1403h_gadget_scan_fast_20261105_062908.txt
 --   probes/phase14_kernel_read/1403h_gadget_scan_fast.lua:33-60
 --   probes/phase17_new_vectors/114a_secC.lua:264-272 (547 region query)
 --   probes/phase17_new_vectors/106a_sigreturn_srop.lua:80-95 (593 eboot base)

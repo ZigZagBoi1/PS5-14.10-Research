@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1253a: does the 14.10 sysent extend past 676? SIG_IGN + fault-proof arguments.
 --
--- Context: docs/SYSENT_PRESENCE_14_10.md measured 677-707 all killing the process when
+-- Context: findings/SYSENT_PRESENCE_14_10.md measured 677-707 all killing the process when
 -- called with zeroed arguments, and concluded the table ends at 676. The repo's own rule is
 -- that a kill is a result about the call, never about the handler, and upstream row O5 asks
 -- for fault-proof calls with real arguments on exactly these numbers.

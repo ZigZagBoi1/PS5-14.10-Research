@@ -3,8 +3,8 @@
 Probe result auto-analyzer for PS5 14.10 kernel research.
 Scans probe output for kernel pointers, success indicators, and anomalies.
 
-Usage: python tools/analyze_result.py results/phase14_final_push/54f_*.txt
-       python tools/analyze_result.py results/  (analyzes all .txt in dir)
+Usage: python tools/analyze_result.py details/phase14_final_push/54f_*.txt
+       python tools/analyze_result.py details/  (analyzes all .txt in dir)
 """
 
 import re

@@ -4,7 +4,7 @@
 -- 156c proved thr_create(430) accepts a context with magic +0x108=0x480,
 -- flags +0x0d0=0, type +0x110=0x10000, CS +0x0C0=0x43, RIP +0x0E0, RSP
 -- +0x0F8, SS +0x100=0x3B: it returned rv=0, wrote TID 0x18EE3 and
--- thr_kill(433, sig=0) answered 0 for it (results/phase17_new_vectors/156c_
+-- thr_kill(433, sig=0) answered 0 for it (details/phase17_new_vectors/156c_
 -- thr_create_correct_offsets_20261020_164129.txt). A live TID is not yet
 -- proof of execution.
 --
@@ -16,7 +16,7 @@
 -- If the marker appears in the page, the child executed two real
 -- instructions in ring 3.
 --
--- Layout reference: docs/THR_CREATE_PANIC_PATH_13.60.md §3 gives
+-- Layout reference: findings/THR_CREATE_PANIC_PATH_13.60.md §3 gives
 -- ctx+0x48..0xB8 = rdi,rsi,rdx,rcx,r8,r9,rax,rbx,rbp,r10,r11,r12,r13,r14,r15.
 
 print("=== PROBE 156d: CHILD EXECUTION VIA MARKER WRITE ===")

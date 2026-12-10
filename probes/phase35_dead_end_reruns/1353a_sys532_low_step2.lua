@@ -1,9 +1,9 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1353a: push the 532 low commands past their first rejection
 --
--- Context: 1352a (results/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt)
+-- Context: 1352a (details/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt)
 -- showed that for a game process sys 532 really dispatches on the codes the
--- priv_check(0x2aa) failure path allows (results/kernel_handlers/asm/sys_532_deep.asm:118-131):
+-- priv_check(0x2aa) failure path allows (details/kernel_handlers/asm/sys_532_deep.asm:118-131):
 --
 --   0x18 / 0x19      rv=0, status 0x800D0203 (entry not found in the table)
 --   0x1A-0x1D        status 0x800D0203 below 0x818, 0x800D0204 at 0x818
@@ -25,10 +25,10 @@
 --       gate from 0x800D0204.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
---   results/phase17_new_vectors/430a_sys532_copyout_20261022_234902.txt
---   results/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt
---   results/kernel_handlers/analysis/sys_532_deep.md:35-48,255-292
+--   details/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
+--   details/phase17_new_vectors/430a_sys532_copyout_20261022_234902.txt
+--   details/phase17_new_vectors/433a_sys532_handle_map_20261022_235907.txt
+--   details/kernel_handlers/analysis/sys_532_deep.md:35-48,255-292
 
 print("=== PROBE 1353a: 532 LOW COMMANDS, SECOND STEP ===")
 

@@ -3,19 +3,19 @@
 --              and which share the 0x12/0x01 EINVAL class.
 --
 -- prior art:
---   results/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
+--   details/phase36_realargs/1401a_sys601_cmd12_errno_20261109_151911.txt
 --     12(0, x) = EFAULT(14); 12(struct, x) = EINVAL(22) for a mapped 0x10000-byte struct,
 --     so the 0x20-byte copyin reads arg1 and a later content-independent gate answers EINVAL.
---   results/phase36_realargs/1402a_sys601_cmd12_field_gate_20261109_152003.txt
+--   details/phase36_realargs/1402a_sys601_cmd12_field_gate_20261109_152003.txt
 --     every single-qword struct value {1..0xFFFFFFFF} is still EINVAL, and arg2 in
 --     {0,1,8,0x100,0x4000,page} is still EINVAL -> the gate does not read the struct.
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
 --     0x00 rv=0 writes 0x100/0; 0x07/0x09/0x0B/0x0D/0x13/0x14/0x19 rv=0 no write;
 --     0x0E writes two zero dwords; 0x1A writes one; 0x01/0x02/0x05/0x06/0x0A/0x15..0x18 = -1;
 --     died at 0x1B.
---   results/phase35_dead_end_reruns/1383a_*: 0x02/0x05/0x06 = ENOSYS(78), 0x0A = EPERM(1),
+--   details/phase35_dead_end_reruns/1383a_*: 0x02/0x05/0x06 = ENOSYS(78), 0x0A = EPERM(1),
 --     0x01 = EINVAL on our bytes / EFAULT on null, 0x0C parks forever.
---   results/kernel_handlers/analysis/sys_601_deep.md, docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/kernel_handlers/analysis/sys_601_deep.md, findings/MDBG_601_COMMAND_MAP_14_10.md
 --
 -- Why: the 13.60 consumer at 0xffffffff8b661b2c copies 0x480 bytes from [proc+0x578] to a
 -- caller buffer, then frees that pointer. [proc+0x578] is written by a 601 command from

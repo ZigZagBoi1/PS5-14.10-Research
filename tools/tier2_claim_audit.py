@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Audit the TIER 2 handler claims in docs/VERIFIED_HANDLER_ANALYSIS.md.
+"""Audit the TIER 2 handler claims in findings/VERIFIED_HANDLER_ANALYSIS.md.
 
 Claims 1-3 are covered by ``tools/handler_claim_audit.py``. This tool covers
 claims 9-15 against the committed 13.60 artifacts:
 
-  docs/dumps_13.60/sysent_index.json    syscall -> thunk RVA
-  docs/dumps_13.60/kernel_text.bin      handler bodies (RVAs are offsets)
+  findings/dumps_13.60/sysent_index.json    syscall -> thunk RVA
+  findings/dumps_13.60/kernel_text.bin      handler bodies (RVAs are offsets)
 
 Offline and read-only. No console is contacted and no 14.10 artifact exists in
 this repository, so every verdict below is about the 13.60 dump only.
@@ -37,7 +37,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
+DUMPS = ROOT / "findings" / "dumps_13.60"
 
 # Bodies resolved from sysent_index.json slots (see resolve()).
 BODY_548 = 0xABBE60

@@ -18,10 +18,10 @@
 --
 -- This probe only maps and reads back; nothing here executes or calls a killer.
 --
--- prior art: results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
---            results/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt
---            results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
---            results/phase36_realargs/1492a_sys548_map_ceiling_20261109_220558.txt
+-- prior art: details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt
+--            details/phase36_realargs/1509b_sys548_op3_exec_20261109_225307.txt
+--            details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt
+--            details/phase36_realargs/1492a_sys548_map_ceiling_20261109_220558.txt
 
 print("=== PROBE 1510a: 548 op3 MAP_FIXED LOW-ADDRESS LADDER ===")
 print("")

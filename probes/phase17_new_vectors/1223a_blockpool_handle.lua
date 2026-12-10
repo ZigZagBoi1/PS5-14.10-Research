@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 1223a: blockpool_open(653) -> mmap the handle -> type-0xb vm_object -> 547 PTE answer.
 --
--- Route R1 of docs/ROUTES_III_14_10.md. Statics verified there and re-verified here:
+-- Route R1 of findings/ROUTES_III_14_10.md. Statics verified there and re-verified here:
 --   653 body 0x9a7d10 allocates 0x410b0, registers type 0x11 (0x9a7ec9 mov edx,0x11), and returns
 --     a small handle (0x9a7ef5 movsxd rax,[rbp-0x3c] ; 0x9a7ef9 mov [rbx+0x408],rax ; xor eax,eax).
 --   0x9a77c7 mov edi,0xb is the image's only type-0xb vm_object construction.

@@ -22,10 +22,10 @@
 -- (the fault oracle said it was) -- that is also an answer, but it costs a reboot.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
---   results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
---   results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   details/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
+--   details/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
+--   details/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
 
 if _G.__p1367_ran then
     print("[!] RE-ENTRY")

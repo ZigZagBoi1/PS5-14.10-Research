@@ -3,16 +3,16 @@
 -- PROBE 1341d: sys 601 cmd 0x04 -- does it kill the process, the thread, or return?
 --
 -- prior art:
---   docs/DEAD_ENDS.md  sys 601 bullet: 0x00 ret=0 buf=0x100; 0x01/0x02/0x05/0x06/0x0a/0x12/0x10 -1;
+--   findings/DEAD_ENDS.md  sys 601 bullet: 0x00 ret=0 buf=0x100; 0x01/0x02/0x05/0x06/0x0a/0x12/0x10 -1;
 --                      0x07/0x09/0x0d/0x13/0x14/0x19 ret=0 empty; 0x03 and 0x04 terminate the process
---   results/phase23_cve_2026/322a_sys601_sweep_20261022_*.txt   complete non-lethal set (main thread)
---   results/phase23_cve_2026/323a_sys601_sweep_20261022_122329.txt  prints 0x00/0x01/0x02, no 0x03 line
---   results/phase14_final_push/324a_*.txt                        65-byte banner, claims "past the lethal 0x03"
---   results/phase14_final_push/55d_sys601_process_control_20261018_100435.txt  stops at 0x02
---   docs/SYSCALL_ABSENT_VS_LETHAL.md   a kill is a result about the call, never about handler existence
+--   details/phase23_cve_2026/322a_sys601_sweep_20261022_*.txt   complete non-lethal set (main thread)
+--   details/phase23_cve_2026/323a_sys601_sweep_20261022_122329.txt  prints 0x00/0x01/0x02, no 0x03 line
+--   details/phase14_final_push/324a_*.txt                        65-byte banner, claims "past the lethal 0x03"
+--   details/phase14_final_push/55d_sys601_process_control_20261018_100435.txt  stops at 0x02
+--   findings/SYSCALL_ABSENT_VS_LETHAL.md   a kill is a result about the call, never about handler existence
 --   probes/phase21_next_vectors/396f_pop_r8_verify.lua  verified child-ROP shape
---   results/phase35_dead_end_reruns/1341a2_*.txt  thr_new(455) from this loader returns 0
---   results/phase35_dead_end_reruns/1341c_*.txt   a child in a blocking call can wedge the next thr_new
+--   details/phase35_dead_end_reruns/1341a2_*.txt  thr_new(455) from this loader returns 0
+--   details/phase35_dead_end_reruns/1341c_*.txt   a child in a blocking call can wedge the next thr_new
 --
 -- 0x03 and 0x04 are the only 601 commands with no per-call result line anywhere:
 -- 323a dies inside 0x03 and 324a is a banner. The open question is whether the

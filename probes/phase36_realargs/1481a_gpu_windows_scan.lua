@@ -16,10 +16,10 @@
 -- The mapping list is rebuilt from 674 by name every run, because the anon regions move.
 --
 -- -- prior art:
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (19 mappings moved, reads land)
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 is a real protect)
---   docs/DEAD_ENDS.md (GPU device mappings read dead: 376a, 380a)
---   docs/DMEM_WINDOW_14_10.md (the dmem0 window: page 0 register table, the ONION block)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (19 mappings moved, reads land)
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 is a real protect)
+--   findings/DEAD_ENDS.md (GPU device mappings read dead: 376a, 380a)
+--   findings/DMEM_WINDOW_14_10.md (the dmem0 window: page 0 register table, the ONION block)
 
 print("=== PROBE 1481a: GPU WINDOWS AFTER 548 OP 2 ===")
 

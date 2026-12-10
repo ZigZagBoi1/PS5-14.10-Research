@@ -3,25 +3,25 @@
 --
 -- -- prior art:
 --   probes/phase27_phys_memory/528f_mainthread_mapdm.lua
---     results/phase27_phys_memory/528f_mainthread_mapdm_20261025_093141.txt
+--     details/phase27_phys_memory/528f_mainthread_mapdm_20261025_093141.txt
 --     -> libkernel+0x17EF0 = sceKernelAllocateDirectMemory called with
 --        native.fcall_with_rax(fn, 0, 0, 0x150000000, 0x4000, 0x4000, 0, &phys)
 --        returned rv=0 phys=0x110010000. libkernel+0x15020 = sceKernelMapDirectMemory
 --        was then called through a 7-arg main-thread SROP and the process died at
 --        "[B] [1] flags=0x0" -- no return value was ever observed.
 --   probes/phase27_phys_memory/528h_mapdm_debug.lua
---     results/.../528h_mapdm_debug_20261025_093940.txt -- GetDirectMemorySize via SROP
+--     details/.../528h_mapdm_debug_20261025_093940.txt -- GetDirectMemorySize via SROP
 --     = 0x50000000; MapDirectMemory via SROP died again.
 --   .local/loader_payload/gpu.lua:344 alloc_main_dmem -- the payload's own call shape is
 --     sceKernelMapDirectMemory(out, size, prot, flag, phys_addr, size): SIX arguments,
 --     all in registers (rdi,rsi,rdx,rcx,r8,r9). No stack argument => no SROP is needed.
 --     That is the delta this probe tests.
 --   probes/phase36_realargs/1522a_mapdm_fcall_sixarg.lua
---     results/.../1522a_mapdm_fcall_sixarg_20261109_233942.txt -- dlsym is unusable for a
+--     details/.../1522a_mapdm_fcall_sixarg_20261109_233942.txt -- dlsym is unusable for a
 --     game process: getuid()=1 and is_in_sandbox()=1, so misc.lua:470 check_jailbroken()
 --     raises, and the raw syscall 0x24f returns -1 for every symbol. Symbol resolution is
 --     therefore not available and the hardcoded module offsets above are the only path.
---   docs/DEAD_ENDS.md MapDM bullet.
+--   findings/DEAD_ENDS.md MapDM bullet.
 --
 -- Why: every MapDirectMemory attempt in this tree went through a hand-built signal frame or a
 -- child ROP chain and died before returning. Six register arguments from the main thread is

@@ -1,15 +1,15 @@
 -- CRASH_CLASS: MODERATE -- excluded the six known-lethal 601 codes; everything else is cheap.
 -- PROBE 1383b: 601 command x argument-shape matrix, part 2 - 0x0C/0x1B excluded
--- Part 1 (results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt) reached 0x0B
+-- Part 1 (details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt) reached 0x0B
 -- and then BLOCKED forever inside 0x0C (IDLE_TIMEOUT, connection still open, no kill). Damage ran
 -- out of time before 0x0D, so this part starts there. Measured in part 1: 0x00 arg1 = the output
 -- buffer (rv=0, writes 0x100 and 0); 0x01 copies 16 bytes in from arg1 and answers EINVAL(22) for
 -- our bytes / EFAULT(14) for null; 0x02, 0x05, 0x06 are ENOSYS(78) on 14.10 even though the 13.60
 -- map gives 0x05 a 0xb8-byte leak; 0x07 and 0x09 return 0; 0x0A is EPERM(1); 0x0B returns 0.
 --
--- 1355a (results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt) called
+-- 1355a (details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt) called
 -- 601(0x12, 0, struct) twice with struct = a mapped 0x20-byte block and got rv=-1 both times,
--- while the 13.60 body (results/kernel_handlers/asm/sys_601_deep.asm, block at ca0de6) says the
+-- while the 13.60 body (details/kernel_handlers/asm/sys_601_deep.asm, block at ca0de6) says the
 -- 0x12 branch copyins 0x20 bytes from arg2, sets bit 24 of [proc+0x528], stores qword0/qword1
 -- into [proc+0x578]/[proc+0x580] and never checks a credential. The 13.60 jump table is at
 -- 0x1a51160 and is not in any dumped region, so which block 14.10 dispatches 0x12 to is unknown.
@@ -26,11 +26,11 @@
 -- process-control branches that currently answer ENOENT.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
 --   probes/phase17_new_vectors/1194b_601_arg2_write_leak.lua (the errno idiom and skip list)
 --   probes/phase17_new_vectors/1192a_601_dispatcher_command.lua (the lethal set)
---   results/kernel_handlers/analysis/sys_601_deep.md (command map, 0x0C "backdoor")
---   results/kernel_handlers/asm/sys_601_deep.asm (ca0630 entry, ca06de gates, ca0de6 store)
+--   details/kernel_handlers/analysis/sys_601_deep.md (command map, 0x0C "backdoor")
+--   details/kernel_handlers/asm/sys_601_deep.asm (ca0630 entry, ca06de gates, ca0de6 store)
 
 print("=== PROBE 1383b: 601 COMMAND x SHAPE MATRIX PART 2 ===")
 

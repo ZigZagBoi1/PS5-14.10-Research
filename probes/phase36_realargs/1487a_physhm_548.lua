@@ -20,9 +20,9 @@
 --
 -- -- prior art:
 --   probes/phase17_new_vectors/315a_physhm_map.lua (the fd and mmap shape)
---   results/phase17_new_vectors/318a_physhm_read_20261022_*.txt (first read kills)
---   docs/DEAD_ENDS.md: "physhm (sys 629) mmap - pages aren't backed"
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 on a pager entry)
+--   details/phase17_new_vectors/318a_physhm_read_20261022_*.txt (first read kills)
+--   findings/DEAD_ENDS.md: "physhm (sys 629) mmap - pages aren't backed"
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (548 on a pager entry)
 
 print("=== PROBE 1487a: PHYSHM UNDER 548 ===")
 

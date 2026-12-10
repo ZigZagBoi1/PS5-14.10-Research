@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pins for tools/tier3_claim_audit.py and docs/TIER3_CLAIMS_AUDIT.md.
+"""Pins for tools/tier3_claim_audit.py and findings/TIER3_CLAIMS_AUDIT.md.
 
 Each assertion re-derives a cited byte from the committed 13.60 artifact, so a
 drift in the dump or in the note fails a named test. Offline and read-only.
@@ -13,8 +13,8 @@ from pathlib import Path
 from tools import tier3_claim_audit as audit
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
-NOTE = ROOT / "docs" / "TIER3_CLAIMS_AUDIT.md"
+DUMPS = ROOT / "findings" / "dumps_13.60"
+NOTE = ROOT / "findings" / "TIER3_CLAIMS_AUDIT.md"
 
 
 class SysentTableTests(unittest.TestCase):

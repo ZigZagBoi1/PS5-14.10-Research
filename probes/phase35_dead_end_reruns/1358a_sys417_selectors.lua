@@ -2,7 +2,7 @@
 -- RIP and takes the console down; every stage is marked on the wire first)
 -- PROBE 1358a: syscall 417 - does it copy the trapframe's SELECTORS?
 --
--- 816a (results/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt)
+-- 816a (details/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt)
 -- established the mechanics: 421 fills a user buffer with the LIVE trapframe,
 -- 417 copies it back into [td+0x460]. On this thread the live values are
 -- CS=0x43, SS=0x3B, RFLAGS=0x202, and 417 refuses any RFLAGS that differs from
@@ -12,7 +12,7 @@
 -- That refusal is about RFLAGS only. Nobody ever changed CS or SS:
 -- probes/phase17_new_vectors/1166a_417_selector_control.lua was written for
 -- exactly this and died at line 70 on a Lua format bug before its first call
--- (results/phase17_new_vectors/1166a_417_selector_control_20261104_153445.txt),
+-- (details/phase17_new_vectors/1166a_417_selector_control_20261104_153445.txt),
 -- so the selector question has never been measured.
 --
 -- Why it matters: the return from the kernel to userland after a frame install
@@ -30,11 +30,11 @@
 -- death means "copied, ring 0", and continued output means "masked, harmless".
 --
 -- -- prior art:
---   results/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt
+--   details/phase17_new_vectors/816a_rflags_iopl_20261026_123814.txt
 --   probes/phase17_new_vectors/816a_rflags_iopl.lua:50-95
 --   probes/phase17_new_vectors/1166a_417_selector_control.lua:1-40 (never ran)
---   results/phase17_new_vectors/1166a_417_selector_control_20261104_153445.txt (format bug)
---   docs/SYSENT_PRESENCE_14_10.md:440 (417 present, -1 on six zeros)
+--   details/phase17_new_vectors/1166a_417_selector_control_20261104_153445.txt (format bug)
+--   findings/SYSENT_PRESENCE_14_10.md:440 (417 present, -1 on six zeros)
 --   CLAUDE.md "448a/452a": thr_create's selector is masked on 14.10
 
 if _G.__p1358_ran then

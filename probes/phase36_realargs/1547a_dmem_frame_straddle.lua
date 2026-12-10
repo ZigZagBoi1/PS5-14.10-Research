@@ -14,7 +14,7 @@
 --   The vm_map ENTRY rounds up: `mmap(off, len = 0x1000)` gives a 0x4000 entry. That is already
 --   measured, not assumed -- 1441a mapped offset 0x01000000000 with len 0x1000 at Va 0x311db8000
 --   and its 547 answered w0=0x11DB8000 w8=0x11DBC000, a span of 0x4000 for a 0x1000 request:
---     results/phase36_realargs/1441a_mprotect_device_window_20261109_165212.txt lines 16 and 19.
+--     details/phase36_realargs/1441a_mprotect_device_window_20261109_165212.txt lines 16 and 19.
 --   So a page-sized request already covers 0x3000 bytes past its own end. [A] re-measures it inside
 --   this run so the conclusion does not depend on another capture's arithmetic, but the interesting
 --   quantity is what the ACL does with it:
@@ -33,15 +33,15 @@
 --   mapping would be prot 3 and therefore writable.
 --
 -- Prior art:
---   results/phase36_realargs/1544a_munmap_pte_scope_20261110_162901.txt (page size 0x4000, measured)
---   results/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt (frame slides with the offset)
---   results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt (raw-offset ACL, EACCES)
---   results/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt ([D]/[E] a length is summed into the check)
---   results/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt (ladder; zeros above offset 0)
---   results/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (a 0x4000 request gives a 0x4000 entry)
---   results/phase36_realargs/1441a_mprotect_device_window_20261109_165212.txt (a 0x1000 request gives a 0x4000 entry)
---   results/phase36_realargs/1463a_dev_mmap_census_20261109_175504.txt (which nodes map at all)
---   docs/DMEM_WINDOW_14_10.md, docs/VM_LAYER_14_10.md section 1
+--   details/phase36_realargs/1544a_munmap_pte_scope_20261110_162901.txt (page size 0x4000, measured)
+--   details/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt (frame slides with the offset)
+--   details/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt (raw-offset ACL, EACCES)
+--   details/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt ([D]/[E] a length is summed into the check)
+--   details/phase36_realargs/1410a_dmem_offset_space_20261109_153054.txt (ladder; zeros above offset 0)
+--   details/phase36_realargs/1513a_sys548_op3_vnode_clip_20261109_230353.txt (a 0x4000 request gives a 0x4000 entry)
+--   details/phase36_realargs/1441a_mprotect_device_window_20261109_165212.txt (a 0x1000 request gives a 0x4000 entry)
+--   details/phase36_realargs/1463a_dev_mmap_census_20261109_175504.txt (which nodes map at all)
+--   findings/DMEM_WINDOW_14_10.md, findings/VM_LAYER_14_10.md section 1
 --
 -- What this is unlikely to yield, stated up front: 1410a read the first three dwords at every mapped
 -- offset above zero up to 4 GiB and every one was 0x00000000; only offset 0 holds GPU registers
@@ -80,7 +80,7 @@ local function str_addr(s)
 end
 
 -- 547's record is {start_lo, start_hi, end_lo, end_hi, prot, flags} (1362a, corrected in
--- docs/ARG23_CLASSES_14_10.md:74). The old +0x04 reading was the high dword of the start address.
+-- findings/ARG23_CLASSES_14_10.md:74). The old +0x04 reading was the high dword of the start address.
 local REC = memory.alloc(0x40)
 local function rec(addr)
     for i = 0, 0x3C, 4 do pcall(function() memory.write_dword(REC + i, 0xDEADBEEF) end) end

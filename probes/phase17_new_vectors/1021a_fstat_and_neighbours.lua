@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW
 -- PROBE 1021a: 189 fstat is a live handler, and its neighbours under the SIGSYS shield
 --
--- docs/ATTACK_SURFACE.md:82-83 and CLAUDE.md's dead-end list still call 189/306/307/308
+-- findings/ATTACK_SURFACE.md:82-83 and CLAUDE.md's dead-end list still call 189/306/307/308
 -- "instantly kills the process" (56k4/56k5, 152j), but 353a-353d (2026-10-22) measured the
 -- opposite: the death is the nosys SIGSYS path, and with SIG_IGN in place every one of those
 -- numbers returns -1 with the process alive. And 189 on a REAL descriptor returns 0 with a

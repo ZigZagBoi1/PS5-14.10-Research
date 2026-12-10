@@ -10,7 +10,7 @@ import re
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-CAPTURE_DIR = Path("results/phase17_new_vectors")
+CAPTURE_DIR = Path("details/phase17_new_vectors")
 SPECS = {
     "1199b": ("1199b_fault_oracle_upper_20261104_234410.txt",
               "4bd9cecccba2eeaeb7d0cb807d6e533035b0754556b989a1426eddcebd0ca424", 512,

@@ -30,38 +30,38 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 TIER_0 = [
     "CLAUDE.md",
-    "results/STATE.md",
+    "details/STATE.md",
 ]
 
 TIER_1 = [
-    "results/CHECKPOINT.md",
-    "docs/CAPABILITY_GRAPH.md",
+    "details/CHECKPOINT.md",
+    "findings/CAPABILITY_GRAPH.md",
 ]
 
 TOPICS = {
     "webkit": [
-        "docs/ATTACK_PRIORITY_REFERENCE.md",
-        "docs/EXPLOITATION_STATUS.md",
+        "findings/ATTACK_PRIORITY_REFERENCE.md",
+        "findings/EXPLOITATION_STATUS.md",
     ],
     "kaslr": [
-        "docs/FINDINGS.md",
-        "docs/KASLR_EVIDENCE_AUDIT_2026-10-20.md",
+        "findings/FINDINGS.md",
+        "findings/KASLR_EVIDENCE_AUDIT_2026-10-20.md",
     ],
     "syscall": [
-        "docs/ATTACK_SURFACE.md",
-        "docs/DEAD_ENDS_REFERENCE.md",
+        "findings/ATTACK_SURFACE.md",
+        "findings/DEAD_ENDS_REFERENCE.md",
     ],
     "umtx": [
-        "docs/UMTX_454_EVIDENCE.md",
-        "docs/DEAD_ENDS_REFERENCE.md",
+        "findings/UMTX_454_EVIDENCE.md",
+        "findings/DEAD_ENDS_REFERENCE.md",
     ],
     "dead_ends": [
-        "docs/DEAD_ENDS_REFERENCE.md",
-        "docs/DEAD_ENDS.md",
+        "findings/DEAD_ENDS_REFERENCE.md",
+        "findings/DEAD_ENDS.md",
     ],
     "race": [
-        "docs/KERNEL_RACE_OFFLINE_ASSESSMENT_2026-11-10.md",
-        "docs/CVE_KERNEL_RW_ASSESSMENT_2026-11-10.md",
+        "findings/KERNEL_RACE_OFFLINE_ASSESSMENT_2026-11-10.md",
+        "findings/CVE_KERNEL_RW_ASSESSMENT_2026-11-10.md",
     ],
 }
 
@@ -77,7 +77,7 @@ def read_file(path):
 
 
 def read_index_tail():
-    idx = os.path.join(ROOT, "results", "INDEX.md")
+    idx = os.path.join(ROOT, "details", "INDEX.md")
     if not os.path.exists(idx):
         return "(no INDEX.md found)"
     with open(idx, encoding="utf-8", errors="replace") as f:
@@ -115,7 +115,7 @@ def load_tier(tier, topic=None, probe=None):
         # Find probe source and results
         import glob
         probe_files = glob.glob(os.path.join(ROOT, "probes", "**", f"*{probe}*"), recursive=True)
-        result_files = glob.glob(os.path.join(ROOT, "results", "**", f"*{probe}*"), recursive=True)
+        result_files = glob.glob(os.path.join(ROOT, "details", "**", f"*{probe}*"), recursive=True)
         for f in probe_files + result_files:
             rel = os.path.relpath(f, ROOT)
             content = read_file(rel)

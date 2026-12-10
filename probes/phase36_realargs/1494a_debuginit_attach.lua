@@ -24,10 +24,10 @@
 -- [F] 601(0x00) again, and the final canary
 --
 -- -- prior art:
---   results/phase17_new_vectors/258a_* (560(1) tested against 656/593/634/mprotect/643 only)
---   results/phase17_new_vectors/1384a_601_attach_shapes_* (32 flag words x 24 struct shapes -> EINVAL)
---   results/phase36_realargs/1383a_sys601_command_map_* (the measured command table)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the 13.60 case map and the context install path)
+--   details/phase17_new_vectors/258a_* (560(1) tested against 656/593/634/mprotect/643 only)
+--   details/phase17_new_vectors/1384a_601_attach_shapes_* (32 flag words x 24 struct shapes -> EINVAL)
+--   details/phase36_realargs/1383a_sys601_command_map_* (the measured command table)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the 13.60 case map and the context install path)
 
 print("=== PROBE 1494a: 560 DEBUG_INIT AND 601 ATTACH ===")
 

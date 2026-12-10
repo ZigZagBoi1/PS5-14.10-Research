@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 559a: five syscall arguments from a thread context
 --
--- Context: docs/THREADING_ALIVE_14_10.md records that thr_create's context
+-- Context: findings/THREADING_ALIVE_14_10.md records that thr_create's context
 -- stores the GPRs in syscall argument order: +0x048 RDI, +0x050 RSI,
 -- +0x058 RDX, +0x060 R10, +0x068 R8, +0x070 R9, +0x078 RAX. Chains built so
 -- far only set RDI/RSI/RDX/RAX and then called the stub, so the fourth, fifth

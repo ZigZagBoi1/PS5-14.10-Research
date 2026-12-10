@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 236a: sys 533 object + sys 548 batch VM operations, recovered layout
 --
--- Context: the 13.60 decompile in results/kernel_handlers/decompiled/ carries a
+-- Context: the 13.60 decompile in details/kernel_handlers/decompiled/ carries a
 -- recovered ABI for 548 that no probe has ever used. Earlier tests (55b) sent
 -- loose integers and got -1 for every code, which reads as "blocked" but was a
 -- layout mismatch. The recovered contract is:

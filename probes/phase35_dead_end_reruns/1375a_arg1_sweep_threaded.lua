@@ -4,14 +4,14 @@
 --
 -- 1374a proved the BSD range cannot be swept in one thread: syscall 95 (fsync) with six zeros
 -- never returns -- the plain loop died at Z93 in
--- results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt, with SIG_IGN
+-- details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt, with SIG_IGN
 -- installed for 5/6/7/8/12/24-26/30/31, so a block is not a signal. Signals 5, 6, 7, 8, 12,
 -- 24, 25, 26, 30 and 31 are still ignored here so that the reserved nosys trampoline answers
 -- -1 instead of raising SIGSYS (353a/353b).
 --
 -- Method: the arg1 pointer-class sweep that found 538/557/563-566/572/653 inside 532-676,
 -- applied to the BSD range. The zero-argument baseline is not re-measured: every number
--- already has a measured row in docs/SYSENT_PRESENCE_14_10.md (one connection per number),
+-- already has a measured row in findings/SYSENT_PRESENCE_14_10.md (one connection per number),
 -- and this pass prints rv for every number so the two tables can be compared offline.
 --
 -- Each slice of ten numbers runs inside run_lua_code_in_new_thread, which gives the child its
@@ -22,10 +22,10 @@
 -- NO_OUTPUT rows (95, 432, 530) are skipped.
 --
 -- -- prior art:
---   docs/SYSENT_PRESENCE_14_10.md (per-number zero-arg rows, 161 kill marks, 3 NO_OUTPUT)
---   results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt (hung at 93)
---   results/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt (hung at 95)
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
+--   findings/SYSENT_PRESENCE_14_10.md (per-number zero-arg rows, 161 kill marks, 3 NO_OUTPUT)
+--   details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_125432.txt (hung at 93)
+--   details/phase35_dead_end_reruns/1374a_arg1_classes_bsd_20261109_124849.txt (hung at 95)
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt
 --   probes/phase17_new_vectors/1177a_mdbg_sweep_high.lua:53-61 (threaded command sweep)
 
 print("=== PROBE 1375a: THREADED ARG1 SWEEP 1-531 ===")

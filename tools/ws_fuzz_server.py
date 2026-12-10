@@ -83,7 +83,7 @@ def main():
     ap.add_argument("--port", type=int, default=8443)
     ap.add_argument("--cert", default="ug_cert.pem")
     ap.add_argument("--key", default="ug_key.pem")
-    ap.add_argument("--log", default="results/webkit/ws_fuzz.log")
+    ap.add_argument("--log", default="details/webkit/ws_fuzz.log")
     ap.add_argument("--once", action="store_true", help="stop after one full pass over the cases")
     args = ap.parse_args()
 

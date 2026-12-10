@@ -21,13 +21,13 @@
 -- [E] only if [C] replaced: the same call with V = 0xF00000000 (SceGnmTrapCode, a device window)
 --
 -- -- prior art:
---   results/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (flag mask: 0x1 /
+--   details/phase36_realargs/1479a_sys548_batch_contract_20261109_192503.txt (flag mask: 0x1 /
 --     0x1000 / 0x20000000 / 0xFFFFFFFF -> EINVAL, 0x0 / 0x10000000 -> 0)
---   results/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 = anonymous map)
---   results/phase36_realargs/1492a_sys548_map_ceiling_20261109_220048.txt (op 3 without
+--   details/phase36_realargs/1488b_sys548_map_desc_20261109_215258.txt (op 3 = anonymous map)
+--   details/phase36_realargs/1492a_sys548_map_ceiling_20261109_220048.txt (op 3 without
 --     MAP_FIXED abandons an occupied start and returns a different address)
---   results/phase36_realargs/1469a_*.txt (mmap 477 refuses MAP_FIXED over a live mapping)
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (device windows movable)
+--   details/phase36_realargs/1469a_*.txt (mmap 477 refuses MAP_FIXED over a live mapping)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (device windows movable)
 
 print("=== PROBE 1508a: 548 op 3 WITH MAP_FIXED ===")
 

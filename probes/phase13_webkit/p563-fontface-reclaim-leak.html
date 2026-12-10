@@ -2,7 +2,7 @@
   p563: reclaim the freed CSSFontFace chunk with ArrayBuffer data and read back
   what the engine writes into it.
 
-  Trigger: the FontFaceSet::load() path from issue #143 / docs/WEBKIT_FINDINGS.md
+  Trigger: the FontFaceSet::load() path from issue #143 / findings/WEBKIT_FINDINGS.md
   Finding 12.  The `then` getter removes the victim @font-face style and drops the
   face from document.fonts, which frees the CSSFontFace.  Inside the same getter,
   before returning, thirteen size classes of ArrayBuffer are allocated and kept.
@@ -10,7 +10,7 @@
   at allocation, any non-zero byte afterwards was written by the engine.
 
   Serve this page from tools/webkit_server.py (local, not in the repository) and
-  point results/webkit/corpus/direct.json at it.  Every beacon is a synchronous
+  point details/webkit/corpus/direct.json at it.  Every beacon is a synchronous
   XHR so that it leaves the renderer before a possible crash in the same call.
 
   Measured on 14.10 (2026-10-29): U6-HIT-b19-s192-o0-n9, +0x00 = 1 (refcount),

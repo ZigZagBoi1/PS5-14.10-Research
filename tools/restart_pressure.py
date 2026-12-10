@@ -159,7 +159,7 @@ def main():
     parser.add_argument("--wait", type=float, default=180.0,
                         help="give up on a recovery after this many seconds")
     parser.add_argument("--save", action="store_true",
-                        help="write the table and a JSON record under results/")
+                        help="write the table and a JSON record under details/")
     args = parser.parse_args()
 
     sample_source = Path(args.sample).read_text(encoding="utf-8")
@@ -188,7 +188,7 @@ def main():
 
     if args.save:
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        out_dir = Path("results") / "phase17_new_vectors"
+        out_dir = Path("details") / "phase17_new_vectors"
         out_dir.mkdir(parents=True, exist_ok=True)
         text_path = out_dir / ("restart_pressure_%s.txt" % stamp)
         text_path.write_text(report + "\n", encoding="utf-8")

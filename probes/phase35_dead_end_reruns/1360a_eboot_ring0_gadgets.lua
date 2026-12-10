@@ -3,7 +3,7 @@
 --
 -- 1359a proved that syscall 417 installs a caller-written trapframe verbatim:
 -- with RIP patched to 0x10000 the loader's SIGSEGV handler dumped a frame whose
--- RIP was 0x10000, CS 0x43, SS 0x3B (results/phase35_dead_end_reruns/
+-- RIP was 0x10000, CS 0x43, SS 0x3B (details/phase35_dead_end_reruns/
 -- 1359a_sys417_frame_ride_20261109_113019.txt). 1358a then patched only CS to
 -- the ring-0 code selector 0x08 and the thread stopped emitting.
 --
@@ -24,11 +24,11 @@
 -- measured from userland afterwards without touching the kernel.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
---   results/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   details/phase35_dead_end_reruns/1358a_sys417_selectors_20261109_112355.txt
 --   probes/phase14_kernel_read/1403h_gadget_scan_fast.lua (read_buffer chunk scan)
 --   probes/phase17_new_vectors/106a_sigreturn_srop.lua:80-95 (593 eboot base)
---   results/phase17_new_vectors/424a_mmap_exec_20261022_232204.txt (no prot executes)
+--   details/phase17_new_vectors/424a_mmap_exec_20261022_232204.txt (no prot executes)
 --   CLAUDE.md "eboot gadget catalog (rax=N)" / "Child thread ROP syscalls"
 
 print("=== PROBE 1360a: EBOOT GADGET INVENTORY ===")

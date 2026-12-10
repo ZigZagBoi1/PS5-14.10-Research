@@ -2,8 +2,8 @@
 -- PROBE 1377a: arg1 pointer class for the 24 non-negative rows of the 1-531 sweep
 --
 -- 1376a-1376e measured 507 of the 531 BSD slots with arg1 = a mapped user page
--- (docs/SYSENT_PRESENCE_14_10.md carries the per-number zero-argument rows; the pointer-class
--- captures are results/phase35_dead_end_reruns/1376a..1376e_*.txt). 346 of those 507 are the
+-- (findings/SYSENT_PRESENCE_14_10.md carries the per-number zero-argument rows; the pointer-class
+-- captures are details/phase35_dead_end_reruns/1376a..1376e_*.txt). 346 of those 507 are the
 -- shared nosys stub (errno 78) and 161 are real handlers. Exactly 24 answered with a
 -- non-negative return value:
 --
@@ -20,12 +20,12 @@
 -- in one capture.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1376a_arg1_user_sweep_20261109_130223.txt
---   results/phase35_dead_end_reruns/1376b_arg1_user_sweep_75_20261109_130404.txt
---   results/phase35_dead_end_reruns/1376c_arg1_user_sweep_342_20261109_130627.txt
---   results/phase35_dead_end_reruns/1376d_arg1_user_sweep_346_20261109_130840.txt
---   results/phase35_dead_end_reruns/1376e_arg1_user_sweep_433_20261109_132246.txt
---   results/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (the method)
+--   details/phase35_dead_end_reruns/1376a_arg1_user_sweep_20261109_130223.txt
+--   details/phase35_dead_end_reruns/1376b_arg1_user_sweep_75_20261109_130404.txt
+--   details/phase35_dead_end_reruns/1376c_arg1_user_sweep_342_20261109_130627.txt
+--   details/phase35_dead_end_reruns/1376d_arg1_user_sweep_346_20261109_130840.txt
+--   details/phase35_dead_end_reruns/1376e_arg1_user_sweep_433_20261109_132246.txt
+--   details/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus_20261109_101254.txt (the method)
 
 print("=== PROBE 1377a: ARG1 CLASS, THE 24 LIVE BSD SLOTS ===")
 

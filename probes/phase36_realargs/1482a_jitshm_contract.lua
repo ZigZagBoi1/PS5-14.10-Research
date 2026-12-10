@@ -23,10 +23,10 @@
 -- fed straight to 534 in the same run.
 --
 -- -- prior art:
---   results/phase17_new_vectors/251a_jitshm_20261021_153538.txt (four sizes, three flags, no errno)
---   results/kernel_handlers/asm/sys_533.asm (thunk 0x265cf0 -> 0x8b0c5880)
---   docs/DEAD_ENDS.md (jitshm bullet)
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt (prot 4 refused)
+--   details/phase17_new_vectors/251a_jitshm_20261021_153538.txt (four sizes, three flags, no errno)
+--   details/kernel_handlers/asm/sys_533.asm (thunk 0x265cf0 -> 0x8b0c5880)
+--   findings/DEAD_ENDS.md (jitshm bullet)
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202017.txt (prot 4 refused)
 
 print("=== PROBE 1482a: JITSHM CONTRACT ===")
 

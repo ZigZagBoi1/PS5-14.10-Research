@@ -23,11 +23,11 @@
 -- inside pcall (42f2 walked 278,528 aperture pages that way and the process survived).
 --
 -- -- prior art:
---   results/phase36_realargs/1410a_* / 1411a_* (ACL boundary + the lone 0x1000000000 rung)
---   results/phase36_realargs/1412a_* (window accepts only prot 0/1)
---   results/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt (offset+len wrap refused)
---   results/phase36_realargs/1491a_dmem_ro_window_prot_20261109_215915.txt (547 on the rung = prot 1)
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GiB maps, 0x200000000 EACCES)
+--   details/phase36_realargs/1410a_* / 1411a_* (ACL boundary + the lone 0x1000000000 rung)
+--   details/phase36_realargs/1412a_* (window accepts only prot 0/1)
+--   details/phase36_realargs/1478a_dev_mmap_wrap_ftruncate_20261109_192453.txt (offset+len wrap refused)
+--   details/phase36_realargs/1491a_dmem_ro_window_prot_20261109_215915.txt (547 on the rung = prot 1)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (4 GiB maps, 0x200000000 EACCES)
 
 print("=== PROBE 1502a: DMEM APERTURE EDGE ===")
 

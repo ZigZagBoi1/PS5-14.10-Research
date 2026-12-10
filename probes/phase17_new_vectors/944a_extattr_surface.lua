@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 944a: extattr surface, never probed on 14.10
 --
--- Context: docs/REMAINING_CVE_TRIAGE-style sweeps and the probe inventory both
+-- Context: findings/REMAINING_CVE_TRIAGE-style sweeps and the probe inventory both
 -- note that no extattr_* probe exists anywhere in this repository, and neither
 -- does one for SIOCSIF*.  extattr is attractive because it is a filesystem path
 -- where the kernel parses a name and a length from userland, on a filesystem we

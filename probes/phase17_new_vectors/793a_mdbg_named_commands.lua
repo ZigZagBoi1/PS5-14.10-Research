@@ -1,7 +1,7 @@
 -- CRASH_CLASS: HIGH
 -- PROBE 793a: mdbg 601 commands the 13.60 deep analysis names as leak or write
 --
--- Context: results/kernel_handlers/analysis/sys_601_deep.md (13.60) maps the
+-- Context: details/kernel_handlers/analysis/sys_601_deep.md (13.60) maps the
 -- 0x27-entry command table. Everything we swept so far (0x00-0x09) is either a
 -- trivial return, -1, or a wedge. The report names three commands with real
 -- behaviour that we have never called:

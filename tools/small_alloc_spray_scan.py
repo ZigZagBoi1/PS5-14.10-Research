@@ -10,7 +10,7 @@ BASE = 0xffffffff8a9c0000
 MALLOC = {0xffffffff8b5c8b50, 0xffffffff8ac08b50, 0xffffffff8b5c8df0}
 COPYIN = {0xffffffff8ac19280, 0xffffffff8aa63960, 0xffffffff8ac191d0, 0xffffffff8ac18ff0}
 
-data = open("docs/dumps_13.60/kernel_text.bin", "rb").read()
+data = open("findings/dumps_13.60/kernel_text.bin", "rb").read()
 md = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_64)
 md.detail = True
 

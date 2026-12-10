@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 937a: the three handlers whose 13.60 bodies contradict our verdicts
 --
--- docs/ATTACK_SURFACE.md records 641 get_cpu_usage_proc, 642 get_map_statistics
+-- findings/ATTACK_SURFACE.md records 641 get_cpu_usage_proc, 642 get_map_statistics
 -- and 646 get_kernel_mem_statistics as "-1", but the decompiled 13.60 bodies
 -- cannot return -1 at all: 641 returns a computed value, 642 and 646 copy a
 -- statistics block to the caller's buffer. So the -1 in those rows came from the

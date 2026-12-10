@@ -2,7 +2,7 @@
 -- PROBE 1550a: does pipe(42) actually work, with fd1 hidden in rdx?
 --
 -- prior art:
---   docs/DEAD_ENDS.md:33  "pipe(42) via make_syscall — returns fds 0,0 (dead)"
+--   findings/DEAD_ENDS.md:33  "pipe(42) via make_syscall — returns fds 0,0 (dead)"
 --   .local/build/SAVEDATA/misc.lua:391 create_pipe():
 --       -- HACK: current syscall wrapper that we use in ps5 (gettimeofday) doesn't
 --       --       handle pipe() return values correctly (rax/rdx). use rop to manually
@@ -14,7 +14,7 @@
 --     array is never written. A plain Lua syscall call returns only rax, so a
 --     probe that reads fildes[] sees (0,0) — which is exactly the dead-end row.
 --   probes/phase36_realargs/1537b_sys548_op4_and_op0_semantics.lua (helper style)
---   results/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt
+--   details/phase36_realargs/1537b_sys548_op4_and_op0_semantics_20261110_151410.txt
 --
 -- Hypothesis: pipe(42) succeeds and allocates a real pair, and the DEAD_ENDS
 -- row is a probe artefact. WHICH register carries fd1 is a separate question

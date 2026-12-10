@@ -2,7 +2,7 @@
 -- PROBE 1404a: Full kernel R/W from IPv6 pktopts race
 --
 -- prior art: 1402a/1403a race detection, SDK v0.45 offsets,
---   1199a-c KASLR defeat, docs/KERNEL_OFFSETS_14_10_SDK_V045.md
+--   1199a-c KASLR defeat, findings/KERNEL_OFFSETS_14_10_SDK_V045.md
 --
 -- This probe implements the FULL exploit chain:
 --   1. Measure KASLR (fault oracle)
@@ -74,7 +74,7 @@ local IPPROTO_IPV6 = 41
 local IPV6_PKTINFO = 46
 local IPPROTO_UDP = 17
 
--- SDK v0.45 offsets (docs/KERNEL_OFFSETS_14_10_SDK_V045.md)
+-- SDK v0.45 offsets (findings/KERNEL_OFFSETS_14_10_SDK_V045.md)
 local OFF_TEXT_TO_DATA = 0x0CE0000
 local OFF_ALLPROC     = 0x28D9EA0  -- from DATA_BASE
 local OFF_SEC_FLAGS   = 0x0DA4064

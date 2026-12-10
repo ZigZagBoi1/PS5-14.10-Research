@@ -2,7 +2,7 @@
 -- PROBE 1369a: is the sys 669 four-byte over-copy a kernel-stack disclosure?
 --
 -- The 13.60 handler fills a 12-byte stack record and then copies 0x10 bytes out of
--- it (results/kernel_handlers/asm/sys_669_deep.asm):
+-- it (details/kernel_handlers/asm/sys_669_deep.asm):
 --
 --     3b57c6  mov [rbp-0x88], rcx          ; 8 bytes: the request's position
 --     3b57cd  mov eax, [r12+0x38]
@@ -29,10 +29,10 @@
 -- follows the paint is a stale user byte and a value that does not is kernel data.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_669_deep.asm (leak site 0x3b57c6..0x3b57ff)
---   results/kernel_handlers/asm/sys_670_deep.asm (byte-identical at 0x2939/0x2969)
+--   details/kernel_handlers/asm/sys_669_deep.asm (leak site 0x3b57c6..0x3b57ff)
+--   details/kernel_handlers/asm/sys_670_deep.asm (byte-identical at 0x2939/0x2969)
 --   probes/phase17_new_vectors/355a_aio_class.lua (request layout, class sweep)
---   docs/AIO_BATCH_14_10.md
+--   findings/AIO_BATCH_14_10.md
 
 print("=== PROBE 1369a: SYS 669 FOUR-BYTE OVER-COPY ===")
 

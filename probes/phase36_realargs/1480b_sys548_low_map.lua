@@ -17,12 +17,12 @@
 -- a silent success are both survivable.
 --
 -- -- prior art:
---   results/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 works at 16 KiB)
---   results/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB alignment rule)
---   results/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt (the EINVAL sweep this redoes)
---   results/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout)
---   results/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
---   docs/VM_LAYER_14_10.md section 6
+--   details/phase36_realargs/1480a_sys548_eboot_rwx_20261109_200355.txt (op 2 works at 16 KiB)
+--   details/phase36_realargs/1479e_sys548_prot_matrix_20261109_195636.txt (16 KiB alignment rule)
+--   details/phase36_realargs/1479d_sys548_map_unmap_20261109_195406.txt (the EINVAL sweep this redoes)
+--   details/phase36_realargs/1479b_sys548_field_map_20261109_192622.txt (entry layout)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, RVA 0xabbe60)
+--   findings/VM_LAYER_14_10.md section 6
 
 print("=== PROBE 1480b: SYS 548 OPS 0 1 3 4 AT 16 KiB ===")
 

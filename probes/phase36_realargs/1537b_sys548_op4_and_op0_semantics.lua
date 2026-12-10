@@ -17,7 +17,7 @@
 --          Its body is the queueing case 0x8b47c088 by elimination: op 0, 1, 2 and 3 are
 --          pinned to 0x8b47bff3, 0x8b47c185, 0x8b47c0b0 and 0x8b47c11e by measurement, and
 --          0x8b47c088 is the only body left. (The ascending-address argument in
---          docs/VM_LAYER_14_10.md section 12 is unsound - op 1 sits at the highest address -
+--          findings/VM_LAYER_14_10.md section 12 is unsound - op 1 sits at the highest address -
 --          but the conclusion holds without it.) The deferred applier 0x8ac8dc10 rejects any
 --          entry whose protection byte has bit 1, 2, 3, 5 or 7 set:
 --             0x8ac8dcd9 cmp byte [rdx+0x21],0xa
@@ -57,14 +57,14 @@
 -- before it so a death there cannot cost the read-free observation.
 --
 -- -- prior art:
---   results/phase36_realargs/1537a_sys548_op1_removal_check_20261110_150521.txt (op 1 = munmap, 4/4 ranges)
---   results/phase36_realargs/1534c_sys548_op0_on_live_range_20261110_142452.txt (op 0 EBUSY on op-3 ranges; dmem0 EACCES proves the fd is consumed)
---   results/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt (op 0 EBUSY at free addresses)
---   results/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (op 0 returned 0 on an existing range; its 'op=1' line is void, see docs/VM_LAYER_14_10.md 12.4)
---   results/phase36_realargs/1450a_*.txt, 1446d, 1469a (BSD munmap removes the whole containing entry)
---   results/phase17_new_vectors/321a_physhm_ptr_20261022_122101.txt (physhm range mapped, first read faults)
---   docs/VM_LAYER_14_10.md sections 8, 10, 11, 12, 14 (the 548 contract as measured)
---   docs/DMEM_WINDOW_14_10.md (dmem0 offset 0 reads 0xC0012800 and a store sticks)
+--   details/phase36_realargs/1537a_sys548_op1_removal_check_20261110_150521.txt (op 1 = munmap, 4/4 ranges)
+--   details/phase36_realargs/1534c_sys548_op0_on_live_range_20261110_142452.txt (op 0 EBUSY on op-3 ranges; dmem0 EACCES proves the fd is consumed)
+--   details/phase36_realargs/1534b_sys548_op0_descriptor_map_20261110_141234.txt (op 0 EBUSY at free addresses)
+--   details/phase36_realargs/1480b_sys548_low_map_20261109_200449.txt (op 0 returned 0 on an existing range; its 'op=1' line is void, see findings/VM_LAYER_14_10.md 12.4)
+--   details/phase36_realargs/1450a_*.txt, 1446d, 1469a (BSD munmap removes the whole containing entry)
+--   details/phase17_new_vectors/321a_physhm_ptr_20261022_122101.txt (physhm range mapped, first read faults)
+--   findings/VM_LAYER_14_10.md sections 8, 10, 11, 12, 14 (the 548 contract as measured)
+--   findings/DMEM_WINDOW_14_10.md (dmem0 offset 0 reads 0xC0012800 and a store sticks)
 
 print("=== PROBE 1537b: 548 OP 4, AND WHAT OP 0 ACTUALLY DOES ===")
 print("")
@@ -286,7 +286,7 @@ else
         set_entry(MID, 0, 0x4000, 3, 1)
         local rA, pA = v548("op 1 on the middle page of a 256 KiB entry", 0, 0)
         -- snapshot first: a removed 16 KiB hole can be refilled by the loader's own
-        -- arena within this same probe (docs/VM_LAYER_14_10.md 14.3), which would turn
+        -- arena within this same probe (findings/VM_LAYER_14_10.md 14.3), which would turn
         -- a decided reading into an ambiguous one if these ran after four prints
         local midNow = rec547(MID)
         local bigNow = rec547(BIG)

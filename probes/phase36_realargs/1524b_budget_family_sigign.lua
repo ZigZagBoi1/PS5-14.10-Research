@@ -3,15 +3,15 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1524a_sys570_budget_get.lua
---     results/phase36_realargs/1524a_sys570_budget_get_20261110_101944.txt
+--     details/phase36_realargs/1524a_sys570_budget_get_20261110_101944.txt
 --     -> 570(0, out, &count=1, 0, 0, 0) ENDED the process with no return line (198-byte
 --        capture). Without SIGSYS ignored a kill is what a nosys slot does, so the 13.60 name
 --        "budget_get" is not yet evidence that 570 has a handler on 14.10.
---   docs/sysent-names-13.60.csv -- 569 budget_delete rva 0x266348, 570 budget_get 0x266350,
+--   findings/sysent-names-13.60.csv -- 569 budget_delete rva 0x266348, 570 budget_get 0x266350,
 --     571 budget_set 0x266358, 609 budget_getid 0x266368, 610 budget_get_ptype 0x266350?;
 --     the four thunks at 0x8ac26348/0x8ac26350/0x8ac26358/0x8ac26368/0x8ac25e50 jump to
 --     0x8af67300 / 0x8af67610 / 0x8af67900 / 0x8af67f00 / 0x8af67f60.
---   results/phase17_new_vectors/353a_sigign_reclassify.lua -- the SIG_IGN idiom:
+--   details/phase17_new_vectors/353a_sigign_reclassify.lua -- the SIG_IGN idiom:
 --     a zeroed 0x80-byte struct with handler 1 at +0 and 0 at +8, then sigaction(416)(12, &sa, 0).
 --     With it installed a nosys slot returns -1/ENOSYS instead of killing.
 --   probes/phase35_dead_end_reruns/1342a_arg1_sweep_589_plus.lua -- 569/570/571/609/610 were

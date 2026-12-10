@@ -13,7 +13,7 @@ class BoundaryEvidenceTests(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name)
-        directory = self.root / "results/phase17_new_vectors"
+        directory = self.root / "details/phase17_new_vectors"
         directory.mkdir(parents=True)
         self.path = directory / "fixture.txt"
         first, second = bytearray(256), bytearray(256)

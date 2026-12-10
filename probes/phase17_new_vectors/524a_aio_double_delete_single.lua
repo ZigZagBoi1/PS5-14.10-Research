@@ -3,7 +3,7 @@
 --
 -- Context: 523c put two thr_new children on the same 100 aio ids and 54 of
 -- them returned status 0 from BOTH children (capture
--- results/phase17_new_vectors/523c_aio_delete_race_fixed_20261024_140951.txt).
+-- details/phase17_new_vectors/523c_aio_delete_race_fixed_20261024_140951.txt).
 -- A second delete of an id returns 0x80020003 when serialized (498a), so two
 -- zero statuses mean both children ran the last-item path for the same object
 -- and both freed the 0x30 context C. That is the TOC-TOU window the 14.20

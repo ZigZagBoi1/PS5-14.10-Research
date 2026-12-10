@@ -2,7 +2,7 @@
 """Gate: every beacon log / capture cited in the session docs must be in the tree.
 
 Born from the PR #303 audit (2026-11-19): the squashed bench-harness sync cited
-16 evidence IDs in docs/SESSION_2026-11-18.md but shipped 11 — the negative
+16 evidence IDs in findings/SESSION_2026-11-18.md but shipped 11 — the negative
 controls that carry the attribution (the v31/v32 yield deaths, the first
 RIP2-CALL-OK bisection logs) stayed on bench-harness while the headline claims
 went up for merge. The docs cite IDs precisely so the evidence stays auditable;
@@ -22,7 +22,7 @@ Run with::
 
     python -m unittest discover -s tools -p "test_cited_evidence.py" -v
     python tools/test_cited_evidence.py --ref feat/fontface-chain-295
-    python tools/test_cited_evidence.py --docs docs/SESSION_2026-11-18.md --ref pr-303
+    python tools/test_cited_evidence.py --docs findings/SESSION_2026-11-18.md --ref pr-303
 """
 
 from __future__ import annotations
@@ -132,7 +132,7 @@ def audit(ref: str = "HEAD",
     Returns (fail, warn, skip, ok, citations).
     """
     if docs is None:
-        docs = sorted((ROOT / "docs").glob(DEFAULT_DOC_GLOB))
+        docs = sorted((ROOT / "findings").glob(DEFAULT_DOC_GLOB))
     cites = citations_in(docs)
     tree = tree_files(ref)
 
@@ -159,9 +159,9 @@ class CitedEvidenceGate(unittest.TestCase):
     """The gate as run by the offline suite: citations vs HEAD."""
 
     def test_session_docs_exist(self):
-        docs = sorted((ROOT / "docs").glob(DEFAULT_DOC_GLOB))
+        docs = sorted((ROOT / "findings").glob(DEFAULT_DOC_GLOB))
         self.assertGreater(len(docs), 0,
-                           f"no docs matched docs/{DEFAULT_DOC_GLOB} — glob broke?")
+                           f"no docs matched findings/{DEFAULT_DOC_GLOB} — glob broke?")
 
     def test_beacon_dir_exists(self):
         self.assertTrue(BEACON_DIR.is_dir(),
@@ -185,7 +185,7 @@ def main(argv: Optional[List[str]] = None) -> int:
                     help="git ref to audit (default HEAD; pass a PR branch "
                          "for pre-flight)")
     ap.add_argument("--docs", nargs="*", default=None,
-                    help="docs to scan (default: docs/SESSION_*.md)")
+                    help="docs to scan (default: findings/SESSION_*.md)")
     args = ap.parse_args(argv)
     docs = [Path(d) for d in args.docs] if args.docs else None
     try:

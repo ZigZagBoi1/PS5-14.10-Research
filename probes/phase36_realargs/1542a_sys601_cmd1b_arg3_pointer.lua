@@ -33,10 +33,10 @@
 -- shape of "arg3 is a pointer") would be visible as a change from the 0x43434343 fill.
 --
 -- -- prior art:
---   results/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (the well-formed kill, arg3=9)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (the arg3=0x100 kill)
---   docs/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B row, the nine channel literals, the copy geometry, the 1541a note)
---   results/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000)
+--   details/phase36_realargs/1541a_sys601_cmd1b_name_gate_20261110_161109.txt (the well-formed kill, arg3=9)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (the arg3=0x100 kill)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md (the 0x1B row, the nine channel literals, the copy geometry, the 1541a note)
+--   details/kernel_handlers/asm/sys_601_deep.asm (flat listing at base 0x8a9c0000)
 --   note: 1195a did NOT reach 0x1B - it is in that probe's SKIP list
 
 print("=== PROBE 1542a: 601 cmd 0x1B, arg3 AS A MAPPED POINTER ===")

@@ -29,11 +29,11 @@
 -- parses five caller-controlled fields per element is the most direct place a wrong check could sit.
 --
 -- -- prior art:
---   results/kernel_handlers/asm/sys_548.asm (PART B, body at RVA 0xabbe60, copyin at 0x259280)
---   docs/ARG1_CLASSES_14_10.md:57 (548 -> 0 for every class)
---   docs/ARG23_CLASSES_14_10.md:34 (548 -> 0 when arg2 is a mapped pointer, EINVAL otherwise)
---   results/phase17_new_vectors/55b_sys548_batch_vm.lua (-1/processed=0, opcode in arg1)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (entry-scoped munmap)
+--   details/kernel_handlers/asm/sys_548.asm (PART B, body at RVA 0xabbe60, copyin at 0x259280)
+--   findings/ARG1_CLASSES_14_10.md:57 (548 -> 0 for every class)
+--   findings/ARG23_CLASSES_14_10.md:34 (548 -> 0 when arg2 is a mapped pointer, EINVAL otherwise)
+--   details/phase17_new_vectors/55b_sys548_batch_vm.lua (-1/processed=0, opcode in arg1)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (entry-scoped munmap)
 
 print("=== PROBE 1479a: SYS 548 BATCH VM CONTRACT ===")
 

@@ -9,7 +9,7 @@
 -- and died inside the first thr_new: a thr_new child starts at
 -- stack_base + size and runs its chain UPWARD from there, so the chain must
 -- live above the stack region, inside the same allocation
--- (docs/THREADING_ALIVE_14_10.md).
+-- (findings/THREADING_ALIVE_14_10.md).
 --
 -- 523c showed that two children deleting the same ids both report status 0
 -- for many of them, which frees the shared 0x30 context twice. This probe

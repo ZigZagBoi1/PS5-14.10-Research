@@ -8,14 +8,14 @@ Discord: **[discord.gg/aznssydKrx](https://discord.gg/aznssydKrx)**
 
 Use it for anything that needs a human faster than a pull request: asking for console time on a 14.10 machine, checking whether a capture has already been mined before writing a probe, or flagging a claim that contradicts a saved result. Each console accepts one connection at a time and an unknown syscall can take the game process down, so a few messages before a run are cheaper than a relaunch.
 
-Chat is not the record. A finding still lands in this repository as a probe, a capture, a ledger row and a graded claim — see [docs/RESEARCH_EVIDENCE.md](docs/RESEARCH_EVIDENCE.md).
+Chat is not the record. A finding still lands in this repository as a probe, a capture, a ledger row and a graded claim — see [findings/RESEARCH_EVIDENCE.md](findings/RESEARCH_EVIDENCE.md).
 
 ## What We Need
 
 ### High Priority
 - **WebKit FontFace chain review** — The FontFaceSet UAF (CVE-2026-43715 variant) is the live exploit vector; Canvas getContext() reentrancy (CVE-2026-43720) is a second write primitive. PRs #300–#303 + #304 contain oracle semantics, vptr guard bypass, cross-firmware layout corrections, and an engine-driven free primitive. Reviewing beacon evidence, verifying claims against captures, and catching bugs in probe code is the most impactful work right now.
 - **Cross-firmware validation** — The chain is being developed on 14.10 and ported to 14.00. Contributors with either firmware can run data-gather probes and submit beacon captures. VP-relative vtable offsets transfer across firmwares; base-relative offsets do not. More landings strengthen the evidence.
-- **Alternative info leak** — `IPV6_2292PKTOPTIONS` is blocked on 14.10. The FontFaceSet UAF heap-pointer leak and Canvas same-type R/W are confirmed on 14.10, but arbitrary read/write aiming and kernel-pointer targeting are not; a robust alternative leak mechanism is the critical-path blocker. Fresh eyes on the WebKit attack surface (`docs/STRATEGY.md`) are welcome.
+- **Alternative info leak** — `IPV6_2292PKTOPTIONS` is blocked on 14.10. The FontFaceSet UAF heap-pointer leak and Canvas same-type R/W are confirmed on 14.10, but arbitrary read/write aiming and kernel-pointer targeting are not; a robust alternative leak mechanism is the critical-path blocker. Fresh eyes on the WebKit attack surface (`findings/STRATEGY.md`) are welcome.
 - **Kernel-base and kernel-memory evidence review** — Keep kernel image-base/slide discovery separate from kernel memory access. The current research notes report a per-boot base/slide measurement via the fault-code oracle; that is not a kernel read primitive and does not establish kernel read/write. Review the supporting captures, provenance, and limitations before treating the measurement as independently verified. Offline FreeBSD 11.0 source analysis and documentation of what each evidence grade does—and does not—prove are useful contributions.
 
 ### Always Welcome
@@ -42,7 +42,7 @@ Claims in result docs and PR descriptions carry a grade tag:
 - **[S]** — Source-derived (from published firmware source or WebKit code)
 - **[R]** — Referenced (from an external data source, not measured in this run)
 
-Grade your own claims honestly — overclaiming [M] on inferred results erodes trust. See [docs/RESEARCH_EVIDENCE.md](docs/RESEARCH_EVIDENCE.md) for the broader evidence and ledger rules.
+Grade your own claims honestly — overclaiming [M] on inferred results erodes trust. See [findings/RESEARCH_EVIDENCE.md](findings/RESEARCH_EVIDENCE.md) for the broader evidence and ledger rules.
 
 ## Writing Probes
 
@@ -95,7 +95,7 @@ than silently skipped. GitHub Actions runs this bounded command on Python 3.10
 and 3.11.
 
 The verifier needs Python 3.10+ and the tracked research inputs it reads,
-including `docs/dumps_13.60/`, `docs/`, `probes/`, and `results/`. It needs no
+including `findings/dumps_13.60/`, `findings/`, `probes/`, and `details/`. It needs no
 PS5, loader endpoint, credentials, or package installation. Its intentionally
 empty dependency manifest is `requirements-offline.txt`.
 
@@ -180,19 +180,19 @@ See `tools/browser_runner/README.md` for the capture API and JSONL schema.
 **If you don't have the hardware**, you can still:
 - Write probes based on FreeBSD kernel source or WebKit source analysis
 - Review beacon evidence and verify claims in open PRs
-- Analyze existing results in `results/`
+- Analyze existing results in `details/`
 - Improve tooling
 
 ## Project Structure
 
 ```
 probes/     — Probe scripts organized by phase (Lua kernel + HTML/JS WebKit)
-results/    — Raw captures, beacon logs, JSONL evidence, and results INDEX
+details/    — Raw captures, beacon logs, JSONL evidence, and results INDEX
 tools/      — Send/receive scripts, beacon parsers, offline verifiers
-docs/       — Technical documentation, strategy, and evidence ledger
+findings/       — Technical documentation, strategy, and evidence ledger
 ```
 
-Read `results/INDEX.md` for the evidence ledger, `docs/PROBE_INDEX.md` for what's been tested, and `docs/STRATEGY.md` for the current game plan.
+Read `details/INDEX.md` for the evidence ledger, `findings/PROBE_INDEX.md` for what's been tested, and `findings/STRATEGY.md` for the current game plan.
 
 ## Code of Conduct
 

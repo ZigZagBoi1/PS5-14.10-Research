@@ -18,9 +18,9 @@
 -- at 0x3000), and check the page for drift across two reads with nothing in between.
 --
 -- -- prior art:
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (full page-0 dump, 4 GB of offsets)
---   results/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs writable)
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (store persists, shared backing)
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt (full page-0 dump, 4 GB of offsets)
+--   details/phase36_realargs/1397c_dmem_ladder_contents_20261109_142729.txt (all rungs writable)
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (store persists, shared backing)
 
 print("=== PROBE 1397e: PAGE-0 TABLE LIVENESS ===")
 

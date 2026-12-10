@@ -28,10 +28,10 @@
 -- next probe borrows that instruction to restore GS and return cleanly.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
---   results/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
---   results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
---   docs/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
+--   details/phase35_dead_end_reruns/1367b_ring0_safe_return_20261109_115658.txt
+--   details/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
+--   details/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
+--   findings/dumps_13.60/kernel_text.bin (doreti tail at file 0x257b28..0x257b3d)
 
 if _G.__p1367c_ran then
     print("[!] RE-ENTRY")

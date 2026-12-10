@@ -1,7 +1,7 @@
 -- CRASH_CLASS: LOW -- AIO batch submit only
 -- PROBE 1370a: are the 16 bytes sys 669 writes into our destination deterministic?
 --
--- 1369a (results/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt)
+-- 1369a (details/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt)
 -- had every round of 669(cmd=1, reqs, 1, 1, ids) write 16 bytes of high-entropy data
 -- into the request's destination, overriding a fill pattern of 0xA5/0x5A/0x33/0xCC/
 -- 0x00/0xFF/0x77/0x11 without ever repeating one. No kernel-shaped value appeared.
@@ -19,8 +19,8 @@
 -- unmapped destination (to see whether the copy is gated on the destination at all).
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt
---   results/kernel_handlers/asm/sys_669_deep.asm (0x3b57c6..0x3b57ff)
+--   details/phase35_dead_end_reruns/1369a_sys669_tail_leak_20261109_123052.txt
+--   details/kernel_handlers/asm/sys_669_deep.asm (0x3b57c6..0x3b57ff)
 --   probes/phase17_new_vectors/355a_aio_class.lua:61 (request struct)
 
 print("=== PROBE 1370a: SYS 669 DETERMINISM ===")

@@ -2,7 +2,7 @@
 """Regenerate the syscall label table in tools/ghidra_label_syscalls.py.
 
 The label table must come from the committed 13.60 sysent capture
-(``docs/sysent-names-13.60.csv``), not from a hand-maintained list. The previous
+(``findings/sysent-names-13.60.csv``), not from a hand-maintained list. The previous
 hand list was a compacted FreeBSD-9 sequence: it dropped unimplemented slots
 without renumbering, so its entries drifted by up to sixteen numbers
 (``429: jail_attach`` where the table says ``sigwait``, ``430:
@@ -23,7 +23,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSV_PATH = ROOT / "docs" / "sysent-names-13.60.csv"
+CSV_PATH = ROOT / "findings" / "sysent-names-13.60.csv"
 SCRIPT_PATH = ROOT / "tools" / "ghidra_label_syscalls.py"
 
 BEGIN = "# BEGIN GENERATED SYSCALL_NAMES"

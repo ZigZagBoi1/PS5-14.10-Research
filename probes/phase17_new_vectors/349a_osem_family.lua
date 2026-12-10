@@ -2,7 +2,7 @@
 -- PROBE 349a: create a counting-semaphore object and drive the family
 --
 -- 334a called every osem number with six "shapes" and all returned -1, which
--- only says the shapes never met the contract. results/kernel_handlers/analysis/
+-- only says the shapes never met the contract. details/kernel_handlers/analysis/
 -- sys_549.md gives it: four slots, (attributes, initial, maximum, name), allowed
 -- attribute bits 0x103, low bits 3 rejected, initial >= 0, maximum > 0,
 -- initial <= maximum, non-null name bounded to 0x20, a 0x60-byte object with the

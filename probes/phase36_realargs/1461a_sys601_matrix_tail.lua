@@ -3,13 +3,13 @@
 --
 -- Context:
 --   601 is the only dispatcher on 14.10 whose 13.60 body shows a caller struct being copied into
---   process slots (docs/dumps_13.60/kernel_text.bin VA 0xffffffff8b661542: qword0 -> proc+0x578,
+--   process slots (findings/dumps_13.60/kernel_text.bin VA 0xffffffff8b661542: qword0 -> proc+0x578,
 --   qword1 -> proc+0x580, qword2 -> +0x588, qword3 -> +0x590) and a second site that copies 0x480
 --   bytes OUT of proc+0x578 and then frees it (VA 0xffffffff8b661b2c).  Finding the command numbers
 --   for those two halves is the point of this sweep.
 --
---   Measured so far on 14.10 (results/phase36_realargs/1383a, results/phase35_dead_end_reruns/1355a,
---   results/phase36_realargs/1460a):
+--   Measured so far on 14.10 (details/phase36_realargs/1383a, details/phase35_dead_end_reruns/1355a,
+--   details/phase36_realargs/1460a):
 --     0x00 rv=0 writes 0x100        0x01 EINVAL (EFAULT on null)
 --     0x02 0x05 0x06 ENOSYS         0x07 0x09 0x0B rv=0 no write
 --     0x0A EPERM                    0x0C parks forever
@@ -23,12 +23,12 @@
 --   skipped on that prior evidence.
 --
 -- -- prior art:
---   results/phase36_realargs/1383a_601_command_matrix_*.txt (the rows above)
---   results/phase36_realargs/1460a_sys601_magic_tag_20261109_175209.txt
---   results/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt (0x11 kills)
+--   details/phase36_realargs/1383a_601_command_matrix_*.txt (the rows above)
+--   details/phase36_realargs/1460a_sys601_magic_tag_20261109_175209.txt
+--   details/phase36_realargs/1400a_sys601_cmd11_struct_20261109_144119.txt (0x11 kills)
 --   probes/phase17_new_vectors/1192a_601_dispatcher_command.lua:33 (kill skip table)
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (0x1B death)
---   docs/MDBG_601_COMMAND_MAP_14_10.md
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt (0x1B death)
+--   findings/MDBG_601_COMMAND_MAP_14_10.md
 
 print("=== PROBE 1461a: SYS 601 COMMAND MATRIX 0x0D-0x27 ===")
 print("")

@@ -1,6 +1,6 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 53g: One validated RTM_GET header, full response copyout.
--- Reopens: results/43o_afroute_kaslr_20261016_180647.txt records write ret=-1;
+-- Reopens: details/43o_afroute_kaslr_20261016_180647.txt records write ret=-1;
 -- its 108-byte read echoed the request (sockaddr began at +0x5C, matching hdr=92).
 -- A successful write or a pointer-shaped value is a candidate observation, not a finding.
 

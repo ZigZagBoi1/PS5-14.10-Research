@@ -3,10 +3,10 @@
 --
 -- Provenance: 288a swept every ioctl group on eight devfs nodes and found 19 live
 -- commands on /dev/ugen0.2 plus 3 on /dev/usbctl (capture
--- results/phase17_new_vectors/288a_node_ioctl_groups_20261022_104212.txt).
+-- details/phase17_new_vectors/288a_node_ioctl_groups_20261022_104212.txt).
 -- 292a called them with a zeroed page and 293a varied the argument shape. Both
 -- judged their hits by the RETURN VALUE. Nobody ever inspected the bytes that
--- came back. docs/DEVFS_GAP_ANALYSIS_14_10.md finding #4: copy_out has only ever
+-- came back. findings/DEVFS_GAP_ANALYSIS_14_10.md finding #4: copy_out has only ever
 -- been detected on 4 nodes, and never by looking at buffer contents.
 --
 -- This probes closes exactly that: fill the argument buffer with a proved

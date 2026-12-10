@@ -1,9 +1,9 @@
 -- CRASH_CLASS: MODERATE -- excluded the six known-lethal 601 codes; everything else is cheap.
 -- PROBE 1383a: 601 command x argument-shape matrix with errno, canary and a 0x0C backdoor try
 --
--- 1355a (results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt) called
+-- 1355a (details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt) called
 -- 601(0x12, 0, struct) twice with struct = a mapped 0x20-byte block and got rv=-1 both times,
--- while the 13.60 body (results/kernel_handlers/asm/sys_601_deep.asm, block at ca0de6) says the
+-- while the 13.60 body (details/kernel_handlers/asm/sys_601_deep.asm, block at ca0de6) says the
 -- 0x12 branch copyins 0x20 bytes from arg2, sets bit 24 of [proc+0x528], stores qword0/qword1
 -- into [proc+0x578]/[proc+0x580] and never checks a credential. The 13.60 jump table is at
 -- 0x1a51160 and is not in any dumped region, so which block 14.10 dispatches 0x12 to is unknown.
@@ -20,11 +20,11 @@
 -- process-control branches that currently answer ENOENT.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
 --   probes/phase17_new_vectors/1194b_601_arg2_write_leak.lua (the errno idiom and skip list)
 --   probes/phase17_new_vectors/1192a_601_dispatcher_command.lua (the lethal set)
---   results/kernel_handlers/analysis/sys_601_deep.md (command map, 0x0C "backdoor")
---   results/kernel_handlers/asm/sys_601_deep.asm (ca0630 entry, ca06de gates, ca0de6 store)
+--   details/kernel_handlers/analysis/sys_601_deep.md (command map, 0x0C "backdoor")
+--   details/kernel_handlers/asm/sys_601_deep.asm (ca0630 entry, ca06de gates, ca0de6 store)
 
 print("=== PROBE 1383a: 601 COMMAND x SHAPE MATRIX ===")
 

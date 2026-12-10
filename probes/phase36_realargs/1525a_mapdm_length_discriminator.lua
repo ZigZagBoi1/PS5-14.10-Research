@@ -3,19 +3,19 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1522b_mapdm_fcall_offsets.lua
---     results/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
+--     details/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
 --     -> libkernel+0x15020 is sceKernelMapDirectMemory by behaviour (returns Sony status
 --        0x80020016 for a zero-length request); +0x17EF0 AllocateDirectMemory succeeds.
 --   probes/phase36_realargs/1523a_mapdm_prot_matrix.lua
---     results/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
+--     details/phase36_realargs/1523a_mapdm_prot_matrix_20261109_234855.txt
 --     -> the payload's own prot/flags pair crashes exactly like prot 3/flags 0; fault RIP is
 --        eboot+0x1BA4C0 = 45 0F B6 44 17 FF = movzx r8d,[r15+rdx-1], a Lua string-hash loop.
 --   probes/phase36_realargs/1523b_mapdm_fault_attribution.lua
---     results/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235053.txt
+--     details/phase36_realargs/1523b_mapdm_fault_attribution_20261109_235053.txt
 --     -> map_fn(out, 0x4000, prot 0, flags 0, phys 0, align 0x4000) also crashes, so the
 --        physical address and the protections are not the trigger.
 --   probes/phase36_realargs/1523c_mapdm_fixed_addr.lua
---     results/phase36_realargs/1523c_mapdm_fixed_addr_20261109_235204.txt
+--     details/phase36_realargs/1523c_mapdm_fixed_addr_20261109_235204.txt
 --     -> a pre-filled *out page we already own does not help either.
 --   So: len = 0 returns a clean Sony status, and EVERY len > 0 crashes -- but nothing has yet
 --   separated "the chain cannot carry a nonzero length" from "the map runs and damages the

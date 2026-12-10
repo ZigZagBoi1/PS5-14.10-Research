@@ -24,10 +24,10 @@
 -- anything that is not ENOTTY. A driver that answers 0 or EINVAL for a real command names itself.
 --
 -- -- prior art:
---   results/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptors, EBADF/,ENOTTY)
---   results/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt (rdev 0xB000, mmap EINVAL)
---   results/kernel_handlers/asm/sys_653_deep.asm (the open body, `or r15d, 2`, kmalloc 0x410b0)
---   docs/DEVICE_IOCTL_14_10.md (the /dev node ioctl sweep, for the command encoding used there)
+--   details/phase36_realargs/1396a_blockpool_open_20261109_142118.txt (descriptors, EBADF/,ENOTTY)
+--   details/phase36_realargs/1397a_blockpool_map_probe_20261109_142241.txt (rdev 0xB000, mmap EINVAL)
+--   details/kernel_handlers/asm/sys_653_deep.asm (the open body, `or r15d, 2`, kmalloc 0x410b0)
+--   findings/DEVICE_IOCTL_14_10.md (the /dev node ioctl sweep, for the command encoding used there)
 
 print("=== PROBE 1399a: BLOCKPOOL DESCRIPTOR AS A DEVICE ===")
 

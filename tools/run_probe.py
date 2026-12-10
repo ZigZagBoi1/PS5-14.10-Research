@@ -5,7 +5,7 @@ Usage:
     python3 tools/run_probe.py <probe.lua> [--section B] [--ip 203.0.113.22] [--port 9026]
     python3 tools/run_probe.py --batch 93a:A 96a:A 89a:B 92a:D
 
-Output is printed to stdout AND saved to results/<probe>_<section>_<timestamp>.txt
+Output is printed to stdout AND saved to details/<probe>_<section>_<timestamp>.txt
 """
 import argparse
 import os
@@ -25,7 +25,7 @@ MCONTEXT_LEN = 0x100
 SIGNALS = {4: "SIGILL", 10: "SIGBUS", 11: "SIGSEGV"}
 
 PROBE_DIR = Path(__file__).resolve().parent.parent / "probes" / "phase17_new_vectors"
-RESULT_DIR = Path(__file__).resolve().parent.parent / "results"
+RESULT_DIR = Path(__file__).resolve().parent.parent / "details"
 
 
 def find_probe(name: str) -> Path:

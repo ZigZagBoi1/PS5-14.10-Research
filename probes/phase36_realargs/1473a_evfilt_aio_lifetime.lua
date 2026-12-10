@@ -18,8 +18,8 @@
 --   A registered knote keeps the request alive; an event after the delete is the signal to keep.
 --
 -- -- prior art:
---   results/phase36_realargs/1472a_aio_gen_wrap_20261109_180953.txt (identifier space, 3-bit gen)
---   results/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt (662 status protocol)
+--   details/phase36_realargs/1472a_aio_gen_wrap_20261109_180953.txt (identifier space, 3-bit gen)
+--   details/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt (662 status protocol)
 --   probes/phase34_shm_race/93d3_kevent_sony_fuzz.lua (EVFILT_AIO with ident 0 only)
 --   probes/phase17_new_vectors/119a_evfilt_proc_leak.lua (filter table, kevent struct shape)
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (669 request shape)

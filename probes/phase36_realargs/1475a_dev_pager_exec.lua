@@ -31,10 +31,10 @@
 --   rather than the mechanism is what matters.
 --
 -- -- prior art:
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (prot 3 maps, stores land)
---   results/phase35_dead_end_reruns/1397b_dmem_offset_ladder_20261109_142645.txt (prot 1 and 3)
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (page 0x2000 is zero)
---   results/phase36_realargs/1468a_dual_map_wx_20261109_180339.txt (shm dual map refused, err 0x15)
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (prot 3 maps, stores land)
+--   details/phase35_dead_end_reruns/1397b_dmem_offset_ladder_20261109_142645.txt (prot 1 and 3)
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt (page 0x2000 is zero)
+--   details/phase36_realargs/1468a_dual_map_wx_20261109_180339.txt (shm dual map refused, err 0x15)
 --   probes/phase22_wx_bypass/424a_mprotect_all_values.lua (the anonymous prot ladder)
 --   probes/phase36_realargs/1457a_kernel_readable_thrcreate.lua (ucontext gates, ctx offsets)
 

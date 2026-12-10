@@ -23,12 +23,12 @@
 -- [D] stop the thread, read its counters, and 547 the page.
 --
 -- -- prior art:
---   results/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry;
+--   details/phase36_realargs/1512a_sys548_op3_split_20261109_230244.txt (op 3 splits an entry;
 --     rv equals the requested address; the carved page reads zero)
---   results/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (the clip is clean when
+--   details/phase36_realargs/1514a_sys548_op3_shm_clip_20261109_230444.txt (the clip is clean when
 --     the object is quiescent -- that is exactly what this probe removes)
---   results/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry-scoped,
+--   details/phase36_realargs/1508a_sys548_map_fixed_20261109_224934.txt (MAP_FIXED bit 0x10)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry-scoped,
 --     so this VM layer is already known to deviate from stock)
 --   probes/phase35_dead_end_reruns/1350b_sys622_kill_containment.lua (the run_lua_code_in_new_thread
 --     convention: the child gets its own globals, so addresses are formatted into its source)

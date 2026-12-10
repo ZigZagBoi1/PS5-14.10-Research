@@ -16,7 +16,7 @@
 -- libkernel's post-`syscall` stub. The kernel disassembly of its own return path
 -- explains why nothing else was wrong:
 --
---   docs/dumps_13.60/kernel_text.bin base+0x257B28:
+--   findings/dumps_13.60/kernel_text.bin base+0x257B28:
 --     test byte ptr [rsp+0xF0], 3      ; tf_cs & 3
 --     je   +4                          ; RPL 0 -> SKIP cli and swapgs
 --     cli
@@ -39,10 +39,10 @@
 -- `swapgs` at base+0x257B33.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
---   results/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
---   results/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
---   results/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
+--   details/phase35_dead_end_reruns/1366a_ring0_kernel_read_20261109_115002.txt
+--   details/phase35_dead_end_reruns/1365a_chain_gadget_validate_20261109_114725.txt
+--   details/phase35_dead_end_reruns/1364a_eboot_gadgets_range_20261109_114214.txt
+--   details/phase35_dead_end_reruns/1359a_sys417_frame_ride_20261109_113019.txt
 
 if _G.__p1367b_ran then
     print("[!] RE-ENTRY")

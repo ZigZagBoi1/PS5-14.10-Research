@@ -3,14 +3,14 @@
 -- PROBE 1341c: kenv(390) with real arguments, in a child thread
 --
 -- prior art:
---   results/phase8_live_network/42a_kernel_rw_20261016_001156.txt  ends at "--- kenv ---"
---   results/42g2_high_phys_decode_20261016_070600.txt              88 bytes, ends at the kenv header
---   docs/SYSENT_PRESENCE_14_10.md:413  | 390 | kenv | - | kills |
---   docs/sysent-names-13.60.csv        390 = kenv, handler_rva 0x266070 (a real handler, not nosys)
---   docs/SYSCALL_ABSENT_VS_LETHAL.md   "a kill is a result about the call"
---   docs/CHAIN_14_10.md, docs/THREADING_ALIVE_14_10.md  child-ROP gadget catalog
+--   details/phase8_live_network/42a_kernel_rw_20261016_001156.txt  ends at "--- kenv ---"
+--   details/42g2_high_phys_decode_20261016_070600.txt              88 bytes, ends at the kenv header
+--   findings/SYSENT_PRESENCE_14_10.md:413  | 390 | kenv | - | kills |
+--   findings/sysent-names-13.60.csv        390 = kenv, handler_rva 0x266070 (a real handler, not nosys)
+--   findings/SYSCALL_ABSENT_VS_LETHAL.md   "a kill is a result about the call"
+--   findings/CHAIN_14_10.md, findings/THREADING_ALIVE_14_10.md  child-ROP gadget catalog
 --   probes/phase21_next_vectors/396f_pop_r8_verify.lua  verified chain shape
---   results/phase35_dead_end_reruns/1341a2_...  thr_new(455) from this loader returns 0 (tid 0x18F0A)
+--   details/phase35_dead_end_reruns/1341a2_...  thr_new(455) from this loader returns 0 (tid 0x18F0A)
 --
 -- FreeBSD kenv is `kenv(int what, const char *name, char *buf, int len)` with
 -- KERN_ENVGET=0 (look up `name`) and KERN_ENVNAME=1 (`name` is an integer index,

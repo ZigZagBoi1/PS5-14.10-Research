@@ -6,7 +6,7 @@ file next to the corpus it serves.  This reads that file and prints where the
 run got to, which cases took the WebProcess down, and what the next guide
 load will start from.
 
-    python tools/webkit_corpus_status.py results/webkit/state.json
+    python tools/webkit_corpus_status.py details/webkit/state.json
 """
 
 import json
@@ -27,7 +27,7 @@ def main(argv):
     if len(argv) > 1:
         path = Path(argv[1])
     else:
-        path = Path(__file__).resolve().parent.parent / "results" / "webkit" / "state.json"
+        path = Path(__file__).resolve().parent.parent / "details" / "webkit" / "state.json"
     state = load(path)
     if not state:
         print("no run state at %s (the guide has not been opened yet)" % path)

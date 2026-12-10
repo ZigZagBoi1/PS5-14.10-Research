@@ -22,10 +22,10 @@
 -- [E] verdict
 --
 -- -- prior art:
---   results/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (prot 0x33 -> 3)
---   results/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (6/6 stores landed)
---   results/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (window contents)
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
+--   details/phase36_realargs/1480c_sys548_device_prot_20261109_200528.txt (prot 0x33 -> 3)
+--   details/phase36_realargs/1481b_gpu_windows_write_20261109_201732.txt (6/6 stores landed)
+--   details/phase36_realargs/1481a_gpu_windows_scan_20261109_200632.txt (window contents)
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt (munmap is entry scoped)
 
 print("=== PROBE 1498a: UNMAP A DEVICE WINDOW ===")
 

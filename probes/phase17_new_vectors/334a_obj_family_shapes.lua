@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 334a: the object families called with real pointers instead of six zeros
 --
--- Every "-1" row in docs/SYSENT_PRESENCE_14_10.md comes from a six-zero sweep.
+-- Every "-1" row in findings/SYSENT_PRESENCE_14_10.md comes from a six-zero sweep.
 -- Sys 622, 532 and 654 all returned -1 that way and all answered once called
 -- with the shape their handler reads, so a -1 row is an untested contract, not
 -- a dead entry. This walks the object families (evf 538-546, osem 549-556,

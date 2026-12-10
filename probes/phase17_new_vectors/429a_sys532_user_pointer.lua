@@ -2,7 +2,7 @@
 -- PROBE 429a: does sys 532 survive a pointer into a hole it cannot fill
 --
 -- The shape fuzzer died on sys 532 cmd 0x18 with the pointer one page before the buffer and
--- size 8 (case 28 of results/fuzz/shape_run1.jsonl; size 0 and 1 had survived). That is
+-- size 8 (case 28 of details/fuzz/shape_run1.jsonl; size 0 and 1 had survived). That is
 -- either a genuine kernel fault on an unvalidated user pointer, or the "before the buffer"
 -- page simply happened to be mapped and the death was cumulative.
 --

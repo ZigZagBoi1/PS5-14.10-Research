@@ -20,7 +20,7 @@ logger = logging.getLogger("swarm")
 def load_project_context(project_root: str) -> str:
     """Load CLAUDE.md + recent findings for AI context."""
     ctx = ""
-    for name in ["CLAUDE.md", "docs/FINDINGS.md", "docs/STRATEGY.md", "docs/UNTESTED_THEORIES.md"]:
+    for name in ["CLAUDE.md", "findings/FINDINGS.md", "findings/STRATEGY.md", "findings/UNTESTED_THEORIES.md"]:
         path = os.path.join(project_root, name)
         if os.path.exists(path):
             with open(path, "r", encoding="utf-8") as f:
@@ -165,7 +165,7 @@ class SyscallAnalyst(Agent):
     def autonomous_cycle(self):
         ctx = load_project_context(self.swarm.project_root)
         # Read sysent table if available
-        sysent_path = os.path.join(self.swarm.project_root, "docs", "ps5_13.60_sysent.json")
+        sysent_path = os.path.join(self.swarm.project_root, "findings", "ps5_13.60_sysent.json")
         sysent = ""
         if os.path.exists(sysent_path):
             with open(sysent_path, "r") as f:
@@ -716,7 +716,7 @@ class Documentor(Agent):
         probe_name = task.payload.get("probe_name", "")
 
         # Append to FINDINGS.md
-        findings_path = os.path.join(self.swarm.project_root, "docs", "FINDINGS.md")
+        findings_path = os.path.join(self.swarm.project_root, "findings", "FINDINGS.md")
         if os.path.exists(findings_path):
             current = self.read_file(findings_path)
             # Count existing findings

@@ -22,11 +22,11 @@
 --   the process stays alive and later steps still run.
 --
 -- -- prior art:
---   results/phase3_signals_codexec/424a-424c (single-mapping W^X: 0x7 writable+NX, 0x5 X-only)
---   results/phase19_posixshm/391a_shm_open_retest.lua (shm_open 482 shape: SHM_ANON=1, 0x202, 0x180)
---   results/phase36_realargs/1459a_fault_poison_isolation_20261109_174957.txt (a fetch fault kills the process)
+--   details/phase3_signals_codexec/424a-424c (single-mapping W^X: 0x7 writable+NX, 0x5 X-only)
+--   details/phase19_posixshm/391a_shm_open_retest.lua (shm_open 482 shape: SHM_ANON=1, 0x202, 0x180)
+--   details/phase36_realargs/1459a_fault_poison_isolation_20261109_174957.txt (a fetch fault kills the process)
 --   probes/phase17_new_vectors/156d_thr_create_child_executes.lua (ucontext gates + GPR block)
---   docs/VM_LAYER_14_10.md
+--   findings/VM_LAYER_14_10.md
 
 print("=== PROBE 1468a: DUAL-MAPPING W^X TEST ===")
 print("")

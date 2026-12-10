@@ -2,7 +2,7 @@
 
 Format: decode_fault_scan.py module docstring and decode(); producer
 probes/phase17_new_vectors/1199a_fault_oracle_kaslr.lua:88-96,159-160.
-Observed child fault codes: docs/FAULT_ORACLE_KASLR_14_10.md:19-20
+Observed child fault codes: findings/FAULT_ORACLE_KASLR_14_10.md:19-20
 (raw 0x14/0x15); these lines do not define all architectural fault codes.
 The CLI classifies only low nibbles 4/5 for this probe family; other
 nibbles are *unclassified by this tool*, not architecturally undefined.
@@ -124,7 +124,7 @@ class FaultScanDecoderTests(unittest.TestCase):
                          [(0x1000, 4, 0x14), (0x2000, 5, 0x15)])
 
     def check_capture(self, filename, expected, summary):
-        path = ROOT / "results/phase17_new_vectors" / filename
+        path = ROOT / "details/phase17_new_vectors" / filename
         self.assertTrue(path.is_file(), f"Required public artifact missing: {path}")
         before = hashlib.sha256(path.read_bytes()).digest()
         self.assertEqual(list(decode_fault_scan.decode(path.read_bytes())), expected)

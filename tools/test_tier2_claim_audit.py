@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pins for tools/tier2_claim_audit.py and docs/TIER2_CLAIMS_AUDIT.md.
+"""Pins for tools/tier2_claim_audit.py and findings/TIER2_CLAIMS_AUDIT.md.
 
 Every assertion is against the committed 13.60 artifact: sysent slot bytes,
 body RVAs, head bytes, instruction encodings, branch targets and counts. The
@@ -18,8 +18,8 @@ from pathlib import Path
 from tools import tier2_claim_audit as audit
 
 ROOT = Path(__file__).resolve().parent.parent
-DUMPS = ROOT / "docs" / "dumps_13.60"
-NOTE = ROOT / "docs" / "TIER2_CLAIMS_AUDIT.md"
+DUMPS = ROOT / "findings" / "dumps_13.60"
+NOTE = ROOT / "findings" / "TIER2_CLAIMS_AUDIT.md"
 
 
 def kernel():

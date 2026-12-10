@@ -11,11 +11,11 @@
 -- this tree depends on that comparison, so it has to be settled.
 --
 -- prior art:
---   results/phase36_realargs/1555a_memory_write_paths_20261110_193430.txt
+--   details/phase36_realargs/1555a_memory_write_paths_20261110_193430.txt
 --     -- [A] write_qword(0x11223344556677) read back as 0x1122334455666C.
---   results/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193528.txt
+--   details/phase36_realargs/1554a_unmap_vs_first_touch_fault_20261110_193528.txt
 --     -- H printed MARKER before any child existed.
---   results/phase36_realargs/1557a_unmap_pte_removal_20261110_192806.txt
+--   details/phase36_realargs/1557a_unmap_pte_removal_20261110_192806.txt
 --     -- the same idiom printed a clean value; the child's RAX in the raw dump
 --        was genuinely 0x0011223344556677.
 --

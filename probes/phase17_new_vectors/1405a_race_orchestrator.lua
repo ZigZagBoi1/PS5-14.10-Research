@@ -427,7 +427,7 @@ else
     print("  - Increase iteration counts (try 1000+ per child)")
     print("  - Try IPV6_RTHDR len=0 as race target")
     print("  - Try recvmsg + concurrent close")
-    print("  - Pivot to WebKit FontFace chain (docs/EXPLOITATION_STATUS.md)")
+    print("  - Pivot to WebKit FontFace chain (findings/EXPLOITATION_STATUS.md)")
 end
 
 print("=== PROBE 1405a COMPLETE ===")

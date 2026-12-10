@@ -3,7 +3,7 @@
 --
 -- -- prior art:
 --   probes/phase36_realargs/1522b_mapdm_fcall_offsets.lua
---     results/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
+--     details/phase36_realargs/1522b_mapdm_fcall_offsets_20261109_234027.txt
 --     -> libkernel+0x15020 answered Sony status 0x80020016 for a zero-length request, which
 --        identifies it as sceKernelMapDirectMemory by BEHAVIOUR (the wrapper returns a Sony
 --        status, so the call itself is well formed with six register arguments).
@@ -16,7 +16,7 @@
 --     GPU_WRITE 0x20, MAP_NO_COALESCE 0x400000. So the payload's prot_rw is 0x33.
 --   .local/loader_payload/gpu.lua:344 alloc_main_dmem -- the shape its author validated:
 --     sceKernelMapDirectMemory(out, size, 0x33, 0x400000, phys_addr, size).
---   docs/DEAD_ENDS.md MapDM bullet.
+--   findings/DEAD_ENDS.md MapDM bullet.
 --
 -- Why: 1522b proved the entry point and the calling convention but used a bare prot 3 / flags 0.
 -- The payload's own allocator passes prot 0x33 and flags 0x400000. If the kernel requires the GPU

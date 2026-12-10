@@ -2,15 +2,15 @@
 -- PROBE 1341a2: the loader's named syscall table versus make_syscall(N), revised
 --
 -- prior art:
---   results/phase35_dead_end_reruns/1341a_resolve_vs_raw_20261109_095129.txt
+--   details/phase35_dead_end_reruns/1341a_resolve_vs_raw_20261109_095129.txt
 --       (first revision; its raw thread cases never ran because the syscall
 --        objects are callable TABLES, not functions, so the type guard skipped
 --        them, and its named-path check had the same bug)
---   docs/DEAD_ENDS.md  "Threading via resolve() - fork/rfork/thr_new all -1"
+--   findings/DEAD_ENDS.md  "Threading via resolve() - fork/rfork/thr_new all -1"
 --   .local/loader_syscall.lua: resolve(list) installs
 --       syscall[name] = fcall(syscall.syscall_address, num) with no filter
 --   probes/phase11_network_attacks/46d_socket_bypass.lua
---       (results/46d_socket_bypass_20261016_194839.txt: named syscall.socket()
+--       (details/46d_socket_bypass_20261016_194839.txt: named syscall.socket()
 --        returns fds, so a named entry is a caller of the same libkernel stub)
 --   probes/phase17_new_vectors/156c_thr_create_correct_offsets.lua,
 --       156d_thr_create_child_executes.lua (verified context + offsets)

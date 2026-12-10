@@ -21,11 +21,11 @@
 --   obtained from a syscall.
 --
 -- -- prior art:
---   results/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt
---   results/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt
---   results/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
---   results/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt
---   docs/SYS_532_UNPRIV_COMMANDS_14_10.md
+--   details/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt
+--   details/phase36_realargs/1466a_sys673_flavours_20261109_175951.txt
+--   details/phase35_dead_end_reruns/1352a_sys532_unpriv_commands_20261109_105538.txt
+--   details/phase35_dead_end_reruns/1353a_sys532_low_step2_20261109_105622.txt
+--   findings/SYS_532_UNPRIV_COMMANDS_14_10.md
 
 print("=== PROBE 1467a: BLOCKPOOL HANDLE VIA 532 ===")
 print("")

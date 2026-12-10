@@ -2,9 +2,9 @@
 -- PROBE 1385a: does opening a device set the process attach object at proc+0x568?
 --
 -- Every 601 branch that does real work tests a pointer at process+0x568 first and answers
--- ENOENT(22) when it is NULL (results/kernel_handlers/asm/sys_601_deep.asm, ca0735, ca0e9c,
+-- ENOENT(22) when it is NULL (details/kernel_handlers/asm/sys_601_deep.asm, ca0735, ca0e9c,
 -- ca18cd). Measured on 14.10: 601(0x0A) is EPERM(1), 601(0x12) is -1 even with a mapped arg2
--- (results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt,
+-- (details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt,
 -- 1355a_sys601_cmd12_shape_20261109_110324.txt). The 13.60 analysis calls the 0x13-0x19 family
 -- "device state reads" and 0x05 a 0xb8-byte process info leak, i.e. the object behind
 -- proc+0x568 is a *device* context attached to the process, which is why every branch needs it.
@@ -19,10 +19,10 @@
 -- re-opened in a different order, so a result that appears in one order only is detectable.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt (which nodes open)
---   results/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt (601 errno map)
---   results/kernel_handlers/asm/sys_601_deep.asm (ca0735, ca0e9c, ca18cd: the +0x568 tests)
---   results/kernel_handlers/analysis/sys_601_deep.md (cmds 0x13-0x19 = device state)
+--   details/phase35_dead_end_reruns/1379a_dev_write_gate_20261109_132830.txt (which nodes open)
+--   details/phase35_dead_end_reruns/1383a_sys601_shape_matrix_20261109_133353.txt (601 errno map)
+--   details/kernel_handlers/asm/sys_601_deep.asm (ca0735, ca0e9c, ca18cd: the +0x568 tests)
+--   details/kernel_handlers/analysis/sys_601_deep.md (cmds 0x13-0x19 = device state)
 
 print("=== PROBE 1385a: DEVICE OPEN vs THE 601 ATTACH OBJECT ===")
 

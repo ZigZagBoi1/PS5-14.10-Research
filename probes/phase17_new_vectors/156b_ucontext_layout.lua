@@ -3,7 +3,7 @@
 --
 -- Context: 80a/156a placed CS/SS/RFLAGS/RIP/RSP at ucontext+0x90..0xB0 and the
 -- length field at +0x118. Both runs returned rv=-1 with a TID written but
--- thr_kill(tid, 0) then said ESRCH (results/phase17_new_vectors/156a_
+-- thr_kill(tid, 0) then said ESRCH (details/phase17_new_vectors/156a_
 -- thr_create_spin_observable_20261020_163827.txt), while the older 58e
 -- context (which wrote +0x108, +0x110, +0x0d0 instead) was accepted and
 -- panicked. That is a layout disagreement, not a CS answer.

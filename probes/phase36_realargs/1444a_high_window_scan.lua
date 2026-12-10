@@ -20,8 +20,8 @@
 -- offset is where the mapping stops backing pages).
 --
 -- Prior art:
---   1410a/1411a/1412a/1441a  results/phase36_realargs/
---   docs/DMEM_WINDOW_14_10.md
+--   1410a/1411a/1412a/1441a  details/phase36_realargs/
+--   findings/DMEM_WINDOW_14_10.md
 
 print("=== PROBE 1444a: THE 64 GiB READ-ONLY WINDOW ===")
 print("")

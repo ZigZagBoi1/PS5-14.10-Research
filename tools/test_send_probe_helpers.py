@@ -265,7 +265,7 @@ class RunSourceTests(unittest.TestCase):
                 with _LoopbackLoader(handler) as server:
                     status, text = send_probe.run_source(
                         "127.0.0.1", server.port, source, timeout=1)
-                self.assertFalse(Path("results").exists(),
+                self.assertFalse(Path("details").exists(),
                                  "generated source must not be saved")
             finally:
                 os.chdir(previous)

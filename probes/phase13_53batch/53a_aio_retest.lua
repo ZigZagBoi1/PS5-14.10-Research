@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 53a: Repeat the 43p AIO survival matrix with a resumable start index.
--- Reopens: results/43p_aio_bypass_20261016_180656.txt is truncated at call 1;
--- results/phase2_kernel_objects/19g_aio_debug_20261015_193320.txt records aio_error rv=-1.
+-- Reopens: details/43p_aio_bypass_20261016_180656.txt is truncated at call 1;
+-- details/phase2_kernel_objects/19g_aio_debug_20261015_193320.txt records aio_error rv=-1.
 -- This probe records syscall returns; it cannot identify why an external capture stops.
 
 local START_AT = 1 -- If a run stops at call N, set this to N+1 to test the remainder.

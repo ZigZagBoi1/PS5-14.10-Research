@@ -2,7 +2,7 @@
 -- PROBE 352a: the batched AIO submit, with a real descriptor
 --
 -- The AIO range was written off after 661 killed the process with a FreeBSD
--- aiocb. results/kernel_handlers/analysis/sys_669_deep.md shows that 669 is a
+-- aiocb. details/kernel_handlers/analysis/sys_669_deep.md shows that 669 is a
 -- different entry: _aio_submit_cmd, five slots (cmd, user_reqs, count 1..128,
 -- class 1..3, user_ids), user descriptors of stride 0x28 (offset, byte count,
 -- data pointer, result pointer, fd), allocating 40*count bytes and copying the

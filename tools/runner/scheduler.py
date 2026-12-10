@@ -43,7 +43,7 @@ def scan_contradictions(db):
     tasks = []
 
     # Check external audit for items needing investigation
-    audit = _read("docs/EXTERNAL_AUDIT_2026-11-11.md")
+    audit = _read("findings/EXTERNAL_AUDIT_2026-11-11.md")
     if audit:
         # Look for NEEDS INVESTIGATION verdicts
         for line in audit.splitlines():
@@ -56,11 +56,11 @@ def scan_contradictions(db):
                         "title": title,
                         "description": f"Reconcile: {line.strip()}",
                         "priority": 0,
-                        "evidence_refs": ["docs/EXTERNAL_AUDIT_2026-11-11.md"],
+                        "evidence_refs": ["findings/EXTERNAL_AUDIT_2026-11-11.md"],
                     })
 
     # Check contradictions report
-    contradictions = _read("docs/CONTRADICTIONS_REPORT.md") or _read("docs/2026-10-25/CONTRADICTIONS_REPORT.md")
+    contradictions = _read("findings/CONTRADICTIONS_REPORT.md") or _read("findings/2026-10-25/CONTRADICTIONS_REPORT.md")
     if contradictions:
         sections = re.split(r'\n##\s+', contradictions)
         for section in sections[1:]:
@@ -84,7 +84,7 @@ def scan_contradictions(db):
 def scan_unverified_claims(db):
     """Priority 2: Claims graded [I] or [S] that have raw captures available."""
     tasks = []
-    graph = _read("docs/CAPABILITY_GRAPH.md")
+    graph = _read("findings/CAPABILITY_GRAPH.md")
     if not graph:
         return tasks
 
@@ -108,7 +108,7 @@ def scan_unverified_claims(db):
                     "title": title,
                     "description": f"Cross-check {name} against raw captures and source evidence",
                     "priority": 1,
-                    "evidence_refs": ["docs/CAPABILITY_GRAPH.md"],
+                    "evidence_refs": ["findings/CAPABILITY_GRAPH.md"],
                 })
 
     return tasks
@@ -120,9 +120,9 @@ def scan_external_research(db):
 
     # Check for WebKit CVEs not fully analyzed
     cve_docs = [
-        "docs/WEBKIT_CVE_RESEARCH_2026-11-09.md",
-        "docs/WEBKIT_CVE_POSTCHERRY_INFOLEAKS_2026-11-10.md",
-        "docs/NEW_CVE_CANDIDATES_2026_11.md",
+        "findings/WEBKIT_CVE_RESEARCH_2026-11-09.md",
+        "findings/WEBKIT_CVE_POSTCHERRY_INFOLEAKS_2026-11-10.md",
+        "findings/NEW_CVE_CANDIDATES_2026_11.md",
     ]
 
     for doc_path in cve_docs:
@@ -154,7 +154,7 @@ def scan_calculation_checks(db):
     tasks = []
 
     # Check STATE.md for kernel addresses that should be verified
-    state = _read("results/STATE.md")
+    state = _read("details/STATE.md")
     if state:
         title = "Verify kernel address consistency across docs"
         tid = _task_id("calc", title)
@@ -164,7 +164,7 @@ def scan_calculation_checks(db):
                 "title": title,
                 "description": "Cross-check kernel_text, kernel_data, allproc, security_flags, rootvnode offsets against all documentation",
                 "priority": 3,
-                "evidence_refs": ["results/STATE.md"],
+                "evidence_refs": ["details/STATE.md"],
             })
 
     # Check SDK-derived addresses
@@ -176,7 +176,7 @@ def scan_calculation_checks(db):
             "title": title,
             "description": "kernel_data offset (TEXT+0xCE0000) is SDK-derived. Verify against any measured values.",
             "priority": 3,
-            "evidence_refs": ["results/STATE.md", "docs/CAPABILITY_GRAPH.md"],
+            "evidence_refs": ["details/STATE.md", "findings/CAPABILITY_GRAPH.md"],
         })
 
     return tasks
@@ -195,7 +195,7 @@ def scan_reproducibility(db):
             "title": title,
             "description": "Check how many independent KASLR measurements exist across different boots. Document measurement methodology.",
             "priority": 4,
-            "evidence_refs": ["docs/KASLR_EVIDENCE_AUDIT_2026-10-20.md"],
+            "evidence_refs": ["findings/KASLR_EVIDENCE_AUDIT_2026-10-20.md"],
         })
 
     return tasks
@@ -205,7 +205,7 @@ def scan_blocker_docs(db):
     """Priority 6: Document unresolved technical blockers."""
     tasks = []
 
-    graph = _read("docs/CAPABILITY_GRAPH.md")
+    graph = _read("findings/CAPABILITY_GRAPH.md")
     if not graph:
         return tasks
 
@@ -222,7 +222,7 @@ def scan_blocker_docs(db):
                         "title": title,
                         "description": f"Write detailed analysis of blocker: {blocker_text}",
                         "priority": 5,
-                        "evidence_refs": ["docs/CAPABILITY_GRAPH.md"],
+                        "evidence_refs": ["findings/CAPABILITY_GRAPH.md"],
                     })
 
     return tasks

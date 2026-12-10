@@ -15,8 +15,8 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 # Verbatim archives, agent scratch notes and local scratch trees are history, not
 # claims under maintenance.
-SKIP_PREFIXES = ("results", "docs/agent-work", ".local", "tmp")
-SKIP_FILES = {"docs/ALL_PROBES.md", "docs/ALL_RESULTS.md"}
+SKIP_PREFIXES = ("results", "findings/agent-work", ".local", "tmp")
+SKIP_FILES = {"findings/ALL_PROBES.md", "findings/ALL_RESULTS.md"}
 
 MARKERS = ("void", "withdrawn", "entry check", "gate reject", "reject", "regraded")
 
@@ -68,7 +68,7 @@ class Sys622ProseTests(unittest.TestCase):
                     "%s asserts the retracted reading" % rel)
 
     def test_probe_index_grades_55c_void(self):
-        text = (ROOT / "docs" / "PROBE_INDEX.md").read_text(encoding="utf-8")
+        text = (ROOT / "findings" / "PROBE_INDEX.md").read_text(encoding="utf-8")
         row = [line for line in text.splitlines() if line.startswith("| 55c |")]
         self.assertEqual(1, len(row), "expected exactly one 55c row")
         self.assertIn("| VOID |", row[0])

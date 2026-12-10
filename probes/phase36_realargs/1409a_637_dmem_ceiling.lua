@@ -2,20 +2,20 @@
 -- PROBE 1409a: does 637 set_phys_fmem_limit move the /dev/dmem0 offset ceiling?
 --
 -- prior art:
---   results/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
+--   details/phase36_realargs/1397d_dmem_extent_regs_20261109_142819.txt
 --     offsets 0..0x100000000 (4 GiB) map on /dev/dmem0; 0x200000000 and above answer
 --     EACCES(13); single mappings up to len 0x80000000 succeed.
---   results/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt
+--   details/phase36_realargs/1397e_dmem_page0_liveness_20261109_142921.txt
 --     rungs are independent and contiguous; page 0 is a static table.
---   results/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt
+--   details/phase36_realargs/1397f_dmem_content_map_20261109_143000.txt
 --     1 of 256 rungs at 16 MiB granularity is non-zero - the populated block starts 0xF000.
---   docs/DMEM_WINDOW_14_10.md
+--   findings/DMEM_WINDOW_14_10.md
 --   probes/phase17_new_vectors/339a_637_598_659.lua and 340a_dynlib_out_637_limit.lua
 --     637(id, value) with id 0 (self) accepts any qword and stores it at
 --     parent+0x200 -> child+0x280, documented as the physical memory limit; values BELOW
 --     current usage block the caller forever (637(0,17) never returns, needs a power cycle),
 --     so only huge values are safe here.
---   results/phase17_new_vectors/346b_* (637's store is inert for the GPU mmap chunk ceiling)
+--   details/phase17_new_vectors/346b_* (637's store is inert for the GPU mmap chunk ceiling)
 --     - that test changed the number of GPU mmap chunks, which is a different limit; the
 --     dmem offset ceiling was never tested against 637.
 --

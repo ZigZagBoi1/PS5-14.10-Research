@@ -22,9 +22,9 @@
 -- Read-only on purpose: this probe never stores.
 --
 -- -- prior art:
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (store lands, shared backing)
---   results/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (0x1000 and 0 only)
---   docs/DEAD_ENDS.md (the /dev/dmem0 bullet: "GPU aperture only")
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt (store lands, shared backing)
+--   details/phase35_dead_end_reruns/1395a_dev_mmap_offset_wrap_20261109_141742.txt (0x1000 and 0 only)
+--   findings/DEAD_ENDS.md (the /dev/dmem0 bullet: "GPU aperture only")
 
 print("=== PROBE 1397b: /dev/dmem0 OFFSET INDEX ===")
 

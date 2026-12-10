@@ -2,18 +2,18 @@
 -- PROBE 1414a: /dev/dmem0 read/pread and write/pwrite at offsets the mmap ACL refuses.
 --
 -- prior art:
---   results/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
+--   details/phase36_realargs/1411a_dmem_range_check_20261109_153133.txt
 --     d_mmap checks offset+length: a mapping starting inside the low window and running past
 --     its end answers EACCES, and the 64 GiB window is granted read-only (prot 1/0 only).
---   results/phase36_realargs/1412a_dmem_64g_window_20261109_153207.txt
+--   details/phase36_realargs/1412a_dmem_64g_window_20261109_153207.txt
 --     aperture [0, ~0x110000000) RW; 0x1000000000 maps read-only; content mostly zero.
---   results/phase36_realargs/1413a_dmem_ioctl_acl_20261109_153304.txt
+--   details/phase36_realargs/1413a_dmem_ioctl_acl_20261109_153304.txt
 --     every dmem ioctl in the 0x80 group returns EPERM(1); no /dev/dmem/cntN nodes exist.
---   results/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
+--   details/phase36_realargs/1396b_dev_map_writable_20261109_142603.txt
 --     mmap of offset 0x1000 is writable and aliases through /dev/dmem1.
---   results/phase17_new_vectors/278a_node_ioctl_sweep.lua - ioctl only; no probe in this tree
+--   details/phase17_new_vectors/278a_node_ioctl_sweep.lua - ioctl only; no probe in this tree
 --     has ever called read()/write()/pread()/pwrite() on a dmem descriptor.
---   docs/DEVICE_IOCTL_14_10.md, docs/DMEM_WINDOW_14_10.md
+--   findings/DEVICE_IOCTL_14_10.md, findings/DMEM_WINDOW_14_10.md
 --
 -- Hypothesis: the window bounds and the read-only grant at 64 GiB live in the driver's
 -- d_mmap handler. d_read and d_write are different entry points and may resolve the offset

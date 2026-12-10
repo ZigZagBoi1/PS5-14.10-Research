@@ -19,7 +19,7 @@ Pipeline
    mentioned in passing by a WPT resync.
 3. `fetch`    -- download each test once, capped in size.
 
-Everything lands in results/webkit/corpus/ with index.json recording path, the
+Everything lands in details/webkit/corpus/ with index.json recording path, the
 commit that added it, subject and size. The files are third-party test content
 kept for local replay; nothing here is committed.
 
@@ -56,7 +56,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CORPUS = os.path.join(ROOT, "results", "webkit", "corpus")
+CORPUS = os.path.join(ROOT, "details", "webkit", "corpus")
 INDEX = os.path.join(CORPUS, "index.json")
 JSC_INDEX = os.path.join(CORPUS, "jsc_index.json")
 JSC_SRC = os.path.join(CORPUS, "jsc_src")

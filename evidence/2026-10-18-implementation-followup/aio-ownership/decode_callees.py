@@ -2,7 +2,7 @@ from pathlib import Path
 import json, hashlib
 from capstone import Cs, CS_ARCH_X86, CS_MODE_64
 from capstone.x86 import X86_OP_MEM, X86_REG_RIP
-root=Path('F:/PS5-14.10-Research/docs/dumps_13.60')
+root=Path('F:/PS5-14.10-Research/findings/dumps_13.60')
 out=Path(__file__).parent
 code=(root/'kernel_text.bin').read_bytes(); data=(root/'kernel_data.bin').read_bytes()
 md=Cs(CS_ARCH_X86,CS_MODE_64);md.detail=True

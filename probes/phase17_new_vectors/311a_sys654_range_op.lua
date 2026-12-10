@@ -1,7 +1,7 @@
 -- CRASH_CLASS: MODERATE
 -- PROBE 311a: sys 654 with the five slots its contract names
 --
--- results/kernel_handlers/analysis/sys_654.md: narg=5 and the slots are
+-- details/kernel_handlers/analysis/sys_654.md: narg=5 and the slots are
 --   (address, length, operation, flags, reserved)
 -- It rejects an address outside the process map, any low 16 bits set in
 -- address or length (64 KiB alignment), flags outside bits 0x33, nonzero

@@ -20,11 +20,11 @@
 -- command with arg1 = a 0x800 output page and prints the write size, looking for the 0x480 consumer.
 --
 -- -- prior art:
---   results/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
---   results/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140135.txt
---   results/phase35_dead_end_reruns/1385a_sys601_attach_by_open_20261109_140401.txt
---   results/kernel_handlers/asm/sys_601_deep.asm (ca0de6 store, ca1b8b copyout + kfree)
---   results/kernel_handlers/analysis/sys_601_deep.md (command map)
+--   details/phase35_dead_end_reruns/1355a_sys601_cmd12_shape_20261109_110324.txt
+--   details/phase35_dead_end_reruns/1384a_sys601_cmd01_payload_20261109_140135.txt
+--   details/phase35_dead_end_reruns/1385a_sys601_attach_by_open_20261109_140401.txt
+--   details/kernel_handlers/asm/sys_601_deep.asm (ca0de6 store, ca1b8b copyout + kfree)
+--   details/kernel_handlers/analysis/sys_601_deep.md (command map)
 
 print("=== PROBE 1388a: 601 WRITER FAMILY + CONSUMER HUNT ===")
 

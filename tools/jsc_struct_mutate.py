@@ -18,8 +18,8 @@ So the mutations here are structural and syntax-preserving:
   gc         insert gc() pressure between statements
 
 Every mutant is executed with the shell shim under an ASAN build; crashes,
-assertions and ASAN reports are recorded in results/jsc_fuzz/struct.jsonl
-and the offending script is kept under results/jsc_fuzz/current/.
+assertions and ASAN reports are recorded in details/jsc_fuzz/struct.jsonl
+and the offending script is kept under details/jsc_fuzz/current/.
 
     python3 tools/jsc_struct_mutate.py --jsc PATH --iterations 200 --jobs 8
 """
@@ -39,8 +39,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from webkit_crash_corpus import JSC_SHIM_JS, _jsc_body  # noqa: E402
 from jsc_mutate import _classify  # noqa: E402
 
-SRC = os.path.join("results", "webkit", "corpus", "jsc_src")
-OUT = os.path.join("results", "jsc_fuzz")
+SRC = os.path.join("details", "webkit", "corpus", "jsc_src")
+OUT = os.path.join("details", "jsc_fuzz")
 FINDINGS = os.path.join(OUT, "struct.jsonl")
 CURRENT = os.path.join(OUT, "current")
 

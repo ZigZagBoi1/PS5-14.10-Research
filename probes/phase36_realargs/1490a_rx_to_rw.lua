@@ -15,9 +15,9 @@
 -- [D] 548 control on an anon page so a blanket refusal is distinguishable
 --
 -- -- prior art:
---   results/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (prot 4 vs prot 5 entries)
---   results/phase36_realargs/1485a_protect_exec_only_entry_20261109_203825.txt (prot 4 is refused)
---   results/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (prot 5 refused as a request)
+--   details/phase36_realargs/1481f_full_map_dump_20261109_201845.txt (prot 4 vs prot 5 entries)
+--   details/phase36_realargs/1485a_protect_exec_only_entry_20261109_203825.txt (prot 4 is refused)
+--   details/phase36_realargs/1481g_sys548_prot_full_matrix_20261109_202102.txt (prot 5 refused as a request)
 
 print("=== PROBE 1490a: RX -> RW VIA 548 ===")
 

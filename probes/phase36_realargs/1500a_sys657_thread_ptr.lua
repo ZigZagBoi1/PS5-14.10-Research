@@ -31,10 +31,10 @@
 -- [D] canary scan: did [map+0x1c4] increment, did anything else change
 --
 -- -- prior art:
---   docs/DEAD_ENDS.md (blockpool_batch returns status dword 0 only, still writes after close)
---   results/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt (653 gives a handle)
---   results/phase36_realargs/1484a_blockpool_mapping_20261109_203703.txt (653 creates no mapping)
---   results/phase35_dead_end_reruns/1400a_sys601_cmd11_struct_20261109_144119.txt (kernel NULL deref kills the process, console survives)
+--   findings/DEAD_ENDS.md (blockpool_batch returns status dword 0 only, still writes after close)
+--   details/phase36_realargs/1465a_blockpool_open_flags_20261109_175825.txt (653 gives a handle)
+--   details/phase36_realargs/1484a_blockpool_mapping_20261109_203703.txt (653 creates no mapping)
+--   details/phase35_dead_end_reruns/1400a_sys601_cmd11_struct_20261109_144119.txt (kernel NULL deref kills the process, console survives)
 
 print("=== PROBE 1500a: 657 TREATS ARG2 AS A STRUCT THREAD POINTER ===")
 

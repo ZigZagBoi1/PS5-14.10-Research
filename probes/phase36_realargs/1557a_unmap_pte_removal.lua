@@ -3,23 +3,23 @@
 --              A death is the answer here, not a failure.
 --
 -- prior art:
---   results/phase36_realargs/1556a_child_fault_survivability_20261110_192412.txt —
+--   details/phase36_realargs/1556a_child_fault_survivability_20261110_192412.txt —
 --     MEASURED THIS SESSION: one thr_create(430) child whose first store lands on
 --     an unmapped user VA ends the whole run. The parent never printed again
 --     (child RIP = store gadget, rdi = 0x200000000, RSP untouched). So a child
 --     fault is NOT contained, which contradicts the CLAUDE.md line that 1331a
 --     showed containment — that was kernel-VA faults, a different class.
 --     CONSEQUENCE: a probe must never depend on outliving the child's fault.
---   results/phase36_realargs/1553a_munmap_vs_store_race_20261110_192006.txt —
+--   details/phase36_realargs/1553a_munmap_vs_store_race_20261110_192006.txt —
 --     the same race before that was known: the child stored ~1938 times and then
 --     faulted at the store gadget with rdi = the unmapped page, and the capture
 --     ended with no trick of ours able to say whether op 1 had returned. That run
 --     is graded V purely because the verdict printed after the lethal call.
---   docs/VM_LAYER_14_10.md §15 (1537a/1537b) — op 1 is a precise munmap: four
+--   findings/VM_LAYER_14_10.md §15 (1537a/1537b) — op 1 is a precise munmap: four
 --     ranges removed, and the middle page of a 256 KiB entry split out. Those
 --     runs prove op 1 alone does not kill the process, which is the control this
 --     probe repeats in [A] so the interpretation does not depend on an old run.
---   docs/VM_LAYER_14_10.md §19 and §13.1 — the protect-versus-munmap race is
+--   findings/VM_LAYER_14_10.md §19 and §13.1 — the protect-versus-munmap race is
 --     closed statically, but the delete-versus-STORE pair is a different lock
 --     user: vm_fault drops the map lock before pmap_enter.
 --   CLAUDE.md — gadgets `mov [rdi],rax;ret` eboot+0x92C67, `pop rdi;ret`

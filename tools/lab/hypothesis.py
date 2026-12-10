@@ -6,7 +6,7 @@ from pathlib import Path
 from .config import ROOT
 
 
-HYPOTHESIS_PATH = ROOT / "results" / "hypotheses.json"
+HYPOTHESIS_PATH = ROOT / "details" / "hypotheses.json"
 
 
 def _load() -> list[dict]:

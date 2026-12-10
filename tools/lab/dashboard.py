@@ -74,7 +74,7 @@ def dashboard(config: LabConfig | None = None) -> str:
     lines.append(f"║")
 
     # Validated discoveries (from STATE.md)
-    state_md = ROOT / "results" / "STATE.md"
+    state_md = ROOT / "details" / "STATE.md"
     if state_md.exists():
         content = state_md.read_text(encoding="utf-8")
         lines.append(f"║  VALIDATED STATE (from STATE.md)")

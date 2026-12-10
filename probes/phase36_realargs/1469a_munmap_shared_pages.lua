@@ -23,10 +23,10 @@
 --   touched; 547's start/end fields are 32-bit truncated (1450a), so it is used as a boolean only.
 --
 -- -- prior art:
---   results/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt
---   results/phase36_realargs/1468a_dual_map_wx_20261109_180339.txt (shm aliases share pages)
---   results/phase19_posixshm/391a_shm_open_retest.lua (482/480/477 shapes)
---   docs/VM_LAYER_14_10.md
+--   details/phase36_realargs/1450a_munmap_semantics_20261109_172529.txt
+--   details/phase36_realargs/1468a_dual_map_wx_20261109_180339.txt (shm aliases share pages)
+--   details/phase19_posixshm/391a_shm_open_retest.lua (482/480/477 shapes)
+--   findings/VM_LAYER_14_10.md
 
 print("=== PROBE 1469a: MUNMAP ENTRY SCOPE vs SHARED PAGES ===")
 print("")

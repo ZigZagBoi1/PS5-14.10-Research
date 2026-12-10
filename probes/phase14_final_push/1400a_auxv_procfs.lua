@@ -12,7 +12,7 @@
 -- 3. sysctl KERN_PROC_AUXV (MIB 1,14,16,pid) might work
 --
 -- prior art: 02_webprocess_dump.lua (process enum),
--- docs/VP_SLOT_DELTAS_CORRECTED.md (cobrajet review)
+-- findings/VP_SLOT_DELTAS_CORRECTED.md (cobrajet review)
 
 print("=== PROBE 1400a: AUXV / PROCFS TEST ===")
 print("")

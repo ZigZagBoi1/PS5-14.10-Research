@@ -3,7 +3,7 @@
 -- command space, widen the ARGUMENT space on the commands that return cleanly.
 -- 1178a showed these all return 0 and write nothing with (buf, len, 0): 0x0B 0x0D 0x13 0x14 0x19 0x1D
 -- 0x20, and these write fixed out-params: 0x00 -> {0x100,0}, 0x0E -> {0,0}, 0x1A -> {0}.
--- The drain body (docs/HANDLER_SHAPE_HUNT_14_10.md finding 1) builds a uio from a user buffer and a
+-- The drain body (findings/HANDLER_SHAPE_HUNT_14_10.md finding 1) builds a uio from a user buffer and a
 -- length and uiomove()s log text out, so the two plausible orderings are (buf,len) - the baseline - and
 -- (len,buf). A third possibility is that the buffer is the THIRD argument and the first two are
 -- (something, length). Each shape is tried with a 0x200 and a 0x4000 length at both candidate offsets,

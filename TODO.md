@@ -8,7 +8,7 @@
 > `README.md` progress block: 75/100, audited 2026-11-22). **WebKit FontFace UAF is
 > the active vector**: RIP control confirmed on 14.10, arbitrary WebProcess read, KASLR
 > defeat (`README.md:5`). Kernel R/W on 14.10 is **not demonstrated yet** — see
-> `docs/EXPLOITATION_STATUS.md` and `results/STATE.md` (`next_action`: taxonomy
+> `findings/EXPLOITATION_STATUS.md` and `details/STATE.md` (`next_action`: taxonomy
 > committed `524ca30f`; #337 follow-up; #339 cross-check posted; open PRs #329-#347
 > pending maintainer review).
 
@@ -24,7 +24,7 @@ write as the remaining blocker after that known-address read. Issue #305 reports
 TEXT pointer via the oracle `+2` offset scan (P3 qword 0 in the `0x1XXXXXXXX` range,
 distinct from heap `0x10XXXXXXXXXX`). The VP→text-base distance `0x724DB28` is [M]
 (p809v25e37/p811), and the 14.10 text size is exactly `0x4000000` (64.00 MiB) per
-`docs/VP_RVA_ANCHOR_TAXONOMY_2026-12-02.md`; what is unresolved is the **image base**
+`findings/VP_RVA_ANCHOR_TAXONOMY_2026-12-02.md`; what is unresolved is the **image base**
 (hypothesis A: `.text` at image offset 0, base = VP−`0x724DB28`; hypothesis B:
 84.27 MiB pre-text span, base = VP−`0xC6A1B28`). The kernel image base is measured
 per boot by the fault-code oracle (presence, not content), so a kernel *read*
@@ -40,7 +40,7 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
   measurement is invalidated. `0xC6A1B28` (hypothesis B) provenance closed: a
   13.60 s0 fingerprint, not a 14.00/14.10 base; the rig hardcode stays an
   unverified assumption of known-wrong provenance. Closer:
-  `docs/ISSUE_339_BASE_ANCHOR_SETTLED_2026-12-09.md`; the p817 A/B magic-read
+  `findings/ISSUE_339_BASE_ANCHOR_SETTLED_2026-12-09.md`; the p817 A/B magic-read
   discriminator is overtaken (no boot needed); the raw 8-slot VT-ENTRY beacon
   ask is now confirmatory only.
 - [ ] ★★★ **Aim a module/text write** — #284: no JS-visible write of a chosen module
@@ -54,31 +54,31 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
 - [ ] ★★★ **Build a kernel read primitive** — the fault-code oracle recovers the
   image base/slide per boot but reads no content; 17+ syscall-side leak techniques
   are dead and the WebProcess heap is the last search surface
-  (`docs/EXPLOITATION_STATUS.md` blocker 3). Independent second-bench p691 walk
+  (`findings/EXPLOITATION_STATUS.md` blocker 3). Independent second-bench p691 walk
   (#295) confirms the Client vtable/slot-0 measurements; its open asks (the
   `VP+0x120000` DYN classification and the 24-byte records at `VP+0x10CC48`) remain
   open there.
 - [ ] ★★★ **P567 residue: BigInt/Worker feature rows** — the probe
   (`probes/phase23_info_leak/p567_feature_detect.js`) is RUN-READY unchanged
   per the 2026-12-05 audit (syntax OK, detects-not-assumes, crash-class none;
-  `docs/PROBE_AUDIT_P565_P569_APNG_2026-12-05.md` §p567). Already answered
+  `findings/PROBE_AUDIT_P565_P569_APNG_2026-12-05.md` §p567). Already answered
   elsewhere: Wasm/SAB rows (p660 fingerprint [S] +
   `p672-wasm-sab-feature-detect.html`), OffscreenCanvas absent (below),
-  Workers/Canvas/BigInt availability (`docs/WEBKIT_FINDINGS.md:9,57-59`; #305's
+  Workers/Canvas/BigInt availability (`findings/WEBKIT_FINDINGS.md:9,57-59`; #305's
   oracle uses BigInt64Array in practice). Still open as this probe's bench
   rows: `BigUint64Array`/`DataView.getBigUint64` functional read, `Atomics`,
   `structuredClone`, `FinalizationRegistry`, inline-Worker round-trip, timer
   granularity. No INDEX row for the phase23 file itself.
 - [x] ~~**P568: 768B ArrayBuffer reclaim**~~ — **retired: superseded-by-p682.**
   Canvas bidirectional R/W via same-type reclaim is confirmed (p553;
-  `docs/EXPLOITATION_STATUS.md` primitive 13; INDEX p553 rows), the AB(768)
+  `findings/EXPLOITATION_STATUS.md` primitive 13; INDEX p553 rows), the AB(768)
   cross-type lane is dead per p648/p650 (PROBE_INDEX), and #284's deterministic
   known-address read supersedes the 768B spray route. No INDEX row for
   `p568_arraybuffer_768_reclaim.js` itself (audit 2026-12-05; DONE beacons added
   to its silent exits, file otherwise kept for archaeology).
 - [x] ~~**P569: FontFace + Canvas UAF combo**~~ — **retired:
   superseded-by-p682.** SELF is known via the p691 walk (INDEX p691 grade M
-  row; `docs/EXPLOITATION_STATUS.md` next-action 2) and #305 reports SELF
+  row; `findings/EXPLOITATION_STATUS.md` next-action 2) and #305 reports SELF
   detection at 100% (3 oracle calls), closing the self-address gap without the
   combo page. The successor `p682_fontface_canvas_arbread.html` (same
   directory) is recorded in PROBE_INDEX as a RUN sweep; this file's Phase-4
@@ -88,13 +88,13 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
   p691 SELF result and #305 SELF detection above. (INDEX `p565` rows are different
   probes reusing the number — `p565_canvas_offset128`/`p566_canvas_full_reclaim`,
   grade `?` — plus the p565/p577/p580 field-forge family in
-  `docs/FONTFACE_PROBE_VALIDITY_AUDIT_2026-11-05.md`; no INDEX row for
+  `findings/FONTFACE_PROBE_VALIDITY_AUDIT_2026-11-05.md`; no INDEX row for
   `p565_fontface_self_addr.js`.)
 - [x] ~~**P566: Canvas2D 768B layout mapping**~~ — **retired:
   superseded-by-p647.** p647 (PROBE_INDEX DONE 2026-11-05) produced the 768B
   field-offset map ("Same-type sentinel → AB reclaim") with p629/p650 closing
   the forge lane; p553 mapped the alias itself (48B transform + 7 numeric
-  properties; `docs/EXPLOITATION_STATUS.md` primitive 13). INDEX `p566` is a
+  properties; `findings/EXPLOITATION_STATUS.md` primitive 13). INDEX `p566` is a
   single grade-`?` phase13 `full_reclaim` row, not this phase23 file.
 - [x] **Investigate pastawithpesto's APNG ASLR defeat** — **functionally reported
   in #284; pastawithpesto V674 itself still contested.** Issue #284 reports an
@@ -104,21 +104,21 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
   base. No committed capture/INDEX row for that TANCHOR was located in this
   refresh, so the grade here stays [R]. Pastawithpesto's V674 ("1651 heap
   pointers") remains unreplicated and internally contested — see
-  `docs/PASTAWITHPESTO_CROSSREF_2026-12-05.md` §C2. The deciding malformed-
+  `findings/PASTAWITHPESTO_CROSSREF_2026-12-05.md` §C2. The deciding malformed-
   APNG probe below remains open.
 - [ ] ★★ **APNG malformed decoder probe (bench run)** — probe drafted and
   offline-checked: `probes/phase23_info_leak/p832_apng_malformed_decoder.html`
   (A valid control, B IDAT cut mid-row/no IEND, C declared-length overrun/no
   CRC/no IEND, D corrupt CRC, E conforming-short contrast, F read-only
-  Canvas-UAF lane; see `docs/PROBE_AUDIT_P565_P569_APNG_2026-12-05.md`). Prior
+  Canvas-UAF lane; see `findings/PROBE_AUDIT_P565_P569_APNG_2026-12-05.md`). Prior
   captures (`v674b_apng_decoder_overread_20261029.txt` `ptrs=0`,
   `p595-apng-overread`) used correct CRCs + IEND, so these malformed classes
   were uncovered. Bench run remains open; success criterion per
-  `docs/PASTAWITHPESTO_CROSSREF_2026-12-05.md`: repeatable absolute qwords
+  `findings/PASTAWITHPESTO_CROSSREF_2026-12-05.md`: repeatable absolute qwords
   across fresh boots, absent in both controls. CRASH_CLASS: MODERATE.
 - [x] ~~**OffscreenCanvas readback**~~ — **retired: answered absent.** INDEX
   p693 [V] records `B:OffscreenCanvas-absent`, preflight-p721 [D] records
-  `OffscreenCanvas=undefined`, and `docs/WEBKIT_FINDINGS.md:1158` lists it
+  `OffscreenCanvas=undefined`, and `findings/WEBKIT_FINDINGS.md:1158` lists it
   absent (2026-12-05 audit disposition: availability already answered, so
   readback is moot). Reopen only if a future build ships it.
 - [ ] ★★ **FontFace controlled dereference** — kept open in its remaining form.
@@ -131,7 +131,7 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
   read primitive above; no kernel pointer has been found from the Lua side.
 - [x] ★ **Cross-reference pastawithpesto's PS5-14.10-Jailbreak-Research** for
   CVE-2026-43720 chain progress and vtable offset issue (#47) — **done:
-  `docs/PASTAWITHPESTO_CROSSREF_2026-12-05.md`** (pinned `master@92780e1f`).
+  `findings/PASTAWITHPESTO_CROSSREF_2026-12-05.md`** (pinned `master@92780e1f`).
   Both repos agree on the re-entrancy bug, 768B same-type reclaim, typed-field
   R/W scope and the DAZ wall, and that arbitrary R/W/code exec are not
   demonstrated. Maintainer questions carried in that doc: external issue #47
@@ -153,21 +153,21 @@ primitive is still missing. Kernel read/write remains not demonstrated (`README.
 - [x] ★ ~~**sys 572 VM info**~~ — **answered/superseded.** 54i (PROBE_INDEX,
   2026-10-18): ret=-1 for the (addr, outbuf, size) layout, ret=0 but empty for
   (outbuf, cmd, size) cmds 0-5 — "No useful VM metadata" (also
-  `docs/DEAD_ENDS.md`); plus INDEX `572a_vm_info_reshape` 2026-10-28 (grade `?`,
+  `findings/DEAD_ENDS.md`); plus INDEX `572a_vm_info_reshape` 2026-10-28 (grade `?`,
   phase17 file reusing the number). The 572a cmds 0-15 sentinel sweep is
   therefore not needed for the core question.
-- [x] ★ **Review 17 OBJECT-sourced copyout candidates** — closed by `docs/KPTR_HUNT_OBJECT_COPYOUT_AUDIT_2026-11-05.md` (7 unique sites, all gated/userland/paired-read-back; no untested candidates remain).
+- [x] ★ **Review 17 OBJECT-sourced copyout candidates** — closed by `findings/KPTR_HUNT_OBJECT_COPYOUT_AUDIT_2026-11-05.md` (7 unique sites, all gated/userland/paired-read-back; no untested candidates remain).
 
 ## ★ PRIORITY 2 — Remaining Lua Loader Opportunities (Long Shots)
 
-- [ ] ★ **sys 567 PMU counter read with correct args** — (TID, counter_index, output_ptr) might work as side channel. Lower priority: perf counters bounded to PMC block, LSTAR/GS_BASE unreachable. Kept open: RDMSR via sys 567 returns -1 for all MSR indices (`docs/DEAD_ENDS.md`, probe 54k; `README.md` RDMSR wall), and the INDEX `54i_sys567_pmc_read` / `94a_pmu_counter_read` rows are grade `?` with no claim, so the correct-args PMU side channel is not proven answered.
-- [x] ~~**MapDirectMemory from child thread (546e)**~~ — **retired: superseded.** `docs/DEAD_ENDS.md` records that 546c stages A/B pass and stage C dies inside the MapDM call, and 552a/552c/552e each reach the call and die in fault bytes; the mmap(477)+dmem0 bypass (545h, INDEX grade-`?` row; full R/W in `README.md`) supersedes the child-thread route anyway, within the GPU pool only. Caveat for the maintainer: DEAD_ENDS says "there is no 546e file," but `probes/phase30_mapdirect_loader/546e_mapdm_writeback.lua` exists and has no INDEX run row — the retirement rests on the supersession, not on the file's absence.
+- [ ] ★ **sys 567 PMU counter read with correct args** — (TID, counter_index, output_ptr) might work as side channel. Lower priority: perf counters bounded to PMC block, LSTAR/GS_BASE unreachable. Kept open: RDMSR via sys 567 returns -1 for all MSR indices (`findings/DEAD_ENDS.md`, probe 54k; `README.md` RDMSR wall), and the INDEX `54i_sys567_pmc_read` / `94a_pmu_counter_read` rows are grade `?` with no claim, so the correct-args PMU side channel is not proven answered.
+- [x] ~~**MapDirectMemory from child thread (546e)**~~ — **retired: superseded.** `findings/DEAD_ENDS.md` records that 546c stages A/B pass and stage C dies inside the MapDM call, and 552a/552c/552e each reach the call and die in fault bytes; the mmap(477)+dmem0 bypass (545h, INDEX grade-`?` row; full R/W in `README.md`) supersedes the child-thread route anyway, within the GPU pool only. Caveat for the maintainer: DEAD_ENDS says "there is no 546e file," but `probes/phase30_mapdirect_loader/546e_mapdm_writeback.lua` exists and has no INDEX run row — the retirement rests on the supersession, not on the file's absence.
 - [ ] ★ **Monitor new FreeBSD CVEs** — watch security advisories for paths reachable on 14.10's FreeBSD 11-based kernel.
 
 ## PRIORITY 3 — Documentation & Infrastructure
 
 - [x] Update CLAUDE.md attack priority section to match new docs.
-- [x] Re-score `docs/PROGRESS_AUDIT.md` without AIO.
+- [x] Re-score `findings/PROGRESS_AUDIT.md` without AIO.
 
 ---
 

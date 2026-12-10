@@ -2,7 +2,7 @@
 -- PROBE 1472a: AIO id generation wrap -- does the 3-bit field wrap while the slot lives on?
 --
 -- Context:
---   1447a (results/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt) measured:
+--   1447a (details/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt) measured:
 --     - classes 1, 2 and 3 all submit and behave identically (id examples 0x4205 / 0x6205 / 0x8205
 --       on the same slot 0x205, so the class argument does not select a different object layout)
 --     - a stale id one generation behind a live object is REJECTED with 0x80020003, which is a
@@ -25,11 +25,11 @@
 --                            0x80020003 there means the object was freed through a stale handle.
 --
 -- -- prior art:
---   results/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt
---   results/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt
+--   details/phase36_realargs/1447a_aio_stale_id_alias_20261109_180913.txt
+--   details/phase36_realargs/1445a_aio_id_generation_20261109_171255.txt
 --   probes/phase16_kwrite/65l_aio_race_fixed.lua (662 status protocol)
 --   probes/phase17_new_vectors/465a_aio_complete_then_delete.lua (669 request shape)
---   docs/AIO_BATCH_14_10.md, docs/AIO_GATE_14_10.md
+--   findings/AIO_BATCH_14_10.md, findings/AIO_GATE_14_10.md
 
 print("=== PROBE 1472a: AIO GENERATION WRAP ===")
 print("")

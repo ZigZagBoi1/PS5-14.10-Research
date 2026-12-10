@@ -8,7 +8,7 @@
 --   EV_ERROR echo: kqueue reports a FAILED change by placing one event in the eventlist with
 --   EV_ERROR (0x4000) set in fflags and the errno in data, and kevent's return value counts that
 --   event.  93d3 already measured exactly that for this filter on this console
---   (results/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt: `EVFILT_AIO: ret=1
+--   (details/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt: `EVFILT_AIO: ret=1
 --   changed=true ... 4000FFFD ... data=1` = filter -3, flags 0x4000, errno EPERM(1)).
 --
 --   This probe separates the two readings with the smallest possible instrument:
@@ -24,8 +24,8 @@
 --   1473a threw that word away and with it the only discriminator.
 --
 -- -- prior art:
---   results/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt (ident 0 -> EV_ERROR EPERM)
---   results/phase36_realargs/1473a_evfilt_aio_lifetime_20261109_181742.txt (the misread run)
+--   details/phase34_shm_race/93d3_kevent_sony_fuzz_20261105_085507.txt (ident 0 -> EV_ERROR EPERM)
+--   details/phase36_realargs/1473a_evfilt_aio_lifetime_20261109_181742.txt (the misread run)
 --   probes/phase13_53batch/56q_kevent_scm_rights_sendfile.lua (kevent struct and call shape)
 
 print("=== PROBE 1473b: EVFILT_AIO DECODED ===")

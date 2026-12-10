@@ -3,7 +3,7 @@
 --
 -- Context: 1253a/1254a established the oracle -- with SIG_IGN for SIGSYS(12), an absent slot
 -- returns -1/ENOSYS and the process survives, so presence can be read directly instead of
--- inferred from kills. The existing table in docs/SYSENT_PRESENCE_14_10.md was built from
+-- inferred from kills. The existing table in findings/SYSENT_PRESENCE_14_10.md was built from
 -- per-number connections and a kill/no-kill column, so several rows are ambiguous or stale.
 -- This probe walks the whole Sony block in one connection with zeroed arguments and records
 -- ret + errno for each number, which is the first uniform map of the range.

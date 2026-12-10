@@ -22,11 +22,11 @@
 --   user-accessible NX page.  1331a measured execute permission only.
 --
 -- -- prior art:
---   .local/1331a.lua + results/1331a_20261109_094441.txt (512 contained FETCH faults)
---   probes/phase36_realargs/1457a_kernel_readable_thrcreate.lua + results/..._174702.txt
+--   .local/1331a.lua + details/1331a_20261109_094441.txt (512 contained FETCH faults)
+--   probes/phase36_realargs/1457a_kernel_readable_thrcreate.lua + details/..._174702.txt
 --     (chain control OK, mid-chain data load at 0xFFFFFFFFC0000000 killed the process)
 --   probes/phase17_new_vectors/156d_thr_create_child_executes.lua:76-77 (ucontext GPR offsets)
---   results/phase17_new_vectors/384b_child_write_minimal.lua (chain shapes)
+--   details/phase17_new_vectors/384b_child_write_minimal.lua (chain shapes)
 
 print("=== PROBE 1458a: FIRST-INSTRUCTION DATA FAULT CONTAINMENT ===")
 print("")

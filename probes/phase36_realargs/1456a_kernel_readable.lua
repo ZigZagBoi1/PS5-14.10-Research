@@ -18,11 +18,11 @@
 --   indistinguishable from a broken chain.
 --
 -- -- prior art:
---   .local/1331a.lua + results/1331a_20261109_094441.txt (presence sweep; EXECUTE only)
---   results/phase17_new_vectors/384b_child_write_minimal.lua (thr_new + pop_rax/syscall-stub chain)
+--   .local/1331a.lua + details/1331a_20261109_094441.txt (presence sweep; EXECUTE only)
+--   details/phase17_new_vectors/384b_child_write_minimal.lua (thr_new + pop_rax/syscall-stub chain)
 --   probes/phase21_next_vectors/396f_pop_r8_verify.lua (child chains from thr_new)
---   docs/FAULT_CODE_ORACLE_14_10.md (error word semantics)
---   results/phase36_realargs/1452a_fault_teardown_race_20261109_174104.txt (0x7FFFFF000000 is present;
+--   findings/FAULT_CODE_ORACLE_14_10.md (error word semantics)
+--   details/phase36_realargs/1452a_fault_teardown_race_20261109_174104.txt (0x7FFFFF000000 is present;
 --     a LOADER thread fault kills the process, a raw child fault does not)
 --   CLAUDE.md rule 5 (a supervisor page read kills the process from the main thread)
 

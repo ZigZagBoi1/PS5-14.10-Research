@@ -20,12 +20,12 @@
 -- must appear in the output if H2 holds.
 --
 -- Prior art:
---   1427a results/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
+--   1427a details/phase36_realargs/1427a_msfilter_readback_20261109_162242.txt
 --       128 sources accepted, 129 ENOSPC(55); per-group readback, no aliasing
 --   1428a .../1428a_msfilter_readback_count_20261109_162635.txt
 --       claim=1 -> 32 dwords, claim=128 -> 4096 dwords, claim=0 -> 0 dwords
---   50f results/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
---   docs/CVE-2026-49412-PS5-14.10.md
+--   50f details/phase11_network_attacks/50f_ipv6_msfilter_aligned_20261022_183727.txt
+--   findings/CVE-2026-49412-PS5-14.10.md
 
 print("=== PROBE 1429a: MSFILTER OVER-READ TEST ===")
 print("")

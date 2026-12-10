@@ -2,7 +2,7 @@
 -- PROBE 559b: is R10 from the thread context delivered as argument 4?
 --
 -- 549a tried to place argument 4 with a `pop rcx` in a chain and failed.
--- docs/THREADING_ALIVE_14_10.md:62-82 records that thr_create's context
+-- findings/THREADING_ALIVE_14_10.md:62-82 records that thr_create's context
 -- stores the GPRs in syscall order, so +0x060 should be R10 and +0x068 R8.
 -- Both children here run the same verified chain: the sysarch preamble, then
 -- pop rdi / rsi / rdx, then the syscall, with argument 4 taken from the

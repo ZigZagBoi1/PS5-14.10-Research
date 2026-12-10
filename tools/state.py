@@ -7,8 +7,8 @@ can read a ten-line state block and grep a flat ledger does not.
 
 Files
 -----
-results/STATE.md   the one mutable state block (rewritten in place, not appended)
-results/INDEX.md   append-only ledger, one line per console run
+details/STATE.md   the one mutable state block (rewritten in place, not appended)
+details/INDEX.md   append-only ledger, one line per console run
 
 Commands
 --------
@@ -39,7 +39,7 @@ import socket
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RESULTS = os.path.join(ROOT, "results")
+RESULTS = os.path.join(ROOT, "details")
 STATE = os.path.join(RESULTS, "STATE.md")
 INDEX = os.path.join(RESULTS, "INDEX.md")
 
@@ -60,7 +60,7 @@ DEFAULT_STATE = [
 INDEX_HEADER = """# Run ledger
 
 One line per console run. Append with `python tools/state.py row ...`; never edit
-history. Search it before writing a probe: `grep -n 622 results/INDEX.md`.
+history. Search it before writing a probe: `grep -n 622 details/INDEX.md`.
 
 A row without a capture path is not evidence. Grade `V` means the probe died or
 never reached the handler: it is not a dead end and must not be cited as one.
@@ -93,7 +93,7 @@ def _set_root(path):
     """Point every derived path at another tree (used by the tests)."""
     global ROOT, RESULTS, STATE, INDEX
     ROOT = os.path.abspath(path)
-    RESULTS = os.path.join(ROOT, "results")
+    RESULTS = os.path.join(ROOT, "details")
     STATE = os.path.join(RESULTS, "STATE.md")
     INDEX = os.path.join(RESULTS, "INDEX.md")
 
@@ -150,7 +150,7 @@ def _write_state(pairs):
         "short. Volatile values (kernel base, console liveness) carry the time they\n"
         "were measured; they are measurements, not truths.\n\n"
         "%s\n%s\n%s\n\n"
-        "Session start: this block, then the last ten rows of `results/INDEX.md`,\n"
+        "Session start: this block, then the last ten rows of `details/INDEX.md`,\n"
         "then only the document section the active question names.\n" % (BEGIN, body, END)
     )
     with open(STATE, "w", encoding="utf-8", newline="\n") as fh:
@@ -163,7 +163,7 @@ def _indexed_captures():
     if not os.path.exists(INDEX):
         return seen
     for line in open(INDEX, encoding="utf-8", errors="replace"):
-        match = re.search(r"\|\s*(results/\S+?\.txt)\s*\|\s*$", line.rstrip())
+        match = re.search(r"\|\s*(details/\S+?\.txt)\s*\|\s*$", line.rstrip())
         if match:
             seen.add(match.group(1))
     return seen
@@ -176,7 +176,7 @@ def _drop_rows_for_capture(capture):
     lines = open(INDEX, encoding="utf-8", errors="replace").read().splitlines()
     kept, dropped = [], 0
     for line in lines:
-        match = re.search(r"\|\s*(results/\S+?\.txt)\s*\|\s*$", line.strip())
+        match = re.search(r"\|\s*(details/\S+?\.txt)\s*\|\s*$", line.strip())
         if match and match.group(1) == capture:
             dropped += 1
             continue
@@ -383,7 +383,7 @@ def build_parser():
     setter.add_argument("pairs", nargs="+")
     setter.set_defaults(func=cmd_set)
 
-    row = sub.add_parser("row", help="append one run to results/INDEX.md")
+    row = sub.add_parser("row", help="append one run to details/INDEX.md")
     row.add_argument("probe")
     row.add_argument("--claim", default="-")
     row.add_argument("--result", default="-")

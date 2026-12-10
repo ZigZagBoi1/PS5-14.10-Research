@@ -4,7 +4,7 @@
 
 ## Inputs and scope
 
-Original source: `F:/PS5-14.10-Research/docs/dumps_13.60/kernel_text.bin` and `kernel_data.bin`; revision at this pass `7e25a1174b5a3086b7e90d860d85f8ab7bad7a70`. **13.60-labeled; acquisition authenticity unresolved.** Only the 8a9c… range family's code is examined. Browser-table and compatibility-map records remain separate. All locations below are text-file offsets, not authenticated VAs. Data references use the manifest's recorded relative mapping: data file offset plus `0x1000000`.
+Original source: `F:/PS5-14.10-Research/findings/dumps_13.60/kernel_text.bin` and `kernel_data.bin`; revision at this pass `7e25a1174b5a3086b7e90d860d85f8ab7bad7a70`. **13.60-labeled; acquisition authenticity unresolved.** Only the 8a9c… range family's code is examined. Browser-table and compatibility-map records remain separate. All locations below are text-file offsets, not authenticated VAs. Data references use the manifest's recorded relative mapping: data file offset plus `0x1000000`.
 
 Inherited text SHA-256: `406ab210236d4123e06495bcc8da82d8f89dac07266558dc8c0f80cc6cf55cf1`; data: `e46b98aa2155b29d33de3b11582a31051900f192058acaa10517e934dc2c5e46`. Source and limitations inherited from `../implementation-research/IMPLEMENTATION_RESEARCH_REPORT.md`, its selected windows and source manifests. No whole-artifact hash or table comparison was repeated.
 
@@ -30,7 +30,7 @@ The directly recovered unit is **one increment per execution of the identified w
 
 ## Why this changes the planned live interpretation
 
-`docs/CROSS_FIRMWARE_PATTERN_RESEARCH.md:17,33` and prepared `probes/phase13_52batch/52b_624_oracle.lua` entertained memory-accounting interpretations. Those are hypotheses, not primary evidence. The new writers weaken a direct pages/budget interpretation **for these retained 13.60 bytes**.
+`findings/CROSS_FIRMWARE_PATTERN_RESEARCH.md:17,33` and prepared `probes/phase13_52batch/52b_624_oracle.lua` entertained memory-accounting interpretations. Those are hypotheses, not primary evidence. The new writers weaken a direct pages/budget interpretation **for these retained 13.60 bytes**.
 
 Even if a future 14.10 allocation operation correlates with selector 624, that correlation would not distinguish page accounting from write-lock activity: mapping-related operations can acquire locks. A larger change need not mean more pages; an unchanged value need not mean no allocation. Therefore the proposed map/touch experiment is not presently a discriminating semantic test, and was not run.
 
@@ -44,7 +44,7 @@ The focused exports in `FOCUSED_WINDOWS.json` and the reviewed caller in `DIRECT
 
 ## Interface decision and remaining questions
 
-Existing local compatibility metadata `/syscalls/624` (key context as stored in `docs/ps5_13.60_sysent.json`) records an empty name and zero arguments for the 13.60-labeled entry. The prior static body matches that reference mapping; it is not a Sony 14.10 prototype. The historical loader code constructs a callable by copying a Lua table and changing `syscall_no`; the native C-function dispatch has not been identified. Lua fields and returned h/l types do not independently prove which native syscall executed.
+Existing local compatibility metadata `/syscalls/624` (key context as stored in `findings/ps5_13.60_sysent.json`) records an empty name and zero arguments for the 13.60-labeled entry. The prior static body matches that reference mapping; it is not a Sony 14.10 prototype. The historical loader code constructs a callable by copying a Lua table and changing `syscall_no`; the native C-function dispatch has not been identified. Lua fields and returned h/l types do not independently prove which native syscall executed.
 
 **No independently established 14.10 interface was identified in these bounded existing records for a controlled mapping comparison.** This is a limitation of the reviewed sources, not a claim that such an interface cannot exist.
 

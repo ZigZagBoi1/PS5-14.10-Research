@@ -5,7 +5,7 @@
     python tools/resolve_syscall.py --list
     python tools/resolve_syscall.py --grep recv
 
-The map is the one documented in docs/SYSCALL_ID_MAP_14_10.md. It exists because
+The map is the one documented in findings/SYSCALL_ID_MAP_14_10.md. It exists because
 three probe outcomes in this repository were misread after a raw syscall id was
 written without its name: 0x86 (shutdown) recorded as recvfrom, 0x27 (recvmsg)
 recorded as nanosleep, and 0x8e recorded as getpeername (the real id is 0x1f).
@@ -30,7 +30,7 @@ BSD = {
     0x1E7: "cpuset_getaffinity", 0x1E8: "cpuset_setaffinity",
 }
 # Sony extension numbers measured on this firmware generation; see
-# results/INDEX.md rows p926/p927 (osem family) and the 532-676 handler audit.
+# details/INDEX.md rows p926/p927 (osem family) and the 532-676 handler audit.
 SONY = {
     0x21A: "evf_create", 0x21D: "evf_close", 0x221: "evf_clear",
     0x225: "osem_create", 0x226: "osem_delete", 0x227: "osem_open",

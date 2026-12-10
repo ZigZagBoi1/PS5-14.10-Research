@@ -3,10 +3,10 @@
     Send a Lua recon probe to the PS5 Lua loader (Native PowerShell implementation).
 .DESCRIPTION
     Sends raw Lua payload prefixed with 8-byte LE length to the PS5 Lua loader on TCP 9026.
-    With -Save, the response bytes are written under results/ as <probe_name>_<timestamp>.txt.
+    With -Save, the response bytes are written under details/ as <probe_name>_<timestamp>.txt.
     For a probe inside this checkout's probes/ directory the probe's subdirectories are mirrored
-    (probes\phase_x\foo.lua -> results\phase_x\foo_<timestamp>.txt); probes at the root of
-    probes\ and probes outside the checkout are saved flat in results\. results\ is relative
+    (probes\phase_x\foo.lua -> details\phase_x\foo_<timestamp>.txt); probes at the root of
+    probes\ and probes outside the checkout are saved flat in details\. details\ is relative
     to the current directory.
 .EXAMPLE
     .\tools\send_probe.ps1 probes\phase10_untested_theories\43a_kldstat_kaslr.lua -Save
@@ -128,9 +128,9 @@ try {
     Write-Host "`n[*] Received $($responseBytes.Count) bytes total"
 
     if ($Save -and $responseBytes.Count -gt 0) {
-        # Mirror the probe's path below this checkout's probes/ into results/,
+        # Mirror the probe's path below this checkout's probes/ into details/,
         # creating missing directories. External and root-level probes fall
-        # back to the results/ root (results/ relative to the current directory).
+        # back to the details/ root (details/ relative to the current directory).
         # Normalize both values through the same PowerShell provider API. That
         # keeps normal relative and absolute invocation paths comparable.
         $probesRoot = $ExecutionContext.SessionState.Path.GetUnresolvedProviderPathFromPSPath(
@@ -197,7 +197,7 @@ public static class SendProbePathNative
         }
         # macOS (and some Linux setups) exposes directory aliases such as
         # /tmp -> /private/tmp. Canonicalize both before their containment
-        # comparison so a real in-tree probe cannot fall back to results/.
+        # comparison so a real in-tree probe cannot fall back to details/.
         if ($IsMacOS -or $IsLinux) {
             $realpath = Get-Command realpath -CommandType Application -ErrorAction SilentlyContinue |
                 Select-Object -First 1
@@ -228,12 +228,12 @@ public static class SendProbePathNative
         } else {
             [System.StringComparison]::Ordinal
         }
-        $resultsDir = "results"
+        $resultsDir = "details"
         if ($probeFull.Length -gt $probesPrefix.Length -and
             $probeFull.StartsWith($probesPrefix, $pathComparison)) {
             $relativeDir = Split-Path -Parent $probeFull.Substring($probesPrefix.Length)
             if ($relativeDir) {
-                $resultsDir = Join-Path "results" $relativeDir
+                $resultsDir = Join-Path "details" $relativeDir
             }
         }
         if (-not (Test-Path -LiteralPath $resultsDir)) {

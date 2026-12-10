@@ -1,38 +1,34 @@
-# Twitter Post — PS5 14.10 Research Release
+# Twitter / X post: PS5 14.00 to 14.23 research release
 
-## Main Tweet
+## Main tweet
 
-🔥 MASSIVE PS5 14.10 KERNEL RESEARCH DROP 🔥
+🔥 PS5 14.00 to 14.23 RESEARCH DROP 🔥
 
-Just pushed 375 FILES and 82,000+ LINES of PS5 firmware 14.10 kernel exploit research to GitHub. 40+ HOURS of NONSTOP work.
+I'm open-sourcing EVERYTHING.
 
-What's in here:
-🎯 AIO DOUBLE-FREE RACE CONFIRMED — two threads racing aio_multi_delete, 57% hit rate
-🧵 CHILD THREAD ROP SYSCALLS — full 4-arg kernel calls from spawned threads
-📡 34 /dev NODES ENUMERATED — complete device driver survey
-🔬 400+ SYSCALLS TESTED — BSD range EXHAUSTED, zero kernel pointers
-💀 6 CVEs CONFIRMED DEAD on 14.10 (49418, 49412, 45257, 49427/28, 49419)
-🧠 68 EBOOT READ GADGETS cataloged — arbitrary userland read chains WORKING
-⚡ UMA ZONE FORENSICS — kernel heap object hierarchy FULLY MAPPED
+✅ WebKit code execution + forged-vtable RIP control PROVEN on retail 14.00
+✅ A full WebKit-to-kernel chain, shipped as real code
+✅ 417 kernel decompilations, 4,000+ on-console probes
+✅ Every confirmed bug AND every dead end, documented
 
-The jailbreak for PS5 14.10 is REAL and it's COMING. This is the most comprehensive public kernel research on ANY current-gen console firmware.
+Kernel R/W is in active development. Clone it and build your own JB.
 
-Every probe, every result, every dead end — ALL PUBLIC.
+🔗 https://github.com/ZigZagBoi1/V14.00-v14.23-Research
 
-https://github.com/ZigZagBoi1/PS5-14.10-Research
+It's all open source, so verify it yourself.
 
-#PS5 #Jailbreak #PS5Jailbreak #Homebrew #KernelExploit #FreeBSD #SecurityResearch
+#PS5 #PS5Jailbreak #Homebrew #KernelExploit #SecurityResearch
 
 ---
 
-## Follow-up Reply Tweet
+## Follow-up reply
 
-This research has been an INSANE grind — 40+ hours of kernel analysis, hundreds of probes, mapping every syscall and device node on PS5 14.10.
+Three weeks, roughly 20 to 30 hours a week, skipped lunches, consoles, hardware, a VPS for public testing, and very expensive AI subscriptions all went into this.
 
-If you want to support this work and help us get to the finish line, ANY contribution helps:
+No other modder opens the gates like this. I'm doing it for the community.
 
-💰 [YOUR PAYPAL.ME LINK HERE]
+💰 Support the grind: https://www.paypal.me/SalwanStudios
 
-The PS5 jailbreak IS happening. We have the double-free, we have the gadgets, we have the heap mapped. KASLR defeat is the last wall. Stay tuned. 🔓
+Make your own JB. Add the features YOU want, not what others give you. Grind doesn't stop. 🫡
 
 #PS5Jailbreak #SupportTheScene

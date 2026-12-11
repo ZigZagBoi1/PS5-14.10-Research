@@ -65,5 +65,21 @@ if (rf.code === 0) {
   expect('F shell-poison characters pass through unchanged', txt === poison, JSON.stringify(txt));
 } else expect('F shell-poison characters pass through unchanged', false, rf.out);
 
+/* G -- every tool in this directory must parse, and must survive being run on itself
+ * (the case that broke toascii.js on master: its own table contained a literal backtick) */
+const files = fs.readdirSync(here).filter(f => f.endsWith('.js')).sort();
+for (const f of files) {
+  const r = spawnSync(process.execPath, ['--check', path.join(here, f)], { encoding: 'utf8' });
+  expect('G ' + f + ' parses', r.status === 0, (r.stderr || '').split('\n').filter(Boolean)[0]);
+}
+for (const f of ['toascii.js', 'post.js', 'commit.js', 'validate_slides.js']) {
+  const copy = path.join(dir, f);
+  fs.copyFileSync(path.join(here, f), copy);
+  const before = fs.readFileSync(path.join(here, f));
+  const r = spawnSync(process.execPath, [copy, f === 'validate_slides.js' ? process.env.TEMP + '\\galb_run2.log' : copy], { encoding: 'utf8', cwd: here });
+  const same = Buffer.compare(before, fs.readFileSync(path.join(here, f))) === 0;
+  expect('G ' + f + ' survives being run on its own copy (source untouched, exit ' + r.status + ')', same, (r.stderr || '').split('\n').filter(Boolean)[0]);
+}
+
 console.log('\n' + (failed ? failed + ' FAILED' : 'all passed') + ' -- nothing was posted');
 process.exit(failed ? 1 : 0);

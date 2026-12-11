@@ -90,6 +90,9 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
         self.assertEqual(second_txt.name, first_txt.name)
         self.assertEqual(second_json.name, first_json.name)
         self.assertEqual(second_txt.parent, second_json.parent)
+        self.assertFalse(second_txt.is_absolute())
+        self.assertFalse(second_json.is_absolute())
+        self.assertEqual(second_txt.parent.parent, Path("details/phase_collision"))
 
         saved_txt = sorted((self.run_dir / "details").rglob("*.txt"))
         saved_json = sorted((self.run_dir / "details").rglob("*.json"))
@@ -100,11 +103,34 @@ class CaptureCollisionSafetyTests(unittest.TestCase):
         records = [json.loads(path.read_text(encoding="utf-8")) for path in saved_json]
         self.assertEqual({record["run"] for record in records}, {1, 2})
         for record, meta_path in zip(records, saved_json):
+            self.assertFalse(Path(record["output_path"]).is_absolute())
+            self.assertFalse(Path(record["metadata_path"]).is_absolute())
             output_path = self.run_dir / record["output_path"]
             recorded_meta_path = self.run_dir / record["metadata_path"]
             self.assertTrue(output_path.is_file())
             self.assertEqual(recorded_meta_path, meta_path)
             self.assertEqual(output_path.parent, meta_path.parent)
+
+    def test_collision_keeps_relative_paths_when_mkdtemp_returns_absolute(self):
+        self.legacy_dir.mkdir(parents=True)
+        (self.legacy_dir / (self.legacy_stem + ".txt")).write_bytes(b"older capture")
+        real_mkdtemp = tempfile.mkdtemp
+
+        def absolute_mkdtemp(*args, **kwargs):
+            return os.path.realpath(real_mkdtemp(*args, **kwargs))
+
+        with mock.patch.object(self.sender.tempfile, "mkdtemp", side_effect=absolute_mkdtemp):
+            out_path, meta_path = self._save(b"new capture", {"run": "abs-mkdtemp"})
+
+        self.assertFalse(out_path.is_absolute())
+        self.assertFalse(meta_path.is_absolute())
+        self.assertEqual(out_path.parent.parent, Path("details/phase_collision"))
+        self.assertEqual(out_path.parent, meta_path.parent)
+        record = json.loads((self.run_dir / meta_path).read_text(encoding="utf-8"))
+        self.assertFalse(Path(record["output_path"]).is_absolute())
+        self.assertFalse(Path(record["metadata_path"]).is_absolute())
+        self.assertEqual(record["output_path"], str(out_path))
+        self.assertEqual(record["metadata_path"], str(meta_path))
 
     def test_same_timestamp_silent_metadata_runs_keep_distinct_empty_pairs(self):
         first_txt, first_json = self._save(b"", {"run": "first"})

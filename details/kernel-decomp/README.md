@@ -83,3 +83,4 @@ artifacts. It is not evidence that the three files represent three separate impl
 - [Contributing guide](../../CONTRIBUTING.md)
 - [Research evidence and ledger guide](../../findings/RESEARCH_EVIDENCE.md)
 - [Kernel analysis index](../../findings/kernel/)
+- [copyin/copyout cross-directory review](COPYIN_COPYOUT_CROSS_DIRECTORY_REVIEW.md)

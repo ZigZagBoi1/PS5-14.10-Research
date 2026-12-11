@@ -2,7 +2,7 @@
 
 **Status: CANDIDATE. Stages 1 through 6 are demonstrated userland/browser work (measured mostly on 14.10; the 14.00 end-to-end code-execution run is externally reported). Every kernel stage of this chain - the IPMI H5 corruption, the integrated KASLR self-leak, the kernel read/write delivery, and the jailbreak patch - is static analysis of a decompiled 14.22 firmware dump and has NEVER been run on a console. No kernel read, no kernel write, no controlled kernel corruption, and no jailbreak has been shown anywhere in this chain.**
 
-This document describes one specific candidate assembly of the project's primitives: the IPMI "H5" double-free as the corruption bug, with KASLR bootstrapped from the bug itself (no separate pre-bug leak) rather than from the patched AF_ROUTE path. It is a map of a plan, not a report of a result. The userland half is real and cited to committed POCs; the kernel half is a paper design with a circular dependency at its center.
+This document describes one specific candidate assembly of the project's primitives: the IPMI "H5" double-free as the corruption bug, with KASLR bootstrapped from the bug itself (no separate pre-bug leak) rather than from the AF_ROUTE slide leak. The AF_ROUTE RTA_AUTHOR over-read is in fact a working read-only per-boot slide leak ([R] on 14.00 / [M] on 14.10, MotoSquid layout), not a patched or dead path; this variant simply explores deriving the slide from the H5 bug itself instead of using it. It is a map of a plan, not a report of a result. The userland half is real and cited to committed POCs; the kernel half is a paper design with a circular dependency at its center.
 
 ## Grades (as used throughout this repo; see `POCs/METHODOLOGY.md`)
 
@@ -31,17 +31,21 @@ Where a stage mixes grades, the weakest load-bearing part sets the headline. Eve
   sandbox. That gate is UNTESTED. If 622 is filtered pre-dispatch the
   chain is dead at stage 7 and the odds are ~0%.
 
-  SINGLE BIGGEST BLOCKER: the circular KASLR bootstrap. Corrupting the
-  correct ConnectRequest field needs the zone's absolute (slid)
-  address, but the only leak the bug yields is a raw kernel-heap
-  pointer, and the heap-pointer-to-text-pointer walk needed to turn
-  that into a kernel base is a sketch with no concrete target object
-  identified - sitting on top of an H5 double-free that is not shown
-  to occur at all.
+  SINGLE BIGGEST BLOCKER: the unproven H5 corruption primitive. The
+  second free is not established by the static path, timely same-zone
+  reuse before the waiter wakes is not guaranteed, and the race's
+  dominant failure mode is a kernel panic - so no controlled kernel
+  corruption is shown to occur at all. KASLR is NOT the gate it once
+  looked: a read-only AF_ROUTE RTA_AUTHOR per-boot slide leak now fires
+  ([R] on 14.00 / [M] on 14.10, MotoSquid layout), so the chain is not
+  blocked on obtaining a slide. What a slide still lacks is the
+  per-firmware RVA mapping to become usable absolute addresses, and this
+  variant's own bug-integrated heap-to-text walk remains an unproven
+  sketch; but neither is the dominant blocker - the corruption is.
 =====================================================================
 ```
 
-The ~3% is deliberately below the project's own rough ideation figure for this idea, because this variant pays for avoiding a standalone KASLR leak with an extra unproven step (the heap-to-text walk) and because its read/write bridge leans on a cross-zone reclaim that the H5 audit specifically retracted. Treat the number as "a research lead that might work," not "nearly working."
+The ~3% is deliberately below the project's own rough ideation figure for this idea, because this variant pays for a bug-integrated KASLR step with an extra unproven move (the heap-to-text walk) even though a standalone read-only slide leak is in fact available (the AF_ROUTE RTA_AUTHOR leak, [R] on 14.00 / [M] on 14.10), and because its read/write bridge leans on a cross-zone reclaim that the H5 audit specifically retracted. The AF_ROUTE slide removes the KASLR co-blocker but does not touch the dominant one (the unproven corruption), so the number barely moves. Treat it as "a research lead that might work," not "nearly working."
 
 ## Stage-by-stage
 
@@ -92,9 +96,9 @@ The race needs two or three real threads in one process, and `conn_wait` sleeps 
 
 ### Stage 9 - integrated KASLR self-leak [I] (this chain's distinguishing step)
 
-This is what makes this variant "integrated" rather than relying on a standalone pre-bug leak. The documented AF_ROUTE stack-return-address recipe does not fire on retail 14.00: the route reply is rebuilt from the matched route and carries no kernel pointer, and the underlying over-read is assessed sanitized in this FreeBSD-11-based kernel (`findings/kernel/af_route_leak_status.md`). `findings/kernel/kaslr_defeat_strategy.md` therefore pivots to bootstrapping KASLR from the bug itself: once the H5 type confusion produces overlapping `ConnectRequest` objects, read the kernel-heap pointers stored at `+0x68` (connection-block) and `+0x70` (ChannelBufCtrl), then "walk from a heap address to a kernel object that contains a text pointer (vtable, function pointer)" to derive the kernel base.
+This is what makes this variant "integrated": it bootstraps KASLR from the H5 bug rather than from a standalone pre-bug leak. That design choice is not forced by a dead AF_ROUTE path. The AF_ROUTE RTA_AUTHOR stack over-read does fire on retail 14.00 and on 14.10 as a read-only kernel-stack disclosure that yields a per-boot slide, using MotoSquid's `payload.probe25.js` layout: `rtm_msglen=0x1f0`, `rtm_type=RTM_GET`, `rtm_addrs=0x41`, an `RTA_DST` with `sa_len=0x58` (AF_INET, 127.0.0.1) and an `RTA_AUTHOR` with `sa_len=0xff` (AF_INET6). The reply is ~456 bytes with `rtm_addrs=0x47` (the kernel sets the AUTHOR bit) and reflects kernel pointers at ~4 sites; the one field that matters is the oversized `RTA_DST sa_len=0x58`, which makes the copy run past the end of the request so the AUTHOR region reflects kernel stack data. This supersedes the "dead / sanitized" verdict in `findings/kernel/af_route_leak_status.md` (2026-12-01): that doc tested a request whose oversized AUTHOR sockaddr is discarded by RTM_GET and so does not leak, which remains true for that specific request only; the correction was accepted by the maintainer and committed to master (commit 8c533757) as issue #357, and independently re-verified in PR #365 (five 14.00 boots, 37/37 asserts). Grades: the firing is externally reported on 14.00 (five cold boots) = [R], and measured on the project's own bench on 14.10 (four boots, raw host beacons) = [M]. Note the hard limits: this is a slide, not an absolute base, and it is read-only - not a kernel read primitive, not a write, not corruption, not a jailbreak, and (see below) CVE-2026-3038 is the distinct PF_ROUTE stack *overflow*, which may be patched on 14.00 and must not be conflated with this read-only over-read. `findings/kernel/kaslr_defeat_strategy.md` nonetheless pursues the bug-integrated route: once the H5 type confusion produces overlapping `ConnectRequest` objects, read the kernel-heap pointers stored at `+0x68` (connection-block) and `+0x70` (ChannelBufCtrl), then "walk from a heap address to a kernel object that contains a text pointer (vtable, function pointer)" to derive the kernel base.
 
-Two honest problems sit inside this step. First, the walk itself is a sketch: no concrete heap object holding a reachable text pointer is identified, and the candidate heap-to-text ideas in `findings/kernel/insane_ideas_BANK_2026-12-07.md` (kinfo_proc deep scan, stack-canary matching, TLS chain walks) are explicitly speculative and gated or unproven. Second, there is a circularity: `findings/kernel/h5_readiness.md` notes that "corrupting the right field still needs the zone address," i.e. the absolute, slide-adjusted zone address, which is exactly what the KASLR step is trying to produce. The leak and the corruption each want the other to have happened first.
+Two honest problems sit inside this step. First, the walk itself is a sketch: no concrete heap object holding a reachable text pointer is identified, and the candidate heap-to-text ideas in `findings/kernel/insane_ideas_BANK_2026-12-07.md` (kinfo_proc deep scan, stack-canary matching, TLS chain walks) are explicitly speculative and gated or unproven. Second, there is a circularity: `findings/kernel/h5_readiness.md` notes that "corrupting the right field still needs the zone address," i.e. the absolute, slide-adjusted zone address, which is exactly what the KASLR step is trying to produce. The leak and the corruption each want the other to have happened first. The read-only AF_ROUTE slide does not break this particular circle: it discloses a text-segment slide, not the heap-zone address the corruption targeting needs, so it helps with kbase but not with the zone-address dependency.
 
 ### Stage 10 - kernel R/W delivery (IPv6 RTHDR / pipe bridge) [I]
 
@@ -110,7 +114,7 @@ The endgame is the standard FreeBSD/PS5 credential patch: walk `pidhashtbl` to t
 - **No kernel read.** No kernel byte has been read at a known kernel address by this chain on any firmware. The stage-5 oracle measures the base (presence), not content.
 - **No kernel write and no controlled corruption.** The H5 double-free that the whole chain hangs on is not established by static analysis; the best-supported reading is a conditional stale-pointer race candidate.
 - **Reachability is untested.** Whether syscall 622 and its four commands can even be issued from the WebKit/loader sandbox has never been checked. If filtered pre-dispatch, the chain ends at stage 7.
-- **The KASLR self-leak is unproven and circular.** No concrete heap object holding a usable text pointer is identified, and the step that needs the base may itself need the base.
+- **This variant's bug-integrated KASLR self-leak is unproven and circular.** No concrete heap object holding a usable text pointer is identified, and the step that needs the base may itself need the base. A separate read-only AF_ROUTE RTA_AUTHOR per-boot slide leak does fire ([R] on 14.00 / [M] on 14.10, MotoSquid layout), so KASLR is not a hard blocker; but it yields a slide only, not absolute addresses, and turning that slide into usable absolute addresses still needs per-firmware RVAs the repo does not hold.
 - **Concurrency is unbuilt on the retail chain.** `thr_new` on retail 14.00 and the syscall-from-hijacked-worker step are both uncompleted.
 - **Panic / console-crash is a realistic outcome.** The dominant failure mode of the H5 race is a kernel assertion panic; a mis-patch in stage 11 is likewise a likely crash.
 - **No jailbreak.** No privilege was raised, no sandbox or jail escaped. Stage 11 is a roadmap whose first prerequisite does not exist.
@@ -137,7 +141,7 @@ Kernel-stage analysis (all [I], static only):
 - `findings/kernel/concurrency_options_ranked.md` - thread options; signals cannot interrupt `conn_wait`.
 - `findings/kernel/worker_hijack_plan.md` - the pre-sandbox Worker-stack hijack methodology and its uncompleted syscall step.
 - `findings/kernel/kaslr_defeat_strategy.md` - the integrated-self-leak plan (heap-ptr then heap-to-text walk).
-- `findings/kernel/af_route_leak_status.md` - AF_ROUTE leak does not fire on 14.00; the pivot to bug-integrated KASLR.
+- `findings/kernel/af_route_leak_status.md` - tested a discarded-AUTHOR request that does not leak (true for that request only); superseded for the MotoSquid layout by issue #357 (accepted on master, commit 8c533757; re-verified in PR #365), under which the AF_ROUTE RTA_AUTHOR over-read fires as a read-only per-boot slide leak ([R] on 14.00 / [M] on 14.10).
 - `findings/kernel/insane_ideas_BANK_2026-12-07.md` - the speculative heap-to-text / KASLR idea bank.
 - `findings/kernel/verified_offsets_14.22.md` - 14.22 proc/thread/ucred offsets used by the jailbreak plan.
 - `findings/PROGRESS_AUDIT.md` - the weighted rubric; kernel read/write 0/4 verified, no end-to-end run.

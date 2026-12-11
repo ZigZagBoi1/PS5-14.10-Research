@@ -5,17 +5,23 @@ committed primitives into one candidate end-to-end chain (WebKit code execution 
 tethered jailbreak) and estimates, honestly, the odds it would actually reach a jailbreak. Every
 chain shares the same hard truth: the userland/browser half (stages 1-6) is demonstrated on retail
 hardware (mostly 14.10; the 14.00 end-to-end code-exec run is externally reported), and **every
-kernel stage - the memory-corruption primitive, the retail-14.00 KASLR defeat, the kernel
-read/write, and the jailbreak patch - is static analysis of a decompiled 14.22 kernel dump that has
-never been run on a console.** Per [`../findings/PROGRESS_AUDIT.md`](../findings/PROGRESS_AUDIT.md),
-every on-device kernel read/write verification check is 0.
+remaining kernel stage - the memory-corruption primitive, the kernel read/write, and the jailbreak
+patch - is static analysis of a decompiled 14.22 kernel dump that has never been run on a console.**
+The one KASLR primitive that has actually run on-console is a read-only per-boot *slide* leak (the
+AF_ROUTE RTA_AUTHOR over-read, [R] on 14.00 / [M] on 14.10, MotoSquid layout); it is not a full
+KASLR defeat, because converting the slide into usable absolute addresses still needs per-firmware
+RVAs the repo does not hold (see the odds notes below). Per
+[`../findings/PROGRESS_AUDIT.md`](../findings/PROGRESS_AUDIT.md), every on-device kernel read/write
+verification check is 0.
 
 So read the odds column literally: the best candidate is about 6 percent, and that figure is itself
 conditional on an untested gate (whether the IPMI syscall is even reachable from the sandbox). This
 is a ranked research agenda - which lead to try first and why - not a menu of working exploits.
 
 Grades: **[M]** measured on retail hardware with a committed capture; **[R]** reported/external or
-uncommitted; **[I]** inferred from static analysis. All kernel stages are [I].
+uncommitted; **[I]** inferred from static analysis. All kernel corruption and read/write stages are
+[I]; the sole exception is the read-only AF_ROUTE KASLR slide leak, graded [R] on 14.00 and [M] on
+14.10.
 
 ## The ranking
 
@@ -36,10 +42,19 @@ uncommitted; **[I]** inferred from static analysis. All kernel stages are [I].
 
 - **~6% (best case)** still means: assuming the IPMI syscall is reachable from the sandbox (untested),
   assuming the H5 double-free lands instead of panicking (not established; a kernel panic is the
-  dominant modeled outcome), assuming concurrency ports to retail 14.00 (untested), assuming a kernel
-  base can be recovered on 14.00 (unsolved - the AF_ROUTE leak is patched and the fault-code oracle
-  is a 14.10-only result), and assuming the 14.22 offsets carry to the target firmware (asserted, not
-  measured). These are independent gates; their product is small.
+  dominant modeled outcome), assuming concurrency ports to retail 14.00 (untested), and assuming the
+  14.22 offsets carry to the target firmware (asserted, not measured). KASLR is no longer the hard
+  blocker it was once framed as: a read-only per-boot *slide* leak is available on-console (the
+  AF_ROUTE RTA_AUTHOR over-read, [R] on 14.00 / [M] on 14.10, MotoSquid layout - rtm_type RTM_GET
+  with an oversized RTA_DST sa_len that runs the copy past the request end so the AUTHOR region
+  reflects kernel stack data), but it yields only a slide with cross-check sites, not an absolute
+  base, so turning it into usable absolute addresses still needs a per-firmware RVA mapping nobody in
+  the repo holds. (This supersedes the older "AF_ROUTE leak is dead" verdict in
+  [`../findings/kernel/af_route_leak_status.md`](../findings/kernel/af_route_leak_status.md): issue
+  #357, accepted on master in commit 8c533757 and re-verified in PR #365, establishes that the
+  over-read fires for the MotoSquid layout; that doc's no-kptr result holds only for the discarded-
+  AUTHOR request it tested. This is a read-only disclosure, not a kernel read, write, corruption, or
+  jailbreak.) These remaining gates are independent; their product is small.
 - **The common blocker across almost every chain is the same:** there is no demonstrated kernel
   memory-corruption primitive and no demonstrated kernel read/write. The IPMI H5 double-free is the
   strongest lead, and a corrective in-repo audit downgraded even that to a *conditional stale-pointer
@@ -58,4 +73,3 @@ Static kernel-bug analysis (never run on a console): [07 IPMI H5](07-ipmi-h5-dou
 [10 jailbreak endgame](10-jailbreak-endgame-ucred.md).
 
 Full-chain map with the demonstrated/analysis dividing line: [CHAIN.md](CHAIN.md).
-

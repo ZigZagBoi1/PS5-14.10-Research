@@ -20,11 +20,18 @@ was built in code but has never been fired on hardware, and the technique has ne
 a console. All of the mechanics, struct layouts, offsets, and the exploitation sequence below
 are inferred from static analysis of a decompiled 14.22 kernel dump. [I]
 
-A second honesty note is built in up front: the KASLR recovery this family of techniques relied
-on (the AF_ROUTE stack-return-address leak) was found not to work on 14.00 and is assessed as
-sanitized in the current kernel, so base-address recovery on retail 14.00 is itself unsolved.
-Without a kernel base you do not have the target addresses this technique needs to be pointed
-at. [I]
+A second honesty note is built in up front, and one part of it has been corrected since the
+earlier draft. The KASLR recovery this family of techniques relies on is the AF_ROUTE
+`RTA_AUTHOR` kernel-stack over-read. An earlier revision called that leak "sanitized / dead on
+14.00"; that is now wrong. The AF_ROUTE `RTA_AUTHOR` over-read DOES fire, as a read-only
+kernel-stack disclosure, on both 14.00 ([R], externally reported over 5 cold boots) and 14.10
+([M], measured on this project's bench over 4 boots). What it yields is a per-boot KASLR *slide*
+with cross-check sites, not an absolute kernel base: turning that slide into usable absolute
+target addresses still needs per-firmware RVAs that nobody in this repo holds. So base-address
+recovery on retail 14.00 is no longer "unsolved" - a working read-only slide leak exists - but it
+is not fully solved either, because the RVA mapping the slide must be applied against is still
+missing. This leak is read-only: it is not a kernel read primitive, not a write, and not the
+corruption this technique consumes.
 
 ## What it (the analysis) establishes
 
@@ -68,10 +75,13 @@ at. [I]
   the AIO syscalls, or the IPMI syscalls behave as analyzed when called from the WebKit/loader
   sandbox. A syscall may be filtered or diverted before it reaches the handler that was
   decompiled; the static dump cannot show that. [I]
-- **KASLR is unsolved on 14.00.** The AF_ROUTE leak these plans assumed does not fire on 14.00
-  and is assessed as sanitized, so the kernel base - and therefore every target address this
-  technique must be pointed at - is not recoverable by the documented method on retail 14.00.
-  [I] (`findings/kernel/af_route_leak_status.md`, `findings/kernel/kaslr_defeat_strategy.md`)
+- **No absolute kernel base on 14.00.** The AF_ROUTE `RTA_AUTHOR` leak these plans assume DOES
+  fire as a read-only stack disclosure ([R] on 14.00, [M] on 14.10, MotoSquid layout), and it
+  yields a per-boot KASLR slide. But a slide is not an absolute base: without the per-firmware RVA
+  mapping to turn that slide into absolute addresses, the target addresses this technique must be
+  pointed at are still not recoverable on retail 14.00. The slide leak removes KASLR as a hard
+  blocker; it does not by itself hand you the addresses.
+  (`findings/kernel/af_route_leak_status.md`, `findings/kernel/kaslr_defeat_strategy.md`)
 - **Win-rate and reliability are unknown.** There is no measured success rate, because it has not
   been run. Do not read any number in the cited docs as an observed reliability figure.
 - **Panic / console crash is a realistic outcome.** Flipping a permission byte and repointing a
@@ -119,10 +129,13 @@ perform. The technique presupposes the very capability an exploit is trying to a
 This sequence is reproduced in summary from the cited committed docs. It is a plan, not a log of
 anything that happened. Every step is [I].
 
-1. **Obtain a kernel base (prerequisite, currently unmet).** All target addresses below are
-   unslid 14.22 RVAs and must be slid by the per-boot KASLR offset. The documented AF_ROUTE leak
-   does not provide this on 14.00 (see the KASLR note), so this step has no working method on
-   retail 14.00 today. (`findings/kernel/af_route_leak_status.md`,
+1. **Obtain usable absolute target addresses (prerequisite, partially met).** All target
+   addresses below are unslid 14.22 RVAs and must be slid by the per-boot KASLR offset. The
+   AF_ROUTE `RTA_AUTHOR` leak DOES recover a per-boot slide on 14.00 ([R]) and 14.10 ([M]) (see
+   the KASLR note), so the slide itself is available; what is still missing is a per-firmware RVA
+   mapping from the 14.22 RVAs to 14.00 that nobody in this repo holds, so turning the slide into
+   the exact absolute addresses this step must produce has no finished method on retail 14.00
+   today. (`findings/kernel/af_route_leak_status.md`,
    `findings/kernel/kaslr_defeat_strategy.md`)
 2. **Obtain a corruption primitive (prerequisite, currently unmet).** The plan assumes a won
    race (IPMI H5 UAF, or the AIO entry refcount double-free) that yields a controlled write or
@@ -175,10 +188,17 @@ Each item is a committed file in this repo, with the grade of what it supports.
   AIO waiter-node layout and the "arbitrary decrement via cancel(666)" construction, the IPMI
   struct layouts the enabling race depends on, and the ucred/rootvnode write plan. All sourced to
   decompiled functions in the 14.22 dump. [I]
-- `findings/kernel/af_route_leak_status.md` - the on-device finding (as reported in this doc,
-  with no committed raw capture) that the AF_ROUTE "oversized author -> stack RA at reply+0x1a8"
-  recipe does not fire on 14.00, and the assessment that the request-echo over-read is sanitized
-  in this kernel. This is why base recovery for the technique is unsolved. [I]
+- `findings/kernel/af_route_leak_status.md` (2026-12-01) - tested a request whose oversized
+  `RTA_AUTHOR` sockaddr is DISCARDED by `RTM_GET`, and correctly found that THAT request does not
+  leak a kernel pointer. That result stays valid for that specific discarded-AUTHOR request only.
+  Issue #357 (accepted on master, commit 8c533757) supersedes this doc's "dead / sanitized"
+  verdict for the firing MotoSquid layout, and PR #365 independently re-verified the firing over
+  five 14.00 boots (37/37 asserts). The firing layout (`payload.probe25.js`: rtm_msglen=0x1f0,
+  RTM_GET, rtm_addrs=0x41, RTA_DST sa_len=0x58 for 127.0.0.1, RTA_AUTHOR sa_len=0xff) DOES
+  over-read kernel stack data read-only; the oversized DST sa_len=0x58 is the field that makes the
+  copy run past the request end so the AUTHOR region reflects kernel stack data. The reply is ~456
+  bytes with rtm_addrs=0x47 and carries kernel pointers at ~4 sites, giving a per-boot slide with
+  cross-check sites. Read-only disclosure only: [R] on 14.00 / [M] on 14.10.
 - `findings/kernel/kaslr_defeat_strategy.md` - the broader KASLR situation: the 14.00 kernel is
   still encrypted, only 14.22 static offsets are known, and KASLR defeat is intended to be
   bootstrapped from the exploit itself rather than from a standalone pre-bug leak. [I]
@@ -187,9 +207,13 @@ Each item is a committed file in this repo, with the grade of what it supports.
 
 - **Firmware:** the offsets and OID addresses are from a 14.22 static image; applicability to
   retail 14.00/14.10 is inferred, not measured. [I]
-- **Dependency, restated:** this is a delivery mechanism. It is inert without (a) a kernel base,
-  which has no working recovery method on 14.00 in this repo, and (b) a controlled corruption
-  primitive, which has never fired on a console in this repo. Both prerequisites are open. [I]
+- **Dependency, restated:** this is a delivery mechanism. It is inert without (a) usable absolute
+  target addresses - a per-boot KASLR slide IS recoverable on 14.00/14.10 via the AF_ROUTE
+  `RTA_AUTHOR` read-only leak ([R]/[M]), but turning that slide into absolute addresses still lacks
+  the per-firmware RVA mapping in this repo - and (b) a controlled corruption primitive, which has
+  never fired on a console in this repo. The dominant blocker remains (b): the AF_ROUTE correction
+  relaxes the KASLR co-blocker only, not the unproven corruption primitive. Both prerequisites are
+  still open. [I]
 - **Granularity:** even if everything worked, the primitive as analyzed moves 4 bytes per sysctl
   call - slow, and each re-point is another opportunity to corrupt kernel state. [I]
 - **Failure mode:** panic or console crash is a realistic first-attempt outcome. There is no

@@ -5,7 +5,9 @@
  */
 'use strict';
 const fs = require('fs');
-const MAP = { '\u2014': '--', '\u2013': '-', '\u00a0': ' ', '\u2026': '...', '\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u00b4': "'", ''': "'" };
+// The backtick is written as an escape on purpose: an earlier version had it as a literal
+// inside this table, and running the script on itself folded that literal and broke the file.
+const MAP = { '\u2014': '--', '\u2013': '-', '\u00a0': ' ', '\u2026': '...', '\u2018': "'", '\u2019': "'", '\u201c': '"', '\u201d': '"', '\u00b4': "'", '\u0060': "'" };
 let bad = false;
 for (const f of process.argv.slice(2)) {
   let b = fs.readFileSync(f);

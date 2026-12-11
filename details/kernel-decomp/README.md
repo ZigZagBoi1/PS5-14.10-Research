@@ -77,6 +77,12 @@ artifacts. It is not evidence that the three files represent three separate impl
 5. When reporting a finding, cite the exact file path and relevant evidence document, and label
    measured, inferred, source-derived, and reported claims distinctly.
 
+## Machine-readable manifest
+
+The complete snapshot is available as [`MANIFEST.csv`](MANIFEST.csv). Each row records the
+repository-relative path, group, filename, byte size, and Git blob object ID for one C file.
+The manifest contains 417 data rows in this snapshot.
+
 ## Validate the manifest
 
 From the repository root, run the standard-library-only validator:

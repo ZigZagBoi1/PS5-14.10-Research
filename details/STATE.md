@@ -13,11 +13,11 @@ were measured; they are measurements, not truths.
 - security_flags: 0xFFFFFFFFD6A84064
 - rootvnode: 0xFFFFFFFFD8E3B510
 - last_probe: eval-1407a-1408a-1409a-offline
-- active_question: BROWSER PATH EXHAUSTED locally. Upstream now crowdsourcing the 14.10 VP_RVA measurement via data-gather tester rig (probe-modules.html, p691 walk, BASE=VP-0xC6A1B28 assumed). Our blockers unchanged locally: no console, browser path dead. External dependency: tester SUCCESS beacons give 14.10 VP+slots -> RVA confirm/recompute vs 13.60 capture.
+- active_question: BROWSER PATH EXHAUSTED locally; no 14.10 console unit. Offline anchor SETTLED 2026-12-09: BASE = VP - 0x324DB28 (issue #339, hypothesis C) - 14.10 VP_RVA measurement via data-gather tester rig now confirmatory, not blocking. Local blockers unchanged: no console, browser path dead.
 - race_assessment: ALL DEAD: PKTINFO=embedded struct, SNDBUF=mbuf logical overflow, close+setsockopt=fget blocks, 16 CVEs blocked. See findings/KERNEL_RACE_OFFLINE_ASSESSMENT_2026-11-10.md
 - cve_assessment: 17 FreeBSD kernel CVEs (2019-2026) checked; ALL blocked on 14.10 (feature removal, missing prereqs, zone isolation, existing locks). See findings/CVE_KERNEL_RW_ASSESSMENT_2026-11-10.md; CVE-2026-45256 assessed separately: findings/CVE-2026-45256-PS5-14.10.md
 - cve_2020_7457: SA-20:20 patch adds INP_WLOCK only around ip6_pcbopts (2292 path). PKTINFO already locked in ip6_ctloutput. Sony blocked 2292 entirely. 91d/92c tested PKTINFO race to 11K+ calls = clean.
-- next_action: 2026-12-11: #357 14.00 RTM_GET verdict PARTIAL S landed to record via docs/357-1400-rtm-get-doc-narrowing (relapse/DISCOVERIES upgrade, STATUS narrowing, DEAD_ENDS entry37); reply posted on #357. #359 (STATE/TODO refresh + same verdict doc) open CI-green awaiting owner; #358 review COMMENTED (99.27% vs recomputed 99.30%). Watch: sanechkin79 B-E bytes/logs, mja00 title fix, owner sign-off. P0 bench-blocked (no 14.10 unit).
+- next_action: 2026-12-11: upstream renamed to ZigZagBoi1/V14.00-v14.23-Research; master force-pushed/rewritten (owner removed content), pre-rewrite branches orphaned - do not merge them. #360 (#357 RTM_GET verdict) MERGED, content verified identical to local branch; #359 CLOSED-superseded (unique part landed in d1ff26a6). Open PRs #364/#365/#366 awaiting owner sign-off. P0 bench-blocked (no 14.10 unit).
 - queued_probes: p832_apng_malformed_decoder.html bench run pending (CRASH_CLASS MODERATE); p567_feature_detect.js residue rows bench pending
 - notes: all kernel addresses valid this boot only; if rebooted re-measure with fault oracle first
 - ipv6_options: 2292PKTOPTIONS(6)=BLOCKED, PKTINFO(46)=OK, TCLASS(61)=OK, RTHDR(51)=partial, DSTOPTS/HOPOPTS=BLOCKED

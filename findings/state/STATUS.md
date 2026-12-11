@@ -13,7 +13,7 @@
 ## SESSION 2026-12-07 — KASLR grind + DCE lifetime bug discovery
 
 ### KEY FINDINGS
-1. **CVE-2026-3038 (PF_ROUTE stack overflow) is PATCHED on 14.00** — write() with oversized sockaddr (sa_len=255) returns -1. Sony applied the fix in their Sep 9 2026 build (r229834).
+1. **CVE-2026-3038 (PF_ROUTE stack overflow) is PATCHED on 14.00** — write() with oversized sockaddr (sa_len=255) returns -1. Sony applied the fix in their Sep 9 2026 build (r229834). (Narrowed 2026-12-11, #357: the `0x1f0/0x41` layout is now raw-byte-backed on 14.00 for one boot, grade S - see `findings/ISSUE_357_1400_RTM_GET_VERDICT_2026-12-11.md`. This verdict stands for the layouts probed 2026-12-07.)
 2. **recvfrom ghost flag: MSG_TRUNC via broken rcx→r10** — recvfrom returns byte count but writes ZERO to buffer. The 4th arg (flags) gets garbage from the rcx→r10 translation, including MSG_TRUNC (0x20) which discards data. FIX: use read(3) instead (3 args, no rcx issue).
 3. **dce_close is 8 bytes: `xor eax,eax; ret`** — frees NOTHING. Device context from TLS uses bare pointers, no refcounting. 4 ungated ioctls (0x80088209, 0x80288208, 0xc0588212, 0x80208218+) operate on the orphaned context. THIS IS the lifetime bug.
 4. **HID ioctl 0x80084803 is UNGATED** — calls FUN_80c75230(user_int1, user_int2, pid). No caps check. 209-byte handler. Potential OOB r/w (the "/dev/hid OOB" mentioned in collab notes).
@@ -360,7 +360,7 @@ Memory mode script: `python scripts/set_memory_mode.py [half|full]`
 - **CSS setter return address = 0x10004fc130** (WebKit heap/JIT, captured via read_memory before pivot). Hardcoded in boot.js for the restore. `is_code()` accepts this range.
 - **ROP chain restore gadgets work**: `pop_rax(orig_ret) → pop_rdi(c1) → store_rax` added to end of build_call_sequence in rop.js. Writes original return address back to stack before `pop_rsp → c1`.
 - **OOM is SYSTEM-level** ("not enough free system memory") not process-level. Caused by repeated page loads fragmenting PS5 system memory. Post-pivot JS survives on SOME runs but not reliably.
-- **KASLR via AUTHOR reflection is DEAD on 14.00** — tried 3 variants (DST+GENMASK+IFP+AUTHOR, DST+AUTHOR only, different message sizes). Kernel always replies with rtm_addrs=0x07 or 0x37, never includes RTA_AUTHOR. Hexdump confirms no kernel pointers in route reply.
+- **KASLR via AUTHOR reflection is DEAD on 14.00** — tried 3 variants (DST+GENMASK+IFP+AUTHOR, DST+AUTHOR only, different message sizes). Kernel always replies with rtm_addrs=0x07 or 0x37, never includes RTA_AUTHOR. Hexdump confirms no kernel pointers in route reply. (Narrowed 2026-12-11, #357: none of these three variants was the `0x1f0/0x41` MotoSquid layout; that layout is raw-byte-backed on 14.00 for one boot at grade S. This DEAD verdict stands for the variants tried here.)
 - **DCE case-10 ioctl (0x80308217 and 0xC0308217) both return -1** — the ioctl number may be wrong for 14.00 or the sub-dispatch is through a different ioctl.
 - **Route reply data**: valid rt_msghdr (version=5, type=4), gateway=203.0.113.10, interface="wlan", no kernel pointers.
 

@@ -29,13 +29,36 @@ progress audit credits the milestone. Each POC cites in-repo evidence files by e
 | [05](05-kaslr-base-oracle.md) | Per-boot KASLR base oracle | Kernel image base + slide each boot via the page-fault-code oracle (presence, **not** a read). |
 | [06](06-webkit-codeexec-14.00.md) | WebKit code-exec path on 14.00 | The 14.00 userland code-execution path (galberik-derived) and the confirmed 14.00 offsets. |
 
+Stages 01-06 above are demonstrated userland/browser work. The documents below are **static analysis
+of a decompiled 14.22 kernel dump - never run on a console** - and are graded `[I]` throughout. They
+are included because mapping the kernel attack surface is real work; they are **not** demonstrations.
+
+## Kernel-bug analysis (static, [I], never run on a console)
+
+| # | Bug / mechanism | What it is |
+|---|---|---|
+| [07](07-ipmi-h5-double-free.md) | IPMI H5 double-free | disconnect-vs-connect race frees a `ConnectRequest` while a thread holds a stale pointer (syscall 622). The project's primary kernel-bug candidate; reachability untested, second free not established, dominant modeled outcome is a panic. |
+| [08](08-aio-p9-2-submit-cmd-race.md) | AIO P9-2 error-path race | `aio_submit_cmd(669)` post-copyout teardown. Downgraded in-repo (2026-12-10) to static-only / unverified; the conservative reading is same-object cleanup, not a UAF. |
+| [09](09-sysctl-oid-krw-delivery.md) | sysctl OID kind-flip | A kernel R/W **delivery** mechanism that needs a corruption primitive it does not have. |
+| [10](10-jailbreak-endgame-ucred.md) | Jailbreak endgame | The ucred/rootvnode patch roadmap that begins "we have kernel read/write" - a capability the project has not achieved. |
+
+## Full-chain candidates, ranked by honest odds
+
+The ranked index [00-FULL-CHAINS-RANKED.md](00-FULL-CHAINS-RANKED.md) composes the primitives above into
+ten candidate end-to-end chains (code-exec to jailbreak) and estimates, conservatively, the odds each
+would actually reach a jailbreak. **None is a working jailbreak.** The best candidate is about 6 percent,
+and that figure is conditional on an untested gate. [CHAIN.md](CHAIN.md) draws the single
+demonstrated-vs-analysis dividing line across the whole chain. Read these as a ranked research agenda,
+not a menu of working exploits.
+
 ## Chain status (honest)
 
-Stages 01–05 are demonstrated browser/userland primitives and attack-surface measurements. They do
-**not** yet compose into controlled kernel memory corruption. Kernel read/write is in active
-development; the chain is assembled in code but has **no on-device end-to-end run**, and every
+Stages 01-06 are demonstrated browser/userland primitives and attack-surface measurements. They do
+**not** yet compose into controlled kernel memory corruption. The kernel-bug docs (07-10) and the
+full-chain candidates are **static analysis only**: nothing from the corruption stage onward has run
+on a console. The chain is assembled in code but has **no on-device end-to-end run**, and every
 on-device kernel-R/W check in the rubric is 0. What is missing is a kernel *read* at a known
-address - not the base, which the stage-05 oracle already measures per boot. See
+address - not the base, which the stage-05 oracle already measures per boot (on 14.10). See
 `../findings/PROGRESS_AUDIT.md` for the full weighted rubric.
 
 ## Independent confirmations and refutations

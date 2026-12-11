@@ -77,6 +77,19 @@ artifacts. It is not evidence that the three files represent three separate impl
 5. When reporting a finding, cite the exact file path and relevant evidence document, and label
    measured, inferred, source-derived, and reported claims distinctly.
 
+## Validate the manifest
+
+From the repository root, run the standard-library-only validator:
+
+```bash
+python tools/verify_kernel_decomp_manifest.py
+```
+
+The validator checks the CSV schema, allowed directory groups, path/filename consistency,
+duplicate paths, non-negative file sizes, and Git blob ID formatting. It does not download blobs
+or prove that the listed file contents are authentic; the manifest is a snapshot of Git tree
+metadata.
+
 ## Related project documentation
 
 - [Project README](../../README.md)

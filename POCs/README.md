@@ -41,6 +41,7 @@ are included because mapping the kernel attack surface is real work; they are **
 | [08](08-aio-p9-2-submit-cmd-race.md) | AIO P9-2 error-path race | `aio_submit_cmd(669)` post-copyout teardown. Downgraded in-repo (2026-12-10) to static-only / unverified; the conservative reading is same-object cleanup, not a UAF. |
 | [09](09-sysctl-oid-krw-delivery.md) | sysctl OID kind-flip | A kernel R/W **delivery** mechanism that needs a corruption primitive it does not have. |
 | [10](10-jailbreak-endgame-ucred.md) | Jailbreak endgame | The ucred/rootvnode patch roadmap that begins "we have kernel read/write" - a capability the project has not achieved. |
+| [11](11-namedobj-heap-spray-primitive.md) | namedobj heap-spray primitive | **Confirmed on 14.00 [M]:** namedobj_create/delete (557/558) alloc/free/reclaim on the 32-byte malloc zone - a real heap-grooming primitive (not kernel R/W). The one kernel-touching primitive here that is measured on hardware, not static analysis. |
 
 ## Full-chain candidates, ranked by honest odds
 

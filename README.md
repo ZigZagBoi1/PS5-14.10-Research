@@ -108,12 +108,6 @@ Audited 2026-12-10. [Evidence and counting rules](findings/PROGRESS_AUDIT.md) ·
 **Honesty note:** This is a self-assessed research milestone, not a probability of success. Kernel read/write is not yet verified end to end on a retail 14.10 console. 13.60 artifacts do not by themselves establish 14.10 exploitability.
 <!-- RESEARCH_PROGRESS:END -->
 
-## Support
-
-If this work helps you, or you just want to fuel the grind (consoles, hardware, VPS, and the very expensive AI subscriptions this research runs on), you can chip in here:
-
-**[Support on PayPal](https://www.)**
-
 ## Contributing
 
 Independent replication is the most valuable contribution. Please:

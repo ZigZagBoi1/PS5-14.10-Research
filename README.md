@@ -11,10 +11,14 @@ WebKit userland exploitation, kernel attack-surface analysis, and a reproducible
 [![Code exec](https://img.shields.io/badge/code%20exec-proven%20on%20retail%2014.00-brightgreen)](findings/state/STATUS.md)
 [![Kernel R/W](https://img.shields.io/badge/kernel%20R%2FW-in%20active%20development-orange)](findings/PROGRESS_AUDIT.md)
 [![Offline tests](https://img.shields.io/badge/offline%20tests-passing-brightgreen)](tools/verify_offline.py)
+[![POCs](https://img.shields.io/badge/proof--of--concept-writeups-informational)](POCs/)
 
 </div>
 
 ---
+
+> [!TIP]
+> **New here? Start with the [proof-of-concept writeups in `POCs/`](POCs/).** Each one documents a demonstrated stage of the chain: what it does, how it was produced, the exact in-repo evidence files behind it, every claim graded `[M]`/`[R]`/`[I]`, and a plain "what it does **not** prove" section. They are deliberately conservative: nothing there claims kernel read/write or a jailbreak.
 
 ## What is in this drop
 
@@ -73,6 +77,7 @@ Everything above is yours to clone, read, run offline, and extend. The one thing
 
 | Path | Contents |
 |------|----------|
+| [`POCs/`](POCs/) | Graded proof-of-concept writeups, one per demonstrated stage, each citing its in-repo evidence. Start at [`POCs/README.md`](POCs/README.md). |
 | [`exploit/`](exploit/) | The exploit chain: `webkit/` (UAF to userland R/W), `native/` (ROP, native calls, kernel payload), `firmware/` (per-version offsets and calibration), `poc/`, `host/` (local-LAN serving). |
 | [`probes/`](probes/) | Every probe script, grouped by type. Start at [`probes/INDEX.md`](probes/INDEX.md). |
 | [`findings/`](findings/) | All written findings and audits. Start at [`findings/INDEX.md`](findings/INDEX.md); kernel analysis in [`findings/kernel/`](findings/kernel/); live project state in [`findings/state/`](findings/state/). |

@@ -2,13 +2,13 @@
 
 How the findings in this repository are produced and graded. This is an open research project run as
 a hobby, not a product. The purpose of this document is simple: the process is reproducible and the
-evidence is real — not that the conclusions are flattering.
+evidence is real - not that the conclusions are flattering.
 
 ## Operator-run on retail hardware
 
 Every on-console result is produced by running a probe against the researcher's own retail PS5 on an
 isolated LAN, and keeping the raw capture. Nothing on-device is simulated. Captures are dated and
-retained even when a run fails or disproves an earlier claim — the failures are part of the record,
+retained even when a run fails or disproves an earlier claim - the failures are part of the record,
 not swept away.
 
 ## The probe framework
@@ -18,7 +18,7 @@ not swept away.
 - The WebKit path is served and its output captured through the host plus a beacon/UDP channel; the
   Lua path runs through the loader.
 - Thousands of dated captures accumulate across dozens of phases. Crucially, the numbers
-  **cross-validate** — per-boot KASLR bases, kernel-pointer low bits, and slide deltas stay
+  **cross-validate** - per-boot KASLR bases, kernel-pointer low bits, and slide deltas stay
   internally consistent across independent runs. That internal consistency across separate artifacts
   is itself evidence; it is not something a single fabricated value reproduces.
 
@@ -34,15 +34,15 @@ not swept away.
 
 - Individual kernel handlers are executed under an emulator against **real firmware bytes**
   (function-level emulation) to validate control flow and struct offsets without a console. These
-  results are graded as simulated — emulation of real bytes is explicitly **not** retail-hardware
+  results are graded as simulated - emulation of real bytes is explicitly **not** retail-hardware
   behavior, and is never presented as an on-device result.
 
 ## Evidence grading
 
-- **[M] measured** — observed on a retail console with a committed capture.
-- **[R] reported** — a collaborator/external result, or an on-device result whose raw capture is not
+- **[M] measured** - observed on a retail console with a committed capture.
+- **[R] reported** - a collaborator/external result, or an on-device result whose raw capture is not
   committed in this repo.
-- **[I] inferred** — reasoned from source or analysis, not directly observed.
+- **[I] inferred** - reasoned from source or analysis, not directly observed.
 - Full milestone credit requires a named evidence gate. Unproven gates get **zero**, not speculative
   partial credit (`../findings/PROGRESS_AUDIT.md`).
 

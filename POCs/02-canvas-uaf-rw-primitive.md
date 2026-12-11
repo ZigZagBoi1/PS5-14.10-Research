@@ -1,4 +1,4 @@
-# POC: Canvas2D use-after-free (CVE-2026-43720) — bidirectional R/W over Canvas2D fields
+# POC: Canvas2D use-after-free (CVE-2026-43720) - bidirectional R/W over Canvas2D fields
 
 ## Summary
 
@@ -36,11 +36,11 @@ A `getContext('2d', opts)` reentrancy bug (CVE-2026-43720) is unpatched on PS5 f
 
 ## Evidence
 
-- `details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt` — full 20-marker beacon run, mechanism writeup, 6-double + 7-property channel, no crash (2026-11-04). [M]
-- `details/phase13_webkit/p553_canvas_uaf_write_confirm_20261026.txt` — on-device beacon sequence with concrete readback values and the `spray[9]` alias; records the DAZ info-leak blocker and dead cross-type reclaim (2026-10-26, reconstructed from session beacon data). [M]
-- `probes/phase13_webkit/p553-canvas-uaf-write-confirm.js` — the probe source that produced the above runs. [M]
-- `findings/WEBKIT_FINDINGS.md` — Finding 14 and status table: CVE-2026-43720 marked UNPATCHED on PS5, bidirectional R/W confirmed, browser arbitrary R/W and code execution marked NOT demonstrated (info leak blocked by DAZ). [M]
-- `findings/PROGRESS_AUDIT.md` — scores this as a browser-side primitive with no controlled kernel corruption; kernel read/write remains 0/10. [R]
+- `details/phase13_webkit/p553_canvas_uaf_rw_20261104_194910.txt` - full 20-marker beacon run, mechanism writeup, 6-double + 7-property channel, no crash (2026-11-04). [M]
+- `details/phase13_webkit/p553_canvas_uaf_write_confirm_20261026.txt` - on-device beacon sequence with concrete readback values and the `spray[9]` alias; records the DAZ info-leak blocker and dead cross-type reclaim (2026-10-26, reconstructed from session beacon data). [M]
+- `probes/phase13_webkit/p553-canvas-uaf-write-confirm.js` - the probe source that produced the above runs. [M]
+- `findings/WEBKIT_FINDINGS.md` - Finding 14 and status table: CVE-2026-43720 marked UNPATCHED on PS5, bidirectional R/W confirmed, browser arbitrary R/W and code execution marked NOT demonstrated (info leak blocked by DAZ). [M]
+- `findings/PROGRESS_AUDIT.md` - scores this as a browser-side primitive with no controlled kernel corruption; kernel read/write remains 0/10. [R]
 
 ## Scope & limits
 

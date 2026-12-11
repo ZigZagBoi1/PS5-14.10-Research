@@ -23,11 +23,11 @@ mapped), not a kernel read: the kernel image bytes remain unreadable.
 - **It is NOT an arbitrary kernel read.** A child thread executing a read chain
   (`pop rax; target; mov rax,[rax]; pop rdi; out; mov [rdi],rax`) against the stub page
   and three image addresses left the `0xDEADBEEF` sentinel intact for every kernel
-  address — the supervisor bit is enforced and only presence is reported. [M]
+  address - the supervisor bit is enforced and only presence is reported. [M]
 - It does not read kernel data structures. The data map is absent from this process's
   page table, so the oracle cannot locate objects or the sysent table. [M]
 - It yields no kernel read, no kernel write, no controlled kernel corruption, and no
-  jailbreak. What the exploit chain still lacks is a kernel read at a known address — not
+  jailbreak. What the exploit chain still lacks is a kernel read at a known address - not
   the base. [M] (see `findings/PROGRESS_AUDIT.md`, `findings/STRATEGY.md`)
 
 ## Method and tools
@@ -41,7 +41,7 @@ mapped), not a kernel read: the kernel image bytes remain unreadable.
   qword (absolute values drift between main-thread and child faults). [M]
 - Scanner form: a `thr_create` child faults at the candidate kernel address, the rebuilt
   chain writes its marker, `thr_exit(431)` ends the child, and the parent keeps the same
-  pid — so one connection classifies a whole address range. [M]
+  pid - so one connection classifies a whole address range. [M]
 
 ## Steps to reproduce
 
@@ -57,23 +57,23 @@ mapped), not a kernel read: the kernel image bytes remain unreadable.
 
 ## Evidence
 
-- `findings/FAULT_CODE_ORACLE_14_10.md` — full technique, error-code table, per-boot
+- `findings/FAULT_CODE_ORACLE_14_10.md` - full technique, error-code table, per-boot
   slide table, and the explicit "Is not: a read primitive" result. [M]
 - `details/phase17_new_vectors/1001a_kernel_map_sweep_20261103_164811.txt` (and sibling
-  `1001a` captures) — 512-step sweep, `spawned=512 failed=0 alive pid=171`. [M]
-- `details/phase17_new_vectors/1002a_kernel_base_edges_20261103_165031.txt` — edge
+  `1001a` captures) - 512-step sweep, `spawned=512 failed=0 alive pid=171`. [M]
+- `details/phase17_new_vectors/1002a_kernel_base_edges_20261103_165031.txt` - edge
   resolution: first present page `0xFFFFFFFF91800000`, last `0xFFFFFFFF979FF000`, 98 MB
   (`0x6200000`), 2 MB aligned. [M]
-- `details/phase17_new_vectors/1004a_kernel_half_sweep_20261103_165726.txt` — kernel-half
+- `details/phase17_new_vectors/1004a_kernel_half_sweep_20261103_165726.txt` - kernel-half
   sweep showing the direct map absent. [M]
-- `details/phase17_new_vectors/1006a_kernel_read_probe_20261103_170042.txt` — the read
+- `details/phase17_new_vectors/1006a_kernel_read_probe_20261103_170042.txt` - the read
   attempt that leaves the `0xDEADBEEF` sentinel intact for every kernel address
   (proves presence-only, NOT a read). [M]
-- `findings/ATTACK_SURFACE.md` — "17 KASLR techniques tested, all dead; the fault-code
+- `findings/ATTACK_SURFACE.md` - "17 KASLR techniques tested, all dead; the fault-code
   oracle measures the kernel image base and slide per boot (presence, not a read)." [M]/[R]
-- `findings/STRATEGY.md` — "A kernel read is missing — the base is known; reading memory
+- `findings/STRATEGY.md` - "A kernel read is missing - the base is known; reading memory
   at a known kernel address is what the chain still needs." [M]
-- `findings/PROGRESS_AUDIT.md` — scores kernel read/write at 0/4 verified and states the
+- `findings/PROGRESS_AUDIT.md` - scores kernel read/write at 0/4 verified and states the
   base is measured (presence, not a read); "what is missing is a kernel read, not the
   base." [M]
 

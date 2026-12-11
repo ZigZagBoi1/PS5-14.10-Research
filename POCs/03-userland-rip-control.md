@@ -1,13 +1,14 @@
-# POC 03 — On-device userland RIP control via forged-vtable dispatch (PS5 14.10)
+# POC 03 - On-device userland RIP control via forged-vtable dispatch (PS5 14.10)
 
 ## Summary
 
 On retail PS5 firmware 14.10, a use-after-free on WebKit's `CSSFontFace` is reclaimed
 by an attacker-controlled buffer and a forged vtable is dispatched through the
 WebContent (WebProcess) renderer, redirecting the instruction pointer to an
-attacker-chosen value. The redirect and the pointer walk that feeds it have been
-reproduced on more than one retail 14.10 board. This is userland RIP control only;
-it is not kernel read/write and not a full exploit chain.
+attacker-chosen value. The pointer walk that feeds the redirect has been reproduced
+on a second retail 14.10 board; the controlled redirect itself is a collaborator-bench
+result whose raw capture is not committed here (graded [R] below). This is userland
+RIP control only; it is not kernel read/write and not a full exploit chain.
 
 ## What it proves
 
@@ -58,7 +59,7 @@ claimed here:
 ## Steps to reproduce
 
 1. Serve the probe to a reclaim-capable 14.10 bench (reclaim is per-boot; a boot that
-   reclaims does so reproducibly — see the console-specific warning below).
+   reclaims does so reproducibly - see the console-specific warning below).
 2. Create a `FontFace`, add it, register the load promise (`void A.loaded`), then
    free it inside a `then` getter and immediately spray 192-byte `ArrayBuffer`s to
    reclaim the slot. (Sequence in `findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md`
@@ -72,31 +73,31 @@ claimed here:
 
 ## Evidence
 
-- `findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md` — source-level chain; Layout A
+- `findings/WEBKIT_FONTFACE_EXPLOIT_CHAIN_ANALYSIS.md` - source-level chain; Layout A
   confirmed on-device, `fontStateChanged` at vtable `+0x18` (slot 3), V65 single-slot
   poison producing controlled crash with `0x41414141`; 5-dereference walk from
   reclaimed buffer to RIP. [R] (collaborator bench; raw capture not committed here)
-- `findings/V88_FORGE_GEOMETRY_RECONCILIATION.md` — canonical single-lane forge
+- `findings/V88_FORGE_GEOMETRY_RECONCILIATION.md` - canonical single-lane forge
   geometry reconciled against on-device measurements (`+0x58`/`+0x68` are live heap
   pointers; `WeakPtrImpl.m_ptr` at `+0x10` on the 14.10 checking build). [M]
-- `findings/FONTFACE_RECLAIM_LEAK_14_10.md` — on-device reclaim and the `+0x58`/
+- `findings/FONTFACE_RECLAIM_LEAK_14_10.md` - on-device reclaim and the `+0x58`/
   `+0x68` live-pointer disclosure the geometry rests on. [M]
 - `details/phase13_webkit/p691_walk_forge_fixed_20261109_235425.txt` /
-  `.log` — the per-boot `SELF → L1 → FO → VP` walk capture. [M]
+  `.log` - the per-boot `SELF → L1 → FO → VP` walk capture. [M]
 - `details/phase13_webkit/p818_base_constant_20261130.txt` and
-  `findings/WEBCONTENT_PRIMITIVE_TRANSFER_2026-11-30.md` — per-boot
+  `findings/WEBCONTENT_PRIMITIVE_TRANSFER_2026-11-30.md` - per-boot
   `BASE = VP − 0x324DB28` page-aligned across three boots; header page not readable
   (exec-only first page). [M]
-- `findings/ISSUE_295_1410_P691_WALK_CROSSCHECK_2026-12-05.md` — second-retail-board
+- `findings/ISSUE_295_1410_P691_WALK_CROSSCHECK_2026-12-05.md` - second-retail-board
   p691 walk reproduction; slot-delta family and offset-to-top `−32` agree with
   committed 14.10/14.00 evidence. [R] (second board; body capture `df9aa1c9` not
   committed, so not merged to local [M])
-- `findings/P691_RIP2_SLOT_PORTABILITY_FIX_2026-11-25.md` — slot-fill harness fix;
+- `findings/P691_RIP2_SLOT_PORTABILITY_FIX_2026-11-25.md` - slot-fill harness fix;
   default safe slot vs explicit per-slot `0x41414141` poison. [M] (offline tooling)
-- `findings/EXPLOITATION_STATUS.md` — states the open blocker is the absolute
+- `findings/EXPLOITATION_STATUS.md` - states the open blocker is the absolute
   per-boot text base (RVA measured [M]; base pending magic-bearing fresh-boot
   captures). [M]/[I]
-- `findings/PROGRESS_AUDIT.md` — scores "Userland code execution / ROP toward syscall
+- `findings/PROGRESS_AUDIT.md` - scores "Userland code execution / ROP toward syscall
   past CFI" and records that kernel R/W and a complete chain are unproven. [I]
   (editorial audit)
 

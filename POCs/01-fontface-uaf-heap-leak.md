@@ -1,4 +1,4 @@
-# POC: WebKit `FontFaceSet::load()` use-after-free with a script-readable heap-pointer disclosure (PS5 14.10, cross-confirmed 14.00)
+# POC: WebKit `FontFaceSet::load()` use-after-free with a script-readable heap-pointer disclosure (PS5 14.10; reported on 14.00)
 
 ## Summary
 
@@ -34,20 +34,20 @@
 2. Create a JS `FontFace` (`f0`) and a `@font-face` style rule (`s0`); add the JS face and touch `.loaded`.
 3. Install a `FontFace.prototype.then` getter. Inside it: drop the last reference to the style element (`remove()`, clear `textContent`, null it), `document.fonts.delete(this)`, force layout (`document.body.offsetHeight`), then spray `ArrayBuffer`s across size classes 64…2048 (8 each) and keep them.
 4. Call `document.fonts.load('1em f0, s0', 'AB')`.
-5. ~80 ms later, scan the 192-byte buffers for ≥3 non-zero bytes; read qwords at `+0x58` and `+0x68` — these are the leaked heap pointers.
+5. ~80 ms later, scan the 192-byte buffers for ≥3 non-zero bytes; read qwords at `+0x58` and `+0x68` - these are the leaked heap pointers.
 6. (Optional, survival) Template every 192-byte buffer: refcount `1` at `+0x00`, and write the leaked pointers back at `+0x58`/`+0x68` so the engine's continued use does not crash the process.
 
 ## Evidence
 
-- [M] Reclaim + leak measurement, member mapping, control page, repeatability table, constraints — `findings/FONTFACE_RECLAIM_LEAK_14_10.md`
-- [M] Minimal trigger, leaked-value table, buffer-templating survival code, device results (2026-11-05 P682v2) — `findings/FONTFACE_HEAP_LEAK_TECHNIQUE.md`
-- [M] Device capture (p563/p564 FontFace two-stage run, stored under the pre-split name) — `details/phase13_webkit/p564_canvas_force_reclaim_20261028.txt`, `details/phase13_webkit/p563_canvas_crosstype_reclaim_20261028.txt`
-- [M] Second-reclaim in fresh-face+GC shape (`P2:HIT`, forged-table survival) — `details/phase13_webkit/p599v4f-two-phase-uaf_20261104_051500.txt`, `details/phase13_webkit/p599v4i-null-spray-test_20261104_054400.txt`
-- [M] Two consecutive UAF in one WebProcess (`TWO_UAF=YES`) — `details/phase13_webkit/p590_two_uaf_test_20261103.txt`
-- [M/analysis] Reconciliation of the two page shapes (which shape reclaims in stage 2) — `findings/FONTFACE_SECOND_RECLAIM_RECONCILIATION_2026-11-06.md`
-- [R] Cross-firmware confirmation on 14.00 and 14.10 (independent benches) — `findings/ISSUE_155_CROSS_FIRMWARE_ANALYSIS.md`
-- [I] Upstream fix absence / branch-point analysis (bugs 312202/313577/322233) — `findings/UPSTREAM_FONTFACE_UAF_ANALYSIS_2026-10-31.md`; UA-string caveat in `findings/WEBKIT_FINDINGS.md`
-- [M/context] Finding 12/13, DoS-vs-leak distinction, CVE-2026-43715 write-up assessment — `findings/WEBKIT_FINDINGS.md`
+- [M] Reclaim + leak measurement, member mapping, control page, repeatability table, constraints - `findings/FONTFACE_RECLAIM_LEAK_14_10.md`
+- [M] Minimal trigger, leaked-value table, buffer-templating survival code, device results (2026-11-05 P682v2) - `findings/FONTFACE_HEAP_LEAK_TECHNIQUE.md`
+- [M] Device capture (p563/p564 FontFace two-stage run, stored under the pre-split name) - `details/phase13_webkit/p564_canvas_force_reclaim_20261028.txt`, `details/phase13_webkit/p563_canvas_crosstype_reclaim_20261028.txt`
+- [M] Second-reclaim in fresh-face+GC shape (`P2:HIT`, forged-table survival) - `details/phase13_webkit/p599v4f-two-phase-uaf_20261104_051500.txt`, `details/phase13_webkit/p599v4i-null-spray-test_20261104_054400.txt`
+- [M] Two consecutive UAF in one WebProcess (`TWO_UAF=YES`) - `details/phase13_webkit/p590_two_uaf_test_20261103.txt`
+- [M/analysis] Reconciliation of the two page shapes (which shape reclaims in stage 2) - `findings/FONTFACE_SECOND_RECLAIM_RECONCILIATION_2026-11-06.md`
+- [R] Cross-firmware confirmation on 14.00 and 14.10 (independent benches) - `findings/ISSUE_155_CROSS_FIRMWARE_ANALYSIS.md`
+- [I] Upstream fix absence / branch-point analysis (bugs 312202/313577/322233) - `findings/UPSTREAM_FONTFACE_UAF_ANALYSIS_2026-10-31.md`; UA-string caveat in `findings/WEBKIT_FINDINGS.md`
+- [M/context] Finding 12/13, DoS-vs-leak distinction, CVE-2026-43715 write-up assessment - `findings/WEBKIT_FINDINGS.md`
 
 ## Scope & limits
 

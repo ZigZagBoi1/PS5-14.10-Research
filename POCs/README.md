@@ -1,8 +1,8 @@
-# Proof-of-concept index — PS5 14.00 / 14.10
+# Proof-of-concept index - PS5 14.00 / 14.10
 
 Open, reproducible security research. Each document below records a **demonstrated stage** of the
-WebKit → kernel chain: what it does, how it was produced, the exact evidence behind it, and — just
-as importantly — what it does **not** establish. Nothing here claims arbitrary kernel read/write or a
+WebKit → kernel chain: what it does, how it was produced, the exact evidence behind it, and - just
+as importantly - what it does **not** establish. Nothing here claims arbitrary kernel read/write or a
 working jailbreak; those are in active development and are not credited until their evidence gate is
 met (`../findings/PROGRESS_AUDIT.md`).
 
@@ -10,10 +10,10 @@ met (`../findings/PROGRESS_AUDIT.md`).
 
 Every claim carries a grade:
 
-- **[M] measured** — observed on a retail console with a committed raw capture in this repo.
-- **[R] reported** — a collaborator/external result, or an on-device result whose raw capture is not
+- **[M] measured** - observed on a retail console with a committed raw capture in this repo.
+- **[R] reported** - a collaborator/external result, or an on-device result whose raw capture is not
   committed here.
-- **[I] inferred** — reasoned from source/decompilation/analysis, not directly observed.
+- **[I] inferred** - reasoned from source/decompilation/analysis, not directly observed.
 
 Grades are deliberately conservative: an uncommitted capture is `[R]`, not `[M]`, even where the
 progress audit credits the milestone. Each POC cites in-repo evidence files by exact path.
@@ -35,17 +35,17 @@ Stages 01–05 are demonstrated browser/userland primitives and attack-surface m
 **not** yet compose into controlled kernel memory corruption. Kernel read/write is in active
 development; the chain is assembled in code but has **no on-device end-to-end run**, and every
 on-device kernel-R/W check in the rubric is 0. What is missing is a kernel *read* at a known
-address — not the base, which the stage-05 oracle already measures per boot. See
+address - not the base, which the stage-05 oracle already measures per boot. See
 `../findings/PROGRESS_AUDIT.md` for the full weighted rubric.
 
 ## Independent confirmations and refutations
 
 Reproduction by others is the strongest signal, so both confirmations and refutations are recorded:
 
-- **FontFace UAF** — validated by two independent researchers (ng643, lunarshe11). [R]
-- **Cross-firmware exploitability (14.00 + 14.10)** — issue #155. [R]
-- **RIP-control walk** — reproduced on a second retail 14.10 board (issue #295). [R]
-- **`physhm` write claim** — independently **refuted** (DEM9N101) and kept as a retraction, not
+- **FontFace UAF** - validated by two independent researchers (ng643, lunarshe11). [R]
+- **Cross-firmware exploitability (14.00 + 14.10)** - issue #155. [R]
+- **RIP-control walk** - reproduced on a second retail 14.10 board (issue #295). [R]
+- **`physhm` write claim** - independently **refuted** (DEM9N101) and kept as a retraction, not
   removed. [R]
 
 ## Methodology

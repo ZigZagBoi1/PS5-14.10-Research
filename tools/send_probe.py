@@ -141,7 +141,13 @@ def _capture_paths(out_dir, probe_name, stamp, write_metadata):
     legacy_json = out_dir / (basename + ".json")
     has_collision = os.path.lexists(legacy_txt) or os.path.lexists(legacy_json)
     if has_collision:
-        out_dir = Path(tempfile.mkdtemp(prefix=basename + "_", dir=str(out_dir)))
+        # Python 3.12+ returns an absolute path from mkdtemp(dir=relative_dir);
+        # keep only the created child name so collision records stay relative to
+        # out_dir and never leak host filesystem paths into saved metadata.
+        collision_name = Path(
+            tempfile.mkdtemp(prefix=basename + "_", dir=str(out_dir))
+        ).name
+        out_dir = out_dir / collision_name
     return out_dir / legacy_txt.name, (out_dir / legacy_json.name if write_metadata else None)
 
 

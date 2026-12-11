@@ -27,7 +27,10 @@ if (left) { console.error('REFUSED: non-ASCII in commit message: ' + [...new Set
 if (msg.includes('\u0000')) { console.error('REFUSED: NUL in commit message'); process.exit(1); }
 const first = msg.split('\n')[0];
 if (!first.trim()) { console.error('REFUSED: empty subject line'); process.exit(1); }
-if (first.length > 72) console.error('note: subject is ' + first.length + ' chars (longer than 72)');
+// A note is not an error. It goes to stdout: on PowerShell a native command's stderr is
+// surfaced as an ErrorRecord, and a caller that truncates on the first error record
+// (e.g. `| Select-Object -First 1`) kills this process before git commit runs.
+if (first.length > 72) console.log('note: subject is ' + first.length + ' chars (longer than 72)');
 
 function git(args) {
   const r = spawnSync('git', args, { encoding: 'utf8' });

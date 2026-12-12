@@ -13,7 +13,7 @@ CRITICAL HONESTY CONSTRAINT: the 14.00 kernel is STILL ENCRYPTED (entropy 8.0, n
 
 ## Base and convention
 
-- 14.22 ELF load base (first PT_LOAD vaddr, text): `0xffffffff80210000`, text size `0xce0000` (text ends `0xffffffff80ef0000`). `.data` segment starts `0xffffffff80ef0000`. (task-provided ELF layout; text size cross-checked by findings/kernel/DISCOVERIES.md note "Text size grew ... 0xcc0000 -> 0xce0000")
+- 14.22 ELF load base (first PT_LOAD vaddr, text): `0xffffffff80210000`, text size `0xce0000` (text ends `0xffffffff80ef0000`). `.data` segment starts `0xffffffff80ef0000`. (task-provided ELF layout; text size cross-checked by findings/state/DISCOVERIES.md note "Text size grew ... 0xcc0000 -> 0xce0000")
 - In this file, `RVA = absolute - 0xffffffff80210000`, computed fresh for every row. This matters because the source findings files quote "RVA" against INCONSISTENT bases:
   - `findings/kernel/verified_offsets_14.22.md` / `findings/kernel/kaslr_defeat_strategy.md` state `rootvnode` RVA `0x1E3B510`, `allproc` `0x15B9EA0`, `pidhashtbl` `0x15B9E38`. Those correspond to base `0xffffffff82210000`, not the load base. They do NOT match `absolute - 0xffffffff80210000`.
   - `findings/kernel/sysctl_oid_krw_technique.md` lists `sysctl_handle_int` as `0x478758`, which is `absolute - 0xffffffff80000000`, again not the load base.
@@ -24,7 +24,7 @@ CRITICAL HONESTY CONSTRAINT: the 14.00 kernel is STILL ENCRYPTED (entropy 8.0, n
 
 ## Table 1 - 14.22 kernel globals, gates, and zones (measured ELF)
 
-All absolutes are cited from `findings/kernel/verified_offsets_14.22.md` (confirmed table) and `findings/kernel/DISCOVERIES.md` unless noted. All are grade `[I]` (static analysis of the 14.22 ELF) unless a different grade is shown. RVA is `absolute - 0xffffffff80210000`, computed here.
+All absolutes are cited from `findings/kernel/verified_offsets_14.22.md` (confirmed table) and `findings/state/DISCOVERIES.md` unless noted. All are grade `[I]` (static analysis of the 14.22 ELF) unless a different grade is shown. RVA is `absolute - 0xffffffff80210000`, computed here.
 
 ### 1a. Process / credential / filesystem globals
 
@@ -38,7 +38,7 @@ All absolutes are cited from `findings/kernel/verified_offsets_14.22.md` (confir
 | `allproc_lock` (sx) | `0xffffffff837c9e80` | `0x35B9E80` | [I] | findings/kernel/verified_offsets_14.22.md (confirmed). NOTE: findings/kernel/sysctl_oid_krw_technique.md lists `allprocLock = 0x35c9e80` (differs by `0x10000`); using the verified_offsets absolute, RVA = `0x35B9E80`. Reconcile the `0x10000` gap before relying on it. |
 | `proctree_lock` (sx) | `0xffffffff837c9e60` | `0x35B9E60` | [I] | findings/kernel/verified_offsets_14.22.md (confirmed). |
 | `zombproc` | `0xffffffff837c9e28` | `0x35B9E28` | [I] | findings/kernel/verified_offsets_14.22.md (probable, procinit). |
-| `__stack_chk_guard` | `0xffffffff83b5c310` | `0x394C310` | [I]/[R] | findings/kernel/verified_offsets_14.22.md (confirmed canary); collab KASLR anchor (findings/kernel/DISCOVERIES.md). NOTE: findings/kernel/DISCOVERIES.md states RVA `0x39AC310`; recomputed from load base = `0x394C310` (gap `0x60000`). The ABSOLUTE is the cross-doc-consistent value; reconcile the RVA before pinning. |
+| `__stack_chk_guard` | `0xffffffff83b5c310` | `0x394C310` | [I]/[R] | findings/kernel/verified_offsets_14.22.md (confirmed canary); collab KASLR anchor (findings/state/DISCOVERIES.md). NOTE: findings/state/DISCOVERIES.md states RVA `0x39AC310`; recomputed from load base = `0x394C310` (gap `0x60000`). The ABSOLUTE is the cross-doc-consistent value; reconcile the RVA before pinning. |
 
 ### 1b. sysctl OIDs for the kind-flip R/W technique
 
@@ -55,7 +55,7 @@ These come ONLY from `findings/kernel/sysctl_oid_krw_technique.md` as RVAs, with
 sysctl_oid struct layout (FreeBSD, confirmed matching Relapse) from findings/kernel/sysctl_oid_krw_technique.md:
 `+0x14 oid_kind` (uint32, THE kind-flip target), `+0x18 oid_arg1` (void*, the read/write redirect target), `+0x28 oid_name` (char*), `+0x30 oid_handler`.
 Kind-flip: `oid_kind` read-only value `0x80048002` -> writable `0x70048002` (high byte `0x80 -> 0x70`, 1-byte change at `oid_base+0x17`).
-WARNING already recorded in findings/kernel/DISCOVERIES.md: flipping `oid_kind` via the cancel(666) 32-bit decrement path is IMPRACTICAL (268M decrements). This technique is a design target, not a demonstrated primitive.
+WARNING already recorded in findings/state/DISCOVERIES.md: flipping `oid_kind` via the cancel(666) 32-bit decrement path is IMPRACTICAL (268M decrements). This technique is a design target, not a demonstrated primitive.
 
 ### 1c. IPMI / AIO allocators
 
@@ -63,7 +63,7 @@ The IPMI objects are UMA zones; the AIO objects are malloc-tag allocations (NOT 
 
 | Allocator | 14.22 absolute | RVA (from load base) | Grade | Source + note |
 |-----------|----------------|----------------------|-------|---------------|
-| IPMI global state (sx lock, list head +0x38/+0x40, count +0x34) | `0xffffffff8277e218` | `0x256E218` | [I] | findings/kernel/verified_offsets_14.22.md (conn_remove, disconnect handler); findings/kernel/DISCOVERIES.md. RVA matches source. |
+| IPMI global state (sx lock, list head +0x38/+0x40, count +0x34) | `0xffffffff8277e218` | `0x256E218` | [I] | findings/kernel/verified_offsets_14.22.md (conn_remove, disconnect handler); findings/state/DISCOVERIES.md. RVA matches source. |
 | ConnectRequest UMA zone | `0xffffffff8277e228` | `0x256E228` | [I] | findings/kernel/verified_offsets_14.22.md (conn_alloc:24). ConnectRequest ~0x1C8 bytes; +0x68 = client connection-state ptr (NOT a separate alloc), +0x70 = ChannelBufCtrl ptr. |
 | ChannelBufCtrl UMA zone (the "channel" zone) | `0xffffffff8277e230` | `0x256E230` | [I] | findings/kernel/verified_offsets_14.22.md (conn_alloc:37). |
 | `M_CRED` (ucred malloc tag, size 0x168) | `0xffffffff81cd3d50` | `0x1AC3D50` | [I] | findings/kernel/verified_offsets_14.22.md (sys_setuid.c:20). |
@@ -73,22 +73,22 @@ The IPMI objects are UMA zones; the AIO objects are malloc-tag allocations (NOT 
 
 ### 1d. Hardcoded gates and their 6-byte patch
 
-Both gate functions were decompiled to `return 0;` (hardcoded), so they cannot be flipped by changing a global - the BINARY itself must be patched after kernel write. The original body is `xor eax,eax; ret` (`31 C0 C3`, 3 bytes). The patch overwrites the function prologue with `mov eax,1; ret` = `B8 01 00 00 00 C3` (6 bytes), forcing the gate to return 1 (pass). Source: findings/kernel/DISCOVERIES.md IDA decompile rows (2026-12-07) and findings/state/STATUS.md 2026-12-07 IDA results.
+Both gate functions were decompiled to `return 0;` (hardcoded), so they cannot be flipped by changing a global - the BINARY itself must be patched after kernel write. The original body is `xor eax,eax; ret` (`31 C0 C3`, 3 bytes). The patch overwrites the function prologue with `mov eax,1; ret` = `B8 01 00 00 00 C3` (6 bytes), forcing the gate to return 1 (pass). Source: findings/state/DISCOVERIES.md IDA decompile rows (2026-12-07) and findings/state/STATUS.md 2026-12-07 IDA results.
 
 | Gate | 14.22 absolute | RVA (from load base) | Grade | Effect when patched |
 |------|----------------|----------------------|-------|---------------------|
-| `sub_80D2F990` (Sony dev-mode gate) | `0xffffffff80d2f990` | `0xB1F990` | [I] | Unlocks `kldstat`(308)/`kldsym`(337)/`kldfind`(306)/`kldnext`(307), which otherwise `return ENOSYS(78)` on retail. findings/kernel/DISCOVERIES.md rows 109, 112. |
-| `sub_807ADEE0` (kinfo / QA gate) | `0xffffffff807adee0` | `0x59DEE0` | [I] | Unlocks `kinfo_proc` kernel-pointer fields that `fill_kinfo_proc` otherwise scrubs for unprivileged callers. findings/kernel/DISCOVERIES.md row 117; findings/state/STATUS.md 2026-12-07. |
+| `sub_80D2F990` (Sony dev-mode gate) | `0xffffffff80d2f990` | `0xB1F990` | [I] | Unlocks `kldstat`(308)/`kldsym`(337)/`kldfind`(306)/`kldnext`(307), which otherwise `return ENOSYS(78)` on retail. findings/state/DISCOVERIES.md rows 109, 112. |
+| `sub_807ADEE0` (kinfo / QA gate) | `0xffffffff807adee0` | `0x59DEE0` | [I] | Unlocks `kinfo_proc` kernel-pointer fields that `fill_kinfo_proc` otherwise scrubs for unprivileged callers. findings/state/DISCOVERIES.md row 117; findings/state/STATUS.md 2026-12-07. |
 
 Patch bytes for BOTH (write at the gate's absolute 14.00 address once kernel write + KASLR are solved): `B8 01 00 00 00 C3`.
 
-Supporting cred-gate helpers (not `return 0` stubs; satisfied automatically once the standard ucred patch sets `sceCaps=-1`), from symbols_named_14.22.csv and findings/kernel/DISCOVERIES.md:
+Supporting cred-gate helpers (not `return 0` stubs; satisfied automatically once the standard ucred patch sets `sceCaps=-1`), from symbols_named_14.22.csv and findings/state/DISCOVERIES.md:
 
 | Helper | 14.22 absolute | RVA (from load base) | Checks |
 |--------|----------------|----------------------|--------|
 | `sub_80811680` / `maybe_pn_fileno` | `0xffffffff80811680` | `0x601680` | bit 62 of ucred+0x60 (sceCaps[0]). symbols_named_14.22.csv line 3130. |
-| `sub_80811D00` | `0xffffffff80811d00` | `0x601D00` | bit 0 of ucred+0x6F (last byte of sceCaps[1]). findings/kernel/DISCOVERIES.md row 115. |
-| `sub_80812030` | `0xffffffff80812030` | `0x602030` | kinfo_proc gate; also requires `sub_807ADEE0()==1`. findings/kernel/DISCOVERIES.md row 117. |
+| `sub_80811D00` | `0xffffffff80811d00` | `0x601D00` | bit 0 of ucred+0x6F (last byte of sceCaps[1]). findings/state/DISCOVERIES.md row 115. |
+| `sub_80812030` | `0xffffffff80812030` | `0x602030` | kinfo_proc gate; also requires `sub_807ADEE0()==1`. findings/state/DISCOVERIES.md row 117. |
 
 ### 1e. Struct offsets used by the jailbreak (version-stable, from 14.22 decomp)
 
@@ -110,10 +110,10 @@ The 14.00 kernel is encrypted (no ELF). There is no way to read a 14.00 global's
 
 | Anchor | Value | Grade | Source + honest caveat |
 |--------|-------|-------|------------------------|
-| `kbase` (14.00 kernel base) | `0xffffffffdb000000` | [M] | findings/kernel/sysctl_oid_krw_technique.md ("confirmed on 14.00"); findings/kernel/DISCOVERIES.md row 210 ("kbase on 14.00 bench was correct"). Bench measurement. Treat as the anchor the slide math must reproduce, not as a guaranteed per-boot constant (KASLR slides per boot). |
+| `kbase` (14.00 kernel base) | `0xffffffffdb000000` | [M] | findings/kernel/sysctl_oid_krw_technique.md ("confirmed on 14.00"); findings/state/DISCOVERIES.md row 210 ("kbase on 14.00 bench was correct"). Bench measurement. Treat as the anchor the slide math must reproduce, not as a guaranteed per-boot constant (KASLR slides per boot). |
 | `retStatic` (.text return-site offset for the KASLR leak) | `0x868650` | [I]/[M] | findings/kernel/sysctl_oid_krw_technique.md, findings/state/STATE.md. Described as matching a real call-return in BOTH 14.00 and 14.22 - this is the strongest cross-firmware `[I]` carryover evidence (a .text offset that lines up). Offset from kernel base (`leaked_ra - retStatic = kbase`). |
-| AF_ROUTE leak low16 sites (per-boot slide source) | canonical low16 sites, same as pid 217 | [M] grade S (one boot) / [R] otherwise | findings/kernel/DISCOVERIES.md row 37 (corrected 2026-12-10/2026-12-11, issue #357): MotoSquid `0x1f0/0x41` layout (RTA_DST `sa_len=0x58` + RTA_AUTHOR `sa_len=0xff`, AF_INET6) over-read returns kernel pointers. 14.00: raw-byte-backed for ONE boot (grade S), byte-verified offline; boots B-E and the absolute slide remain reporter-only `[R]`. The older "sa_len=255 patched / DEAD on 14.00" verdict (findings/state/STATUS.md 2026-12-07) stands for the layouts probed THEN and is narrowed, not refuted. |
-| `__stack_chk_guard` leak anchor (collab recipe) | leaked ptr = `&__stack_chk_guard`, 14.22 abs `0xffffffff83b5c310` | [R] | findings/kernel/DISCOVERIES.md rows 206-210 (collab, "validated on 14.00 console"): `SO_USELOOPBACK` + `AF_INET6` DST + GENMASK/IFP padding + oversized AUTHOR. Collab-reported; not independently reproduced in the local 14.00 WebKit chain (findings/kernel/DISCOVERIES.md row 104 and findings/state/STATUS.md 2026-12-05 record local AF_ROUTE AUTHOR-reflection runs that did NOT leak). Slide reported 64 KiB-aligned (collab), superseding an earlier 2 MB assumption. |
+| AF_ROUTE leak low16 sites (per-boot slide source) | canonical low16 sites, same as pid 217 | [M] grade S (one boot) / [R] otherwise | findings/state/DISCOVERIES.md row 37 (corrected 2026-12-10/2026-12-11, issue #357): MotoSquid `0x1f0/0x41` layout (RTA_DST `sa_len=0x58` + RTA_AUTHOR `sa_len=0xff`, AF_INET6) over-read returns kernel pointers. 14.00: raw-byte-backed for ONE boot (grade S), byte-verified offline; boots B-E and the absolute slide remain reporter-only `[R]`. The older "sa_len=255 patched / DEAD on 14.00" verdict (findings/state/STATUS.md 2026-12-07) stands for the layouts probed THEN and is narrowed, not refuted. |
+| `__stack_chk_guard` leak anchor (collab recipe) | leaked ptr = `&__stack_chk_guard`, 14.22 abs `0xffffffff83b5c310` | [R] | findings/state/DISCOVERIES.md rows 206-210 (collab, "validated on 14.00 console"): `SO_USELOOPBACK` + `AF_INET6` DST + GENMASK/IFP padding + oversized AUTHOR. Collab-reported; not independently reproduced in the local 14.00 WebKit chain (findings/state/DISCOVERIES.md row 104 and findings/state/STATUS.md 2026-12-05 record local AF_ROUTE AUTHOR-reflection runs that did NOT leak). Slide reported 64 KiB-aligned (collab), superseding an earlier 2 MB assumption. |
 
 ### 2b. Carryover globals for 14.00 (all grade [I], assumption)
 
@@ -144,14 +144,14 @@ PRECONDITION HONESTY: this method does NOT measure a 14.00 binary. It assumes `R
 
 Steps:
 
-1. Fire the AF_ROUTE leak with the MotoSquid `0x1f0/0x41` layout (RTA_DST `sa_len=0x58` + RTA_AUTHOR `sa_len=0xff`, AF_INET6), plus `SO_USELOOPBACK` and `SO_RCVTIMEO`, then read the reply with a blocking `read(3)` (NOT `recvfrom` - findings/kernel/DISCOVERIES.md row 90 records the MSG_TRUNC ghost-flag bug that zeroes the buffer). Source: findings/kernel/DISCOVERIES.md rows 37, 90; findings/state/STATUS.md 2026-12-05.
+1. Fire the AF_ROUTE leak with the MotoSquid `0x1f0/0x41` layout (RTA_DST `sa_len=0x58` + RTA_AUTHOR `sa_len=0xff`, AF_INET6), plus `SO_USELOOPBACK` and `SO_RCVTIMEO`, then read the reply with a blocking `read(3)` (NOT `recvfrom` - findings/state/DISCOVERIES.md row 90 records the MSG_TRUNC ghost-flag bug that zeroes the buffer). Source: findings/state/DISCOVERIES.md rows 37, 90; findings/state/STATUS.md 2026-12-05.
 
-2. Extract the leaked kernel pointer from the canonical low16 site(s) in the reply (same sites verified for pid 217). This yields a full 64-bit kernel address `leaked_ptr` whose low 16 bits are fixed and whose high bits carry the slide. Grade: `[M]` grade S for one 14.00 boot, `[R]` for the rest. Source: findings/kernel/DISCOVERIES.md row 37.
+2. Extract the leaked kernel pointer from the canonical low16 site(s) in the reply (same sites verified for pid 217). This yields a full 64-bit kernel address `leaked_ptr` whose low 16 bits are fixed and whose high bits carry the slide. Grade: `[M]` grade S for one 14.00 boot, `[R]` for the rest. Source: findings/state/DISCOVERIES.md row 37.
 
 3. Identify which symbol `leaked_ptr` corresponds to and subtract its 14.22 anchor:
-   - If the leak is the `__stack_chk_guard` recipe (collab): `slide = leaked_ptr - 0xffffffff83b5c310`, then `kbase_14.00 = 0xffffffff80210000 + slide`. Source: findings/kernel/DISCOVERIES.md rows 207-208.
+   - If the leak is the `__stack_chk_guard` recipe (collab): `slide = leaked_ptr - 0xffffffff83b5c310`, then `kbase_14.00 = 0xffffffff80210000 + slide`. Source: findings/state/DISCOVERIES.md rows 207-208.
    - If the leak is a `.text` return address: `kbase_14.00 = leaked_ra - 0x868650` (retStatic). This is the better-validated path because `retStatic` is reported to line up in BOTH firmwares. Source: findings/kernel/sysctl_oid_krw_technique.md.
-   - Expected alignment of the slide: 64 KiB (collab, findings/kernel/DISCOVERIES.md row 206). Cross-check `kbase_14.00` against the bench anchor `0xffffffffdb000000`; a correct boot yields a base consistent with that anchor plus the per-boot slide delta.
+   - Expected alignment of the slide: 64 KiB (collab, findings/state/DISCOVERIES.md row 206). Cross-check `kbase_14.00` against the bench anchor `0xffffffffdb000000`; a correct boot yields a base consistent with that anchor plus the per-boot slide delta.
 
 4. For any global `G`: `G_14.00 = kbase_14.00 + RVA_14.22(G)`, using the RECOMPUTED RVAs from Table 1 (not the source docs' mislabeled RVA column). This is the assumption-plus-anchor step: valid only if `G` sits at the same RVA on 14.00.
 
@@ -166,6 +166,6 @@ Why this is assumption-plus-anchor and not a measured diff:
 
 1. Source "RVA" columns use at least three different bases (load base `0x80210000`, `0x82210000`, and `0x80000000`). Table 1 recomputes from the load base; `rootvnode`, `allproc`, `pidhashtbl`, and `__stack_chk_guard` RVAs here deliberately DIFFER from the source docs. Confirm which base the downstream code (kernel.js / payload.js, POCs/) actually uses before wiring these in.
 2. `allproc_lock` absolute (`0xffffffff837c9e80`, verified_offsets) vs sysctl doc RVA (`0x35c9e80`) differ by `0x10000`. Unreconciled.
-3. `__stack_chk_guard` RVA: `0x394C310` (recomputed) vs `0x39AC310` (findings/kernel/DISCOVERIES.md). The absolute `0xffffffff83b5c310` is cross-doc consistent; the RVA is not. Reconcile before using it as the slide anchor.
+3. `__stack_chk_guard` RVA: `0x394C310` (recomputed) vs `0x39AC310` (findings/state/DISCOVERIES.md). The absolute `0xffffffff83b5c310` is cross-doc consistent; the RVA is not. Reconcile before using it as the slide anchor.
 4. The AF_ROUTE leak is grade S for exactly one 14.00 boot. Multi-boot reproducibility and an absolute slide remain reporter-only `[R]`. Do not promote to `[M]` without more boots byte-verified offline.
-5. No 14.00 kernel R/W primitive is demonstrated (findings/kernel/DISCOVERIES.md: races and dmem dead on 14.00; H5 is a 14.22 static candidate only). This offset map is the target for a primitive that does not yet exist on 14.00, not a drop-in for a working one.
+5. No 14.00 kernel R/W primitive is demonstrated (findings/state/DISCOVERIES.md: races and dmem dead on 14.00; H5 is a 14.22 static candidate only). This offset map is the target for a primitive that does not yet exist on 14.00, not a drop-in for a working one.
